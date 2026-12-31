@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site en Maintenance</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Poppins', sans-serif;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg,#0f172a,#1e293b,#334155);
+            overflow:hidden;
+            color:#fff;
+        }
+
+        .background-circle{
+            position:absolute;
+            border-radius:50%;
+            background:rgba(255,255,255,0.05);
+            animation: float 8s infinite ease-in-out;
+        }
+
+        .circle1{
+            width:300px;
+            height:300px;
+            top:-80px;
+            left:-80px;
+        }
+
+        .circle2{
+            width:200px;
+            height:200px;
+            bottom:-60px;
+            right:-60px;
+            animation-delay:2s;
+        }
+
+        @keyframes float{
+            0%,100%{
+                transform:translateY(0px);
+            }
+            50%{
+                transform:translateY(20px);
+            }
+        }
+
+        .container{
+            position:relative;
+            z-index:2;
+            width:90%;
+            max-width:650px;
+            padding:50px 40px;
+            background:rgba(255,255,255,0.08);
+            backdrop-filter:blur(15px);
+            border:1px solid rgba(255,255,255,0.15);
+            border-radius:25px;
+            text-align:center;
+            box-shadow:0 15px 35px rgba(0,0,0,0.35);
+        }
+
+        .icon{
+            font-size:70px;
+            margin-bottom:20px;
+            animation: rotate 5s linear infinite;
+        }
+
+        @keyframes rotate{
+            from{
+                transform:rotate(0deg);
+            }
+            to{
+                transform:rotate(360deg);
+            }
+        }
+
+        h1{
+            font-size:42px;
+            margin-bottom:15px;
+            font-weight:700;
+        }
+
+        p{
+            font-size:17px;
+            line-height:1.8;
+            color:#e2e8f0;
+            margin-bottom:30px;
+        }
+
+        .btn{
+            display:inline-block;
+            padding:14px 35px;
+            background:#3b82f6;
+            color:#fff;
+            text-decoration:none;
+            border-radius:50px;
+            font-weight:600;
+            transition:0.3s ease;
+        }
+
+        .btn:hover{
+            background:#2563eb;
+            transform:translateY(-3px);
+            box-shadow:0 10px 20px rgba(37,99,235,0.4);
+        }
+
+        .footer{
+            margin-top:30px;
+            font-size:14px;
+            color:#cbd5e1;
+        }
+
+        @media(max-width:768px){
+            h1{
+                font-size:32px;
+            }
+
+            p{
+                font-size:15px;
+            }
+
+            .container{
+                padding:40px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-circle circle1"></div>
+    <div class="background-circle circle2"></div>
+
+    <div class="container">
+        <div class="icon">⚙️</div>
+
+        <h1>Site web de l'Assemblée nationale du Congo en Maintenance</h1>
+
+        <p>
+            Notre site web est actuellement en cours de maintenance afin
+            d’améliorer votre expérience utilisateur.
+            Nous serons de retour très prochainement.
+        </p>
+
+        <a href="#" class="btn">Revenir plus tard</a>
+
+        <div class="footer">
+            © 2026 - Tous droits réservés
+        </div>
+    </div>
+
+</body>
+</html>

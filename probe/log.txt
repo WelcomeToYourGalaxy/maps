@@ -1,0 +1,241 @@
+CUB 16
+YEM 22
+LBY 16
+NER 8
+MLI 8
+BFA 8
+api fail pt Conselho Nacional de Transição Guiné-Bissau membros HTTP Error 429: Too Many Requests
+GNB pt no hits
+GNB 8
+SYR 16
+api fail en Council of States (South Sudan)|Ethnic violence in South Sud HTTP Error 429: Too Many Requests
+SSD 8
+ETH 13
+EGY 16
+api fail en List of members Assembly of the Republic Mozambique HTTP Error 429: Too Many Requests
+MOZ en no hits
+MOZ 8
+SRB 16
+IRN 16
+api fail fr Assemblée nationale populaire (Guinée-Bissau)|Xe législature HTTP Error 429: Too Many Requests
+GIN 8
+COG 16
+MWI 14
+api fail es Anexo diputados XV legislatura de España HTTP Error 429: Too Many Requests
+ESP es no hits
+ESP 8
+TCD 8
+MRT 16
+api fail es senadores Guinea Ecuatorial HTTP Error 429: Too Many Requests
+GNQ es no hits
+GNQ 8
+SLE 16
+HTI 8
+UKR 16
+api fail fr Liste des députés République centrafricaine 2025 législature HTTP Error 429: Too Many Requests
+CAF fr no hits
+CAF 8
+COD 8
+ZAF 8
+PNG 8
+MDV 8
+api fail en List of members of the 8th National Assembly of Namibia HTTP Error 429: Too Many Requests
+NAM en no hits
+NAM 8
+NGA 13
+api fail be Спіс дэпутатаў Палаты прадстаўнікоў Нацыянальнага сходу Рэсп HTTP Error 429: Too Many Requests
+BLR 8
+DOM 16
+TGO 15
+api fail de Liste der Mitglieder des deutschen Bundesrates HTTP Error 429: Too Many Requests
+DEU de no hits
+DEU 0
+HRV 16
+TJK 2
+DJI 8
+api fail en List of members Senate Cambodia 2024 HTTP Error 429: Too Many Requests
+KHM en no hits
+KHM 0
+JAM 8
+GEO 16
+api fail ms Ahli Majlis Mesyuarat Negara Brunei HTTP Error 429: Too Many Requests
+BRN ms no hits
+BRN 8
+LSO 8
+SYC 8
+COM 8
+ZMB 8
+WSM 8
+api fail en Senate of Liberia current senators 55th Legislature HTTP Error 429: Too Many Requests
+LBR en no hits
+LBR 0
+CYP 16
+VCT 8
+BEN 8
+api fail en Members of the Dewan Negara, 15th Malaysian Parliament|List  HTTP Error 429: Too Many Requests
+MYS 0
+ZWE 8
+MDG 8
+ATG 8
+LCA 8
+api fail fr sénateurs Burundi 2025 HTTP Error 429: Too Many Requests
+BDI fr no hits
+BDI 0
+DNK 16
+DMA 8
+PLW 8
+api fail en Pyithu Hluttaw|Amyotha Hluttaw|Pyidaungsu Hluttaw|2026 in My HTTP Error 429: Too Many Requests
+MMR 5
+CMR 8
+DZA 8
+['ATG', 'AG-LC01', 'House of Representatives', 'https://ab.gov.ag/detail_template.php?page=government_info/parliament', 200, 14673, 66, 8, 'ATG_AG_LC01_ab_gov_ag_detail_template_php_page_government_info_parliam']
+['ATG', 'AG-UC01', 'Senate', 'https://ab.gov.ag/detail_template.php?page=government_info/parliament', 200, 14673, 66, 8, 'ATG_AG_UC01_ab_gov_ag_detail_template_php_page_government_info_parliam']
+['BFA', 'BF-LC05', "People's Legislative Assembly", 'https://www.assembleenationale.bf/depute/depute', 200, 425222, 118, 82, 'BFA_BF_LC05_www_assembleenationale_bf_depute_depute']
+['BFA', 'BF-LC05', "People's Legislative Assembly", 'https://www.assembleenationale.bf/', 200, 407779, 148, 14, 'BFA_BF_LC05_www_assembleenationale_bf_']
+['BDI', 'BI-LC01', 'National Assembly', 'https://assemblee.bi/category/legislature-2020-2025-l/', 'HTTP Error 404: Not Found']
+['BDI', 'BI-LC01', 'National Assembly', 'http://www.assemblee.bi/', 'The read operation timed out']
+['BDI', 'BI-UC01', 'Senate', 'https://www.senat.bi/liste-des-senateurs/', 200, 139236, 46, 1, 'BDI_BI_UC01_www_senat_bi_liste_des_senateurs_']
+['BDI', 'BI-UC01', 'Senate', 'https://www.senat.bi/ ', 200, 567533, 327, 120, 'BDI_BI_UC01_www_senat_bi_']
+['BEN', 'BJ-LC01', 'National Assembly', 'https://assemblee-nationale.bj/index.php/depute/menu-liste-des-deputes/liste-des-deputes/', 200, 157025, 173, 7, 'BEN_BJ_LC01_assemblee_nationale_bj_index_php_depute_menu_liste_des_dep']
+['BEN', 'BJ-LC01', 'National Assembly', 'https://assemblee-nationale.bj/', 200, 175517, 202, 21, 'BEN_BJ_LC01_assemblee_nationale_bj_']
+['BRN', 'BN-LC01', 'Legislative Council', 'https://www.councils.gov.bn/JMM%20Site%20Pages/Ahli-Ahli.aspx', 'HTTP Error 404: Not Found']
+['BRN', 'BN-LC01', 'Legislative Council', 'http://www.majlis-mesyuarat.gov.bn', 200, 293617, 69, 22, 'BRN_BN_LC01_ww_majlis_mesyuarat_gov_bn']
+['BLR', 'BY-LC01', 'House of Representatives', 'http://house.gov.by/en/deputies-en/', '<urlopen error timed out>']
+['BLR', 'BY-LC01', 'House of Representatives', 'http://www.house.gov.by/en/', '<urlopen error timed out>']
+['BLR', 'BY-UC01', 'Council of the Republic', 'http://www.sovrep.gov.by/ru/senators-ru/', 200, 113419, 252, 68, 'BLR_BY_UC01_ww_sovrep_gov_by_ru_senators_ru_']
+['BLR', 'BY-UC01', 'Council of the Republic', 'http://www.sovrep.gov.by/ru/', 200, 266132, 241, 116, 'BLR_BY_UC01_ww_sovrep_gov_by_ru_']
+['COD', 'CD-LC01', 'National Assembly', 'https://talatala.cd/deputes/?legislature=1', 200, 108579, 101, 34, 'COD_CD_LC01_talatala_cd_deputes_legislature_1']
+['COD', 'CD-UC01', 'Senate', 'https://www.senat.cd/vos-senateurs/les-109-senateurs/', 200, 407624, 49, 111, 'COD_CD_UC01_www_senat_cd_vos_senateurs_les_109_senateurs_']
+['COD', 'CD-UC01', 'Senate', 'https://www.senat.cd/', 200, 255042, 67, 11, 'COD_CD_UC01_www_senat_cd_']
+['CAF', 'CF-LC01', 'National Assembly', 'https://www.assembleenationale-rca.cf/deputes', 200, 979, 0, 0, 'CAF_CF_LC01_www_assembleenationale_rca_cf_deputes']
+['CAF', 'CF-LC01', 'National Assembly', 'http://www.assembleenationale-rca.cf', 200, 979, 0, 0, 'CAF_CF_LC01_ww_assembleenationale_rca_cf']
+['COG', 'CG-LC01', 'National Assembly', 'https://www.assemblee-nationale.cg/151-deputes-siegeant/', 'HTTP Error 500: Internal Server Error']
+['COG', 'CG-LC01', 'National Assembly', 'http://www.assemblee-nationale.cg', 200, 4000, 1, 0, 'COG_CG_LC01_ww_assemblee_nationale_cg']
+['COG', 'CG-UC01', 'Senate', 'https://www.senat.cg/senateurs/', '<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has']
+['COG', 'CG-UC01', 'Senate', 'https://www.senat.cg/', '<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has']
+['CMR', 'CM-LC01', 'National Assembly', 'https://www.assnat.cm/index.php/fr/deputes/10eme-legislature', 200, 59859, 117, 17, 'CMR_CM_LC01_www_assnat_cm_index_php_fr_deputes_10eme_legislature']
+['CMR', 'CM-LC01', 'National Assembly', 'https://www.assnat.cm/', 200, 24927, 17, 2, 'CMR_CM_LC01_www_assnat_cm_']
+['CMR', 'CM-UC01', 'Senate', 'https://senat.cm/?page_id=869', 200, 160451, 164, 104, 'CMR_CM_UC01_senat_cm_page_id_869']
+['CMR', 'CM-UC01', 'Senate', 'https://senat.cm/', 200, 117522, 104, 19, 'CMR_CM_UC01_senat_cm_']
+['CUB', 'CU-LC01', "National Assembly of the People's Power", 'https://www.parlamentocubano.gob.cu/diputados', 200, 1780997, 3353, 479, 'CUB_CU_LC01_www_parlamentocubano_gob_cu_diputados']
+['CUB', 'CU-LC01', "National Assembly of the People's Power", 'http://www.parlamentocubano.gob.cu/', 200, 49272, 108, 18, 'CUB_CU_LC01_ww_parlamentocubano_gob_cu_']
+['CYP', 'CY-LC01', 'House of Representatives', 'https://www.parliament.cy/en/general-information/composition/members-of-the-house', 200, 42512, 56, 5, 'CYP_CY_LC01_www_parliament_cy_en_general_information_composition_membe']
+['CYP', 'CY-LC01', 'House of Representatives', 'https://www.parliament.cy/', 200, 129789, 213, 13, 'CYP_CY_LC01_www_parliament_cy_']
+['DEU', 'DE-LC01', 'German Bundestag', 'https://www.bundestag.de/en/members', 200, 229463, 267, 1, 'DEU_DE_LC01_www_bundestag_de_en_members']
+['DEU', 'DE-LC01', 'German Bundestag', 'https://www.bundestag.de/', 200, 296857, 523, 16, 'DEU_DE_LC01_www_bundestag_de_']
+['DEU', 'DE-UC01', 'Bundesrat', 'https://www.bundesrat.de/DE/bundesrat/mitglieder/mitglieder-node.html;jsessionid=D9A9FAE0E6F71BD1961ED1B39ADBA36D.2_cid349', '<urlopen error _ssl.c:1001: The handshake operation timed out>']
+['DEU', 'DE-UC01', 'Bundesrat', 'http://www.bundesrat.de', '<urlopen error _ssl.c:1001: The handshake operation timed out>']
+['DJI', 'DJ-LC01', 'National Assembly', 'https://www.presidence.dj/page/assemblee-nationale', '<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has']
+['DNK', 'DK-LC01', 'The Danish Parliament', 'https://www.thedanishparliament.dk/en/members', 'HTTP Error 403: Forbidden']
+['DNK', 'DK-LC01', 'The Danish Parliament', 'https://www.ft.dk/', 'HTTP Error 403: Forbidden']
+['DMA', 'DM-LC01', 'House of Assembly', 'http://houseofassembly.gov.dm', 200, 3104, 7, 1, 'DMA_DM_LC01_ouseofassembly_gov_dm']
+['DOM', 'DO-LC01', 'Chamber of Deputies', 'http://www.camaradediputados.gob.do/', 200, 347420, 302, 32, 'DOM_DO_LC01_ww_camaradediputados_gob_do_']
+['DOM', 'DO-UC01', 'Senate', 'https://www.senadord.gob.do/senadores/', 200, 519189, 125, 40, 'DOM_DO_UC01_www_senadord_gob_do_senadores_']
+['DOM', 'DO-UC01', 'Senate', 'https://www.senadord.gob.do/', 200, 495953, 138, 48, 'DOM_DO_UC01_www_senadord_gob_do_']
+['DZA', 'DZ-LC01', "National People's Assembly", 'https://www.apn.dz/deputes-liste', 200, 8686, 6, 0, 'DZA_DZ_LC01_www_apn_dz_deputes_liste']
+['DZA', 'DZ-LC01', "National People's Assembly", 'https://www.apn.dz/', 200, 8686, 6, 0, 'DZA_DZ_LC01_www_apn_dz_']
+['DZA', 'DZ-UC01', 'Council of the Nation', 'https://www.majliselouma.dz/ara/%D8%A7%D9%84%D8%A3%D8%B9%D8%B6%D8%A7%D8%A1/HILO1Dbq', '<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get l']
+['DZA', 'DZ-UC01', 'Council of the Nation', 'http://www.majliselouma.dz/index.php/ar/  ', '<urlopen error timed out>']
+['EGY', 'EG-LC01', 'House of Representatives', 'https://www.parliament.gov.eg/members.aspx', '<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get l']
+['EGY', 'EG-LC01', 'House of Representatives', 'http://www.parliament.gov.eg/', '<urlopen error timed out>']
+['ESP', 'ES-LC01', 'Congress of Deputies', 'https://www.congreso.es/web/guest/busqueda-de-diputados', 'HTTP Error 403: Forbidden']
+['ESP', 'ES-LC01', 'Congress of Deputies', 'https://www.congreso.es/', 'HTTP Error 403: Forbidden']
+['ESP', 'ES-UC01', 'Senate', 'https://www.senado.es/web/composicionorganizacion/senadores/composicionsenado/senadoresdesde1977/consultaorden/index.html?legis=14', 'HTTP Error 403: Forbidden']
+['ESP', 'ES-UC01', 'Senate', 'https://www.senado.es/web/index.html', 'HTTP Error 403: Forbidden']
+['ETH', 'ET-LC01', "House of Peoples' Representatives", 'https://www.hopr.gov.et/web/guest/members', 'HTTP Error 404: Not Found']
+['ETH', 'ET-LC01', "House of Peoples' Representatives", 'http://www.hopr.gov.et', 200, 30527, 10, 2, 'ETH_ET_LC01_ww_hopr_gov_et']
+['ETH', 'ET-UC01', 'House of the Federation', 'http://www.hofethiopia.gov.et', 200, 461, 0, 0, 'ETH_ET_UC01_ww_hofethiopia_gov_et']
+['GEO', 'GE-LC01', 'Parliament', 'https://parliament.ge/en/parliament-members', 'HTTP Error 403: Forbidden']
+['GEO', 'GE-LC01', 'Parliament', 'https://parliament.ge/en/', 'HTTP Error 403: Forbidden']
+['GIN', 'GN-LC01', 'National Assembly', 'https://assembleenationale.gov.gn/', 200, 306818, 331, 119, 'GIN_GN_LC01_assembleenationale_gov_gn_']
+['GNQ', 'GQ-UC01', 'Senate', 'https://senado-gq.org/senadores?lang=es', '<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has']
+['GNQ', 'GQ-UC01', 'Senate', 'https://senado-gq.org/', '<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has']
+['GNB', 'GW-LC02', 'Transitional National Council', 'https://www.parlamento.gw/', 200, 16766, 0, 0, 'GNB_GW_LC02_www_parlamento_gw_']
+['HRV', 'HR-LC01', 'Croatian Parliament', 'https://www.sabor.hr/en/mps', 200, 81128, 277, 5, 'HRV_HR_LC01_www_sabor_hr_en_mps']
+['HRV', 'HR-LC01', 'Croatian Parliament', 'http://www.sabor.hr', 200, 52545, 217, 17, 'HRV_HR_LC01_ww_sabor_hr']
+['HTI', 'HT-LC01', 'Chamber of Deputies', 'https://leparlementhaitien.info/', 200, 2773, 0, 1, 'HTI_HT_LC01_leparlementhaitien_info_']
+['HTI', 'HT-UC01', 'Senate', 'https://leparlementhaitien.info/', 200, 2773, 0, 1, 'HTI_HT_UC01_leparlementhaitien_info_']
+['IRN', 'IR-LC01', 'Islamic Parliament of Iran', 'https://en.parliran.ir/eng/en/10th%20Term#', '<urlopen error [Errno -2] Name or service not known>']
+['IRN', 'IR-LC01', 'Islamic Parliament of Iran', 'https://en.parliran.ir/', '<urlopen error [Errno -2] Name or service not known>']
+['JAM', 'JM-LC01', 'House of Representatives', 'https://japarliament.gov.jm/attachments/266_Government%20Members.pdf', 200, 24333, 93, 9, 'JAM_JM_LC01_japarliament_gov_jm_attachments_266_Government_20Members_p']
+['JAM', 'JM-LC01', 'House of Representatives', 'https://www.japarliament.gov.jm/', 200, 25447, 93, 9, 'JAM_JM_LC01_www_japarliament_gov_jm_']
+['JAM', 'JM-UC01', 'Senate', 'https://www.japarliament.gov.jm/', 200, 25447, 93, 9, 'JAM_JM_UC01_www_japarliament_gov_jm_']
+['KHM', 'KH-LC01', 'National Assembly', 'http://www.cambodia.org/facts/?government=National+Assembly+of+Cambodia', 200, 32396, 67, 12, 'KHM_KH_LC01_ww_cambodia_org_facts_government_National_Assembly_of_Camb']
+['KHM', 'KH-LC01', 'National Assembly', 'http://en.nac.org.kh/', 200, 71963, 112, 46, 'KHM_KH_LC01_n_nac_org_kh_']
+['KHM', 'KH-UC01', 'Senate', 'http://www.cambodia.org/facts/?government=Senate+of+Cambodia', 200, 30681, 63, 74, 'KHM_KH_UC01_ww_cambodia_org_facts_government_Senate_of_Cambodia']
+['KHM', 'KH-UC01', 'Senate', 'https://senate.gov.kh/', 200, 1119, 1, 0, 'KHM_KH_UC01_senate_gov_kh_']
+['COM', 'KM-LC01', 'Assembly of the Union', 'https://assemblee-comores.com/index.php/people/', 'HTTP Error 403: Forbidden']
+['COM', 'KM-LC01', 'Assembly of the Union', 'https://assemblee-comores.com/', 'HTTP Error 403: Forbidden']
+['LCA', 'LC-LC01', 'House of Assembly', 'https://www.govt.lc/house-of-assembly-rejected', 'HTTP Error 307: Temporary Redirect']
+['LCA', 'LC-LC01', 'House of Assembly', 'https://parliament.govt.lc/', 200, 73438, 2, 0, 'LCA_LC_LC01_parliament_govt_lc_']
+['LCA', 'LC-UC01', 'Senate', 'https://parliament.govt.lc/', 200, 73438, 2, 0, 'LCA_LC_UC01_parliament_govt_lc_']
+['LBR', 'LR-LC01', 'House of Representatives', 'https://archive.is/20120710073025/http://legislature.gov.lr/', 200, 59129, 0, 0, 'LBR_LR_LC01_archive_is_20120710073025_http_legislature_gov_lr_']
+['LBR', 'LR-UC01', 'The Liberian Senate', 'https://senate.gov.lr/', 200, 3983, 0, 1, 'LBR_LR_UC01_senate_gov_lr_']
+['LSO', 'LS-LC01', 'National Assembly', 'http://nationalassembly.parliament.ls/11th-parliament-members/', 200, 257547, 65, 122, 'LSO_LS_LC01_ationalassembly_parliament_ls_11th_parliament_members_']
+['LSO', 'LS-LC01', 'National Assembly', 'http://www.parliament.ls/', 200, 65368, 19, 5, 'LSO_LS_LC01_ww_parliament_ls_']
+['LSO', 'LS-UC01', 'Senate', 'https://senate.parliament.ls/members/', 200, 93412, 71, 26, 'LSO_LS_UC01_senate_parliament_ls_members_']
+['LSO', 'LS-UC01', 'Senate', 'http://www.parliament.ls/', 200, 65368, 19, 5, 'LSO_LS_UC01_ww_parliament_ls_']
+['LBY', 'LY-LC01', 'House of Representatives', 'https://parliament.ly/', 200, 104215, 143, 19, 'LBY_LY_LC01_parliament_ly_']
+['MDG', 'MG-LC01', 'National Assembly', 'https://assemblee-nationale.mg/#section-66', 200, 145529, 98, 45, 'MDG_MG_LC01_assemblee_nationale_mg_section_66']
+['MDG', 'MG-LC01', 'National Assembly', 'https://assemblee-nationale.mg/', 200, 145529, 98, 45, 'MDG_MG_LC01_assemblee_nationale_mg_']
+['MDG', 'MG-UC01', 'Senate', 'https://senat.mg/vos-senateurs/', 200, 130685, 137, 63, 'MDG_MG_UC01_senat_mg_vos_senateurs_']
+['MDG', 'MG-UC01', 'Senate', 'https://senat.mg/', 200, 61482, 61, 31, 'MDG_MG_UC01_senat_mg_']
+['MLI', 'ML-LC02', 'Transitional National Council', 'http://assemblee-nationale.ml/', 'HTTP Error 403: Forbidden']
+['MRT', 'MR-LC01', 'National Assembly', 'https://assemblee-nationale.mr/', 200, 226628, 55, 29, 'MRT_MR_LC01_assemblee_nationale_mr_']
+['MDV', 'MV-LC01', "People's Majlis", 'https://majlis.gov.mv/en/19-parliament/members', 'HTTP Error 403: Forbidden']
+['MDV', 'MV-LC01', "People's Majlis", 'https://majlis.gov.mv/', 'HTTP Error 403: Forbidden']
+['MWI', 'MW-LC01', 'National Assembly', 'https://www.parliament.gov.mw/members/all', 'HTTP Error 403: Forbidden']
+['MWI', 'MW-LC01', 'National Assembly', 'https://www.parliament.gov.mw', 'HTTP Error 403: Forbidden']
+['MYS', 'MY-LC01', 'House of Representatives', 'https://www.parlimen.gov.my/ahli-dewan.html?uweb=dr&', '<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get l']
+['MYS', 'MY-LC01', 'House of Representatives', 'http://www.parlimen.gov.my', '<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get l']
+['MYS', 'MY-UC01', 'Senate', 'https://www.parlimen.gov.my/ahli-dewan-dn.html?uweb=dn&', '<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get l']
+['MYS', 'MY-UC01', 'Senate', 'http://www.parlimen.gov.my', '<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get l']
+['MOZ', 'MZ-LC01', 'Assembly of the Republic', 'https://www.parlamento.mz', 200, 134756, 134, 15, 'MOZ_MZ_LC01_www_parlamento_mz']
+['NAM', 'NA-LC01', 'National Assembly', 'https://www.parliament.na/1903-2/', '<urlopen error timed out>']
+['NAM', 'NA-LC01', 'National Assembly', 'https://www.parliament.na/', '<urlopen error timed out>']
+['NAM', 'NA-UC01', 'National Council', 'http://www.parliament.gov.na/index.php?option=com_contact&view=category&id=108&Itemid=1483', '<urlopen error timed out>']
+['NAM', 'NA-UC01', 'National Council', 'https://www.parliament.na/', '<urlopen error timed out>']
+['NER', 'NE-LC02', 'Advisory Council for the Refoundation', 'https://www.assemblee.ne/', '<urlopen error timed out>']
+['NGA', 'NG-LC01', 'House of Representatives', 'https://www.nass.gov.ng/constituency/find', 200, 533, 0, 0, 'NGA_NG_LC01_www_nass_gov_ng_constituency_find']
+['NGA', 'NG-LC01', 'House of Representatives', 'https://www.nass.gov.ng', 200, 114937, 138, 7, 'NGA_NG_LC01_www_nass_gov_ng']
+['NGA', 'NG-UC01', 'Senate', 'https://nass.gov.ng/mps/senators', 200, 29933, 66, 5, 'NGA_NG_UC01_nass_gov_ng_mps_senators']
+['NGA', 'NG-UC01', 'Senate', 'https://nass.gov.ng', 200, 114937, 138, 7, 'NGA_NG_UC01_nass_gov_ng']
+['PNG', 'PG-LC01', 'National Parliament', 'https://www.parliament.gov.pg/', 200, 181074, 136, 6, 'PNG_PG_LC01_www_parliament_gov_pg_']
+['SRB', 'RS-LC01', 'National Assembly', 'https://www.parlament.gov.rs/national-assembly/composition/members-of-parliament/current-legislature.487.html', 200, 657711, 1269, 254, 'SRB_RS_LC01_www_parlament_gov_rs_national_assembly_composition_members']
+['SRB', 'RS-LC01', 'National Assembly', 'http://www.parlament.gov.rs', 200, 202773, 1061, 27, 'SRB_RS_LC01_ww_parlament_gov_rs']
+['SYC', 'SC-LC01', 'National Assembly', 'https://www.nationalassembly.sc/members-8th-assembly', 'HTTP Error 404: Not Found']
+['SYC', 'SC-LC01', 'National Assembly', 'https://www.nationalassembly.sc/', 200, 1645, 0, 1, 'SYC_SC_LC01_www_nationalassembly_sc_']
+['SLE', 'SL-LC01', 'Parliament', 'https://www.parliament.gov.sl/members-of-parliament.html', '<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed cer']
+['SLE', 'SL-LC01', 'Parliament', 'https://www.parliament.gov.sl/', '<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed cer']
+['SSD', 'SS-LC01', 'Transitional National Legislative Assembly', 'https://nla.gov.ss/', '<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has']
+['SYR', 'SY-LC02', "People's Assembly", 'https://www.parliament.gov.sy/arabic/index.php?node=210&', '<urlopen error [Errno -2] Name or service not known>']
+['SYR', 'SY-LC02', "People's Assembly", 'https://www.parliament.gov.sy/', '<urlopen error [Errno -2] Name or service not known>']
+['TCD', 'TD-LC01', 'National Assembly', 'https://data.ipu.org/app/uploads/Chad_List-of-Deputies-2025-2029.pdf', 200, 154418, 0, 0, 'TCD_TD_LC01_data_ipu_org_app_uploads_Chad_List_of_Deputies_2025_2029_p']
+['TCD', 'TD-LC01', 'National Assembly', 'http://www.cnt.td/', '<urlopen error [Errno -3] Temporary failure in name resolution>']
+['TCD', 'TD-UC01', 'Senate', 'https://senat.td/index.php/les-senateurs/', 200, 217700, 48, 3, 'TCD_TD_UC01_senat_td_index_php_les_senateurs_']
+['TCD', 'TD-UC01', 'Senate', 'https://senat.td', 200, 281340, 118, 16, 'TCD_TD_UC01_senat_td']
+['TGO', 'TG-LC01', 'National Assembly', 'https://assemblee-nationale.tg/les-deputes/les-91-deputes-elus.html', 'HTTP Error 403: Forbidden']
+['TGO', 'TG-LC01', 'National Assembly', 'https://assemblee-nationale.tg/', 'HTTP Error 403: Forbidden']
+['TJK', 'TJ-LC01', 'House of Representatives', 'https://www.parlament.tj/en/deputats', '<urlopen error timed out>']
+['TJK', 'TJ-LC01', 'House of Representatives', 'https://parlament.tj:443/', '<urlopen error timed out>']
+['TJK', 'TJ-UC01', 'National Assembly', 'https://majmilli.tj/', 200, 624265, 185, 115, 'TJK_TJ_UC01_majmilli_tj_']
+['UKR', 'UA-LC01', 'Parliament', 'http://static.rada.gov.ua/site/eng/dep/list.html', 'HTTP Error 404: Not Found']
+['UKR', 'UA-LC01', 'Parliament', 'https://www.rada.gov.ua/', 200, 147944, 396, 27, 'UKR_UA_LC01_www_rada_gov_ua_']
+['VCT', 'VC-LC01', 'House of Assembly', 'http://assembly.gov.vc/assembly/index.php/members', '<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get l']
+['VCT', 'VC-LC01', 'House of Assembly', 'http://www.assembly.gov.vc', '<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get l']
+['WSM', 'WS-LC01', 'Legislative Assembly', 'https://www.palemene.ws/members-of-parliament/members-of-the-xvi-parliament/', 'HTTP Error 404: Not Found']
+['WSM', 'WS-LC01', 'Legislative Assembly', 'https://www.palemene.ws/', 200, 248065, 85, 15, 'WSM_WS_LC01_www_palemene_ws_']
+['YEM', 'YE-LC01', 'House of Representatives', 'https://parliament-ye.com/index.php/category/members-of-parliament/', 200, 70709, 97, 15, 'YEM_YE_LC01_parliament_ye_com_index_php_category_members_of_parliament']
+['YEM', 'YE-LC01', 'House of Representatives', 'http://parliament-ye.com/', 200, 115230, 205, 58, 'YEM_YE_LC01_arliament_ye_com_']
+['YEM', 'YE-UC01', 'Shura Council', 'https://shoora.gov.ye/', '<urlopen error timed out>']
+['ZAF', 'ZA-LC01', 'National Assembly', 'https://www.parliament.gov.za/group-details/2', 'HTTP Error 404: Not Found']
+['ZAF', 'ZA-LC01', 'National Assembly', 'http://www.parliament.gov.za', 200, 117803, 393, 70, 'ZAF_ZA_LC01_ww_parliament_gov_za']
+['ZAF', 'ZA-UC01', 'National Council of Provinces', 'https://www.parliament.gov.za/group-details?chamber=3#', 200, 81110, 258, 5, 'ZAF_ZA_UC01_www_parliament_gov_za_group_details_chamber_3_']
+['ZAF', 'ZA-UC01', 'National Council of Provinces', 'https://www.parliament.gov.za', 200, 116876, 390, 70, 'ZAF_ZA_UC01_www_parliament_gov_za']
+['ZMB', 'ZM-LC01', 'National Assembly', 'https://www.parliament.gov.zm/members-of-parliament', '<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get l']
+['ZMB', 'ZM-LC01', 'National Assembly', 'https://www.parliament.gov.zm', '<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get l']
+['ZWE', 'ZW-LC01', 'National Assembly', 'https://parlzim.gov.zw/members/', '<urlopen error timed out>']
+['ZWE', 'ZW-LC01', 'National Assembly', 'https://parlzim.gov.zw/', '<urlopen error timed out>']
+['ZWE', 'ZW-UC01', 'Senate', 'https://parlzim.gov.zw/senators/', '<urlopen error timed out>']
+['ZWE', 'ZW-UC01', 'Senate', 'https://parlzim.gov.zw/', '<urlopen error timed out>']
+wd 294
