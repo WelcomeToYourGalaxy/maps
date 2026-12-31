@@ -312,6 +312,16 @@ worldwide and to say so.
 - The candidate list from memory is now nearly used up. Next sources to try: Wikipedia's national lists of
   political families, read one country at a time, and the handoff's older 'not yet written' names.
 
+## 31 December 2026: 'Put simply' removed, write-ups refreshed, list of groups added
+- Owner: 'get rid of the put simplys.' The cards no longer show the line and `build.py` no longer ships the
+  `inside` field. The field stays in the source records and in `research/audit.py`; do not bring it back.
+- New button 'All groups' beside 'About this map'. It opens the About page at a list of every group by its
+  `who` name under its country; a click opens the card. The list is built in `story.py`.
+- About now says the map holds lasting groups, not single events, and points to the International level
+  and the list. Method has the nest rule and the two tiers. The Global summary gained a paragraph on world
+  sport and lost the line that international bodies mostly show the 'circle' form. `intl.json` was rewritten
+  for its eight cases. After any round that changes the international cases, reread `intl.json`.
+
 ## Still to do
 - Check the 12 remaining `unchecked` records (run `research/fetch.py` somewhere that can reach Wikipedia).
 - Candidates not yet written for want of a checked source: Palestine (not in `iso3.json`), Fiji, Croatia, Kosovo (the 2016 'Pronto' recordings), Slovakia, Burundi, Spain (the prime minister's brother's trial),

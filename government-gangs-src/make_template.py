@@ -41,6 +41,18 @@ sub('</style>\n</head>', '.kv .ns{color:var(--mute)}\n'
     '@media (max-width:820px){#intlBtn{z-index:959}}\n'
     '.ibtn{display:inline-block;cursor:pointer;font:inherit;font-size:12.5px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:4px;padding:4px 10px;margin:8px 6px 4px 0}.ibtn:hover{border-color:var(--accent-hi)}\n'
     '</style>\n</head>')
+# no 'Put simply' line on the cards (owner's request, 31 December 2026)
+sub("(c.inside ? ' <b class=\"whyc\">Put simply:</b> ' + esc(c.inside) : '')", "''", count=2)
+# a third button: the list of every group by country, which sits at the end of 'About this map'
+sub('<div id="storyBtn" class="card" role="button" tabindex="0">About this map</div>',
+    '<div id="storyBtn" class="card" role="button" tabindex="0">About this map</div><div id="listBtn" class="card" role="button" tabindex="0" title="Every group on the map by name, country by country">All groups</div>')
+sub('function openStory(on) { story.classList.toggle("open", on); }', """function openStory(on) { story.classList.toggle("open", on); if (on) story.scrollTop = 0; }
+function openGroupList() { openStory(true); const el = document.getElementById("allgroups"); if (el) el.scrollIntoView(); }
+story.addEventListener("click", (e) => { const j = e.target.closest("[data-jump]"); if (j) { e.preventDefault(); const el = document.getElementById(j.dataset.jump); if (el) el.scrollIntoView(); return; }
+  const a = e.target.closest("[data-casei]"); if (!a) return; e.preventDefault(); openStory(false); openCase(+a.dataset.casei, true); });
+$("#listBtn").addEventListener("click", openGroupList);
+$("#listBtn").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openGroupList(); } });""")
+sub("</style>\n</head>", ".btnrow{flex-wrap:wrap;justify-content:flex-end}.btnrow .card{padding:7px 9px;font-size:12.5px;white-space:nowrap}#story .glist h4{font:600 13px/1.3 inherit;letter-spacing:.4px;text-transform:uppercase;color:var(--accent-hi);margin:20px 0 6px}#story .glist ul{margin:0 0 4px;padding-left:18px}#story .glist li{font-size:14.5px;line-height:1.6;color:#e4e0e8;margin:0 0 3px}#story .glist a{color:#f0ece4;text-decoration:none;border-bottom:1px dotted var(--mute)}#story .glist a:hover{border-bottom-color:var(--accent-hi)}#story .glist .mute{color:var(--mute);font-size:13px}\n</style>\n</head>")
 # international level: a second button under the global summary
 sub('<div id="legBox" class="card">', '<div id="intlBtn" class="card" role="button" tabindex="0" title="Groups inside international bodies, drawn at each body\'s seat">International level</div>\n<div id="legBox" class="card">')
 sub('$("#storyBtn").addEventListener("click", () => openStory(true));', r"""const INTLG = CASES.filter((c) => c.bk === "intl");

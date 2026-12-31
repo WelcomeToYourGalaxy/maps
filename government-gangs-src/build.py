@@ -50,7 +50,7 @@ LIK = [['established', 'On the record', 'The posts are public record, or a court
        ['probable', 'Probable', 'Charged, under official investigation, or documented by reporting with records behind it.'],
        ['possible', 'Suspected', 'Suspected by a credible named source, not yet shown.'],
        ['contested', 'Disputed', 'Acquitted, overturned, or seriously disputed.']]
-INTL = ['A single appointment or favour', 'One agency, city or state company', 'Several agencies, a region or a sector', 'A branch of government or the leader\'s office', 'The state itself']
+INTL = ['One office', 'One agency, city or state company', 'Several agencies, a region or a sector', 'A branch of government or the leader\'s office', 'The state itself']
 WIDEL = ['One town or agency', 'One region or sector', 'The whole country', 'The country, plus wealth or posts abroad', 'Many countries']
 BANDS = [['Severe', '#8c2f3e'], ['High', '#a15a66'], ['Moderate', '#7a6b92'], ['Low', '#5b7f8a'], ['Minimal', '#66786a']]
 LENSES = [
@@ -224,7 +224,7 @@ def main():
         rows[k] = dict(r, pres=[], est=True) if r else {'neo': 0, 'client': 0, 'jobs': 0, 'corr': 0, 'ns': True, 'pres': [], 'est': True}
     case_out = []
     for c in sorted(cases, key=lambda z: (z['c'], z['y'], z['n'])):
-        x = {k: c[k] for k in ('n', 'c', 'lat', 'lng', 'y', 'bk', 'status', 'rank', 'd', 'cite', 'inf', 'who', 'rel', 'lik', 'inside', 'tags') if k in c}
+        x = {k: c[k] for k in ('n', 'c', 'lat', 'lng', 'y', 'bk', 'status', 'rank', 'd', 'cite', 'inf', 'who', 'rel', 'lik', 'tags') if k in c}
         for k in ('url', 'undone', 'city', 'tier'):
             if c.get(k):
                 x[k] = c[k]
