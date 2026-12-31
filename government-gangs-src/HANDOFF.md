@@ -275,6 +275,12 @@ worldwide and to say so.
 - Read and not written: the Menem family (the page read names the brother and nephew but gives no offices
   for them and nothing on the Yoma in-laws; needs another source).
 
+## Round 23 (31 December 2026)
+- Four nests: Bozizé's relatives (Central African Republic, a new country), the Garcias of Cebu, the
+  Arraes and Campos family (Pernambuco), the Santos family (Colombia). 313 groups in 141 countries.
+- Read and not written: the El Fassi family again (Nizar Baraka's page gives only his grandfather);
+  'Adeleke family' page not found.
+
 ## Still to do
 - Check the 12 remaining `unchecked` records (run `research/fetch.py` somewhere that can reach Wikipedia).
 - Candidates not yet written for want of a checked source: Palestine (not in `iso3.json`), Fiji, Croatia, Kosovo (the 2016 'Pronto' recordings), Slovakia, Burundi, Spain (the prime minister's brother's trial),
