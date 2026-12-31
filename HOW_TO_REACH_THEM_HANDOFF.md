@@ -8,8 +8,8 @@ government chart per country, §0 round twenty-four), `contacts/` (670,845
 buildings in 2° cells, §11), and `tools/completeness.py` and
 `tools/keycheck.py`, which are the two measurements every round starts with
 (§0). `tools/local_bodies.json` (built by `tools/build_local_bodies.py` and
-`tools/build_local_bodies_41.py`) is the council and head each country's law
-gives every local unit (rounds forty and forty-one).
+`tools/build_local_bodies_41.py` and `_42.py`) is the council and head each
+country's law gives every local unit (rounds forty to forty-two).
 
 `muni/` (the contact shards, 513 files) and `tools/build_muni.py`, which
 builds them, hold **100,725 records from sixteen sources** as of round
@@ -37,7 +37,9 @@ scripts in `tools/` and take under thirty seconds between them; rounds
 seven, twelve and nineteen each spent most of a round on work one of them
 now does.
 
-1. **Measure.** `python3 -I tools/completeness.py`. It prints the chart
+1. **Measure.** `python3 -I tools/completeness.py` (and `--cover` for how
+   many municipalities show a council). Since round forty-two this answers
+   from the sandbox too. It prints the chart
    below from Wikidata itself, per layer and per field, and then every
    country ranked by how many municipalities it holds with how much of
    each field. Paste both tables into this file under the round. Do not
@@ -199,6 +201,122 @@ regions, and the only register that has touched it is Spain's eighteen
 provincial councils. **The street-address column is 2% worldwide and
 Brazil alone is 5,568 of it**, so a register that publishes a street and
 no email still moves a column nobody else is filling.
+
+---
+
+## 00000000000000000000. Round forty-two: 54 more countries, names in the country's own language, and the count
+
+**Asked (30 December 2026):** continue. This round took steps 1 and 4 of
+round forty-one's list and the countries round forty left.
+
+**The repository's history was rewritten on 24 December.** Commit ids quoted
+in older rounds no longer exist. The site is now published by
+`.github/workflows/pages.yml` ("publish the site"), and automatic jobs keep
+their output outside the history (`tools/live.py`).
+
+### The answer to "how much is left"
+
+`python3 -I tools/completeness.py --cover`, new this round:
+
+| Municipalities on Wikidata | Lawmaking body in the record | With round 41's rules | With round 42's rules |
+| ---: | ---: | ---: | ---: |
+| 183,347 | 2,115 (1%) | 125,487 (68%) | **134,377 (73%)** |
+
+About 49,000 still show none. Where they are:
+
+| Country | Still without | Why |
+| --- | ---: | --- |
+| United States | 20,375 | cities, towns, villages and townships: only counties have rules. Fifty state laws to read; the Census summaries used for counties do not describe city councils |
+| Vietnam | 11,831 | one-party state, left out by the round-36 decision (so are China, Cuba, North Korea, Laos and Eritrea) |
+| Madagascar 1,734, Mali 746, Bangladesh 363, Burkina Faso 359, Myanmar 349, Tunisia 298, Niger 253, Angola 203 | 4,305 | councils dissolved, suspended, never elected or under military rule |
+| Cambodia 1,651, Azerbaijan 1,118, Cyprus 626, Lebanon 442, Mauritania 253, Israel 174 | 4,264 | elected councils; the national act has to be read (the constitution does not name the bodies) |
+| Argentina | 1,554 | each province's own constitution or municipal law |
+| Indonesia 548, Ukraine 503, Cameroon 371, India 299, Poland 287 | 2,008 | a class with no rule; much of it is stale (abolished Ukrainian councils, Polish auxiliary units) |
+
+The table tests classes, not the `in` and `notin` lists. Swiss municipalities
+(about 2,100) are outside it: Wikidata does not place their class under
+"municipality". They have no rule either; the cantons decide.
+
+### Shipped: `tools/build_local_bodies_42.py`
+
+96 countries and 249 rules, from 42 and 159. New countries: ARG, ARM, AUT,
+BDI, BEL, BLR, BTN, CMR, COD, DNK, DZA, ETH, EST, FIN, GBR, GEO, GHA, GMB,
+GRC, GTM, GUY, HND, IRL, IRN, ISL, KAZ, LUX, LVA, MAR, MDA, MLT, MNE, MNG,
+MOZ, MWI, NAM, NIC, NPL, NZL, PAN, PRY, SEN, STP, SVN, THA, TJK, TKM, TUR,
+TWN, UGA, UZB, VEN, XKX, ZMB. New levels: Peru's regions, Albania's counties,
+Ukraine's raions, South Africa's metropolitan and district municipalities,
+South Korea's cities, counties and autonomous districts.
+
+Most rest on the constitution's own article (Constitute Project). National
+acts were read for Algeria, Denmark, Finland, Georgia, Greece (through the
+ministry's circular), Iceland, Ireland, Latvia, New Zealand (2020 reprint),
+Slovenia (through the government's page), Taiwan, Turkey and the United
+Kingdom. Luxembourg cites the 2023 constitution, art. 122; Constitute still
+has the 2009 text. Belarus (2004 text), Turkmenistan (2016) and Mongolia
+(2001) are cited from older revisions, the newest Constitute has.
+
+Every new country was checked against `tools/govprofile/subnational.json`:
+all have an elected local council. The units reached: 20,341 on Wikidata
+outside Algeria, 915 of them with a body in the record, plus Algeria's
+1,557 communes.
+
+A rule can now carry `first` (a state, province or region). The Every Seat,
+Every Office build reads this same file weekly for its local councils and
+skips those, because it draws them from its own list. Its next weekly run
+will pick up the new countries' local councils.
+
+### Shipped: the page
+
+- `subdivByLocalName`: when a boundary's name matches no English label, the
+  same list of units is asked for its names in the country's official
+  languages and its other names. Toscana, powiat tatrzański and Karlsruhe
+  (the Regierungsbezirk) resolve.
+- Italy's first boundary level is five statistical areas (Centro, Sud); it is
+  skipped, so the region is found.
+- A step that does not resolve no longer stops the names below it.
+- Taiwan, Kosovo, Greenland and Western Sahara had no country level: the
+  page asks for items typed "country" and Wikidata types these otherwise.
+- `completeness.py` falls back to one small query a field when the big one is
+  refused, so the chart no longer needs the MacBook. Rounds 40 and 41 are not
+  in `tools/rounds.json`; round 42 is.
+
+### Checked in a browser
+
+The user's Chrome was not connected, so the live page and a local copy were
+driven by script (search box skipped: its service is blocked here; the place
+was handed over by its OpenStreetMap id). Good: Zakopane (now with Tatra
+County's council and starosta), Ladenburg, Esztergom, Leeds, Sivrihisar,
+Quetzaltenango, Aarhus, Portoferraio, Choma, Hualien, Chefchaouen, Tartu,
+Zagreb, Kyiv, Hakone, Boise, Washington. Not checked: Kosovo and Ghana (the
+boundary service returned no match or refused).
+
+### Completeness, this round
+
+| Layer | Units | Website | Email | Telephone | Street address | Lawmaking body (Wikidata) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Countries | 204 | 203 (100%) | 1 (0%) | 1 (0%) | 0 (0%) | 202 (99%) |
+| First-level divisions | 4,553 | 2,666 (59%) | 235 (5%) | 183 (4%) | 46 (1%) | 801 (18%) |
+| Municipalities | 183,347 | 109,663 (60%) | 66,711 (36%) | 46,194 (25%) | 77,972 (43%) | 2,115 (1%) |
+
+### Known, not fixed
+
+- Pokhara, Kathmandu and Nepal's other metropolitan cities are typed only
+  "big city", so no rule reaches them. Dublin city, most Maltese localities
+  and Kuressaare are the same kind of gap.
+- Singapore appears twice in its own chain.
+- Bucha keeps the old Borodianka raion; Troms og Finnmark is still a boundary.
+- Russian cities (Kazan) are separate items from their municipal formations.
+
+### Next, in order
+
+1. **Round 43: United States cities, towns and townships**, state by state,
+   from each state's code, largest states first. It is two fifths of what is
+   left.
+2. Round 44: Cambodia, Azerbaijan, Cyprus, Lebanon, Israel, Mauritania,
+   Cameroon's communes, Argentina and Switzerland by province and canton,
+   Pakistan, Prince Edward Island and the Canadian territories, Guinea.
+3. Round 45: replace the Census summaries behind the US county rules with
+   the statutes; places typed only "city" (Pokhara, Dublin).
 
 ---
 

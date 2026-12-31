@@ -191,5 +191,38 @@
   "countries": 205,
   "countries_website": 204,
   "note": "Regions measured by a WDQS script (QLever 429 all round). The town census timed out on WDQS, so the town figure is round 31's measured 107,460 plus the 2,130 town websites this round added to places that had none (ARG 653, BRD 1,477), not a fresh census. Rerun completeness.py --record from the MacBook or Actions."
+ },
+ {
+  "round": 42,
+  "date": "2026-12-31",
+  "shards": 100725,
+  "registers": 16,
+  "per_register": {
+   "ITA": 7889,
+   "ESP": 6891,
+   "CAN": 1106,
+   "POL": 2413,
+   "USA": 36846,
+   "OSM": 3098,
+   "FRA": 34847,
+   "NLD": 341,
+   "NOR": 357,
+   "BRA": 5568,
+   "WDG": 980,
+   "HND": 176,
+   "OTH": 1066,
+   "GOV": 1152,
+   "ARG": 779,
+   "BRD": 1483
+  },
+  "municipalities": 183347,
+  "website": 101837,
+  "website_shown": 109663,
+  "email": 47070,
+  "email_shown": 66711,
+  "telephone": 38350,
+  "telephone_shown": 46194,
+  "street": 3702,
+  "street_shown": 77972
  }
 ]

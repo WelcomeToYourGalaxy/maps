@@ -3978,7 +3978,7 @@ async function fromWorld(f, opts){
   const cf   = (isoN==null || isoN==='') ? null
              : CTRY_FEATURES.find(x=>String(x.properties.iso_n3)===String(isoN)) || null;
   const cq   = ISO2Q[isoN];
-  CGAZ_ISO3=iso3; CGAZ_ROOT={iso3:iso3, name:(cf&&cf.properties.name)||iso3, q:cq};
+  CGAZ_ISO3=iso3; CGAZ_ROOT={iso3:iso3, name:(cf&&cf.properties.name)||(iso3==='XKX'?'Kosovo':iso3), q:cq};
   STACK=[];
   /* The shape and the Wikidata id are found separately and the id
      fails far more often — a slow or rate-limited query is enough.
@@ -4009,6 +4009,10 @@ async function fromWorld(f, opts){
       mid = (opts.pt && at(opts.pt)) || at(c);
     }catch(e){}
   }
+  /* Round forty-two. Italy's first level in the boundary file is the five
+     statistical areas (Centro, Nord-Est), which govern nothing; its regions
+     are the level below. */
+  if(mid && iso3==='ITA' && /^(nord[- ]?(est|ovest)|centro|sud|isole)$/i.test(mid.properties.shapeName||mid.properties.n||'')) mid=null;
   if(mid){
     const mn = mid.properties.shapeName || mid.properties.n;
     const hit = await resolveUnitIn(mn, cq, WANT_REGION, cq);
@@ -4016,13 +4020,15 @@ async function fromWorld(f, opts){
     paintTrail(); paintChain();
   }
   const lvl = STACK.length;
-  const above = STACK.length ? STACK[STACK.length-1].q : null;
+  /* the nearest level that resolved, so one unknown step does not stop
+     every name below it from being looked up */
+  const above = (STACK.slice().reverse().find(x=>x.q)||{}).q || null;
   /* Round forty-one. A city that is a region of its own (Kyiv, Sevastopol,
      Bucharest) is in the boundary files twice, as the region and as the
      unit inside it, with one name. Resolved separately the inner one
      became a district of the same name (Kyiv District), so the chain read
      Kyiv › Kyiv District › Kyiv. It is the same place. */
-  const same = mid && above && normExact(nm)===normExact(mid.properties.shapeName||mid.properties.n);
+  const same = mid && STACK[STACK.length-1].q && normExact(nm)===normExact(mid.properties.shapeName||mid.properties.n);
   const hit2 = same ? {id:above, label:STACK[STACK.length-1].label}
     : await resolveUnitIn(nm, cq, (f.properties.l||2)>=2 ? WANT_DISTRICT : WANT_REGION, above);
   if(same) STACK[STACK.length-1].feature=f;
@@ -9301,6 +9307,13 @@ async function boot(){
       if(r.iso3){ ISO2ISO3[r.iso.value]=r.iso3.value; ISO3NUM[r.iso3.value]=r.iso.value; } });
     setDot('wd','ok','Wikidata live');
   }catch(e){ setDot('wd','bad','Wikidata unreachable'); }
+  /* Round forty-two: in the boundary file, but not "country" (Q6256) on
+     Wikidata, so the query above misses them and a search there began one
+     level too low. Kosovo has no numeric code; its own letters stand in. */
+  [['TWN','158','Q865'],['GRL','304','Q223'],['ESH','732','Q6250'],['XKX','XKX','Q1246']].forEach(x=>{
+    if(!ISO2Q[x[1]]) ISO2Q[x[1]]=x[2];
+    if(!ISO2ISO3[x[1]]) ISO2ISO3[x[1]]=x[0];
+    if(!ISO3NUM[x[0]]) ISO3NUM[x[0]]=x[1]; });
 
   /* Every lowest-level jurisdiction on Earth, in one file.
      The boundary repository holds 789 files and 1.65 GB, far too much

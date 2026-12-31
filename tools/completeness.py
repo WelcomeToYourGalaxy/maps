@@ -8,6 +8,7 @@ should touch, because it separates "no contact published anywhere" from
 "published and not joined yet".
 
     python3 -I tools/completeness.py            # the whole chart
+    python3 -I tools/completeness.py --cover    # municipalities with a council, record and law
     python3 -I tools/completeness.py --quick    # layers only, no per-country
     python3 -I tools/completeness.py --record 23   # and add a row to the ledger
     python3 -I tools/completeness.py --history     # the ledger, as a table
@@ -94,13 +95,57 @@ CENSUS = """SELECT ?x (SAMPLE(?o_) AS ?own) (SAMPLE(?i_) AS ?iso) (SAMPLE(?w_) A
   OPTIONAL { ?x wdt:P856 ?w_ } OPTIONAL { ?x wdt:P968 ?e_ } OPTIONAL { ?x wdt:P1329 ?p_ }
   OPTIONAL { ?x wdt:P6375 ?a_ } OPTIONAL { ?x wdt:P194 ?b_ } } GROUP BY ?x"""
 
+# Round forty-two: the query above has been refused by both services for
+# three rounds (QLever answers 429, Wikidata's runs out of time). The same
+# table from one plain list a field, each of which Wikidata's own service
+# answers in a few seconds; the joining is done here.
+def ids(where, tries=4):
+    qid = lambda r, k: r[k]["value"].rsplit("/", 1)[-1]
+    body = urllib.parse.urlencode({"query": PRE + "SELECT DISTINCT ?x ?v WHERE { %s }" % where}).encode()
+    for att in range(tries):
+        try:
+            rq = urllib.request.Request(ENDPOINTS[0], data=body, headers={
+                "Accept": "application/sparql-results+json",
+                "Content-Type": "application/x-www-form-urlencoded",
+                "User-Agent": "HowToReachThem/1.0 (welcometoyourgalaxy.com)"})
+            with urllib.request.urlopen(rq, timeout=120) as r:
+                rows = json.loads(r.read())["results"]["bindings"]
+            time.sleep(1)
+            return {qid(r, "x"): (qid(r, "v") if "v" in r else "") for r in rows}
+        except Exception as e:
+            last = e; time.sleep(8 * (att + 1))
+    raise SystemExit("refused: %s (%s)" % (last, where[:90]))
+
+def census_split(cls, own):
+    inn = "?x wdt:P31/wdt:P279* %s . " % cls
+    al = ids(inn)
+    for gone in ("?x wdt:P576 [] . ", "?x wdt:P31/wdt:P279* wd:Q19953632 . "):
+        for q in ids(inn + gone): al.pop(q, None)
+    iso = ids("?x wdt:P298 ?v . ")
+    land = ids(inn + "?x wdt:P17 ?v . ")
+    f = {k: ids(inn + "?x wdt:%s [] . " % p) for k, p in
+         (("w", "P856"), ("e", "P968"), ("p", "P1329"), ("a", "P6375"), ("b", "P194"))}
+    out = {}
+    for q in al:
+        if own and q not in iso: continue
+        # Dutch municipalities give the Kingdom (Q29999), which has no code
+        out[q] = {"iso": iso.get(q) or ("NLD" if land.get(q) == "Q29999" else iso.get(land.get(q, ""), ""))}
+        for k in "wepab": out[q][k] = q in f[k]
+    return out
+
 _census = {}
 def census(cls, own):
     """qid -> {iso, w, e, p, a, b} for a layer. Countries are the items that
     carry an ISO code of their own, which is what leaves out the empires."""
     if cls not in _census:
         out = {}
-        for r in ask(CENSUS % cls):
+        try:
+            big = ask(CENSUS % cls, tries=1)
+        except SystemExit as e:
+            print("  (one big query refused, asking field by field)", file=sys.stderr)
+            _census[cls] = census_split(cls, own)
+            return _census[cls]
+        for r in big:
             if own and "own" not in r:
                 continue
             q = r["x"]["value"].rsplit("/", 1)[-1]
@@ -109,6 +154,50 @@ def census(cls, own):
                 out[q][k] = k in r
         _census[cls] = out
     return _census[cls]
+
+def pairs(where, tries=4):
+    """ids() for a value that can repeat: qid -> set of values."""
+    body = urllib.parse.urlencode({"query": PRE + "SELECT DISTINCT ?x ?v WHERE { %s }" % where}).encode()
+    for att in range(tries):
+        try:
+            rq = urllib.request.Request(ENDPOINTS[0], data=body, headers={
+                "Accept": "application/sparql-results+json",
+                "Content-Type": "application/x-www-form-urlencoded",
+                "User-Agent": "HowToReachThem/1.0 (welcometoyourgalaxy.com)"})
+            out = {}
+            with urllib.request.urlopen(rq, timeout=150) as r:
+                for b in json.loads(r.read())["results"]["bindings"]:
+                    out.setdefault(b["x"]["value"].rsplit("/", 1)[-1], set()).add(b["v"]["value"].rsplit("/", 1)[-1])
+            return out
+        except Exception as e:
+            last = e; time.sleep(8 * (att + 1))
+    raise SystemExit("refused: %s (%s)" % (last, where[:90]))
+
+def cover_table(top=25):
+    """Round forty-two: of the municipalities on Wikidata, how many show a
+    lawmaking body, from the record alone and with tools/local_bodies.json.
+    A place counts when its class is one a rule names (subclasses included,
+    `notcls` left out). `in` and `notin` are not tested: they cut a few
+    dozen places, and need a walk up the map for each one."""
+    law = json.load(open(os.path.join(HERE, "local_bodies.json")))["c"]
+    c = census("wd:Q15284", False)
+    kinds = pairs("?x wdt:P31/wdt:P279* wd:Q15284 . ?x wdt:P31 ?v . ")
+    rules = sorted({k for v in law.values() for l in v["levels"] for k in l["cls"] + l.get("notcls", [])})
+    up = pairs("VALUES ?v { %s } ?x wdt:P279* ?v . " % " ".join("wd:" + k for k in rules))
+    per = {}
+    for q, r in c.items():
+        t = per.setdefault(r["iso"] or "?", [0, 0, 0, 0]); t[0] += 1
+        have = set().union(*[up.get(k, set()) for k in kinds.get(q, ())]) if kinds.get(q) else set()
+        hit = [l for l in law.get(r["iso"], {}).get("levels", []) if have & set(l["cls"]) and not have & set(l.get("notcls", []))]
+        t[1] += r["b"]; t[2] += bool(r["b"] or hit); t[3] += bool(not hit and not r["b"] and r["iso"] in law)
+    n = [sum(t[i] for t in per.values()) for i in range(3)]
+    out = ["| Municipalities | Lawmaking body in the record | Shown on the page, record and law |", "| ---: | ---: | ---: |",
+           "| {:,} | {:,} ({}%) | {:,} ({}%) |".format(n[0], n[1], round(100*n[1]/n[0]), n[2], round(100*n[2]/n[0])), "",
+           "Most municipalities still without one:", "",
+           "| Country | Municipalities | Still without | Why |", "| --- | ---: | ---: | --- |"]
+    for iso, t in sorted(per.items(), key=lambda kv: kv[1][2] - kv[1][0])[:top]:
+        out.append("| {} | {:,} | {:,} | {} |".format(iso, t[0], t[0]-t[2], "its class has no rule" if iso in law else "no rule for the country"))
+    return "\n".join(out)
 
 _shard = None
 def shard_records():
@@ -296,6 +385,8 @@ if __name__ == "__main__":
         rec = argv[i+1] if len(argv) > i+1 else None
         if rec is None:
             raise SystemExit("--record needs a round number")
+    if "--cover" in argv:
+        print(cover_table()); raise SystemExit(0)
     if "--law" in argv:
         print("### Units given a council by their country's law\n")
         print(law_table())
