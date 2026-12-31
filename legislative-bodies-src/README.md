@@ -123,7 +123,7 @@ so `fetch_wikidata.py` asks for one class at a time and then reads properties 25
 | Officers below the speaker | 752, 668 of them Spain | every committee chair, whip and deputy | same adapters (chairs come with the committee lists) |
 | Staff offices | 107 | unknown | Wikidata only |
 | State and provincial legislatures | about 2,270 | every unit in the 64 countries of `first_level.py` (1,385), and Wikidata's own list for the federations | the countries listed as left out above; seats and websites |
-| Local councils | 17,177 | 191,524 municipalities on Wikidata | derive a council for every municipality where `local_bodies.json` says the law gives one |
+| Local councils | about 117,000, and Russia's 2,400 okrugs and districts at the next read | 191,524 municipalities on Wikidata | laws not read yet: China, Turkey, Iran, Iraq, Vietnam, Thailand, Switzerland, Austria, Belgium, Denmark, Greece, the rest of Africa and Asia; United States cities and towns; Philippine barangays (4,670 of 42,000); Russia's rural settlements |
 | Audit offices, ombudsmen, election bodies | 93 / 150 / 257 | INTOSAI, IOI and ACE member lists (about 195 each) | read the member lists |
 | Assemblies above the country | 32 | IPU's list of parliamentary assemblies | read the list |
 

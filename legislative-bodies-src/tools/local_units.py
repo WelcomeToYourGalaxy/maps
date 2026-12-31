@@ -12,6 +12,8 @@ LANG = {'ALB': 'sq', 'BGR': 'bg', 'BRA': 'pt', 'PRT': 'pt', 'CZE': 'cs', 'DEU': 
 LAST = [0.0]; SHUT = [0.0]     # when the last question was put; until when QLever asked to be left alone
 SKIP = {'city of Ukraine',             # since 2020 a city's council is the council of its hromada, which is read
         'municipality of Spain'}       # Wikidata has an item for the council of every one
+GONE = {'Q2661988', 'Q634099'}         # Russia's urban and rural settlements: thousands were merged away since 2020 and nothing on their items says so
+MERGED = {'local government area of Queensland'}      # holds the shires merged in 2008 too: only those with a council on record are taken
 def ask(x):
     """One question every ten seconds. When QLever says it has had enough, wait as long as it asks, then put the question to Wikidata's own service."""
     import urllib.request as U, urllib.parse as P
@@ -31,7 +33,7 @@ def ask(x):
             else: time.sleep(int(ra) + 1 if ra.isdigit() else wait)
     raise err
 # in these countries the class of the law has classes beneath it (county of Texas, municipality of Catalonia) that hold the places
-BELOW = set('USA DEU CAN AUS ESP PHL RUS IND NOR ZAF SLV'.split())
+BELOW = set('USA DEU CAN AUS ESP PHL IND NOR ZAF SLV'.split())
 def units(iso, cls, no):
     lang = LANG.get(iso, 'es'); out = {}
     minus = ' '.join('MINUS { ?x wdt:P31/wdt:P279* wd:%s }' % c for c in no)
@@ -61,7 +63,7 @@ def main(raw):
         groups = collections.defaultdict(list)
         for n, l in enumerate(c['levels']):
             if l['unit'] in SKIP: continue
-            cls = tuple(x for x in l['cls'] if x not in STATE)
+            cls = tuple(x for x in l['cls'] if x not in STATE and x not in GONE)
             if cls and l.get('c'): groups[cls, tuple(l.get('notcls') or [])].append((n, l))
         for (cls, no), ls in groups.items():
             try:
@@ -70,6 +72,7 @@ def main(raw):
             for n, l in ls:
                 key = iso + ' ' + l['unit']
                 ks = {x for x in U if U[x][0] and (not l.get('in') or any(x in IN[s] for s in l['in'])) and not any(x in IN[s] for s in l.get('notin') or [])}
+                if l['unit'] in MERGED: ks = {x for x in ks if U[x][3]}
                 old = len(D.get(key, {}).get('units', []))
                 if not ks or len(ks) < .85 * old: print(key, 'not used:', len(ks), 'units,', old, 'last time', flush=True); continue
                 D[key] = {'read': datetime.date.today().isoformat(), 'units': [[int(x[1:]), *U[x]] for x in sorted(ks, key=lambda x: int(x[1:]))]}; tot += len(ks)

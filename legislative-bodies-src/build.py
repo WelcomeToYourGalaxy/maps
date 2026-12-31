@@ -115,7 +115,7 @@ SUMMARY = (
  '<p><b>Committees and party groups.</b> The houses report %s standing committees. This map can name %s committees and %s party groups and caucuses, because only some parliaments have theirs written into an open source.</p>'
  '<p><b>The members.</b> %s sitting members are named, in %s countries and territories. They are listed inside each country, not drawn as points, because no source gives a location for most of them.</p>'
  '<p><b>The bodies that check it.</b> %s audit offices, ombudsmen, election commissions, anti-corruption agencies, courts and research offices are on the map.</p>'
- '<p><b>Above and below.</b> %s assemblies sit above countries. Below the national level the map holds %s state, provincial and regional legislatures and %s local councils. The most are in %s (%s) and %s (%s). In %s countries the law gives every municipality a council, so each one is shown; elsewhere the map has only the councils Wikidata records.</p></div>'
+ '<p><b>Above and below.</b> %s assemblies sit above countries. Below the national level the map holds %s state, provincial and regional legislatures and %s local councils. The most are in %s (%s) and %s (%s). In %s countries they are drawn from the law and the full list of municipalities, districts or counties; elsewhere the map has only the councils Wikidata records.</p></div>'
 ) % (num(nch), num(len(cwith)), num(uni), num(bi), num(tot_seats), num(susp), num(officers), num(rep_staff), num(rep_comm), num(n('committee')), num(n('group')), num(W['members']), num(cur_countries),
      num(watch_n), num(n('intl')), num(n('state')), num(W['local']), C[local_top[0][0]]['n'], num(local_top[0][1]), C[local_top[1][0]]['n'], num(local_top[1][1]), num(W.get('local_iso', 0)))
 
