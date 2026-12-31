@@ -422,7 +422,7 @@ function build() {
 /* the button in the panel's heading, the two rows under the map's layers, and a paragraph in About */
 function mount() {
   var ab = $("aboutbtn");
-  if (ab && !$("playStory")) ab.parentNode.insertBefore(el('<button type="button" id="playStory" title="Play the story of how the world\u2019s armed forces are organised, from the top down, here on this map"><span class="tri"></span><span class="ps-l">Play the story</span><span class="ps-s">' + esc(S.title) + ": the structure behind the map, in " + S.counts.chapters + " chapters</span></button>"), ab);
+  if (ab && !$("playStory")) ab.parentNode.insertBefore(el('<button type="button" id="playStory" title="Play the story of how the world\u2019s armed forces are organised, from the top down, here on this map"><span class="tri"></span><span class="ps-l">Play the story</span><span class="ps-s">' + esc(S.title) + "</span></button>"), ab);
   var gr = $("groups");
   if (gr && !$("stKey")) {
     var box = el('<div id="stKey"><h2>The story</h2><label class="row"><input type="checkbox" id="stOrgChk"><span class="t">Bodies named in the story (' + PLAYERS.length + ')</span></label>' +

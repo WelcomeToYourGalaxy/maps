@@ -94,10 +94,12 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1
 #grip{flex:none;height:18px;display:flex;align-items:center;justify-content:center;cursor:ns-resize;border-top:1px solid var(--line);background:#121913;touch-action:none;user-select:none}
 #grip span{width:46px;height:4px;border-radius:2px;background:#4c5d4c}
 #grip:hover span{background:#7b8676}
-#pullbtn{position:absolute;right:10px;top:10px;background:none;border:1px solid var(--line);color:var(--mute);border-radius:999px;padding:2px 9px;font:12px "Marcellus",Georgia,serif;cursor:pointer}
+.hdtop{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px}
+.hdbtns{flex:0 0 124px;display:flex;flex-direction:column;gap:5px}
+#pullbtn{background:none;border:1px solid var(--line);color:var(--mute);border-radius:0;padding:3px 8px;font:12px "Marcellus",Georgia,serif;cursor:pointer;text-align:left}
 #pullbtn:hover{color:var(--ink);border-color:#4c5d4c}
 #side.rolled #scroll{visibility:hidden}
-#side h1{font:400 23px/1.15 "Uncial Antiqua","Marcellus",Georgia,serif;margin:0 0 6px;letter-spacing:.5px;padding-right:64px}
+#side h1{flex:1;font:400 22px/1.15 "Uncial Antiqua","Marcellus",Georgia,serif;margin:0;letter-spacing:.5px}
 #side .lede{margin:0;color:var(--mute);font-size:13px}
 #scroll{overflow:auto;flex:1;min-height:0;padding:6px 16px 24px}
 #mapwrap{position:absolute;inset:0;overflow:hidden}
@@ -129,7 +131,7 @@ h2{font:600 12px/1 "Marcellus",Georgia,serif;text-transform:uppercase;letter-spa
 .sw.ln{height:3px;border:none;border-radius:2px;margin-top:8px}
 .row .t{flex:1}
 .alltg{margin:16px 0 0}
-#alltg{width:100%;background:#1f2b20;border:1px solid #3d4e3e;color:var(--ink);border-radius:8px;padding:7px 10px;font:13.5px "Marcellus",Georgia,serif;cursor:pointer}
+#alltg{width:100%;background:#1f2b20;border:1px solid #3d4e3e;color:var(--ink);border-radius:0;padding:7px 10px;font:13.5px "Marcellus",Georgia,serif;cursor:pointer}
 #alltg:hover{background:#263427}
 a.linkrow{color:var(--ink);text-decoration:none}
 a.linkrow .lk{flex:0 0 13px;color:var(--link);font-size:13px;margin-top:1px}
@@ -138,8 +140,11 @@ a.linkrow:hover .t{text-decoration:underline;text-decoration-color:#5a6f4d}
 .row small{display:block;color:var(--faint);font-size:12px}
 .row .st{display:block;color:var(--mute);font-size:11.5px;margin-top:2px;font-style:italic}
 .row .st.err{color:#c88a8a;font-style:normal}
-.grp{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
-.grp button,.chips button,#more button,.sub2 button{background:none;border:1px solid var(--line);color:var(--mute);border-radius:999px;padding:3px 10px;font:12px "Marcellus",Georgia,serif;cursor:pointer}
+.grp{display:flex;align-items:stretch;justify-content:space-between;gap:6px;margin-top:10px}
+.grp .kfold{padding:6px 10px;border-color:#3d4e3e;color:var(--ink)}
+.grp .kfold:hover,.grp button:hover{background:#1f2b20}
+.grp button[data-all]{flex:none;padding:3px 10px}
+.grp button,.chips button,#more button,.sub2 button{background:none;border:1px solid var(--line);color:var(--mute);border-radius:0;padding:3px 10px;font:12px "Marcellus",Georgia,serif;cursor:pointer}
 .grp button:hover,.chips button:hover,.sub2 button:hover{color:var(--ink);border-color:#4c5d4c}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
 .chips button.on{background:#2c3d2d;color:var(--ink);border-color:#5a6f4d}
@@ -187,7 +192,7 @@ h3.sub{font:600 13px/1.3 "Marcellus",Georgia,serif;color:#d8ddd0;margin:14px 0 4
 .icols section+section{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
 .icols h3{font:400 16px "Marcellus",Georgia,serif;margin:4px 0 8px;color:#e2e6db}
 .icols .note{font-size:13.5px}
-#aboutbtn{margin-top:10px;width:100%;background:#1f2b20;border:1px solid #3d4e3e;color:var(--ink);border-radius:8px;padding:8px 10px;font:14px "Marcellus",Georgia,serif;cursor:pointer;text-align:left}
+#aboutbtn{width:100%;background:#1f2b20;border:1px solid #3d4e3e;color:var(--ink);border-radius:0;padding:5px 8px;font:13px "Marcellus",Georgia,serif;cursor:pointer;text-align:left}
 #aboutbtn:hover{background:#263427}
 .kd{border-top:1px solid var(--line);margin-top:12px}
 .kfold{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;font:400 17px "Marcellus",Georgia,serif;color:var(--ink);flex:1}
@@ -236,19 +241,21 @@ h3.sub{font:600 13px/1.3 "Marcellus",Georgia,serif;color:#d8ddd0;margin:14px 0 4
 h3.sub .fold{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;flex:1}
 h3.sub .ar{color:var(--mute);width:12px}
 h3.sub .hn{margin-left:auto;color:var(--faint);font-weight:400;font-size:12px}
-h3.sub .tg{flex:none;background:none;border:1px solid var(--line);color:var(--mute);border-radius:999px;padding:1px 8px;font:11px "Marcellus",Georgia,serif;cursor:pointer}
+h3.sub .tg{flex:none;background:none;border:1px solid var(--line);color:var(--mute);border-radius:0;padding:1px 8px;font:11px "Marcellus",Georgia,serif;cursor:pointer}
 h3.sub .tg:hover{color:var(--ink);border-color:#4c5d4c}
 .legend{display:grid;grid-template-columns:14px 1fr;gap:3px 8px;align-items:center;font-size:11.5px;color:var(--mute);margin:2px 0 8px 46px}
 .legend i{width:11px;height:11px;border-radius:2px;display:block}
 .legend i.dot{border-radius:50%}
 #ptcanvas{position:absolute;left:0;top:0;pointer-events:none}
-#warcard{position:absolute;right:10px;top:60px;z-index:760;width:380px;max-width:calc(100% - 20px);background:#172018;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 32px rgba(0,0,0,.55);display:flex;flex-direction:column}
+#warcard{position:absolute;left:390px;top:10px;z-index:760;width:400px;max-width:calc(100% - 20px);min-width:260px;min-height:160px;background:#172018;border:1px solid var(--line);border-radius:4px;box-shadow:0 10px 32px rgba(0,0,0,.55);display:flex;flex-direction:column}
 #warcard[hidden]{display:none}
 #warcard .wcbody{overflow:auto;padding:14px 16px 12px;font:13.5px/1.5 "Marcellus",Georgia,serif}
-#warcard .wchead{flex:none;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;border-bottom:1px solid var(--line);cursor:move;user-select:none;touch-action:none;color:var(--faint);font-size:11.5px;background:#141c15;border-radius:10px 10px 0 0}
+#warcard .wchead{flex:none;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;border-bottom:1px solid var(--line);cursor:move;user-select:none;touch-action:none;color:var(--faint);font-size:11.5px;background:#141c15;border-radius:4px 4px 0 0}
 #warcard .wcgrip{letter-spacing:-2px;color:var(--mute)}
 #warcard .wcx{margin-left:auto;background:#172018;border:1px solid var(--line);color:var(--mute);border-radius:999px;width:26px;height:26px;cursor:pointer;font-size:12px}
 #warcard .wcbody{flex:1;min-height:0}
+#warcard .wcrs{position:absolute;right:0;bottom:0;width:18px;height:18px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,#4c5d4c 50%,#4c5d4c 58%,transparent 58%,transparent 70%,#4c5d4c 70%,#4c5d4c 78%,transparent 78%)}
+#warcard .wcrs:hover{background:linear-gradient(135deg,transparent 50%,#a4ad9f 50%,#a4ad9f 58%,transparent 58%,transparent 70%,#a4ad9f 70%,#a4ad9f 78%,transparent 78%)}
 #tl{position:absolute;right:10px;bottom:28px;z-index:690;background:rgba(20,28,21,.95);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.45);padding:8px 12px 10px}
 #tl[hidden]{display:none}
 #tl .tlhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
@@ -281,11 +288,10 @@ h3.sub .tg:hover{color:var(--ink);border-color:#4c5d4c}
 :root{--card:rgba(18,26,19,.96);--accent:#3d5a40;--accent-hi:#a9c79a;--accent-soft:rgba(61,90,64,.45);}
 
 /* ---------- the button at the top of the panel ---------- */
-#playStory{margin-top:10px;width:100%;display:grid;grid-template-columns:auto 1fr;column-gap:9px;row-gap:2px;align-items:center;text-align:left;cursor:pointer;background:var(--accent);color:#f3f1ea;border:1px solid var(--accent-hi);border-radius:8px;padding:9px 11px;font:15px "Marcellus",Georgia,serif;}
+#playStory{width:100%;display:flex;align-items:center;gap:7px;text-align:left;cursor:pointer;background:var(--accent);color:#f3f1ea;border:1px solid var(--accent-hi);border-radius:0;padding:5px 8px;font:13px "Marcellus",Georgia,serif;}
 #playStory:hover{filter:brightness(1.15);}
-#playStory .tri{width:0;height:0;border-left:9px solid #f3f1ea;border-top:6px solid transparent;border-bottom:6px solid transparent;}
-#playStory .ps-s{grid-column:2;font-size:12px;color:#cfd8c6;}
-#aboutbtn{margin-top:6px;}
+#playStory .tri{flex:none;width:0;height:0;border-left:8px solid #f3f1ea;border-top:5px solid transparent;border-bottom:5px solid transparent;}
+#playStory .ps-s{display:none;}
 
 /* ---------- what the story hides while it plays ---------- */
 #stChap,#stPanel,#stBar,#stIntro,#stRead,#stTab{display:none;}
@@ -415,7 +421,7 @@ body.story #stIntro.open{display:block;}
 /* ---------- the rows the story adds under the map's layers, and the paragraph in About ---------- */
 #stKey .d{font-size:12px;color:var(--faint,#7b8676);margin:2px 4px 4px 26px;line-height:1.4;}
 .st-about{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1);}
-.st-about button{font:400 13px/1 "Marcellus",Georgia,serif;padding:8px 11px;border-radius:6px;cursor:pointer;color:#f3f1ea;background:var(--accent);border:1px solid var(--accent-hi);margin:0 6px 6px 0;}
+.st-about button{font:400 13px/1 "Marcellus",Georgia,serif;padding:8px 11px;border-radius:0;cursor:pointer;color:#f3f1ea;background:var(--accent);border:1px solid var(--accent-hi);margin:0 6px 6px 0;}
 /* a layer of the map that a slide has switched on, with the map's own key for it */
 .st-row{display:flex;align-items:flex-start;gap:7px;font-size:12px;line-height:1.4;color:#cfd0c4;margin:3px 0;}
 .st-row i{flex:0 0 10px;height:10px;border-radius:50%;margin-top:3px;box-shadow:0 0 0 1px rgba(246,240,236,.35);}
@@ -449,10 +455,14 @@ body.story #stIntro.open{display:block;}
 <div id="app">
   <aside id="side">
     <header>
-      <button id="pullbtn" type="button" title="Pull the panel up out of the way, or bring it back">Pull up</button>
-      <h1>Wars, Militaries and Weapons Map</h1>
+      <div class="hdtop">
+        <h1>Wars, Militaries and Weapons Map</h1>
+        <div class="hdbtns">
+          <button id="aboutbtn" type="button" title="About this map and its sources">About this map</button>
+          <button id="pullbtn" type="button" title="Pull the panel up out of the way, or bring it back">Pull up</button>
+        </div>
+      </div>
       <p class="lede">Where the fighting is now, who has fled it, where the armies sit, where the nuclear weapons are kept and tested, and what each state spends on its forces.</p>
-      <button id="aboutbtn" type="button">About this map and its sources</button>
     </header>
     <div id="scroll">
       <input id="q" type="search" placeholder="Search a name, place, country or group" aria-label="Search">
@@ -476,7 +486,7 @@ body.story #stIntro.open{display:block;}
     <div id="grip" title="Drag to pull the panel up or down; click to roll it up or out"><span></span></div>
   </aside>
   <div id="mapwrap"><div id="map"></div><div id="globe"></div></div>
-  <div id="warcard" hidden><div class="wchead" title="Drag to move this box"><span class="wcgrip">⋮⋮</span><span>Drag to move</span><button type="button" class="wcx" aria-label="Close" title="Close">✕</button></div><div class="wcbody"></div></div>
+  <div id="warcard" hidden><div class="wchead" title="Drag to move this box"><span class="wcgrip">⋮⋮</span><span>Drag to move · drag the corner to resize</span><button type="button" class="wcx" aria-label="Close" title="Close">✕</button></div><div class="wcbody"></div><div class="wcrs" title="Drag to resize this box"></div></div>
   <div id="legendbox" hidden><button type="button" id="legendhead" aria-expanded="true"><span class="ar">▾</span>Layers on<span class="kn" id="legendn"></span></button><div id="legendbody"></div></div>
 </div>
 <div id="tr">
@@ -565,13 +575,13 @@ const ROWS = [
     ring: (p) => /former|cleared/i.test(String(p.group || "")) || !!p["disused:military"] || !!p.disused, nameOf: (p) => p.name || p["description:en"] || p.description || "Minefield (OpenStreetMap)" },
   { id: "guerillamap", g: "fight", title: "Guerillamap: armed conflicts, militias and military events mapped by its users", col: "#8a7f9a", kind: "link", url: "https://guerillamap.com/",
     sub: "Opens Guerillamap in a new tab. Its map cannot be copied onto this one." },
-  { id: "ref_from", g: "refugees", title: "Refugees and asylum seekers who have fled each country (UNHCR)", field: "from", on: true, kind: "unhcr", shape: "area", col: "#6e5f52", source: "UNHCR Refugee Data Finder (CC BY 4.0), with UNRWA and IDMC figures as UNHCR republishes them; end of " + REFUGEES.year + ", read " + REFUGEES.read, link: "https://www.unhcr.org/refugee-statistics/",
+  { id: "ref_from", g: "refugees", title: "Refugees and asylum seekers who have fled each country (UNHCR)", field: "from", on: true, kind: "unhcr", shape: "area", col: "#4f7772", source: "UNHCR Refugee Data Finder (CC BY 4.0), with UNRWA and IDMC figures as UNHCR republishes them; end of " + REFUGEES.year + ", read " + REFUGEES.read, link: "https://www.unhcr.org/refugee-statistics/",
     sub: "Each country shaded by the people from it living abroad as refugees, as asylum seekers, or as others UNHCR counts as needing international protection. The box gives each figure, the ten countries most of them are in, and the people displaced inside the country." },
-  { id: "ref_host", g: "refugees", title: "Refugees and asylum seekers each country hosts (UNHCR, UNRWA)", field: "host", on: false, kind: "unhcr", shape: "area", col: "#6e5f52", source: "UNHCR Refugee Data Finder (CC BY 4.0), with UNRWA and IDMC figures as UNHCR republishes them; end of " + REFUGEES.year + ", read " + REFUGEES.read, link: "https://www.unhcr.org/refugee-statistics/",
+  { id: "ref_host", g: "refugees", title: "Refugees and asylum seekers each country hosts (UNHCR, UNRWA)", field: "host", on: false, kind: "unhcr", shape: "area", col: "#4f7772", source: "UNHCR Refugee Data Finder (CC BY 4.0), with UNRWA and IDMC figures as UNHCR republishes them; end of " + REFUGEES.year + ", read " + REFUGEES.read, link: "https://www.unhcr.org/refugee-statistics/",
     sub: "Each country shaded by the refugees, asylum seekers and others needing international protection living in it, with Palestine refugees registered with UNRWA added where there are any. The box gives each figure and the ten countries most of them came from." },
-  { id: "ref_idp", g: "refugees", title: "People displaced inside their own country by conflict and violence (IDMC, UNHCR)", field: "idp", on: false, kind: "unhcr", shape: "area", col: "#6e5f52", source: "UNHCR Refugee Data Finder (CC BY 4.0), with UNRWA and IDMC figures as UNHCR republishes them; end of " + REFUGEES.year + ", read " + REFUGEES.read, link: "https://www.unhcr.org/refugee-statistics/",
+  { id: "ref_idp", g: "refugees", title: "People displaced inside their own country by conflict and violence (IDMC, UNHCR)", field: "idp", on: false, kind: "unhcr", shape: "area", col: "#4f7772", source: "UNHCR Refugee Data Finder (CC BY 4.0), with UNRWA and IDMC figures as UNHCR republishes them; end of " + REFUGEES.year + ", read " + REFUGEES.read, link: "https://www.unhcr.org/refugee-statistics/",
     sub: "Each country shaded by the Internal Displacement Monitoring Centre's count of people forced from their homes who have not crossed a border; where IDMC has no figure, UNHCR's count of displaced people it protects or assists." },
-  { id: "ref_stateless", g: "refugees", title: "People with no nationality, by the country they live in (UNHCR)", field: "stateless", on: false, kind: "unhcr", shape: "area", col: "#6e5f52", source: "UNHCR Refugee Data Finder (CC BY 4.0), with UNRWA and IDMC figures as UNHCR republishes them; end of " + REFUGEES.year + ", read " + REFUGEES.read, link: "https://www.unhcr.org/refugee-statistics/",
+  { id: "ref_stateless", g: "refugees", title: "People with no nationality, by the country they live in (UNHCR)", field: "stateless", on: false, kind: "unhcr", shape: "area", col: "#4f7772", source: "UNHCR Refugee Data Finder (CC BY 4.0), with UNRWA and IDMC figures as UNHCR republishes them; end of " + REFUGEES.year + ", read " + REFUGEES.read, link: "https://www.unhcr.org/refugee-statistics/",
     sub: "Each country shaded by the people living in it whom no state counts as its citizen, as reported to UNHCR. Many countries report no figure, so the true number is higher." },
   { id: "aircraft", g: "forces", title: "Military aircraft in the air now, from their transponders (ADS-B)", col: "#cfe0ff",
     sub: "Aircraft whose transponder address is registered as military, as volunteer ADS-B receivers hear them, read live from adsb.lol (or airplanes.live, or adsb.fi) and read again every minute while ticked. Many military flights switch their transponders off or are not heard: this is what is visible, not all there is. The small arrow is the direction of flight.",
@@ -599,16 +609,16 @@ const ROWS = [
     kind: "points", url: `${TILES}/military/nuclear_sites.geojson`, source: "Federation of American Scientists, Nuclear Notebook (Bulletin of the Atomic Scientists), copied daily by culprits-tiles-more", link: "https://fas.org/initiative/status-world-nuclear-forces/", on: true, big: true },
   { id: "russia_storage", g: "nuclear", title: "Russia's nuclear weapons storage sites: 12 national-level and about 35 base-level (Russian Strategic Nuclear Forces)", col: "#6a5e5a", kind: "link", url: "https://russianforces.org/maps/Russia-12thGUMO.html",
     sub: "Opens Pavel Podvig's map of the 12th Main Directorate's storage facilities in a new tab: its licence (CC BY-NC-ND 4.0) does not allow its points to be copied onto this map." },
-  { id: "missilemap", g: "nuclear", title: "Missile ranges from any launch site (MISSILEMAP by Alex Wellerstein; figures mostly from CSIS Missile Threat)", col: "#6e5f52", kind: "link", url: "https://nuclearsecrecy.com/missilemap/",
+  { id: "missilemap", g: "nuclear", title: "Missile ranges from any launch site (MISSILEMAP by Alex Wellerstein; figures mostly from CSIS Missile Threat)", col: "#4f7772", kind: "link", url: "https://nuclearsecrecy.com/missilemap/",
     sub: "Opens MISSILEMAP in a new tab, at the place this map is looking at: pick a missile by country and it draws the range, accuracy and blast." },
-  { id: "warheads", g: "nuclear", title: "Nuclear warheads each state holds (Federation of American Scientists, via Our World in Data)", col: "#6e5f52", shape: "area", kind: "owid", slug: "nuclear-warhead-stockpiles-lines", unit: "warheads", sub: OWID_NOTE, source: "Federation of American Scientists, via Our World in Data (CC BY)", on: false },
-  { id: "tests", g: "nuclear", title: "Nuclear weapons tests each state carried out, by year (Our World in Data)", col: "#6e5f52", shape: "area", kind: "owid", slug: "number-of-nuclear-weapons-tests", unit: "tests", sub: OWID_NOTE, source: "Our World in Data (CC BY)", on: false },
-  { id: "position", g: "nuclear", title: "Each state's position on nuclear weapons (Our World in Data)", col: "#6e5f52", shape: "area", kind: "owid", slug: "country-position-nuclear-weapons", unit: "", sub: "Whether a state does not consider, considers, pursues or possesses nuclear weapons, year by year since 1938 (Bleek 2017; Nuclear Threat Initiative). Pick a year under the row.", source: "Bleek (2017); Nuclear Threat Initiative (2024), via Our World in Data (CC BY)", on: false,
+  { id: "warheads", g: "nuclear", title: "Nuclear warheads each state holds (Federation of American Scientists, via Our World in Data)", col: "#4f7772", shape: "area", kind: "owid", slug: "nuclear-warhead-stockpiles-lines", unit: "warheads", sub: OWID_NOTE, source: "Federation of American Scientists, via Our World in Data (CC BY)", on: false },
+  { id: "tests", g: "nuclear", title: "Nuclear weapons tests each state carried out, by year (Our World in Data)", col: "#4f7772", shape: "area", kind: "owid", slug: "number-of-nuclear-weapons-tests", unit: "tests", sub: OWID_NOTE, source: "Our World in Data (CC BY)", on: false },
+  { id: "position", g: "nuclear", title: "Each state's position on nuclear weapons (Our World in Data)", col: "#4f7772", shape: "area", kind: "owid", slug: "country-position-nuclear-weapons", unit: "", sub: "Whether a state does not consider, considers, pursues or possesses nuclear weapons, year by year since 1938 (Bleek 2017; Nuclear Threat Initiative). Pick a year under the row.", source: "Bleek (2017); Nuclear Threat Initiative (2024), via Our World in Data (CC BY)", on: false,
     cats: { 0: ["Does not consider nuclear weapons", "#e3d9cf"], 1: ["Considers them", "#ac8a7b"], 2: ["Pursues them", "#8a6356"], 3: ["Possesses them", "#5f3f36"] } },
-  { id: "spend_gdp", g: "armies", title: "Military spending as a share of GDP (SIPRI, via Our World in Data)", col: "#6e5f52", shape: "area", kind: "owid", slug: "military-spending-as-a-share-of-gdp-sipri", unit: "% of GDP", sub: OWID_NOTE, source: "SIPRI Military Expenditure Database, via Our World in Data (CC BY)", on: false },
-  { id: "spend_gov", g: "armies", title: "Military spending as a share of government spending (SIPRI, via Our World in Data)", col: "#6e5f52", shape: "area", kind: "owid", slug: "military-expenditure-as-a-share-of-government-spending", unit: "% of government spending", sub: OWID_NOTE, source: "SIPRI, via Our World in Data (CC BY)", on: false },
-  { id: "spend_usd", g: "armies", title: "Military spending in US dollars (SIPRI, via Our World in Data)", col: "#6e5f52", shape: "area", kind: "owid", slug: "military-spending-sipri", unit: "US dollars (constant)", sub: OWID_NOTE, source: "SIPRI, via Our World in Data (CC BY)", on: false },
-  { id: "personnel", g: "armies", title: "Armed forces personnel (World Bank, via Our World in Data)", col: "#6e5f52", shape: "area", kind: "owid", slug: "armed-forces-personnel", unit: "people", sub: OWID_NOTE, source: "World Bank, via Our World in Data (CC BY)", on: false },
+  { id: "spend_gdp", g: "armies", title: "Military spending as a share of GDP (SIPRI, via Our World in Data)", col: "#4f7772", shape: "area", kind: "owid", slug: "military-spending-as-a-share-of-gdp-sipri", unit: "% of GDP", sub: OWID_NOTE, source: "SIPRI Military Expenditure Database, via Our World in Data (CC BY)", on: false },
+  { id: "spend_gov", g: "armies", title: "Military spending as a share of government spending (SIPRI, via Our World in Data)", col: "#4f7772", shape: "area", kind: "owid", slug: "military-expenditure-as-a-share-of-government-spending", unit: "% of government spending", sub: OWID_NOTE, source: "SIPRI, via Our World in Data (CC BY)", on: false },
+  { id: "spend_usd", g: "armies", title: "Military spending in US dollars (SIPRI, via Our World in Data)", col: "#4f7772", shape: "area", kind: "owid", slug: "military-spending-sipri", unit: "US dollars (constant)", sub: OWID_NOTE, source: "SIPRI, via Our World in Data (CC BY)", on: false },
+  { id: "personnel", g: "armies", title: "Armed forces personnel (World Bank, via Our World in Data)", col: "#4f7772", shape: "area", kind: "owid", slug: "armed-forces-personnel", unit: "people", sub: OWID_NOTE, source: "World Bank, via Our World in Data (CC BY)", on: false },
   { id: "cases", g: "capture", title: "Planted, bought or captured: each case at its place", col: "#7a1f3d",
     sub: "Each case coloured by what proves it; the box opens with a plain account of the case, what proves it, and where the point is and why. A person is placed at the constituency they were elected for, the place their office covered, or where they worked, and only where none is recorded at their home or birthplace; organisations at the address their source gives; the capital only where the office sat there or the source names nothing finer. Tick tiers under the row. Checked for this map on 19 October 2026: registrations under the US Foreign Agents Registration Act, the UK sanctions list, development banks' debarments, and Polish IPN records of people the secret police watched, interned or tried to recruit are not cases of capture, so they are layers of their own below; each box says how its record was sorted.",
     kind: "capture", url: `${TILES}/capture/cases.geojson`, source: "Wikidata (CC0); Wikipedia categories and lists (CC BY-SA 4.0); US DOJ FCPA lists and US SEC FCPA actions (public domain); Poland's IPN catalogue; Slovakia's ÚPN StB registers; cases compiled for the Culprits map on 28 September 2026 with sources in each box. Built weekly by culprits-tiles-more (scripts/capture.py)", link: "https://github.com/WelcomeToYourGalaxy/culprits-tiles-more", on: true,
@@ -644,7 +654,7 @@ const ROW = Object.fromEntries(ROWS.map((r) => [r.id, r]));
 for (const r of ROWS) if (r.kind === "link") { r.source = `${r.url.replace(/^https:\/\//, "").split("/")[0]}, opened in a new tab`; r.link = r.url; }
 const LINK_ROWS = new Set(ROWS.filter((r) => r.kind === "link").map((r) => r.id));
 const AREA_ROWS = new Set(ROWS.filter((r) => r.shape === "area").map((r) => r.id));
-const OWID_RAMP = ["#e3d9cf", "#c9b3a5", "#ac8a7b", "#8a6356", "#5f3f36"];
+const OWID_RAMP = ["#d5e0de", "#a6bfbb", "#779c97", "#4f7772", "#2f504c"];   /* muted slate-teal; no browns */
 const ROSE_RAMP = ["#e9d3d8", "#c99aa6", "#a66578", "#86354f", "#5e1f33"];
 const BLUE_RAMP = ["#d7dde6", "#a9b8cf", "#7d93b8", "#58709a", "#3b4f72"];
 
@@ -1333,7 +1343,8 @@ function timelineBuild() {
   ln.addEventListener("mouseleave", () => (tip.hidden = true));
   ln.addEventListener("click", (e) => { const b = e.target.closest(".bar"); if (!b) return; openWar(+b.dataset.i); });
   placeTimeline();
-  new ResizeObserver(placeTimeline).observe(document.getElementById("side"));
+  new ResizeObserver(() => { placeTimeline(); placeWarCard(); }).observe(document.getElementById("side"));
+  new ResizeObserver(() => placeWarCard()).observe(el);
   window.addEventListener("resize", placeTimeline);
 }
 function placeTimeline() {
@@ -1357,28 +1368,71 @@ function openWar(i) {
   map.closePopup(); document.querySelectorAll(".maplibregl-popup").forEach((p) => p.remove());
   if (fs.length) {
     const bb = L.geoJSON({ type: "FeatureCollection", features: fs }).getBounds(), c = bb.getCenter();
-    const sideR = document.getElementById("side").getBoundingClientRect(), sideW = sideR.bottom > 300 ? sideR.right + 10 : 0, tlH = TL.el && !TL.el.hidden ? TL.el.offsetHeight + 30 : 20;
-    if (GLOBE.on && GLOBE.map) { GLOBE.lastPad = null; GLOBE.map.flyTo({ center: [c.lng, c.lat], zoom: Math.max(1.3, Math.min(4, fs.length > 25 ? 1.4 : fs.length > 6 ? 2.2 : 3.2)), duration: 900, padding: { top: 50, bottom: tlH, left: sideW, right: 430 } }); }
-    else map.flyToBounds(bb, { maxZoom: 5, duration: 0.8, paddingTopLeft: L.point(sideW + 10, 60), paddingBottomRight: L.point(440, tlH + 10) });
   }
   const card = document.getElementById("warcard");
   card.querySelector(".wcbody").innerHTML = warBox(w); card.hidden = false; card.querySelector(".wcbody").scrollTop = 0; placeWarCard();
+  if (fs.length) flyToWar(fs);
 }
-/* The card opens at the right, over the box of layers (covering it whole),
-   below the buttons along the top and above the timeline, so the region the
-   war was fought in stays in sight. Its top bar drags it anywhere; where it
-   was dragged to is kept until it is closed. */
-const CARD = { moved: false };
-function placeWarCard() {
-  const card = document.getElementById("warcard"); if (card.hidden || CARD.moved) return;
+/* The map is moved so the war's countries fill the space left between the war box
+   (on the left), the box of layers (on the right) and the timeline (below). */
+function largestPart(f) {      // a country's main body, so a far island or a part across the 180th meridian does not widen the view
+  const g = f.geometry; if (g.type !== "MultiPolygon") return f;
+  let best = null, bestA = -1;
+  for (const poly of g.coordinates) { const r = poly[0]; let a = 0; for (let k = 0, j = r.length - 1; k < r.length; j = k++) a += (r[j][0] + r[k][0]) * (r[j][1] - r[k][1]); a = Math.abs(a); if (a > bestA) { bestA = a; best = poly; } }
+  return { type: "Feature", properties: f.properties, geometry: { type: "Polygon", coordinates: best } };
+}
+function warPadding() {
   const wrap = document.getElementById("mapwrap").getBoundingClientRect(), mobile = window.matchMedia("(max-width:760px)").matches;
+  const card = document.getElementById("warcard"), cr = !card.hidden ? card.getBoundingClientRect() : null;
   const lb = document.getElementById("legendbox"), lbr = !lb.hidden ? lb.getBoundingClientRect() : null;
   const tl = TL.el && !TL.el.hidden ? TL.el.getBoundingClientRect() : null;
-  const top = mobile ? 96 : 60;
-  const bottomEdge = Math.max(lbr ? lbr.bottom - wrap.top : 0, tl ? tl.top - wrap.top - 10 : wrap.height - 30);
-  const w = Math.min(wrap.width - 20, Math.max(lbr ? lbr.width : 0, 400));
-  card.style.left = `${wrap.width - 10 - w}px`; card.style.right = "auto"; card.style.width = `${w}px`;
-  card.style.top = `${top}px`; card.style.height = `${Math.max(200, bottomEdge - top)}px`; card.style.maxHeight = "";
+  if (mobile) return { top: cr ? cr.bottom - wrap.top + 10 : 60, bottom: wrap.bottom - document.getElementById("side").getBoundingClientRect().top + 10, left: 20, right: 20 };
+  let left = cr ? cr.right - wrap.left + 20 : document.getElementById("side").getBoundingClientRect().right - wrap.left + 20;
+  let right = lbr ? wrap.right - lbr.left + 20 : 70;
+  if (wrap.width - left - right < 260) right = 70;                          // a narrow window: the view may run under the box of layers
+  if (wrap.width - left - right < 220) left = 20;
+  return { top: 60, bottom: tl ? wrap.bottom - tl.top + 16 : 40, left, right };
+}
+function flyToWar(fs) {
+  const main = fs.map(largestPart), bb = L.geoJSON({ type: "FeatureCollection", features: main }).getBounds(), pad = warPadding();
+  if (GLOBE.on && GLOBE.map) {
+    GLOBE.lastPad = null;
+    try { GLOBE.map.fitBounds([[bb.getWest(), bb.getSouth()], [bb.getEast(), bb.getNorth()]], { padding: pad, maxZoom: 6.5, duration: 1100 }); }
+    catch (e) { const c = bb.getCenter(); GLOBE.map.flyTo({ center: [c.lng, c.lat], zoom: 3.5, duration: 1100 }); }
+  } else map.flyToBounds(bb, { maxZoom: 7, duration: 0.9, paddingTopLeft: L.point(pad.left, pad.top), paddingBottomRight: L.point(pad.right, pad.bottom) });
+}
+/* The war box opens to the right of the panel of layers, from the top of the map down to just above the
+   timeline, so it covers neither. Its top bar drags it; its lower right corner resizes it. Where it was
+   dragged or sized to is kept until it is closed, but it is always kept clear of the timeline, also when
+   the timeline is opened again after being hidden. */
+const CARD = { moved: false };
+function placeWarCard() {
+  const card = document.getElementById("warcard"); if (card.hidden) return;
+  const wrap = document.getElementById("mapwrap").getBoundingClientRect(), mobile = window.matchMedia("(max-width:760px)").matches;
+  const side = document.getElementById("side").getBoundingClientRect();
+  const tl = TL.el && !TL.el.hidden ? TL.el.getBoundingClientRect() : null;
+  let floor = tl ? tl.top - wrap.top - 10 : (mobile ? side.top - wrap.top - 10 : wrap.height - 30);
+  // on a phone: below the buttons and the zoom buttons along the top; if the timeline leaves too little room, the box covers it down to the panel
+  let mtop = 96;
+  if (mobile) { document.querySelectorAll("#tr, .leaflet-control-zoom, .maplibregl-ctrl-top-right .maplibregl-ctrl-group").forEach((e) => { const r = e.getBoundingClientRect(); if (r.height && r.right > wrap.left + wrap.width - 70) mtop = Math.max(mtop, r.bottom - wrap.top + 8); else if (r.height && e.id === "tr") mtop = Math.max(mtop, r.bottom - wrap.top + 8); });
+    if (floor - mtop < 200) floor = side.top - wrap.top - 10; }
+  if (!CARD.moved) {
+    let left, top;
+    if (mobile) { left = 10; top = mtop; }
+    else if (side.bottom > wrap.bottom - 230) { left = side.right - wrap.left + 10; top = 10; }      // the panel is open: beside it
+    else { left = 10; top = side.bottom - wrap.top + 10; }                                        // the panel is pulled up: below it
+    const w = mobile ? wrap.width - 20 : Math.min(420, Math.max(280, wrap.width - left - 10));
+    card.style.left = `${left}px`; card.style.right = "auto"; card.style.width = `${w}px`;
+    card.style.top = `${top}px`; card.style.height = `${Math.max(160, floor - top)}px`; card.style.maxHeight = "";
+    return;
+  }
+  // moved or resized by hand: only pulled clear of the timeline
+  const r = card.getBoundingClientRect(), top = r.top - wrap.top;
+  if (r.bottom - wrap.top > floor) {
+    const h = Math.max(160, floor - top);
+    card.style.height = `${h}px`;
+    if (top + h > floor) card.style.top = `${Math.max(0, floor - h)}px`;
+  }
 }
 window.addEventListener("resize", placeWarCard);
 document.getElementById("warcard").querySelector(".wcx").addEventListener("click", () => { document.getElementById("warcard").hidden = true; CARD.moved = false; clearWar(); });
@@ -1390,7 +1444,14 @@ document.getElementById("warcard").querySelector(".wcx").addEventListener("click
   head.addEventListener("pointermove", (e) => { if (!d) return; CARD.moved = true;
     const x = Math.max(0, Math.min(d.w.width - 60, e.clientX - d.w.left - d.x)), y = Math.max(0, Math.min(d.w.height - 40, e.clientY - d.w.top - d.y));
     card.style.left = `${x}px`; card.style.top = `${y}px`; });
-  const end = () => (d = null); head.addEventListener("pointerup", end); head.addEventListener("pointercancel", end);
+  const end = () => { if (d) placeWarCard(); d = null; }; head.addEventListener("pointerup", end); head.addEventListener("pointercancel", end);
+  // resize from the lower right corner
+  const rs = card.querySelector(".wcrs"); let z = null;
+  rs.addEventListener("pointerdown", (e) => { const r = card.getBoundingClientRect(); z = { x: e.clientX, y: e.clientY, w: r.width, h: r.height, left: r.left, wrap: document.getElementById("mapwrap").getBoundingClientRect() }; rs.setPointerCapture(e.pointerId); e.preventDefault(); e.stopPropagation(); });
+  rs.addEventListener("pointermove", (e) => { if (!z) return; CARD.moved = true;
+    card.style.width = `${Math.max(260, Math.min(z.wrap.right - z.left - 4, z.w + e.clientX - z.x))}px`;
+    card.style.height = `${Math.max(160, z.h + e.clientY - z.y)}px`; });
+  const endR = () => { if (z) placeWarCard(); z = null; }; rs.addEventListener("pointerup", endR); rs.addEventListener("pointercancel", endR);
 })();
 
 /* ---------- country shadings ---------- */
@@ -2506,7 +2567,7 @@ function build() {
 /* the button in the panel's heading, the two rows under the map's layers, and a paragraph in About */
 function mount() {
   var ab = $("aboutbtn");
-  if (ab && !$("playStory")) ab.parentNode.insertBefore(el('<button type="button" id="playStory" title="Play the story of how the world\u2019s armed forces are organised, from the top down, here on this map"><span class="tri"></span><span class="ps-l">Play the story</span><span class="ps-s">' + esc(S.title) + ": the structure behind the map, in " + S.counts.chapters + " chapters</span></button>"), ab);
+  if (ab && !$("playStory")) ab.parentNode.insertBefore(el('<button type="button" id="playStory" title="Play the story of how the world\u2019s armed forces are organised, from the top down, here on this map"><span class="tri"></span><span class="ps-l">Play the story</span><span class="ps-s">' + esc(S.title) + "</span></button>"), ab);
   var gr = $("groups");
   if (gr && !$("stKey")) {
     var box = el('<div id="stKey"><h2>The story</h2><label class="row"><input type="checkbox" id="stOrgChk"><span class="t">Bodies named in the story (' + PLAYERS.length + ')</span></label>' +
