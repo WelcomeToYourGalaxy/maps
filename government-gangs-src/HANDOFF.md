@@ -304,6 +304,14 @@ worldwide and to say so.
 - Read and not written: Omar al-Bashir's brothers (the first 100,000 characters of the page do not mention
   them); 'Osmeña family' page not found.
 
+## Round 27 (31 December 2026)
+- Four nests: the Menems (La Rioja; two pages read), the Villafuertes (Camarines Sur), the Karamis
+  (Tripoli), Ershad's family and the Jatiya Party (Bangladesh). 328 groups in 143 countries.
+- Read and not written: Issa Hayatou (29 years at African football, brother a prime minister, but no
+  group shown), Oluremi Tinubu (the page gives no posts for other relatives).
+- The candidate list from memory is now nearly used up. Next sources to try: Wikipedia's national lists of
+  political families, read one country at a time, and the handoff's older 'not yet written' names.
+
 ## Still to do
 - Check the 12 remaining `unchecked` records (run `research/fetch.py` somewhere that can reach Wikipedia).
 - Candidates not yet written for want of a checked source: Palestine (not in `iso3.json`), Fiji, Croatia, Kosovo (the 2016 'Pronto' recordings), Slovakia, Burundi, Spain (the prime minister's brother's trial),
