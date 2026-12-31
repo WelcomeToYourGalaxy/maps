@@ -53,12 +53,18 @@ who heads them. The lists of lawmakers used to sit on the Global Legislative Acc
 replaces Wikidata's for that parliament's national houses, and a chair is shown where the data names the current one.
 Read so far: United Kingdom (and the Scottish Parliament), United States, Poland (with chairs), Norway, Netherlands,
 Iceland, Israel, Brazil (Chamber), Chile (Chamber). The last good copy is `data/official_committees.json`.
-Tried and not usable yet: Denmark (no end dates, so past and current committees cannot be told apart), Ireland (the
-committee filter returns houses), Brazil's Senate (empty reply), Canada via openparliament.ca (no current flag),
-EU Parliament and Italy's Camera (503 on the day), Switzerland, Spain, Australia, Argentina (403 from this sandbox;
-try from GitHub Actions or the MacBook).
-Reachable and not yet written: Finland (avoindata.eduskunta.fi), Åland, France (Assemblée open data zip, Sénat
-pages), Germany (bundestag.de/ausschuesse), Canada (ourcommons.ca), New Zealand, Taiwan (ly.govapi.tw, rate limited).
+`tools/committee_pages.py` reads the rest from web pages: one row per list in `PAGES` (country, house, address, reader,
+fewest committees to accept), from a parliament's own site where it can be read and from Wikipedia where it cannot. A list
+that cannot be read, or comes back shorter than its floor, keeps its last good copy. Nigeria's two lists are documents:
+the House's is read each week, the Senate's is a scan dated 7 August 2023 and was typed out once, and both say so.
+`assemble.py` joins a committee that is on both a parliament's list and Parline, and keeps Wikidata's committees for a
+house whose own list was not read.
+Refuse automated reading (403), left alone: Uruguay, Chile's Senate, Mexico's Senate, Malta, Portugal, North Macedonia,
+Moldova, Iraq, Georgia, Malawi, Morocco's lower house. Certificate or timeout: Pakistan's National Assembly, Romania's
+Deputies, Zambia, Uganda, Nepal, Botswana, Eswatini, Zimbabwe, Jordan, Costa Rica, Panama, Egypt. No list found in the
+page as sent: Austria, Hungary, Slovakia, Montenegro, Albania, Guatemala, Tunisia, Canada's Senate, Latvia, Argentina's
+Senate, Kenya's Senate. Wikipedia's lists for Bangladesh and for Nigeria are out of date and not used.
+Not tried or not written: Denmark (no end dates in its data), Finland, France, Germany, Italy, Switzerland, Brazil's Senate, Taiwan.
 
 ## Rebuild
     python3 -I tools/fetch_parline.py RAW            # IPU Parline: chambers, specialised bodies, parliaments
@@ -75,7 +81,7 @@ in the repository. Wikidata's query service times out on the class search if sev
 so `fetch_wikidata.py` asks for one class at a time and then reads properties 250 items at a time.
 
 ## Rules the data follows
-- Nothing typed in by hand. Every body links to its Wikidata item or its Parline code.
+- Nothing typed in by hand, except the Nigerian Senate's committees (a scanned list). Every body links to its Wikidata item or its Parline code.
 - A head is shown only where Parline names one. Wikidata's chair and office-holder statements seldom carry an end
   date (the Senate Energy Committee still listed a senator who left in 2025), so `assemble.py` blanks them.
 - Officers from `../holders/` are kept only if the post's title names a legislature, a committee of one, a whip or a
@@ -87,12 +93,12 @@ so `fetch_wikidata.py` asks for one class at a time and then reads properties 25
 - Left out and counted on the Method page: legislatures with no level recorded, committees and groups with no
   country, items with no name in nine languages, bodies with no location (listed, no point).
 
-## Where each layer stands (round two, 30 December 2026)
+## Where each layer stands (31 December 2026)
 | Layer | On the map | Measured against | Next step |
 | --- | --- | --- | --- |
 | Houses, presiding officers, clerks | 286 houses | IPU Parline's own list: all of it | none |
-| Sitting members | about 39,400 | seats in sitting parliaments; houses Parline marks suspended or replaced are not counted | read the lists still missing; reread the lists not from OpenSanctions |
-| Committees | 2,219; complete for 10 parliaments | 4,246 standing committees reported to Parline, about 190 parliaments | one adapter per parliament in `fetch_official.py` |
+| Sitting members | 42,402 (41,014 of 46,012 seats named) | seats in sitting parliaments; houses Parline marks suspended or replaced are not counted | read the lists still missing; reread the lists not from OpenSanctions |
+| Committees | about 3,600 | 4,124 standing committees reported to Parline by sitting houses; counting no country above what it reports, 2,739 (66%) are on the map | more rows in `committee_pages.py`; Mexico's Senate, Austria, Eswatini, Liberia and Bangladesh are the largest gaps |
 | Party groups | 854 | Parline's per-house counts | same adapters |
 | Officers below the speaker | 752, 668 of them Spain | every committee chair, whip and deputy | same adapters (chairs come with the committee lists) |
 | Staff offices | 107 | unknown | Wikidata only |

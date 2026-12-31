@@ -307,7 +307,7 @@ if os.path.exists(RAW + '/official_committees.json'):
                 sub = (hs[0]['n'] if hs else (C[iso].get('par', {}).get('parl') or 'Both houses'))
             if r.get('parent'): sub += ' · ' + r['parent']
             E.append({'k': 'committee', 'n': r.get('en') or r['n'], 'local': r['n'] if r.get('en') else '', 'iso': iso, 'll': ll, 'how': 'parent', 'sub': sub, 'head': r.get('chair', ''), 'seats': r.get('members'),
-                      'web': r.get('web', ''), 'q': '', 'inc': '', 'so': r['src'], 'su': r['srcu'], 'kw': r.get('kind', ''), 'email': r.get('email', ''), 'read': rec['read']})
+                      'web': r.get('web', ''), 'q': '', 'inc': '', 'so': r['src'], 'su': r['srcu'], 'kw': r.get('kind', ''), 'email': r.get('email', ''), 'read': r.get('read', rec['read'])})
 
 # Parline reports a handful of committees per house, in English, by subject. Where the parliament's own list has the same
 # committee, the two become one: the parliament's name, with Parline's subjects, chair and English name.
@@ -331,6 +331,8 @@ for e in [e for e in E if e['k'] == 'committee' and e.get('pl') and e['iso'] in 
     o['themes'] = e.get('themes', []); o['head'] = o['head'] or e['head']; o['seats'] = o['seats'] or e['seats']; o['web'] = o['web'] or e['web']
     if e.get('fan'): o['fan'] = e['fan']
     if not o['local'] and norm(o['n']) != norm(e['n']) and not topic(o['n']) & topic(e['n']): o['local'] = o['n']; o['n'] = e['n']
+for e in E:      # Parline numbers people who share a name ("Ibou Gueye 002"), and once gives a placeholder for a name
+    if e['k'] == 'committee' and e['head']: e['head'] = re.sub(r' 00\d\b', '', '' if re.match(r'(Fem|M)ale \d', e['head']) else e['head'])
 print('committees on both the parliament\'s own list and Parline, made one:', merged)
 
 # ---------------- bodies and posts of the legislature on How To Make A Law's government charts ----------------

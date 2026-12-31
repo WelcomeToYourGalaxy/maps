@@ -252,6 +252,9 @@ PAGES = [
 ]
 HAS = re.compile(r"committee|commit|commission|comisi|comit|commissie|commission|werkgroep|комит|комисси|επιτροπ|لجنة|委員会|審査会|審議会|komit|komis|kamati|odbor|одбор|povjerenstvo|panel|group|jurado", re.I)
 WORD = {**dict.fromkeys(('ARG', 'BOL', 'COL', 'DOM', 'ESP', 'MEX', 'PER', 'PRY', 'GTM', 'VEN'), 'comisión'), 'BEL': 'commission', 'NLD': 'commissie', 'SUR': 'commissie', 'LUX': 'commission', 'MDG': 'commission'}
+# A list the parliament has not redone for years says so, with its own date in place of the day it was read.
+DATED = {'https://nass.gov.ng/documents/download/11082': ("The Senate's own list, dated 7 August 2023", '2023-08-07'),
+         'https://nass.gov.ng/documents/download/11073': ("The House's own undated list for 2023 to 2027", '')}
 def reader(rows):
     def go():
         out = []
@@ -264,7 +267,7 @@ def reader(rows):
                 if n.isupper(): n = (n.replace('İ', 'i').replace('I', 'ı') if iso == 'TUR' else n).capitalize()
                 n = ('İ' if iso == 'TUR' and n[0] == 'i' else n[0].upper()) + n[1:]
                 if not HAS.search(n): n += ' (%s)' % WORD.get(iso, 'committee')      # a page of committees often gives the subject alone
-                out.append({'iso': iso, 'house': h, 'n': n, 'chair': x[2] if len(x) > 2 else '', 'web': '' if wiki else u, 'src': 'Wikipedia, ' + up.unquote(url.split('/wiki/')[1]).replace('_', ' ') if wiki else "The parliament's own website", 'srcu': url})
+                out.append({'iso': iso, 'house': h, 'n': n, 'chair': x[2] if len(x) > 2 else '', 'web': '' if wiki else u, 'src': 'Wikipedia, ' + up.unquote(url.split('/wiki/')[1]).replace('_', ' ') if wiki else DATED.get(url, ["The parliament's own website"])[0], 'srcu': url, **({'read': DATED[url][1]} if url in DATED else {})})
         return out
     return go
 ADAPTERS = {'%s-%s' % (r[0], (r[1] if isinstance(r[1], str) else '') or 'pages'): reader([r]) for r in PAGES}
