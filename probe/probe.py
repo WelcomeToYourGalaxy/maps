@@ -39,6 +39,7 @@ def house(h):
                         if re.search(r'^(en|english|eng)$|english',t,re.I): todo.append((.5,v))
     except Exception as e: r['err']=str(e)[:200]
     return r
+os.makedirs(HERE+'/out',exist_ok=True)
 H=json.load(open(HERE+'/houses.json')); out={}
 with cf.ThreadPoolExecutor(24) as ex:
     for r in ex.map(house,H):
