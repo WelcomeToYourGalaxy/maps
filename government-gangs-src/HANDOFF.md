@@ -234,6 +234,19 @@ worldwide and to say so.
 - Checked and already on the map under other spellings: Saleh (Yemen), Bakiyev (Kyrgyzstan), Jammeh (Gambia).
 - Not taken: Bo Xilai, Montesinos (not read this round).
 
+## Third audit, 31 December 2026: nests, not incidents
+- The owner corrected the test used in the second audit. The question is not whether a case had a consequence.
+  It is whether the record describes a nest (a family, circle or party that sits inside government over time)
+  or a one-time incident (a narrow occurrence with no momentum or lasting effect). 'This map is a map of the
+  nests, not incidents.' An incident may be mentioned inside the record of the nest it belongs to, never alone.
+- All 367 records were re-judged. 53 nests removed earlier were restored (the lasting families and party
+  dynasties). 8 incidents still on the map were removed: the Sri Lanka bond sale, the Moritomo land sale,
+  presidential pardons of relatives, the UN agency loans, the Polish oil company chief, the Malaysian schools
+  contract, the Spanish king's son-in-law, and the South Sudan vice-presidency. `DROP` now lists 73 titles.
+- Round 18's four groups stay. Totals: 294 groups in 139 countries. The international section has three cases.
+- Still out as single acts: both European Commission appointments, the Commonwealth contract, the Indonesian
+  president's nephew, the Mexican president's son, and the first audit's lone successions and one-off deals.
+
 ## Still to do
 - Check the 12 remaining `unchecked` records (run `research/fetch.py` somewhere that can reach Wikipedia).
 - Candidates not yet written for want of a checked source: Palestine (not in `iso3.json`), Fiji, Croatia, Kosovo (the 2016 'Pronto' recordings), Slovakia, Burundi, Spain (the prime minister's brother's trial),
