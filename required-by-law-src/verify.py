@@ -6,7 +6,8 @@ import json, re, sys, os, urllib.parse
 HERE = os.path.dirname(os.path.abspath(__file__)) + "/"; sys.path.insert(0, HERE)
 import wp, menu, inst_a, inst_b, inst_c, inst_d, inst_e
 M = menu.M
-arts = sorted({m["wp"] for m in M if m["wp"]}); places = sorted({m["wpp"] for m in M if m["wpp"]})
+arts = sorted({m["wp"] for m in M if m["wp"]}); import places as PLC
+places = sorted({m["wpp"] for m in M if m["wpp"]} | {p[0] for p in PLC.P if isinstance(p[0], str)})
 def sparql(q):
     return json.loads(wp.get("https://query.wikidata.org/sparql?format=json&query=" + urllib.parse.quote(q), wait=2.0))["results"]["bindings"]
 def raw(title, section=None):

@@ -1,6 +1,6 @@
 # required_by_law.html — Required by Law
 
-Source for round 3 (30 December 2026). The page is built on the shared story-map engine as it stands in `stock_market.html`.
+Source for round 4 (30 December 2026). The page is built on the shared story-map engine as it stands in `stock_market.html`.
 
 Run from this folder:
 
@@ -10,6 +10,8 @@ Run from this folder:
 
 - `menu.py` — the twelve families of law, the kinds of instrument, the four tests, and the entry helper
 - `inst_a.py` to `inst_e.py` — the menu: 292 legal instruments, each with what it does, the reason its makers gave and, for the 154 in red, the test that reason fails and the evidence. `inst_e.py` is round 3: entries added by the reach of their consequences worldwide
+- `writeups_1.txt`, `writeups_2.txt` — the account shown on each instrument's page, as prose; the what, why and fail fields in the `inst_` files are the working notes behind it
+- `places.py` — the building or town where each person is drawn
 - `grey.py` — which of four kinds of grey each grey entry of rounds 1 and 2 is (a check on the red rules, a building block, a reason that stands, disputed)
 - `who.py` — a short account of each named person, shown on that person's page
 - `people.py` — more people tied to red entries (signers, sponsors, heads of government)
@@ -44,3 +46,5 @@ Data read on 30 December 2026
 
 
 Round 3: the whole picture and the people open in one box in the middle of the map, with a page for each rule and each person and back and forward buttons; 84 entries added; grey entries say why they are grey; 194 people, each with an account of who they are.
+
+Round 4: each instrument's page is now one written account with no headings or tags; the 194 people are drawn on the map at the place each worked from; twelve slides and two chapters added so that the story covers the instruments added in round 3; About and Method rewritten without repetition; the chapter and slide boxes keep clear of the How the Parts Connect box.

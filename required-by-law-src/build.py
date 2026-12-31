@@ -44,7 +44,24 @@ inst_e_names = [m["n"] for m in M if m["n"] in open(HERE + "inst_e.py", encoding
 IDX = {m["n"]: i for i, m in enumerate(M)}; assert len(IDX) == len(M)
 FAMN = {f[0]: f[1] for f in MN.FAM}
 CHT = {fl["id"]: fl["title"] for fl in S.FLOWS}
-for m in M: assert m["ch"] == "" or m["ch"] in CHT, m["ch"]
+CHP = {}
+for fl in S.FLOWS:
+    for s in fl["steps"]:
+        for p in s["pins"]:
+            if len(p) == 2: assert p[0] in IDX, p[0]; CHP.setdefault(p[0], fl["id"])
+for m in M:
+    if m["n"] in CHP: m["ch"] = CHP[m["n"]]
+    elif m["ch"] == "state" and m["fam"] == "pr": m["ch"] = "land"
+    assert m["ch"] == "" or m["ch"] in CHT, m["ch"]
+# the account of each instrument, written as prose: a line "@ name", then its paragraphs
+WR = {}
+for fn in ("writeups_1.txt", "writeups_2.txt"):
+    for part in ("\n" + open(HERE + fn, encoding="utf-8").read()).split("\n@ ")[1:]:
+        head, body = part.split("\n", 1); head = head.strip()
+        hit = [m["n"] for m in M if m["n"] == head] or [m["n"] for m in M if m["n"].startswith(head) and m["n"] not in WR]
+        assert len(hit) == 1, (fn, head, hit); assert hit[0] not in WR, ("written twice", head)
+        WR[hit[0]] = [x.strip().replace("\n", " ") for x in body.strip().split("\n\n")]
+missw = [m["n"] for m in M if m["n"] not in WR]; assert not missw, ("no account for", missw)
 
 # ---------------------------------------------------------------- the people
 OYN = {"Anthony M. Kennedy": "Anthony Kennedy", "David H. Souter": "David Souter", "Stephen G. Breyer": "Stephen Breyer", "William H. Rehnquist": "William Rehnquist", "John G. Roberts, Jr.": "John Roberts",
@@ -91,6 +108,14 @@ miss = [n for n in PEOPLE if n not in WH.WHO]; assert not miss, ("no rundown for
 extra = [n for n in WH.WHO if n not in PEOPLE]; assert not extra, ("rundown for nobody", extra)
 PL = [{"n": n, "r": r, "w": WH.WHO[n], "s": r[0][1].split(";")[0]} for n, r in PEOPLE.items()]; PIDX = {p["n"]: i for i, p in enumerate(PL)}
 PORDER = sorted(range(len(PL)), key=lambda i: (-len(PL[i]["r"]), PL[i]["n"].split()[-1]))
+import places as PLC
+PPTS = []
+for src_, lab_, names in PLC.P:
+    ll_ = src_ if isinstance(src_, list) else (WIKI["place"].get(src_) or MANUAL.get(src_)); assert ll_, src_
+    ids_ = [PIDX[n] for n in names.split("|")]
+    for i in ids_: assert "a" not in PL[i], PL[i]["n"]; PL[i]["a"] = lab_; PL[i]["pp"] = len(PPTS)
+    PPTS.append([ll_[0], ll_[1], lab_, ids_])
+assert all("a" in q for q in PL), [q["n"] for q in PL if "a" not in q]
 sc_red = [m["n"] for m in M if m["sc"]]
 jc = collections.Counter(); wc = collections.Counter()
 for n in sc_red:
@@ -106,40 +131,61 @@ sites = collections.OrderedDict()
 for i, m in enumerate(M): sites.setdefault((round(m["ll"][0], 3), round(m["ll"][1], 3)), []).append(i)
 def host(u): return re.sub(r"^www\.", "", re.sub(r"^https?://([^/]+).*$", r"\1", u))
 def yr(m): return ("about " if m["n"] in ("Sovereign immunity", "The kafala sponsorship system") else "") + str(m["y"])
-GSHORT = {"P": "check", "H": "reason stands", "Q": "disputed", "N": "building block"}
 def tests(m): return " and ".join(MN.TESTS[x][0].lower() for x in m["test"])
-def tag(m): return ("Fails the test: " + tests(m)) if m["flag"] else MN.GREYS[m["g"]][0]
-def tagtip(m): return " ".join(MN.TESTS[x][0] + ": " + MN.TESTS[x][1] for x in m["test"]) if m["flag"] else MN.GREYS[m["g"]][1]
-def block(i):
-    m = M[i]; red = m["flag"]
-    t = ('<div class="lw' + (" red" if red else "") + '" id="in-%d">' % i + '<span class="lt" title="' + e(tagtip(m)) + '">' + e(tag(m)) + '</span><h4>' + e(m["n"]) + '</h4>' +
-         '<div class="lsub">' + e(MN.KINDS[m["kind"]] + " · " + yr(m) + " · " + (m["place"] if m["place"] == m["c"] else m["place"] + ", " + m["c"]) + " · " + FAMN[m["fam"]]) + '</div>' +
-         '<div class="lh">What it does</div><div class="lb">' + e(m["what"]) + '</div><div class="lh">The reason given</div><div class="lb">' + e(m["why"]) + '</div>')
-    if red:
-        t += '<div class="lh">Where the reason fails: ' + e(tests(m)) + '</div><div class="lb">' + e(m["fail"]) + '</div>'
-        if m["people"]: t += '<div class="lh">The people</div><ul class="lp">' + "".join('<li><a href="#" data-person="%d">' % PIDX[n] + e(n) + '</a>. ' + e(r) + '</li>' for n, r in m["people"]) + '</ul>'
-    else: t += '<div class="lh">Why it is grey: ' + e(MN.GREYS[m["g"]][0].lower()) + '</div><div class="lb">' + e(MN.GREYS[m["g"]][1]) + '</div>'
-    t += '<div class="lr">' + ('In the story: <a href="#" data-flow="' + m["ch"] + '">' + e(CHT[m["ch"]]) + '</a><br>' if m["ch"] else "") + 'Reference: <a href="' + e(m["ref"]) + '" target="_blank" rel="noopener">' + e(host(m["ref"])) + '</a>' + \
-         (' · <a href="' + e(m["ref2"]) + '" target="_blank" rel="noopener">' + e(host(m["ref2"])) + '</a>' if m["ref2"] else "") + '</div></div>'
+def names_(l): return l[0] if len(l) == 1 else ", ".join(l[:-1]) + " and " + l[-1]
+def where(m): return m["place"] if m["place"] == m["c"] or m["c"] in m["place"] else m["place"] + ", " + m["c"]
+def paras(m):
+    """the account, with the judges of a United States Supreme Court ruling added in a sentence of their own when the account does not name them"""
+    ps = list(WR[m["n"]])
+    if not m["flag"]: return ps
+    txt = " ".join(ps)
+    if m["n"] in SCV:
+        w, j, role, vote = SCV[m["n"]]; rest = [x for x in j if x not in txt]
+        if rest:
+            au = w[0]
+            if au not in txt: BADN.append((m["n"], au))
+            if m["n"].startswith("The Insular"): ps.append(names_(rest) + " agreed with the result.")
+            elif not vote or vote[1]: ps.append(names_(rest) + " joined " + au.split()[-1 if not au.endswith("Jr.") else -2] + " in the majority.")
+            else: ps.append("The other justices were " + names_(rest) + ".")
+    txt = " ".join(ps)
+    for n, r in m["people"]:
+        if n not in txt: BADN.append((m["n"], n))
+    return ps
+BADN = []
+def link(t, ppl):
+    t = e(t); hold = []
+    for n in sorted(ppl, key=len, reverse=True):
+        k = e(n); i = t.find(k); assert i >= 0, n
+        hold.append('<a href="#" data-person="%d">%s</a>' % (PIDX[n], k)); t = t[:i] + "\x00%d\x01" % (len(hold) - 1) + t[i + len(k):]
+    for i, x in enumerate(hold): t = t.replace("\x00%d\x01" % i, x)
     return t
+def block(i):
+    m = M[i]; ps = paras(m); done = set(); out = []
+    for q in ps:
+        here = [n for n, _ in m.get("people", []) if n not in done and n in q]; done.update(here); out.append("<p>" + link(q, here) + "</p>")
+    ref = '<a href="' + e(m["ref"]) + '" target="_blank" rel="noopener">' + e(host(m["ref"])) + '</a>' + (', <a href="' + e(m["ref2"]) + '" target="_blank" rel="noopener">' + e(host(m["ref2"])) + '</a>' if m["ref2"] else "")
+    return '<div class="lw' + (" red" if m["flag"] else "") + '"><h4>' + e(m["n"]) + '</h4><div class="lsub">' + e(yr(m) + " · " + where(m)) + '</div><div class="wr">' + "".join(out) + '</div><div class="lr">Read more: ' + ref + \
+        ('<br>Part of the story in <a href="#" data-flow="' + m["ch"] + '">' + e(CHT[m["ch"]]) + '</a>' if m["ch"] else "") + '</div></div>'
+def first(m): return re.split(r"(?<=[.])\s+(?=[A-Z])", WR[m["n"]][0])[0]
 PTS = []; SITEOF = {}
 for si, (key, idxs) in enumerate(sites.items()):
     idxs = sorted(idxs, key=lambda i: (-M[i]["flag"], M[i]["y"])); n = len(idxs); nred = sum(M[i]["flag"] for i in idxs)
     for i in idxs: SITEOF[i] = si
     places = collections.Counter(M[i]["place"] for i in idxs).most_common(1)[0][0]
     label = M[idxs[0]]["n"] if n == 1 else places
-    hov = "<b>" + e(label if n == 1 else places + ", " + M[idxs[0]]["c"]) + "</b><br>" + ("" if n == 1 else '<span class="mute">' + str(n) + " entries of the menu, " + str(nred) + " in red</span><br>") + \
+    hov = "<b>" + e(label if n == 1 else places + ", " + M[idxs[0]]["c"]) + "</b><br>" + ("" if n == 1 else '<span class="mute">' + str(n) + " instruments, " + str(nred) + " in red</span><br>") + \
           "".join('<span style="color:' + ("#f0b8b4" if M[i]["flag"] else "#c9cfc9") + '">' + ("● " if M[i]["flag"] else "○ ") + e(M[i]["n"]) + ' <span class="mute">' + str(M[i]["y"]) + '</span></span><br>' for i in idxs[:6]) + \
           ('<span class="mute">and ' + str(n - 6) + ' more</span><br>' if n > 6 else "")
-    if n == 1: hov = "<b>" + e(label) + "</b><br><span class=\"mute\">" + e(MN.KINDS[M[idxs[0]]["kind"]] + " · " + yr(M[idxs[0]]) + " · " + M[idxs[0]]["place"] + ", " + M[idxs[0]]["c"]) + "</span><br>" + e(M[idxs[0]]["what"]) + "<br>" + \
-        ('<span style="color:#f0b8b4">' + e(tag(M[idxs[0]])) + '</span>' if nred else '<span class="mute">' + e(tag(M[idxs[0]])) + '</span>')
+    if n == 1: hov = "<b>" + e(label) + "</b><br><span class=\"mute\">" + e(yr(M[idxs[0]]) + " · " + where(M[idxs[0]])) + "</span><br>" + e(first(M[idxs[0]])) + "<br>"
     s = min(1.0, 0.22 + 0.11 * (n - 1) + (0.3 if any(M[i]["big"] for i in idxs) else 0))
     PTS.append([M[idxs[0]]["ll"][0], M[idxs[0]]["ll"][1], label if n == 1 else places + ", " + M[idxs[0]]["c"], hov, round(s, 2), idxs, 1 if nred else 0])
 FAMCH = collections.defaultdict(set)
 for m in M:
     if m["ch"]: FAMCH[m["fam"]].add(m["ch"])
+for i in range(len(M)): block(i)
+assert not BADN, BADN
 MENU = {"fams": [{"k": f[0], "n": f[1], "d": f[2], "ch": sorted(FAMCH[f[0]]), "items": sorted([i for i, m in enumerate(M) if m["fam"] == f[0]], key=lambda i: (-M[i]["flag"], M[i]["y"]))} for f in MN.FAM],
-        "inst": [{"n": m["n"], "y": m["y"], "f": m["flag"], "s": SITEOF[i], "c": m["ch"], "t": tests(m) if m["flag"] else GSHORT[m["g"]], "h": block(i)} for i, m in enumerate(M)], "people": PL, "porder": PORDER}
+        "inst": [{"n": m["n"], "y": m["y"], "f": m["flag"], "s": SITEOF[i], "c": m["ch"], "h": block(i)} for i, m in enumerate(M)], "people": PL, "porder": PORDER}
 
 # ---------------------------------------------------------------- counts used in the text
 kc = collections.Counter(m["kind"] for m in M); tc = collections.Counter(t for m in M for t in m["test"]); fc = collections.Counter(m["fam"] for m in M); fr = collections.Counter(m["fam"] for m in M if m["flag"])
@@ -168,6 +214,9 @@ N = dict(g_P=gcn["P"], g_N=gcn["N"], g_H=words(gcn["H"]), g_Q=gcn["Q"], r3=len(i
          oil_irq=sv("oilrent", "IRQ"), oil_sau=sv("oilrent", "SAU"), oil_nga=sv("oilrent", "NGA"), un_usa=sv("union", "USA"), un_deu=sv("union", "DEU"), un_swe=sv("union", "SWE"),
          pris_usa=sv("prison", "USA"), pris_gbr=sv("prison", "GBR"), pris_ind=sv("prison", "IND"), upov_n=len(SER["upov"]["v"]), wealth_usa=sv("wealth", "USA").lower().replace("the wealthy hold", "they hold").replace("the wealthy have", "they have"),
          fsi_usa=sv("fsi", "USA"), fsi_che=sv("fsi", "CHE"), fsi_gbr=sv("fsi", "GBR"), lm_idn="%.1f" % (SER["lm"]["v"]["IDN"][0] / 1e6), lm_cod="%.1f" % (SER["lm"]["v"]["COD"][0] / 1e6), lm_bra="%.1f" % (SER["lm"]["v"]["BRA"][0] / 1e6),
+         pest_bra=sv("pest", "BRA", 1), pest_fra=sv("pest", "FRA", 1), pest_ind=sv("pest", "IND", 1), mig_qat=sv("migr", "QAT"), mig_jpn=sv("migr", "JPN"), wjp85_gbr=sv("wjp85", "GBR"), wjp85_kor=sv("wjp85", "KOR"),
+         own_usa=sv("own", "USA"), own_deu=sv("own", "DEU"), own_rou=sv("own", "ROU"), rent_rus=sv("rents", "RUS"), rent_zmb=sv("rents", "ZMB"), cond_arg=format(SER["imfcond"]["v"]["ARG"][0], ","), cond_gha=format(SER["imfcond"]["v"]["GHA"][0], ","),
+         leak_chn=format(SER["icij_o"]["v"]["CHN"][0], ","), leak_gbr=format(SER["icij_o"]["v"]["GBR"][0], ","), leak_usa=format(SER["icij_o"]["v"]["USA"][0], ","),
          iia_n=format(iia["n"], ","), iia_force=format(iia["st"]["In force"], ","), iia_top="%s has signed the most, %d, followed by %s with %d and the %s with %d" % (nm(top[0][0]), top[0][1], nm(top[1][0]), top[1][1], nm(top[2][0]), top[2][1]),
          isds_n=format(isds_n, ","), isds_c=isds_c, isds_arg=isds["ARG"]["n"], isds_ven=isds["VEN"]["n"], isds_esp=isds["ESP"]["n"], isds_mex=isds["MEX"]["n"], isds_egy=isds["EGY"]["n"],
          home_usa=isds["USA"]["home"], home_nld=isds["NLD"]["home"], home_gbr=isds["GBR"]["home"], home_deu=isds["DEU"]["home"], cocoa_civ="%.1f" % (SER["cocoa"]["v"]["CIV"][0] / 1e6),
@@ -223,12 +272,12 @@ for fl in S.FLOWS:
             if s["an"]: bits.append("Line: " + "; ".join(a_ + " to " + b_ for a_, b_ in s["an"]) + ".")
             if s["pl"]: bits.append("Ringed circles: the bodies named in this slide, each at its own address.")
             if exi: bits.append("Diamond: the documented record behind this slide.")
-            bits.append("Red and grey dots: the entries of the menu. Source of the shading: " + ser["srcname"] + ".")
+            bits.append("Red and grey dots: the legal instruments. Small figures: people tied to the instruments labelled here. Source of the shading: " + ser["srcname"] + ".")
             mnote = " ".join(bits)
         else: mnote = s["note"]; assert mnote
         for a_ in s["arcs"]: assert abs(a_[0][0] - a_[1][0]) < 180, s["cap"]
         steps.append({"y": s["y"], "p": s["p"], "ll": s["ll"], "z": s["z"], "cap": s["cap"], "t": s["t"], "w": s["w"], "nosrc": False, "reg": s["reg"], "m": mnote, "plt": None,
-                      "sea": 0, "add": {}, "arcs": s["arcs"], "an": s["an"], "pins": pins, "pl": s["pl"], "ex": exi, "src": s["src"], "net": None, "data": s["data"]})
+                      "sea": 0, "add": {}, "arcs": s["arcs"], "an": s["an"], "pins": pins, "pl": s["pl"], "ex": exi, "src": s["src"], "net": None, "data": s["data"], "in": [IDX[p[0]] for p in s["pins"] if len(p) == 2]})
         for k in s["pl"]:
             if k not in fpl: fpl.append(k)
         for i in exi:
@@ -250,22 +299,16 @@ for k in SER:
 print("series used:", sorted(used_ser), "| not used:", sorted(set(SER) - used_ser))
 
 DATA_OUT = {"meta": {"built": "2026-12-30", "title": PG.TITLE}, "types": OG.TYPES, "regions": REG, "parts": S.PARTS, "flows": FLOWS, "players": PLAY, "ex": EX,
-            "cty": CTY, "gloss": RC.GLOSS, "cen": CEN, "series": SEROUT, "pts": PTS, "pow": {"total": len(M), "file": ""}, "menu": MENU, "ess": [], "thr": S.THR}
+            "cty": CTY, "gloss": RC.GLOSS, "cen": CEN, "series": SEROUT, "pts": PTS, "pow": {"total": len(M), "file": ""}, "menu": MENU, "ppts": PPTS, "ess": [], "thr": S.THR}
 nslides = sum(len(x["steps"]) for x in FLOWS)
 wordsn = sum(len(re.sub(r"<[^>]+>", " ", x["sum"] + " " + x["bridge"]).split()) + sum(len(s["t"].split()) for s in x["steps"]) for x in FLOWS)
 print(len(S.PARTS), "parts", len(FLOWS), "chapters", nslides, "slides", len(PLAY), "bodies", len(EX), "records", len(M), "instruments", len(PTS), "places", len(PL), "people", wordsn, "story words")
-# the menu written out for the About box
-menulist = ""
-for fm in MENU["fams"]:
-    menulist += "<details><summary>" + e(fm["n"]) + " (" + str(len(fm["items"])) + ", " + str(fr[fm["k"]]) + " in red)</summary><p style=\"margin:4px 0 6px 14px\" class=\"mute\">" + e(fm["d"]) + "</p>" + "".join(
-        "<p style=\"margin:6px 0 6px 14px\">" + ("<b style=\"color:#f0b8b4\">Red.</b> " if M[i]["flag"] else "") + "<b><a href=\"" + e(M[i]["ref"]) + "\" target=\"_blank\" rel=\"noopener\">" + e(M[i]["n"]) + "</a></b> <span class=\"mute\">" + e(MN.KINDS[M[i]["kind"]] + ", " + yr(M[i]) + ", " + M[i]["place"] + ", " + M[i]["c"]) + "</span><br>" + e(M[i]["what"]) +
-        " <i>The reason given:</i> " + e(M[i]["why"]) + (" <i>Where the reason fails (" + e(tests(M[i])) + "):</i> " + e(M[i]["fail"]) if M[i]["flag"] else " <i>Grey: " + e(MN.GREYS[M[i]["g"]][0].lower()) + ".</i>") + "</p>" for i in fm["items"]) + "</details>"
-testlist = "".join("<p><b>" + e(v[0]) + ".</b> " + e(v[1]) + " " + str(tc[k]) + " entries.</p>" for k, v in MN.TESTS.items())
+testlist = "".join("<p><b>" + e(v[0]) + ".</b> " + e(v[1]) + " " + str(tc[k]) + " entries fail it.</p>" for k, v in MN.TESTS.items())
 serlist = "".join("<tr><td>" + e(s["label"]) + "</td><td><a href=\"" + e(s["src"]) + "\" target=\"_blank\" rel=\"noopener\">" + e(s["srcname"]) + "</a></td><td>" + str(len(s["v"])) + "</td></tr>" for k, s in SEROUT.items())
-PN = dict(N); PN.update(parts=len(S.PARTS), chapters=len(FLOWS), slides=nslides, orgs=len(PLAY), built=BUILT, menulist=menulist, testlist=testlist, serlist=serlist, nser=len(SEROUT),
-                        wiki_n=sum(1 for m in M if "wikipedia.org" in m["ref"]), oyez_n=sum(1 for n in sc_red if n not in OLD), old_n=len(OLD), manual_n=len(MANUAL) + sum(1 for m in M if not m["wpp"]))
+PN = dict(N); PN.update(parts=len(S.PARTS), chapters=len(FLOWS), slides=nslides, orgs=len(PLAY), built=BUILT, testlist=testlist, serlist=serlist, nser=len(SEROUT),
+                        wiki_n=sum(1 for m in M if "wikipedia.org" in m["ref"]), oyez_n=sum(1 for n in sc_red if n not in OLD), old_n=len(OLD), manual_n=len({m["wpp"] or m["n"] for m in M if not m["wpp"] or m["wpp"] in MANUAL}), pman_n=sum(1 for q in PLC.P if isinstance(q[0], list) or q[0] in MANUAL))
 ABOUT = PG.ABOUT % PN; METHOD = PG.METHOD % PN
-alltext = json.dumps(FLOWS, ensure_ascii=False) + ABOUT + METHOD + json.dumps(PLAY, ensure_ascii=False) + json.dumps(EX, ensure_ascii=False) + json.dumps(M, ensure_ascii=False) + json.dumps(PL, ensure_ascii=False)
+alltext = json.dumps(FLOWS, ensure_ascii=False) + ABOUT + METHOD + json.dumps(PLAY, ensure_ascii=False) + json.dumps(EX, ensure_ascii=False) + json.dumps(M, ensure_ascii=False) + json.dumps(PL, ensure_ascii=False) + json.dumps(WR, ensure_ascii=False) + json.dumps(PPTS, ensure_ascii=False)
 alltext = alltext.replace("Our World in Data", "")
 for bad in ["dearer", "Welcome to Your Galaxy", " our ", "Our ", " we ", "We ", " us ", "investigat", "—", "%("]:
     assert bad not in alltext, (bad, alltext[max(0, alltext.find(bad) - 80):alltext.find(bad) + 40])
@@ -282,8 +325,8 @@ def subre(pat, b):
     h = h[:m.start()] + b + h[m.end():]
 h = EN.apply(h)
 subre(r"attribution: 'Exchanges: .*?UN SSE</a>' \}\);", "attribution: 'Laws and rulings: compiled for this map, each with its reference' });")
-sub(""" + " stock exchanges, with listings, value and regulator")""", """ + " legal instruments in the menu, at the places they were made")""")
-subre(r"Every exchange in the World Federation of Exchanges statistics.*?regulator and ownership\.", "Every entry of the menu, at the place it was made or where its dispute arose. A red dot holds at least one rule whose stated reason fails a test. A grey dot holds only rules whose reasons passed. Larger dots hold more entries. Click a dot to read its rules.")
+sub(""" + " stock exchanges, with listings, value and regulator")""", """ + " legal instruments, at the places they were made")""")
+subre(r"Every exchange in the World Federation of Exchanges statistics.*?regulator and ownership\.", "Every legal instrument, at the place it was made or where its dispute arose. A red dot holds at least one rule whose stated reason has not held up. Larger dots hold more. Click a dot to read about it.")
 sub("<title>The Going Price</title>", "<title>" + PG.TITLE + "</title>")
 sub("<h1>The Going Price</h1>", "<h1>" + PG.TITLE + "</h1>")
 a = h.index('  <p class="lede">'); b = h.index("</p>", a) + 4
@@ -306,7 +349,7 @@ sub("Ticked, the map hides the smaller bodies that are here mainly because the s
 subre(r"The exchange groups that hold most of the world\\'s listed value.*?stand behind them\.", "The courts, legislatures and treaty bodies behind the largest number of red entries, and three business lobbies.")
 sub("""The Story, From the Whole Picture to the Parts</div>""", """The Story, From the Whole Field to the Rules in Red</div>""")
 subre(r"It starts with the whole picture, then goes inside: how a company lists.*?Click a chapter to start there\.",
-    "It starts with the whole field of law and the tests that mark a rule in red. It then follows the red rules: whom a company serves, who is left with the cost, how the rules are bought, what governments keep for themselves, and what happens across borders. Click a chapter to start there.")
+    "It starts with the whole field of law and what makes a rule red. It then follows the red rules: whom a company serves, who is left with the cost, how the rules are kept, what governments take, and what happens across borders. Click a chapter to start there.")
 subre(r"One share, followed from the company that sells it.*?click it to open its chapter\.", "The chain the story follows, one link for each chapter. The lit link is the one this chapter is about. Hover a link to ring its bodies on the map; click it to open its chapter.")
 sub("""Show only the bodies at the centre <span""", """Show only the bodies that made the most of the rules <span""")
 sub("""<div class="hp-h">Regulates or acts on</div>""", """<div class="hp-h">Acts on</div>""")

@@ -4,13 +4,20 @@
 2. Bodies are drawn at their own coordinates, never fanned in a ring around a city.
 3. A data series may be a list of named classes (labs), with its own colours (cols).
 4. The law layer: one dot for each place, red when the place holds a red entry.
-5. One box in the middle of the map for the whole picture, the people, and a page for each rule and each person, with back and forward buttons."""
+5. One box in the middle of the map for the whole picture, the people, and a page for each rule and each person, with back and forward buttons.
+6. The people: a small figure at the place each person worked from. Figures too close to tell apart are shown as one, standing at one of the true places, with a number.
+7. The chapter and slide boxes keep clear of the How the Parts Connect box."""
 
 CSS = r'''
 <style id="law-css">
 body.story-on.leg-view #rcol:has(#legBox.min){width:min(310px,calc(100vw - 24px))}
 #rcol #legBox.min{align-self:flex-end;width:178px;max-width:100%;padding:7px 10px 7px 12px}
 #rcol #legBox.min .bh{margin-bottom:0}
+@media (min-width:821px){
+body.story-on #chapBox{left:calc(352px + (100% - 364px) / 2);width:min(760px,calc(100% - 384px))}
+#rcol:has(#slide.on){width:min(594px,calc(100vw - 372px))}
+#rcol:has(#slide.mini){width:230px}
+}
 .btnrow{flex-wrap:nowrap;gap:5px}
 .btnrow .card{white-space:nowrap;padding:7px 10px;font-size:12.4px}
 @media (max-width:560px){.btnrow{flex-wrap:wrap;justify-content:flex-end}}
@@ -50,30 +57,25 @@ body.story-on.leg-view #rcol:has(#legBox.min){width:min(310px,calc(100vw - 24px)
 #bevBody .pg .pgh{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--accent-hi);margin:12px 0 2px}
 #bevBody .pg .note{font-size:11.6px;color:var(--mute);line-height:1.45;margin-top:10px}
 #bevBody .pg .act{margin:14px 0 2px}
+#bevBody .pg .act{display:flex;flex-wrap:wrap;gap:8px}
+#bevBody .pg .pgl{font-size:12.4px;color:var(--mute);margin:12px 0 3px}
 #bevBody .pg .act button{font:inherit;font-size:12.6px;background:rgba(255,255,255,.07);border:1px solid var(--line);color:#f0ece4;border-radius:4px;cursor:pointer;padding:6px 12px}
 #bevBody .pg .act button:hover{border-color:var(--accent-hi)}
 #bevBody .pg .lw{border:0;padding:0}
 #bevBody .pg .lw h4{font-size:21px;margin:2px 0 4px}
 #bevBody .pg .lw .lsub{font-size:12px;margin-bottom:8px}
-#bevBody .pg .lw .lh{font-size:10px;margin-top:12px}
-#bevBody .pg .lw .lb{font-size:14px;line-height:1.58}
-#bevBody .pg .lw .lp{font-size:13.2px}
+#bevBody .pg .wr p{font-size:14.4px;line-height:1.62;color:#e6e1ea;margin:0 0 11px}
+#bevBody .pg .wr a{color:#f0ece4}
 #bevBody .pg .lw .lr{font-size:12px;margin-top:12px}
 #bevBody .pg a.mi{margin-left:0}
 @media (max-width:820px){#bev{width:calc(100vw - 12px);height:calc(100vh - 12px);max-height:none}}
 .lw{border-top:1px solid var(--line2);padding:9px 0 8px;scroll-margin-top:46px}
 .lw:first-of-type{border-top:0}
 .lw h4{margin:0 0 2px;font-size:15px;font-weight:400;color:#f0ece4;line-height:1.3}
-.lw .lt{display:inline-block;cursor:default;font-size:9.6px;letter-spacing:.8px;text-transform:uppercase;padding:1px 6px 1px;border-radius:3px;margin:0 0 4px;border:1px solid #7d857d;color:#c9cfc9}
-.lw.red .lt{border-color:#c2453d;color:#f0b8b4;background:rgba(194,69,61,.16)}
 .lw.red h4{color:#f6c9c5}
 .lw.hit{box-shadow:inset 3px 0 0 var(--accent-hi);padding-left:9px}
 .lw .lsub{font-size:11.2px;color:var(--mute);margin:0 0 5px}
-.lw .lh{font-size:9.8px;letter-spacing:.8px;text-transform:uppercase;color:var(--accent-hi);margin:7px 0 1px}
-.lw .lb{font-size:12.8px;line-height:1.52;color:#e6e1ea}
-.lw .lp{font-size:12.2px;line-height:1.45;color:#e6e1ea;margin:2px 0 0;padding-left:14px}
-.lw .lp li{margin:0 0 2px}
-.lw .lp a,.pr a{color:#f0ece4}
+.pr a{color:#f0ece4}
 .lw .lr{font-size:11.2px;color:var(--mute);margin-top:6px}
 .pr{font-size:12.8px;line-height:1.5;color:#e6e1ea;border-top:1px solid var(--line2);padding:6px 0}
 .pr b{font-weight:400;color:#f6c9c5}
@@ -98,7 +100,42 @@ function ensureHi() {
     map.addLayer({ id: "lawhi", type: "circle", source: "lawhi", paint: { "circle-radius": 13, "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": P.halo, "circle-stroke-width": 2.4, "circle-stroke-opacity": 0.95 } });
   }
 }
-function lawHi(sites) { try { ensureHi(); map.getSource("lawhi").setData(FC(sites.map((s) => ptF([D.pts[s][0], D.pts[s][1]])))); } catch (e) {} }
+function hiAt(ll) { try { ensureHi(); map.getSource("lawhi").setData(FC(ll.map((p) => ptF(p)))); } catch (e) {} }
+function lawHi(sites) { hiAt(sites.map((s) => [D.pts[s][0], D.pts[s][1]])); }
+/* the people: one small figure for each place, merged on screen only while two places are too close to tell apart */
+window.PPL = (function () {
+  const NUMS = new Set(); let only = null, lastZ = null;
+  function icon(n) {
+    const k = 2, W = 34, H = 34, c = document.createElement("canvas"); c.width = W * k; c.height = H * k; const g = c.getContext("2d"); g.scale(k, k);
+    const body = P.light ? "#3c3f4a" : "#262a35", line = P.light ? "#f4f1ea" : P.ln;
+    g.lineJoin = "round"; g.beginPath(); g.moveTo(17, 32.5); g.lineTo(12.6, 26.6); g.arc(17, 16.5, 11, 1.98, 1.16, false); g.lineTo(17, 32.5); g.closePath();
+    g.fillStyle = body; g.fill(); g.lineWidth = 1.3; g.strokeStyle = line; g.stroke();
+    g.fillStyle = line; g.beginPath(); g.arc(17, 13.2, 3.1, 0, 7); g.fill();
+    g.beginPath(); g.moveTo(11.2, 22.6); g.bezierCurveTo(11.4, 18.4, 14, 17.5, 17, 17.5); g.bezierCurveTo(20, 17.5, 22.6, 18.4, 22.8, 22.6); g.closePath(); g.fill();
+    if (n > 1) { const t = String(n), w = n > 99 ? 16 : n > 9 ? 13 : 10.5; g.beginPath(); g.roundRect(34 - w - .6, 1, w, 10.5, 5.2); g.fillStyle = line; g.fill(); g.strokeStyle = body; g.lineWidth = 1; g.stroke();
+      g.fillStyle = body; g.font = "600 8.6px Marcellus, Georgia, serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(t, 34 - w / 2 - .6, 6.6); }
+    return g.getImageData(0, 0, W * k, H * k);
+  }
+  function need(n) { const id = "ppl-" + n; if (!NUMS.has(n)) { NUMS.add(n); if (!map.hasImage(id)) map.addImage(id, icon(n), { pixelRatio: 2 }); } return id; }
+  function group(z) {
+    const S0 = 512 * Math.pow(2, z), px = (q) => { const r = Math.sin(q[1] * Math.PI / 180); return [(q[0] + 180) / 360 * S0, (0.5 - Math.log((1 + r) / (1 - r)) / (4 * Math.PI)) * S0]; };
+    const items = D.ppts.map((q, i) => ({ i: i, q: q, m: q[3].filter((x) => !only || only.has(x)) })).filter((x) => x.m.length).sort((a, b) => b.m.length - a.m.length), out = [];
+    items.forEach((x) => { const p = px(x.q), g = out.find((o) => Math.hypot(o.p[0] - p[0], o.p[1] - p[1]) < 25); if (g) g.k.push(x); else out.push({ p: p, q: x.q, k: [x] }); });
+    return FC(out.map((o) => { const ids = [].concat(...o.k.map((x) => x.m)); return ptF([o.q[0], o.q[1]], { n: ids.length, img: need(ids.length), k: o.k.map((x) => x.i).join("."), one: ids.length === 1 ? ids[0] : -1,
+      lab: ids.length === 1 ? MENU.people[ids[0]].n : ids.length + " people", at: o.k.length === 1 ? "At " + o.q[2] : "At " + o.k.length + " places close together" }); }));
+  }
+  function draw(force) { if (!map.getSource("people")) return; const z = Math.round(map.getZoom() * 2) / 2; if (!force && z === lastZ) return; lastZ = z; map.getSource("people").setData(group(z)); }
+  function add() {
+    map.addSource("people", { type: "geojson", data: FC([]) });
+    addL({ id: "people", type: "symbol", source: "people", layout: { "icon-image": ["get", "img"], "icon-anchor": "bottom", "icon-offset": [0, 1.5], "icon-size": ["interpolate", ["linear"], ["zoom"], 0, 0.66, 4, 0.82, 8, 1], "icon-allow-overlap": true, "icon-ignore-placement": true, "symbol-sort-key": ["get", "n"] } });
+    map.on("zoom", () => draw(false));
+    map.on("click", "people", (e) => { const f = e.features && e.features[0]; if (!f) return; const p = f.properties; setTimeout(() => { if (p.one >= 0) PIC.go(["person", p.one]); else PIC.go(["group", p.k]); }, 30); });
+    draw(true);
+  }
+  function step(s) { only = null; if (s && s.in && s.in.length) { only = new Set(); s.in.forEach((i) => MENU.people.forEach((q, k) => { if (q.r.some((r) => r[0] === i)) only.add(k); })); } draw(true); }
+  function theme() { NUMS.forEach((n) => { const id = "ppl-" + n; if (map.hasImage(id)) map.updateImage(id, icon(n)); }); }
+  return { add, step, theme, draw };
+})();
 window.PIC = (function () {
   let hist = [], at = -1, cur = null;
   const find = { menu: "", people: "" };
@@ -117,14 +154,14 @@ window.PIC = (function () {
     show(true); draw();
   }
   function step(d) { if (at + d < 0 || at + d >= hist.length) return; hist[at].y = $("#bevBody").scrollTop; at += d; draw(); }
-  const row = (i) => { const it = MENU.inst[i]; return '<a href="#" class="mi' + (it.f ? " red" : "") + (cur && it.c === cur ? " cur" : "") + '" data-law="' + i + '"><i></i><span>' + esc(it.n) + '</span><u>' + esc(it.t) + ' · ' + it.y + '</u></a>'; };
+  const row = (i) => { const it = MENU.inst[i]; return '<a href="#" class="mi' + (it.f ? " red" : "") + (cur && it.c === cur ? " cur" : "") + '" data-law="' + i + '"><i></i><span>' + esc(it.n) + '</span><u>' + it.y + '</u></a>'; };
   function menuList() {
     const q = find.menu.trim().toLowerCase();
     return MENU.fams.map((f) => {
       const items = f.items.filter((i) => !q || MENU.inst[i].n.toLowerCase().indexOf(q) >= 0); if (q && !items.length) return "";
       const nr = f.items.filter((i) => MENU.inst[i].f).length;
       return '<details' + ((q || (cur && f.ch.indexOf(cur) >= 0)) ? " open" : "") + '><summary>' + esc(f.n) + '<span>' + f.items.length + ' · <i>' + nr + ' red</i></span></summary><div class="mfd">' + esc(f.d) + '</div>' + items.map(row).join("") + '</details>';
-    }).join("") || '<div class="bvd">Nothing on the menu matches.</div>';
+    }).join("") || '<div class="bvd">No instrument matches.</div>';
   }
   function peopleList() {
     const q = find.people.trim().toLowerCase();
@@ -146,18 +183,24 @@ window.PIC = (function () {
     } else if (p[0] === "law") {
       const it = MENU.inst[p[1]], others = D.pts[it.s][5].filter((i) => i !== p[1]);
       h = '<div class="pg">' + it.h + '<div class="act"><button type="button" data-showlaw="' + p[1] + '">Show on the map</button></div>' +
-        (others.length ? '<div class="pgh">Also made or decided at this place</div>' + others.map(row).join("") : "") + '</div>';
+        (others.length ? '<div class="pgl">Also made or decided at this place</div>' + others.map(row).join("") : "") + '</div>';
       el.innerHTML = h; wire(el);
     } else if (p[0] === "person") {
       const q = MENU.people[p[1]];
-      h = '<div class="pg"><h3>' + esc(q.n) + '</h3><div class="who">' + esc(q.w) + '</div><div class="pgh">On this map</div>';
+      h = '<div class="pg"><h3>' + esc(q.n) + '</h3><div class="who">' + esc(q.w) + '</div>';
       q.r.forEach((r) => { const it = MENU.inst[r[0]]; h += '<div class="pr"><a href="#" data-law="' + r[0] + '"><b>' + esc(it.n) + '</b></a> <span class="mute">' + it.y + '</span><br>' + esc(r[1]) + '</div>'; });
-      h += '<div class="act"><button type="button" data-showperson="' + p[1] + '">Show ' + (q.r.length === 1 ? "this rule" : "these rules") + ' on the map</button></div>' +
+      h += '<div class="act"><button type="button" data-showwho="' + p[1] + '">Show the person on the map</button><button type="button" data-showperson="' + p[1] + '">Show ' + (q.r.length === 1 ? "the rule" : "the rules") + ' on the map</button></div>' +
+        '<div class="note">On the map this figure stands at ' + esc(q.a) + '.</div>' +
         '<div class="note">Being named says that this person made, sought, signed or ruled on the rule, in a public role and on the public record. It does not say that the person broke any law.</div></div>';
       el.innerHTML = h; wire(el);
     } else if (p[0] === "place") {
       const pt = D.pts[p[1]];
-      h = '<div class="pg"><h3>' + esc(pt[2]) + '</h3><div class="bvd">' + pt[5].length + ' entries of the menu were made or decided at this place.</div>' + pt[5].map(row).join("") + '</div>';
+      h = '<div class="pg"><h3>' + esc(pt[2]) + '</h3><div class="bvd">' + pt[5].length + ' of the instruments were made or decided at this place.</div>' + pt[5].map(row).join("") + '</div>';
+      el.innerHTML = h; wire(el);
+    }
+    else if (p[0] === "group") {
+      const ks = p[1].split("."); let n = 0; ks.forEach((k) => { n += D.ppts[+k][3].length; });
+      h = '<div class="pg"><h3>' + n + ' people</h3>' + ks.map((k) => { const q = D.ppts[+k]; return '<div class="pgl">At ' + esc(q[2]) + '</div>' + q[3].map((i) => '<a href="#" class="pp" data-person="' + i + '"><span>' + esc(MENU.people[i].n) + '<small>' + esc(MENU.people[i].s) + '</small></span></a>').join(""); }).join("") + '</div>';
       el.innerHTML = h; wire(el);
     }
     el.scrollTop = hist[at].y || 0; sync();
@@ -174,6 +217,7 @@ window.PIC = (function () {
     $$("[data-person]", root).forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); go(["person", +a.dataset.person]); }));
     $$("[data-flow]", root).forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); show(false); openFlow(a.dataset.flow, true, true); }));
     $$("[data-showlaw]", root).forEach((a) => a.addEventListener("click", () => flyTo([MENU.inst[+a.dataset.showlaw].s])));
+    $$("[data-showwho]", root).forEach((a) => a.addEventListener("click", () => { const q = D.ppts[MENU.people[+a.dataset.showwho].pp]; show(false); lawHi([]); hiAt([[q[0], q[1]]]); map.flyTo({ center: [q[0], q[1]], zoom: Math.max(map.getZoom(), 11), padding: pad(), duration: 1500, essential: true }); }));
     $$("[data-showperson]", root).forEach((a) => a.addEventListener("click", () => flyTo(Array.from(new Set(MENU.people[+a.dataset.showperson].r.map((r) => MENU.inst[r[0]].s))))));
   }
   function open(m) { const p = page(); if (isOpen() && p && p[0] === m) show(false); else go([m]); }
@@ -215,13 +259,25 @@ def apply(h):
     a = h.index("function schoolHtml(p) {"); b = h.index("\n}\n", a) + 3
     h = h[:a] + "function schoolHtml(p) {\n  return (p.h || '<b>' + esc(p.n || \"Law or ruling\") + '</b>') + '<br><span class=\"mute\">Click to read</span>';\n}\n" + h[b:]
     m = re.search(r"""map\.on\("click", "schools".*?, 30\); \}\);""", h, flags=re.S); assert m
-    h = h[:m.start()] + """map.on("click", "schools", (e) => { const f = e.features && e.features[0]; if (f) setTimeout(() => PIC.place(f.properties.i), 30); });""" + h[m.end():]
+    h = h[:m.start()] + """map.on("click", "schools", (e) => { if (map.getLayer("people") && map.queryRenderedFeatures(e.point, { layers: ["people"] }).length) return; const f = e.features && e.features[0]; if (f) setTimeout(() => PIC.place(f.properties.i), 30); });""" + h[m.end():]
     sub("<span class=\"sw dot\" style=\"background:' + P.sch[1] + ';box-shadow:0 0 0 1px ' + P.halo + '\"></span>Stock exchanges <span", "<span class=\"sw dot\" style=\"background:' + LAWRED() + ';box-shadow:0 0 0 1px ' + P.halo + '\"></span>Laws and rulings <span")
     # the opening view is centred on the Atlantic, so that the Americas, Europe and Africa are all in sight on the globe
     sub("center: [14, 22]", "center: [-38, 30]", count=3)
+    sub('const hoverable = ["players", "arcs-hit", "ex", "ex-story", "arcs-now", "dots", "ba", "schools"];', 'const hoverable = ["people", "players", "arcs-hit", "ex", "ex-story", "arcs-now", "dots", "ba", "schools"];')
+    sub('({ players: 0, schools: 1,', '({ people: -1, players: 0, schools: 1,')
+    sub("""if (f.layer.id === "players") tip('<b>'""", """if (f.layer.id === "people") tip('<b>' + esc(p.lab) + '</b><br><span class="mute">' + esc(p.at) + '</span>', oe.clientX, oe.clientY);\n    else if (f.layer.id === "players") tip('<b>'""")
+    sub("""    tip(null);\n    if (fs.length) {\n      const f = fs[0], p = f.properties;\n      if (f.layer.id === "players")""", """    tip(null);\n    if (map.getLayer("people") && map.getLayoutProperty("people", "visibility") !== "none" && map.queryRenderedFeatures(e.point, { layers: ["people"] }).length) return;\n    if (fs.length) {\n      const f = fs[0], p = f.properties;\n      if (f.layer.id === "players")""")
+    sub('vis("ex", S.ex); vis("schools", S.schools);', 'vis("ex", S.ex); vis("people", S.people); vis("schools", S.schools);')
+    # a slide's place labels sit under the point, because the figure of a person stands above it
+    sub('"text-size": 11.5, "text-offset": [0, -1.1], "text-anchor": "bottom", "text-optional": true }', '"text-size": 11.5, "text-offset": [0, 0.75], "text-anchor": "top", "text-optional": true }', count=h.count('"text-size": 11.5, "text-offset": [0, -1.1], "text-anchor": "bottom", "text-optional": true }'))
+    sub("const S = { flows: true, players: true,", "const S = { people: true, flows: true, players: true,")
+    sub('  setPlayers(); paintOverview(); if (S.noNames) applyNames();', '  PPL.theme(); setPlayers(); paintOverview(); if (S.noNames) applyNames();')
+    sub('  STEPDATA.net = s.net ? s.net.k : null;\n', '  STEPDATA.net = s.net ? s.net.k : null; PPL.step(s);\n')
+    sub('  hideChap(); clearStepArt(); map.getSource("arcsPast").setData(FC([]));', '  hideChap(); clearStepArt(); PPL.step(null); map.getSource("arcsPast").setData(FC([]));')
+    sub("""  h += '<label class="chk"><input type="checkbox" data-lay="ex"'""", """  h += '<label class="chk"><input type="checkbox" data-lay="people"' + (S.people ? " checked" : "") + '><span class="sw dot" style="background:#262a35;box-shadow:0 0 0 1px ' + P.ln + '"></span>People <span class="n" style="margin-left:auto">' + MENU.people.length + '</span></label>' +\n    '<div class="desc">Each person tied to a rule in red, at the place where they worked at the time. A number means several people in one building, or in places too close to tell apart until you zoom in. Click a figure to read who they are.</div>';\n  h += '<label class="chk"><input type="checkbox" data-lay="ex"'""")
     # 5. panels, history and start-up
     sub("let RESTORE = false;\n", JS + "\nlet RESTORE = false;\n")
-    sub("  addLayers(); buildKey(); buildTr(); buildLeg(); wireMap(); wireOverlays(); navDraw(); thrInit(); wireRD();", "  addLayers(); buildKey(); buildTr(); buildLeg(); wireMap(); wireOverlays(); navDraw(); thrInit(); wireRD(); PIC.start();")
+    sub("  addLayers(); buildKey(); buildTr(); buildLeg(); wireMap(); wireOverlays(); navDraw(); thrInit(); wireRD();", "  addLayers(); buildKey(); buildTr(); buildLeg(); wireMap(); PPL.add(); wireOverlays(); navDraw(); thrInit(); wireRD(); PIC.start();")
     sub("  STORY.f = f; STORY.steps = f.steps; TL.seg = -1; TL.t = 0; lastPaint = \"\";", "  STORY.f = f; STORY.steps = f.steps; TL.seg = -1; TL.t = 0; lastPaint = \"\"; PIC.light(f.id);")
     sub("$(\"#det\").classList.remove(\"open\"); S.sel = null; if (wasEssay", "$(\"#det\").classList.remove(\"open\"); S.sel = null; lawHi([]); if (wasEssay")
     # no essays in this round: the counts and the empty library heading are left out

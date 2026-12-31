@@ -3,7 +3,7 @@
 Run from the repository root's required-by-law-src folder:  python3 prep.py <repo dir>/
 Sources: series already built for this site's other story maps (read out of their pages), the World Bank API, Our World in Data,
 the CIA World Factbook open-data mirror, UNCTAD files kept in data/, and Wikipedia tables (the vote on the UN declaration)."""
-import json, re, sys, os, csv, io
+import json, re, sys, os, csv, io, collections
 HERE = os.path.dirname(os.path.abspath(__file__)) + "/"; sys.path.insert(0, HERE)
 import wp
 REPO = sys.argv[1] if len(sys.argv) > 1 else HERE + "../"
@@ -174,3 +174,28 @@ S["undrip"] = {"label": "Vote on the UN Declaration on the Rights of Indigenous 
                "src": "https://en.wikipedia.org/wiki/Declaration_on_the_Rights_of_Indigenous_Peoples", "srcname": "United Nations press release GA/10612, as listed in Wikipedia, Declaration on the Rights of Indigenous Peoples", "none": "Not a member of the United Nations in 2007, or not matched", "v": v}
 json.dump(S, open(HERE + "data/series.json", "w"), ensure_ascii=False)
 print({k: len(s["v"]) for k, s in S.items()})
+
+# ---------------------------------------------------------------- round 4: measures for the slides added on land, labour, chemicals, loans, sales and secrecy
+S = json.load(open(HERE + "data/series.json"))
+S["crises"] = lift("finance.html", "crises"); S["extdebt"] = lift("finance.html", "extdebt"); S["imfcond"] = lift("finance.html", "imfcond")
+S["icij_o"] = lift("offshore.html", "icij_o"); S["own"] = lift("real_estate.html", "own"); S["wjp85"] = lift("police_corruption.html", "wjp85")
+s3 = page_data("intellectual_property.html")["series"]["s301"]; order = sorted({v[0] for v in s3["v"].values()})
+print("s301 raw", order, s3["cats"], s3.get("cb"))
+S["s301"] = {"label": s3["label"], "src": s3["src"], "srcname": s3["srcname"], "none": "Not listed", "labs": s3["cats"], "cols": ["#c9b3ad", "#b98a84", "#9c4f4c", "#6e2730"],
+             "v": {i: [v[0], ""] for i, v in s3["v"].items() if i in ISO}}
+S["rents"] = wbser("NY.GDP.TOTL.RT.ZS", "Income from oil, gas, coal, minerals and forests, as a share of national income (GDP)", [1, 5, 10, 20], "World Bank, total natural resources rents (NY.GDP.TOTL.RT.ZS)", unit="%")
+def owidser(slug, label, breaks, srcname, dec=1, **k):
+    d, head = owid(slug); print("owid", slug, head, len(d))
+    s = {"label": label, "unit": "", "breaks": breaks, "src": "https://ourworldindata.org/grapher/" + slug, "srcname": srcname + ", via Our World in Data", "v": {i: [round(v[0], dec), v[1]] for i, v in d.items()}}; s.update(k); return s
+S["pest"] = owidser("pesticide-use-per-hectare-of-cropland", "Pesticide used on each hectare of cropland, kilograms a year", [1, 3, 6, 12], "Food and Agriculture Organization of the United Nations", fmt="d1")
+S["migr"] = owidser("migrant-stock-share", "People born in another country, per cent of the population", [3, 10, 25, 50], "United Nations, International Migrant Stock", unit="%")
+rows = list(csv.reader(io.StringIO(wp.get("https://ourworldindata.org/grapher/european-overseas-colonies-and-their-colonizers.csv?v=1&csvType=full&useColumnShortNames=true"))))[1:]
+last = {}
+for r in rows:
+    if r[1] in ISO and r[3] and not r[3].startswith("z") : last.setdefault(r[1], collections.Counter())[r[3]] += 1
+print("colony categories", collections.Counter(c for x in last.values() for c in x), len(last))
+COL = ["United Kingdom", "France", "Spain", "Portugal"]
+S["colony"] = {"label": "The European power that held the country as an overseas colony for longest, 1462 to today", "labs": ["Britain", "France", "Spain", "Portugal", "Germany, the Netherlands, Belgium or Italy"],
+               "cols": ["#8c3f3f", "#7b6a93", "#6f8f6a", "#5f7f8c", "#b59a92"], "none": "Not held as an overseas colony by these powers", "src": "https://ourworldindata.org/grapher/european-overseas-colonies-and-their-colonizers",
+               "srcname": "Becker, Colonial Dates Dataset, via Our World in Data", "v": {i: [COL.index(c.most_common(1)[0][0]) if c.most_common(1)[0][0] in COL else 4, ""] for i, c in last.items()}}
+json.dump(S, open(HERE + "data/series.json", "w"), ensure_ascii=False)
