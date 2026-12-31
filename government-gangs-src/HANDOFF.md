@@ -290,6 +290,13 @@ worldwide and to say so.
 - That the athletics federation sits in Monaco is from general knowledge, not from the page read.
 - Havelange's own dates as FIFA president were not on the page read and are not stated.
 
+## Round 25 (31 December 2026)
+- Three nests: Cilia Flores's relatives (Venezuela), the Al-Sabah family at the Olympic Council of Asia
+  (international, drawn in Kuwait City), the Yunes family (Veracruz). 320 groups in 143 countries; seven
+  international cases.
+- Read and not written: César Acuña of Peru (party and universities but no relatives named), Musa Aman of
+  Sabah (charges withdrawn; the page gives no offices for his relatives).
+
 ## Still to do
 - Check the 12 remaining `unchecked` records (run `research/fetch.py` somewhere that can reach Wikipedia).
 - Candidates not yet written for want of a checked source: Palestine (not in `iso3.json`), Fiji, Croatia, Kosovo (the 2016 'Pronto' recordings), Slovakia, Burundi, Spain (the prime minister's brother's trial),
