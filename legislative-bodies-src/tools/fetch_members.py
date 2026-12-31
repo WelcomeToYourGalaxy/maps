@@ -47,11 +47,11 @@ def name(s):
     return '' if BADNAME.search(s) or len(s) < 4 or ' ' not in s else s
 def party(cells):
     for c in reversed(cells):
-        t = re.sub(r'\(\d+\)|,? No\. ?\d+', '', c['t']).strip(' /–—-')
+        t = re.sub(r'\((?:\d+|gain|hold)\)|,? No\. ?\d+', '', c['t']).strip(' /–—-')
         if not t:
             m = re.search(r'\{\{\s*(?:party[^|{}]*|[^|{}]*(?:meta/|party )[^|{}]*)\|\s*([^|{}=]+)', c['v'], re.I); t = m[1].strip() if m and '#' not in m[1] else ''
             m = None if t else re.search(r'\{\{\s*legend[^{}]*?\[\[(?:[^\[\]|]*\|)?([^\[\]]*)\]\]', c['v'], re.I); t = m[1].strip() if m else t
-        if t and not re.fullmatch(r'\W*|\d+px', t): return t[:80]
+        if t and not re.fullmatch(r'[\W\d]*|\d+px', t): return t[:80]
     return ''
 def tables(lang, title, specs):
     """specs: (section pattern, name heading, party heading or '', row test or None)"""
@@ -70,6 +70,54 @@ def tables(lang, title, specs):
 def items(lang, title, start, stop):
     x = WT.strip(wikitext(lang, title)); x = x[re.search(start, x).start():]; e = re.search(stop, x[5:]); x = x[:e.start() + 5] if e else x
     return [[n, ''] for n in (name(WT.clean(re.sub(r'^[*#]+', '', l)).split(' (')[0].split(',')[0].split(' : ')[0]) for l in x.split('\n') if re.match(r'[*#]+ *\S', l)) if n]
+def sections(lang, title, skip):       # bulleted names under a heading that gives the party
+    x = WT.strip(wikitext(lang, title)); out = []; p = ''
+    for l in x.split('\n'):
+        h = re.match(r'==+ *(.*?) *==+ *$', l)
+        if h: p = WT.clean(h[1]); continue
+        n = name(WT.clean(re.sub(r'^[*#]+', '', l)).split(' (')[0]) if p and re.match(r'[*#]+ *\S', l) and not re.search(skip, p) else ''
+        if n: out.append([n, '' if 'appointed' in p else p])
+    return out
+def winners(lang, title, sec, vote=r'Votes'):      # the candidate with most votes in each constituency of a results table
+    best = {}
+    for t in WT.tables(wikitext(lang, title)):
+        H = t['heads']; ci = [i for i, h in enumerate(H) if re.search('Candidate', h)]; vi = [i for i, h in enumerate(H) if re.search(vote, h)]; pi = [i for i, h in enumerate(H) if re.search('Party|party', h)]
+        if not re.search(sec, t['sec']) or not ci or not vi: continue
+        for r in t['body']:
+            if len(r) <= max(ci[-1], vi[0]): continue
+            v = re.sub(r'\D', '', r[vi[0]]['t']); n = name(r[ci[-1]]['t'])
+            if v and n and int(v) > best.get(r[0]['t'], [0])[0]: best[r[0]['t']] = [int(v), n, party([r[i] for i in pi])]
+    return [b[1:] for b in best.values()]
+def ticked(lang, title):    # Russian results lists mark the winner with {{ok}} '''[[Surname, Given Patronymic]]''' (party)
+    P = {'б': 'беспартийный'}; out = []
+    for m in re.finditer(r"\{\{ok\}\} *'''(.*?)''' *(?:\(([^)]*)\))?", wikitext(lang, title)):
+        n = name(WT.clean(m[1]))
+        if n: out.append([n, P.get(m[2], m[2] or '')])
+    return out
+def senators_by_county():
+    out = []
+    for t in WT.tables(wikitext('en', 'Senate of Liberia')):
+        if t['sec'] != 'Current members': continue
+        for r in t['body']:
+            for i in (1, 4):
+                if len(r) > i + 1 and name(r[i]['t']): out.append([name(r[i]['t']), party([r[i + 1]])])
+    return out
+def bundesrat():
+    out = []
+    for r in re.split(r'\n\|-', wikitext('de', 'Liste der Mitglieder des Bundesrates (Deutschland)')):
+        m = re.search(r'\{\{PersonZelle\|([^|{}]+)\|([^|{}]+)', r); p = re.search(r'Parteinamefarbe\|(?:\[\[(?:[^|\]]*\|)?)?([^\]}|]+)', r)
+        if m: out.append([m[1].strip() + ' ' + m[2].strip(), p[1].strip() if p else ''])
+    return out
+def yemen(url):
+    out = []
+    for k in range(1, 31):
+        b = get(url + ('page/%d/' % k if k > 1 else '')).decode('utf8', 'replace')
+        out += [[name(html.unescape(x)), ''] for x in re.findall(r'<h2 class="thumb-title"[^>]*> *<a[^>]*>([^<]+)</a>', b)]
+    return out
+def pdf(url):
+    import io, pypdf
+    t = '\n'.join(p.extract_text() for p in pypdf.PdfReader(io.BytesIO(get(url))).pages)
+    return [[' '.join(w.capitalize() for w in re.sub(r'^Mme ', '', m[1].strip()).split()), ''] for m in re.finditer(r'(?m)^\d{1,3} +((?:Mme )?[^\W\d].+?) *$', t)]
 def lines(url):
     b = get(url).decode('utf8', 'replace'); b = re.sub(r'<(script|style)[^>]*>.*?</\1>', '', b, flags=re.S | re.I)
     return [x for x in (re.sub(r'\s+', ' ', html.unescape(x)).strip() for x in re.sub(r'<[^>]+>', '\n', b).split('\n')) if x]
@@ -88,6 +136,7 @@ def surname_first(rows):    # "KABORE Emanoël" -> "Emanoël Kabore"
 now = lambda *ks: (lambda r: not any(r.get(k, '').strip() for k in ks))
 W = lambda lang, title, *specs: ('https://%s.wikipedia.org/wiki/%s' % (lang, urllib.parse.quote(title.replace(' ', '_'))), lambda: tables(lang, title, specs))
 LI = lambda lang, title, a, b: ('https://%s.wikipedia.org/wiki/%s' % (lang, urllib.parse.quote(title.replace(' ', '_'))), lambda: items(lang, title, a, b))
+WIKI = lambda lang, title: 'https://%s.wikipedia.org/wiki/%s' % (lang, urllib.parse.quote(title.replace(' ', '_')))
 O = lambda url, fn: (url, lambda: fn(url))
 # country, post, seats, (address, reader), what it replaces: '' = every list the country has, or a pattern for one post, or None = only add
 SOURCES = [
@@ -114,6 +163,14 @@ SOURCES = [
  ('BFA', "Member of the People's Legislative Assembly of Burkina Faso", 71, O('https://www.assembleenationale.bf/depute/depute', lambda u: surname_first(between(u, r'^Liste des deput', r'Nous Contacter|^←', want=r'[A-Z]{2}', skip=r'^Pr[ée]sident|peuple'))), ''),
  ('COD', 'Member of the Senate of the Democratic Republic of the Congo', 109, O('https://www.senat.cd/vos-senateurs/les-109-senateurs/', lambda u: surname_first(before(u, r'Sénat(eur|rice)$'))), 'Senate'),
  ('LSO', 'Member of the Senate of Lesotho', 33, O('https://senate.parliament.ls/members/', lambda u: [[name(x.split(' Principal Chief')[0]), ''] for x in lines(u) if re.match(r'Hon\.? ', x)]), 'Senate'),
+ ('DEU', 'Member of the Bundesrat', 69, (WIKI('de', 'Liste der Mitglieder des Bundesrates (Deutschland)'), bundesrat), 'Bundesrat'),
+ ('LBR', 'Senator in the Legislature of Liberia', 30, (WIKI('en', 'Senate of Liberia'), senators_by_county), 'Senat'),
+ ('NAM', 'Member of the National Assembly of Namibia', 104, (WIKI('en', 'List of members of the 8th National Assembly of Namibia'), lambda: sections('en', 'List of members of the 8th National Assembly of Namibia', 'References')), 'National Assembly'),
+ ('BLR', 'Member of the House of Representatives of Belarus', 110, (WIKI('ru', 'Палата представителей Национального собрания Беларуси VIII созыва'), lambda: ticked('ru', 'Палата представителей Национального собрания Беларуси VIII созыва')), 'House'),
+ ('JAM', 'Member of the House of Representatives of Jamaica (elected in 2025)', 63, (WIKI('en', '2025 Jamaican general election'), lambda: winners('en', '2025 Jamaican general election', 'By constituency')), 'House'),
+ ('VCT', 'Elected member of the House of Assembly of Saint Vincent and the Grenadines (senators not listed)', 15, (WIKI('en', '2025 Vincentian general election'), lambda: winners('en', '2025 Vincentian general election', 'By constituency')), ''),
+ ('TCD', 'Member of the National Assembly of Chad', 188, O('https://data.ipu.org/app/uploads/Chad_List-of-Deputies-2025-2029.pdf', pdf), 'National Assembly'),
+ ('YEM', 'Member of the House of Representatives of Yemen', 301, O('https://parliament-ye.com/index.php/category/members-of-parliament/', yemen), ''),
 ]
 def key(s): return ' '.join(sorted(w for w in re.sub(r'[^\w ]', ' ', ''.join(c for c in unicodedata.normalize('NFD', s.lower()) if not unicodedata.combining(c))).split() if len(w) > 1))
 def main():

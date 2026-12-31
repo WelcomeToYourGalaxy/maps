@@ -410,7 +410,7 @@ for iso in sorted(C):
         cnt = collections.Counter()
         for g in o.get('cur', []):
             mem.append({'l': g['l'], 'src': g.get('src', ''), 'm': g['m']}); nmem += len(g['m'])
-            if g.get('src') == 'os': weekly += len(g['m'])
+            if g.get('read'): weekly += len(g['m'])      # refresh_members.py dates the lists it brings up to date
             for m in g['m']:
                 people.append([m[0], iso, g['l']]); cnt[m[1]] += 1
         parties = [[n, cnt.get(i, 0)] for i, n in enumerate(parties)]

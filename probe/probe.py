@@ -50,3 +50,4 @@ for iso,us in WEB.items():
     for k,u in enumerate(us):
         try: b=F.get(u); open(HERE+'/web2/%s_%d%s'%(iso,k,'.pdf' if b[:4]==b'%PDF' else '.html'),'wb').write(b[:2500000]); print(iso,u,len(b),flush=True)
         except Exception as e: print(iso,u,e,flush=True)
+# run 3
