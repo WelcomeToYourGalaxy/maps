@@ -1548,6 +1548,80 @@
      ]
     },
     {
+     "id": "O240-r10",
+     "short": "The last firm's work fell short",
+     "band": 1,
+     "tone": "neutral",
+     "legality": "legal",
+     "legality_by_country": [],
+     "reason": "The council drops or limits a firm because its work was not good enough, and that opens the job to someone else.",
+     "how_it_works": "When a contract nears its end, a council can review how the firm did and ask residents. Merton, in London, sent its street-cleaning and bin contractor a Service Improvement Notice in February 2022. In October 2022 its cabinet decided not to renew the contract. Over 2,000 people answered a consultation, which found satisfaction with street cleaning had fallen while satisfaction with bin collections was rising. The council took street cleaning in-house from April 2025, while the same firm kept waste collection under a new contract.",
+     "cases": [
+      {
+       "name": "Merton Council ends its Veolia contract and splits the work",
+       "year": 2022,
+       "country": "GBR",
+       "place": "Merton, London, England",
+       "lat": 51.4109,
+       "lon": -0.1881,
+       "place_precision": "city",
+       "level": "city-municipal",
+       "branch": "executive",
+       "actor_type": "borough council cabinet and waste contractor",
+       "what_happened": "Merton's cabinet decided on October 10, 2022 not to renew its contract with Veolia for street cleaning and bin collections, after a review found it had not met the expected standards. In February 2023 it decided to run street cleaning itself. In February 2025 the council said Veolia would keep collecting waste under a new contract; the page does not say how it was chosen.",
+       "outcome": "contract not renewed; street cleaning to move in-house from April 2025, with waste collection continuing under a new contract with Veolia",
+       "flows": [],
+       "source_title": "Merton Council: future waste and street cleaning services",
+       "source_url": "https://www.merton.gov.uk/rubbish-and-recycling/future-services",
+       "source_type": "government",
+       "accessed": "2026-12-31"
+      }
+     ],
+     "signs": [
+      "The council has published warnings or improvement notices about the firm",
+      "Residents are asked to fill in a survey before the contract ends",
+      "The council reviews the contract in public before deciding on renewal",
+      "One job, such as street cleaning, is split off from another, such as bins"
+     ]
+    },
+    {
+     "id": "O240-r11",
+     "short": "Short extension so collections do not stop",
+     "band": 1,
+     "tone": "neutral",
+     "legality": "legal",
+     "legality_by_country": [],
+     "reason": "The council keeps the current firm for a while longer so bins are still emptied while it sets up something new.",
+     "how_it_works": "Changing who collects the rubbish takes time, so a council may extend an old deal to cover the handover. Havant, in England, used a company it part-owned with a commercial partner under a ten-year agreement. In June 2025 its cabinet decided to run the service itself, saying this would give it direct control and be more cost-effective. It also extended the existing agreement by two years so the service would continue, with the new set-up due by April 1, 2028.",
+     "cases": [
+      {
+       "name": "Havant extends its joint venture before taking bins in-house",
+       "year": 2025,
+       "country": "GBR",
+       "place": "Havant, Hampshire, England",
+       "lat": 50.8519,
+       "lon": -0.9821,
+       "place_precision": "city",
+       "level": "city-municipal",
+       "branch": "executive",
+       "actor_type": "borough council cabinet and joint venture company",
+       "what_happened": "Havant's cabinet decided on June 4, 2025 to bring waste services in-house as a ten-year agreement with Norse South East, a joint venture between the council and Norse Commercial Services, came to an end. It extended the agreement by two years to keep the service running during the change.",
+       "outcome": "cabinet agreed to bring the service in-house and to extend the current contract for two years",
+       "flows": [],
+       "source_title": "Havant Borough Council agree to bring waste services 'In-house'",
+       "source_url": "https://www.havant.gov.uk/news/2025/havant-borough-council-agree-bring-waste-services-house",
+       "source_type": "government",
+       "accessed": "2026-12-31"
+      }
+     ],
+     "signs": [
+      "The extension has a fixed end date",
+      "The council has published a plan for what comes next",
+      "The council says the extension is there to keep the service going",
+      "The extension was decided at a public meeting"
+     ]
+    },
+    {
      "id": "O240-r3",
      "short": "Exclusive zones to reach city goals",
      "band": 2,
@@ -1601,6 +1675,43 @@
       "The city announces recycling or landfill targets along with the contract",
       "Bills gain new line items such as access or distance fees",
       "The city handles complaints about the private hauler"
+     ]
+    },
+    {
+     "id": "O240-r12",
+     "short": "Few rival firms bid for the work",
+     "band": 2,
+     "tone": "neutral",
+     "legality": "legal",
+     "legality_by_country": [],
+     "reason": "The same big firms keep winning because few others bid against them.",
+     "how_it_works": "A contest only gives a city real choice if several firms enter it. Germany's competition authority studied household waste collection from 2006 to 2018. The average number of bidders fell from 4-5 to 2-3. In 2006, almost 70% of municipal waste tenders drew more than three bids; by 2018 only 30% did. It also found that a change of contractor after a tender had become rare. This can happen with every firm obeying the law.",
+     "cases": [
+      {
+       "name": "German inquiry into household waste collection",
+       "year": 2021,
+       "country": "DEU",
+       "place": "Germany",
+       "lat": 51.1638,
+       "lon": 10.4478,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "national competition authority",
+       "what_happened": "Germany's Bundeskartellamt studied household waste collection from 2006 to 2018. It found fewer firms were bidding: the average fell from 4-5 bidders to 2-3, and new firms rarely took over after a tender. It named the Rethmann Group, which includes Remondis, as by far the leading company. About half of municipal waste services are not put out to public tender at all.",
+       "outcome": "sector inquiry report published (a market study, not a finding that a firm broke the law)",
+       "flows": [],
+       "source_title": "Bundeskartellamt press release on its sector inquiry into household waste collection (December 21, 2021)",
+       "source_url": "https://www.bundeskartellamt.de/SharedDocs/Meldung/EN/Pressemitteilungen/2021/21_12_2021_SU_Haushaltsabfaelle.html?nn=48888",
+       "source_type": "regulator",
+       "accessed": "2026-12-31"
+      }
+     ],
+     "signs": [
+      "Only one or two firms bid each time the contract comes up",
+      "The same company name appears on trucks in many towns",
+      "Smaller local haulers have been bought by a larger one",
+      "The council reports that it received very few offers"
      ]
     },
     {
@@ -1846,6 +1957,62 @@
      ]
     },
     {
+     "id": "O240-r13",
+     "short": "Rival firms secretly agree who wins",
+     "band": 4,
+     "tone": "negative",
+     "legality": "illegal",
+     "legality_by_country": [],
+     "reason": "Firms that look like rivals agree in secret who gets which customers or contracts, so the contest is fake and the city may not know.",
+     "how_it_works": "A city can run a fair-looking contest and still be tricked if the bidders are working together. Austria's Cartel Court found that a waste company took part in a cartel from at least July 2002 to March 2021, which fixed prices, split up markets and swapped sensitive information about public and private tenders. In Quebec, six companies that did sewer services for towns and the province pleaded guilty over rigged bids and were fined $353,000 in total. Both cases were helped by firms that took part and then came forward in exchange for lighter treatment.",
+     "cases": [
+      {
+       "name": "Austrian waste management cartel",
+       "year": 2024,
+       "country": "AUT",
+       "place": "Austria",
+       "lat": 47.594,
+       "lon": 14.1246,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "judicial",
+       "actor_type": "waste companies, competition authority and cartel court",
+       "what_happened": "Austria's Cartel Court found that FCC Austria Abfall Service AG took part in a nationwide waste cartel from at least July 2002 to March 2021. The firms fixed prices, shared out markets and exchanged sensitive information on public and private tenders. The source does not name the towns affected.",
+       "outcome": "infringement found in a legally binding decision; no fine sought because the company cooperated and received full immunity",
+       "flows": [],
+       "source_title": "Update on waste management cartel: finding decision against FCC Austria Abfall Service AG is final",
+       "source_url": "https://www.bwb.gv.at/en/news/detail/update-on-waste-management-cartel-finding-decision-against-fcc-austria-abfall-service-ag-is-final",
+       "source_type": "regulator",
+       "accessed": "2026-12-31"
+      },
+      {
+       "name": "Quebec sewer services cartel",
+       "year": 2017,
+       "country": "CAN",
+       "place": "Ville Mont-Royal, Quebec",
+       "lat": 45.5143,
+       "lon": -73.6442,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "judicial",
+       "actor_type": "sewer service companies and national competition bureau",
+       "what_happened": "Kelly Sani-Vac pleaded guilty to rigging bids for sewer service contracts in Ville Mont-Royal between 2010 and 2011. It was the seventh guilty plea in a wider Quebec case; the first charges covered 37 calls for tenders worth over $3 million. The towns and public bodies did not know about the scheme. The case involved sewer services, not garbage, towing or parking.",
+       "outcome": "pleaded guilty and fined $85,000 by the Quebec Superior Court; charges against the owner were stayed",
+       "flows": [],
+       "source_title": "Seventh guilty plea concludes the Competition Bureau's Quebec sewer services cartel case",
+       "source_url": "https://www.canada.ca/en/competition-bureau/news/2017/11/seventh_guilty_pleaconcludesthecompetitionbureausquebecsewerserv.html",
+       "source_type": "regulator",
+       "accessed": "2026-12-31"
+      }
+     ],
+     "signs": [
+      "Firms seem to take turns winning from one contract to the next",
+      "Each firm wins only in its own area and never bids elsewhere",
+      "Losing bids are oddly high or contain the same mistakes",
+      "A competition authority announces raids or fines in the waste trade"
+     ]
+    },
+    {
      "id": "O240-r9",
      "short": "Payback for campaign donations (not proven)",
      "band": 5,
@@ -1886,6 +2053,49 @@
       "Rule out: published scoring sheets show the firm won on price and quality under the same rules as the others",
       "Rule out: firms that gave nothing won as many zones or more",
       "Timing alone proves nothing; in the New York case the audit did not link the donations to the awards and no one was accused of wrongdoing"
+     ]
+    },
+    {
+     "id": "O240-r14",
+     "short": "Emergency used to pick political allies (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Officials are accused of letting a contract run out on purpose, so they could call it an emergency and hand the work to firms linked to their party.",
+     "how_it_works": "Rubbish has to be collected, so a city whose contract has expired may be allowed to hire firms quickly without normal bidding. In Durban, South Africa, the state alleges that officials let a waste tender expire in 2016 and that this created an emergency. It also alleges the then mayor told officials to give the work to companies owned by members of the governing party. The contracts were worth R320 million. The trial was still going on in August 2026, and the latest report opened gives no verdict.",
+     "cases": [
+      {
+       "name": "Durban Solid Waste tender trial",
+       "year": 2026,
+       "country": "ZAF",
+       "place": "Durban, South Africa",
+       "lat": -29.8618,
+       "lon": 31.0099,
+       "place_precision": "city",
+       "level": "city-municipal",
+       "branch": "judicial",
+       "actor_type": "former mayor, councillors and municipal employees",
+       "what_happened": "Prosecutors allege that officials let a Durban waste collection tender expire, creating an emergency that let the municipality appoint new suppliers. They also allege that former mayor Zandile Gumede directed officials to award the work to companies owned by ANC members. She and 21 others are charged with fraud, corruption, racketeering and money laundering over contracts worth R320 million.",
+       "outcome": "charged; the trial resumed in the Durban High Court in August 2026 with no verdict reported",
+       "flows": [],
+       "source_title": "Multi-million rand corruption trial involving former Ethekwini Mayor Zandile Gumede resumes",
+       "source_url": "https://www.ewn.co.za/2026/08/24/multi-million-rand-corruption-trial-involving-former-ethekwini-mayor-zandile-gumede-resumes",
+       "source_type": "news report",
+       "accessed": "2026-12-31"
+      }
+     ],
+     "signs": [
+      "The city knew for months that the contract would end but ran no new contest",
+      "The work is given out as an 'emergency' without normal bidding",
+      "Owners of the new firms hold posts in the ruling party",
+      "Staff or auditors ask in public why the rules were skipped"
+     ],
+     "rules_out": [
+      "Confirm: a court convicts officials or company owners over the award",
+      "Rule out: a court acquits those charged, or records show the delay had an ordinary cause",
+      "Rule out: records show the new firms were chosen on price and ability, whatever their politics",
+      "In the Durban case these are charges only; no verdict had been reported as of August 2026"
      ]
     }
    ],
@@ -4950,6 +5160,25 @@
        "source_type": "study",
        "flows": [],
        "accessed": "2026-12-31"
+      },
+      {
+       "name": "HATVP opinion on Luc Lemonnier, former mayor of Le Havre",
+       "year": 2019,
+       "country": "FRA",
+       "place": "Le Havre, France",
+       "lat": 49.4939,
+       "lon": 0.108,
+       "place_precision": "city",
+       "level": "city-municipal",
+       "branch": "executive",
+       "actor_type": "former mayor and head of the urban community",
+       "what_happened": "Less than three months after leaving office in March 2019, the former mayor started consulting through the firm Retis Conseil, with Suez Groupe as a client. France's ethics authority said Suez had many dealings with the services he had led, and that he had met its leaders several times while in office. It warned that he could use contacts made in office to help his firm or its clients.",
+       "outcome": "consulting work judged compatible with his former duties, with reservations until 21 March 2022. The authority found that taking Suez as a client right after leaving office put him in a conflict of interest and told him to end that contract at once. It said the evidence did not establish the criminal offence of illegal taking of interests",
+       "flows": [],
+       "source_title": "Délibération n° 2019-106 du 6 novembre 2019 (Haute Autorité pour la transparence de la vie publique)",
+       "source_url": "https://www.hatvp.fr/wordpress/wp-content/uploads/2019/11/2019-106-Luc-Lemonnier-2.pdf",
+       "source_type": "regulator",
+       "accessed": "2026-12-31"
       }
      ],
      "signs": [
@@ -5783,6 +6012,25 @@
        "source_type": "court",
        "flows": [],
        "accessed": "2026-12-31"
+      },
+      {
+       "name": "Vele di Scampia, Naples",
+       "year": 2025,
+       "country": "ITA",
+       "place": "Scampia, Naples",
+       "lat": 40.9,
+       "lon": 14.2411,
+       "place_precision": "city",
+       "level": "city-municipal",
+       "branch": "executive",
+       "actor_type": "city government",
+       "what_happened": "Seven large sail-shaped blocks were built in Scampia. Il Post reports that four were knocked down in earlier years because the structures had decayed, made worse by a lack of maintenance. In July 2024 a walkway in one of the last three collapsed because of wear, killing people. The last 408 families left by early January 2025.",
+       "outcome": "Il Post reported that demolition had been given the go-ahead, with part of one block kept for public offices; the 'Restart Scampia' plan is to build 433 new homes",
+       "flows": [],
+       "source_title": "Il Post report on the end of the Vele di Scampia (2 February 2025)",
+       "source_url": "https://www.ilpost.it/2025/02/02/vele-di-scampia-fine/",
+       "source_type": "news report",
+       "accessed": "2026-12-31"
       }
      ],
      "signs": [
@@ -5846,6 +6094,155 @@
       "The money comes from a national regeneration programme",
       "Homes for sale or market rent are planned next to the social homes",
       "Remaining owners on the estate get compulsory purchase letters"
+     ]
+    },
+    {
+     "id": "O249-r7",
+     "short": "Building method found unsafe",
+     "band": 1,
+     "tone": "neutral",
+     "legality": "legal",
+     "legality_by_country": [],
+     "reason": "Checks show the way the blocks were built is not safe enough, and making them safe costs so much that replacing them looks better.",
+     "how_it_works": "Some tower blocks were put together from large concrete panels. In May 1968 a gas explosion made part of Ronan Point, a London tower built this way, collapse. In 2017 engineers found that four panel towers on the Ledbury Estate in Southwark had never been fully strengthened, so a gas explosion inside could do the same. The council cut off the gas and gave residents options from strengthening to rebuilding. Refurbishment was put at £85.1 million, and 86% of residents who voted backed demolition and new homes.",
+     "cases": [
+      {
+       "name": "Southwark Council checks on the Ledbury towers",
+       "year": 2017,
+       "country": "GBR",
+       "place": "Ledbury Estate, Peckham, London",
+       "lat": 51.4806,
+       "lon": -0.0629,
+       "place_precision": "address",
+       "level": "city-municipal",
+       "branch": "executive",
+       "actor_type": "city council",
+       "what_happened": "Residents of four 14-storey concrete panel towers raised fire safety worries after the Grenfell Tower fire in 2017. Engineers found the blocks in generally good condition, but strengthening work had not been completed as previously thought, so they were vulnerable to an explosion inside. Piped gas was removed in August 2017. Residents were given four options, from strengthening to demolition and new build.",
+       "outcome": "residents chose demolition and new build in an independent ballot",
+       "flows": [],
+       "source_title": "Southwark Council: Large Panel Systems case study (Local Government Association)",
+       "source_url": "https://www.local.gov.uk/case-studies/southwark-council-large-panel-systems-case-study",
+       "source_type": "government",
+       "accessed": "2026-12-31"
+      },
+      {
+       "name": "Ledbury Estate towers, Southwark",
+       "year": 2021,
+       "country": "GBR",
+       "place": "Ledbury Estate, Peckham, London",
+       "lat": 51.4806,
+       "lon": -0.0629,
+       "place_precision": "address",
+       "level": "city-municipal",
+       "branch": "executive",
+       "actor_type": "city council",
+       "what_happened": "A council report said a 2017 investigation found that strengthening work on the large panel structure of the towers had not been completed as previously thought, and the gas was switched off. The council put the cost of refurbishment at £85.1 million.",
+       "outcome": "in a residents' ballot 86% of those voting backed the proposals (56% turnout); on 13 July 2021 the council's cabinet was asked to ratify the decision to demolish the four towers, 224 homes, and provide at least 333 new homes",
+       "flows": [],
+       "source_title": "Report: Ledbury Estate Towers (Southwark Council cabinet, 13 July 2021)",
+       "source_url": "https://moderngov.southwark.gov.uk/documents/s100047/Report%20Ledbury%20Estate%20Towers.pdf",
+       "source_type": "government",
+       "accessed": "2026-12-31"
+      }
+     ],
+     "signs": [
+      "The gas supply to the block is suddenly cut off",
+      "Fire wardens patrol the floors day and night",
+      "Engineers' reports mention 'large panel system' or 'disproportionate collapse'",
+      "Residents get to vote on strengthening the block or replacing it"
+     ]
+    },
+    {
+     "id": "O249-r8",
+     "short": "Too many homes standing empty",
+     "band": 1,
+     "tone": "neutral",
+     "legality": "legal",
+     "legality_by_country": [],
+     "reason": "People have moved away and many flats will stay empty, so the government pays to knock some down instead of keeping them up.",
+     "how_it_works": "When jobs go and people leave, blocks empty out but still cost money to run. Around 2000, more than a million homes stood empty in eastern Germany. A national programme called Stadtumbau Ost paid for demolition, and about 300,000 homes were gone by the end of 2011. In the town of Weißwasser, more than 30% of homes on one estate were empty. Blocks were cleared from the edge inwards and trees were planted on the land.",
+     "cases": [
+      {
+       "name": "Stadtumbau Ost programme (federal and state report)",
+       "year": 2012,
+       "country": "DEU",
+       "place": "Saxony (state with the most homes demolished in the programme)",
+       "lat": 50.9296,
+       "lon": 13.4585,
+       "place_precision": "region",
+       "level": "national",
+       "branch": "executive",
+       "actor_type": "national and state governments with local housing companies",
+       "what_happened": "Around the year 2000 more than a million homes stood empty in eastern Germany, after economic decline, high unemployment and people moving away. The programme paid to demolish homes that would stay empty for good. It also aimed to bring life back to city centres.",
+       "outcome": "about 300,000 homes had been demolished by 31 December 2011, including 102,655 in Saxony",
+       "flows": [],
+       "source_title": "Bund-Länder-Bericht zum Programm 'Stadtumbau Ost' (Deutscher Bundestag, Drucksache 17/10942)",
+       "source_url": "https://dserver.bundestag.de/btd/17/109/1710942.pdf",
+       "source_type": "government",
+       "accessed": "2026-12-31"
+      },
+      {
+       "name": "Weißwasser-Süd housing estate",
+       "year": 2012,
+       "country": "DEU",
+       "place": "Weißwasser/Oberlausitz, Saxony",
+       "lat": 51.5054,
+       "lon": 14.6382,
+       "place_precision": "city",
+       "level": "city-municipal",
+       "branch": "executive",
+       "actor_type": "town government with housing companies",
+       "what_happened": "The town had lost many residents, and more than 30% of homes in the factory-built Weißwasser-Süd estate were empty. Under a town plan from 2001, blocks were demolished from the outer edge inwards. The cleared land was planted with mixed forest.",
+       "outcome": "reported to the German parliament as an example of the programme; the page gives no number of homes demolished in the town",
+       "flows": [],
+       "source_title": "Bund-Länder-Bericht zum Programm 'Stadtumbau Ost' (Deutscher Bundestag, Drucksache 17/10942)",
+       "source_url": "https://dserver.bundestag.de/btd/17/109/1710942.pdf",
+       "source_type": "government",
+       "accessed": "2026-12-31"
+      }
+     ],
+     "signs": [
+      "The town's population has been falling for years",
+      "Many flats in the block have been empty for a long time and nobody is waiting for them",
+      "The cleared land becomes grass or woodland, not new housing",
+      "Blocks at the edge of the estate go first"
+     ]
+    },
+    {
+     "id": "O249-r9",
+     "short": "Fitting more homes on scarce land",
+     "band": 1,
+     "tone": "neutral",
+     "legality": "legal",
+     "legality_by_country": [],
+     "reason": "Land is short, so the housing body replaces older, lower-density blocks to make better use of the same city space.",
+     "how_it_works": "In Singapore the national housing board picks some older blocks for redevelopment, takes the land back and offers the owners new flats nearby. The ministry says this lets the country 'optimise land use in our land-scarce city-state'. It estimates only about 5% of public flats are suitable. In 2022 it picked four blocks with 606 households in Ang Mo Kio, and the replacement site will have 1,065 flats. A petition asked Parliament to review how flats are valued and what owners pay.",
+     "cases": [
+      {
+       "name": "Ang Mo Kio Avenue 3 redevelopment and petition to Parliament",
+       "year": 2022,
+       "country": "SGP",
+       "place": "Ang Mo Kio Avenue 3, Singapore",
+       "lat": 1.3695,
+       "lon": 103.8609,
+       "place_precision": "address",
+       "level": "national",
+       "branch": "legislative",
+       "actor_type": "national housing board and ministry",
+       "what_happened": "In April 2022 four public housing blocks with 606 households were picked for the Selective En bloc Redevelopment Scheme. The ministry said redevelopment 'allows us to optimise land use in our land-scarce city-state'. The replacement site nearby will have 1,065 flats. A petition asked Parliament to review the scheme and pause it, raising how flats are valued and the costs owners face.",
+       "outcome": "the Public Petitions Committee did not recommend a review or a pause; it agreed to pass the petition and the ministry's replies on to Parliament (report presented 17 November 2022)",
+       "flows": [],
+       "source_title": "Report of the Public Petitions Committee (Parliament of Singapore)",
+       "source_url": "https://www.parliament.gov.sg/docs/default-source/default-document-library/press-release-and-report-of-the-public-petitions-committeea3dda8ce05f84e15aa80098ee402db0e.pdf",
+       "source_type": "government",
+       "accessed": "2026-12-31"
+      }
+     ],
+     "signs": [
+      "Officials talk about land being scarce or about using it better",
+      "The new blocks are planned with many more flats than the old ones",
+      "Only a few blocks with room to build more are picked, not every old block",
+      "Replacement flats are built nearby before people move out"
      ]
     },
     {
@@ -6058,6 +6455,68 @@
       "Internal papers or statements showing the choice of estates was based on race or origin would support it",
       "Evidence that the same rules were applied to similar estates whatever the residents' background would count against it",
       "In Chicago no court or inquiry found intent; the claim rests on a researcher's opinion and population figures"
+     ]
+    },
+    {
+     "id": "O249-r10",
+     "short": "Left to decay so it could be cleared (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Some residents say their landlord let the estate fall apart on purpose so that people would leave and demolition would look like the only choice; in the cases here this has not been proven.",
+     "how_it_works": "Residents call this 'managed decline'. On London's Aylesbury Estate, people who kept losing heating and hot water said the council was trying to push them to sell. The council denied it and said it had spent £2.2 million on heating in five years. On the Lesnes Estate in Thamesmead, a London Assembly member reported that many residents see rubble, damp and stopped repairs as a deliberate speeding up of decline. Poor upkeep can also come from old equipment or a lack of money, so bad conditions alone do not show a plan.",
+     "cases": [
+      {
+       "name": "Aylesbury Estate residents' 'managed decline' claim",
+       "year": 2021,
+       "country": "GBR",
+       "place": "Aylesbury Estate, Walworth, London",
+       "lat": 51.4853,
+       "lon": -0.0861,
+       "place_precision": "address",
+       "level": "city-municipal",
+       "branch": "executive",
+       "actor_type": "city council",
+       "what_happened": "Residents told a news site that they often lost heating and hot water, one of them for up to a week at a time. They believed this was part of a 'managed decline' by the council to push them to sell. A councillor said that 'couldn't be further from the truth'. The council said it had spent £2.2 million on heating over five years and planned to spend the same again, and that the heating network had had faults since the late 1970s.",
+       "outcome": "allegation reported by a news site and denied by the council; no finding is reported",
+       "flows": [],
+       "source_title": "Is a London Council Trying to Freeze Black and Brown Residents Out of Their Homes During a Pandemic? (Novara Media)",
+       "source_url": "https://novaramedia.com/2021/02/03/is-a-london-council-trying-to-freeze-black-and-brown-residents-out-of-their-homes-during-a-pandemic/",
+       "source_type": "news report",
+       "accessed": "2026-12-31"
+      },
+      {
+       "name": "Lesnes Estate residents' claim, Thamesmead",
+       "year": 2026,
+       "country": "GBR",
+       "place": "Thamesmead, London",
+       "lat": 51.4989,
+       "lon": 0.1148,
+       "place_precision": "city",
+       "level": "city-municipal",
+       "branch": "legislative",
+       "actor_type": "housing association",
+       "what_happened": "A report by a member of the London Assembly described rubble left outside empty homes and fly-tipping that was not dealt with on an estate the landlord, Peabody, plans to demolish. It said many residents see this as 'an intentional acceleration of decline' meant to make them give up their homes. Tenants with damp and mould were reportedly told repairs would stop and they would get compensation instead.",
+       "outcome": "allegation in one Assembly member's report; it says residents have started a High Court challenge and gives no finding that the decline was deliberate. The Mayor's 2025 review said alternatives to demolition had been 'fully explored'",
+       "flows": [],
+       "source_title": "'Left to rot': Is estate regeneration still failing Londoners? (Zoë Garbett AM, March 2026)",
+       "source_url": "https://www.london.gov.uk/sites/default/files/2026-03/Zo%C3%AB%20Garbett%20Estate%20Regeneration%20Report-2026.pdf",
+       "source_type": "investigative report",
+       "accessed": "2026-12-31"
+      }
+     ],
+     "signs": [
+      "Repairs slow down or stop after a demolition plan is announced",
+      "Empty flats are left open, stripped or surrounded by rubbish",
+      "Residents are offered money or a move instead of a repair",
+      "The landlord uses the poor condition of the estate as its case for demolition"
+     ],
+     "rules_out": [
+      "Internal papers showing repairs were held back in order to win support for demolition would support it",
+      "Repair records showing steady spending on the estate, or the same spending as on similar estates, would count against it",
+      "Old equipment or a budget shortage that hit all of the landlord's estates would be a more ordinary explanation",
+      "No court or official inquiry has found that either estate was run down on purpose; both claims come from residents, and Southwark Council denied the one about the Aylesbury Estate"
      ]
     }
    ],
@@ -6801,6 +7260,44 @@
        "source_url": "https://whyy.org/articles/bucks-county-intervenes-privatize-sewer-system/",
        "source_type": "news report",
        "accessed": "2026-12-31"
+      },
+      {
+       "name": "Berlin sells 49.9% of its water company Berliner Wasserbetriebe",
+       "year": 1999,
+       "country": "DEU",
+       "place": "Berlin, Germany",
+       "lat": 52.5174,
+       "lon": 13.3951,
+       "place_precision": "city",
+       "level": "state-province",
+       "branch": "executive",
+       "actor_type": "city-state government and private water and insurance companies",
+       "what_happened": "In 1999 Berlin sold 49.9% of its water company for about 1.679 billion euros to a consortium of RWE, Vivendi (later Veolia) and Allianz, and kept 50.1%. Written evidence to a UK parliamentary committee says the sale was driven by the Berlin government's wish to use the money to address its 1990s budget crisis. The contracts were confidential at first and gave the private partners a de facto profit guarantee; water prices rose steeply afterwards.",
+       "outcome": "a successful 2011 public referendum demanded full disclosure of the contracts; the Federal Cartel Office found drinking-water prices excessive in 2012 and required cuts of about 254 million euros; Berlin bought back RWE's stake in 2012 and Veolia's in 2013, for around 1.2 billion euros in total",
+       "flows": [],
+       "source_title": "Written evidence submitted by Dr Ross Beveridge (RWS0066), Reforming the Water Sector inquiry, House of Commons Environment, Food and Rural Affairs Committee",
+       "source_url": "https://committees.parliament.uk/writtenevidence/170438/html/",
+       "source_type": "study",
+       "accessed": "2026-12-31"
+      },
+      {
+       "name": "Aqua's $320 million bid for the Chester Water Authority",
+       "year": 2021,
+       "country": "USA",
+       "place": "Chester, Pennsylvania",
+       "lat": 39.8494,
+       "lon": -75.3609,
+       "place_precision": "city",
+       "level": "city-municipal",
+       "branch": "executive",
+       "actor_type": "financially distressed city, regional water authority and private water utility",
+       "what_happened": "Aqua made an uninvited $320 million takeover bid for the Chester Water Authority. The newspaper reported that the sale would bail out the financially distressed city of Chester at the expense of suburban customers, who would pay more. The authority countered with its own $60 million plan to bail out the city and block the bid.",
+       "outcome": "Aqua sued and, as of May 2021, the transaction was tied up in court; two state representatives introduced bills requiring voter approval for sales of public water systems",
+       "flows": [],
+       "source_title": "In Philly suburbs, sewer systems are for sale, and citizens push back, fearing rate hikes",
+       "source_url": "https://inquirer.com/business/sewer-system-privatizations-aqua-conshohocken-norristown-chester-20210502.html",
+       "source_type": "news report",
+       "accessed": "2026-12-31"
       }
      ],
      "signs": [
@@ -6864,6 +7361,62 @@
       "The offer is far above what the system cost to build",
       "The buyer is a regulated utility that already serves nearby towns",
       "A consumer advocate or ratepayer group files objections with the state regulator"
+     ]
+    },
+    {
+     "id": "O251-r6",
+     "short": "Upgrades paid for without government borrowing",
+     "band": 2,
+     "tone": "neutral",
+     "legality": "legal",
+     "legality_by_country": [],
+     "reason": "A national government sells the water companies so that private investors, not the public budget, pay for large overdue upgrades.",
+     "how_it_works": "Old pipes and sewage works need large sums, and a government that wants to limit its own spending can move that cost to private owners, who recover it from customers' bills. Before the 1989 sale in England and Wales, the government's share of water capital spending had fallen from 80% in 1975 to 10% by 1986, and meeting European rules was costed at about 18.3 billion pounds over ten years. The companies were sold free of debt. By 2015 the companies had made 126 billion pounds of capital investment, and the average household bill had risen 40% in real terms.",
+     "cases": [
+      {
+       "name": "Privatisation of the water and sewage companies of England and Wales",
+       "year": 1989,
+       "country": "GBR",
+       "place": "England and Wales",
+       "lat": 52.531,
+       "lon": -1.2649,
+       "place_precision": "region",
+       "level": "national",
+       "branch": "executive",
+       "actor_type": "national government",
+       "what_happened": "Written evidence to a UK parliamentary committee says privatising utilities was a priority of the Conservative government of 1979-97 and that there was a desire to see less capital spending funded directly by the government. Government funding of water capital spending fell from 80% in 1975 to 10% by 1986, and sewerage capital spending had fallen 48% over about a decade. Meeting European Community directives was costed at about 18.3 billion pounds over the next ten years.",
+       "outcome": "the water and sewage companies were privatised debt free, with a 1.6 billion pound 'green dowry' to ease compliance with European rules",
+       "flows": [],
+       "source_title": "Written evidence submitted by Dr David Lloyd Owen (RWS0065), House of Commons Environment, Food and Rural Affairs Committee",
+       "source_url": "https://committees.parliament.uk/writtenevidence/170338/html/",
+       "source_type": "study",
+       "accessed": "2026-12-31"
+      },
+      {
+       "name": "National Audit Office review of water regulation since the 1989 privatisation",
+       "year": 2015,
+       "country": "GBR",
+       "place": "London, United Kingdom",
+       "lat": 51.5074,
+       "lon": -0.1278,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "national audit body",
+       "what_happened": "The audit office reported that water companies in England and Wales had made 126 billion pounds of capital investment since privatisation in 1989. The average household bill had risen 40% in real terms since 1989, mostly between 1990 and 1995, and stood at 396 pounds a year in 2014-15.",
+       "outcome": "audit report published on 14 October 2015 (HC 487); no legal action",
+       "flows": [],
+       "source_title": "The economic regulation of the water sector: Summary (National Audit Office, HC 487)",
+       "source_url": "https://www.nao.org.uk/wp-content/uploads/2014/07/The-economic-regulation-of-the-water-sector-Summary.pdf",
+       "source_type": "government",
+       "accessed": "2026-12-31"
+      }
+     ],
+     "signs": [
+      "The government says the system needs billions in repairs or must meet new clean-water rules",
+      "Ministers talk about limits on public spending or borrowing",
+      "The whole country or region is sold at once, with a new price regulator set up",
+      "Bills rise in the first years after the sale while investment goes up"
      ]
     },
     {
@@ -6953,6 +7506,49 @@
      ]
     },
     {
+     "id": "O251-r7",
+     "short": "Contracts handed to the ruler's family and allies",
+     "band": 3,
+     "tone": "negative",
+     "legality": "grey",
+     "legality_by_country": [
+      {
+       "country": "IDN",
+       "status": "in 2017 the Supreme Court ordered Jakarta's water privatisation ended because it contravened Jakarta Bylaw No. 13/1992",
+       "source_url": "https://www.thejakartapost.com/news/2018/04/12/what-you-need-to-know-about-jakartas-water-privatization.html"
+      }
+     ],
+     "reason": "A ruler orders the water service privatised and the contracts go, with no open bidding, to companies tied to the ruler's relatives and allies.",
+     "how_it_works": "A long water contract gives a steady income with no competitor, so it is a valuable thing to hand out. In Jakarta, then-president Soeharto ordered privatisation in 1995 on World Bank advice. In 1997 two 25-year contracts were given without open bidding: one to a firm formed by Suez and a group owned by a tycoon known as his close ally, the other to a firm formed by Thames Water and his son. Twenty years later the Supreme Court said the privatisation had not improved the water supply.",
+     "cases": [
+      {
+       "name": "Jakarta's 1997 water contracts with Palyja and Aetra",
+       "year": 1997,
+       "country": "IDN",
+       "place": "Jakarta, Indonesia",
+       "lat": -6.1754,
+       "lon": 106.8272,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "executive",
+       "actor_type": "president, city water company and private water firms",
+       "what_happened": "In 1995 then-president Soeharto ordered water privatisation on World Bank advice. On June 6, 1997 the city water company PAM Jaya signed a 25-year agreement with two firms appointed without open bidding: Palyja, formed by Suez and the Salim group, whose owner was known as Soeharto's close ally, and the firm later called Aetra, formed by Thames Water and Soeharto's son Sigit Harjojudanto.",
+       "outcome": "in 2017 the Supreme Court approved a residents' coalition's appeal, said privatisation had not improved the service of water supply in quality, quantity and continuity, and ordered it ended because it contravened Jakarta Bylaw No. 13/1992; the governor said he would respect the ruling and the city water company said it would restructure the deals",
+       "flows": [],
+       "source_title": "What you need to know about Jakarta's water privatization",
+       "source_url": "https://www.thejakartapost.com/news/2018/04/12/what-you-need-to-know-about-jakartas-water-privatization.html",
+       "source_type": "news report",
+       "accessed": "2026-12-31"
+      }
+     ],
+     "signs": [
+      "The contract was given without open bidding",
+      "A local partner in the winning company is a relative or close ally of the leader",
+      "The order to privatise came from the top, not from the city or its water board",
+      "The contract runs for decades and is hard to change after the leader is gone"
+     ]
+    },
+    {
      "id": "O251-r5",
      "short": "Company paid officials to win the contract",
      "band": 4,
@@ -7028,6 +7624,46 @@
      ],
      "rules_out": [
       "A court conviction or an official audit confirms it; open bidding with published scores and no payments to officials points away from it"
+     ]
+    },
+    {
+     "id": "O251-r8",
+     "short": "Sale to keep control from political rivals (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Critics say a party about to lose power sells the system to a friendly company so that its rivals cannot take over the jobs and contracts that come with it.",
+     "how_it_works": "A public water or sewer authority has board seats, jobs and contracts that the party in power can fill. In Delaware County, Pennsylvania, the sewer authority announced a $276.5 million sale to Aqua in September 2019. County Democrats called it a hasty no-bid deal with a politically connected company and pointed to $110,000 given by Aqua's political committees to county Republicans since 2015. The authority and Aqua both said politics played no part, and the article reports no finding by a court or regulator.",
+     "cases": [
+      {
+       "name": "DELCORA's proposed $276.5 million sale to Aqua Pennsylvania",
+       "year": 2019,
+       "country": "USA",
+       "place": "Delaware County, Pennsylvania",
+       "lat": 39.9194,
+       "lon": -75.4002,
+       "place_precision": "region",
+       "level": "county-district",
+       "branch": "agency-regulator",
+       "actor_type": "county sewer authority, private water utility and county politicians",
+       "what_happened": "The county sewer authority DELCORA signed a letter of intent with Aqua on July 16, 2019 and announced the $276.5 million deal on Sept. 17. It said it was selling to curb rising clean-water costs and to stop sending sewage to Philadelphia by 2028. Delaware County Democrats alleged it was a \"hasty no-bid deal\" with a politically connected company, meant to keep a patronage stronghold from falling to them if county control changed; Aqua's political committees had given $110,000 to county Republicans since 2015.",
+       "outcome": "allegation only: the authority's director said the sale was not politically motivated and Aqua's chief executive said \"These deals aren't done based on politics\"; the deal still needed state regulator approval, and a May 2021 report said it was tied up in court",
+       "flows": [],
+       "source_title": "Delaware County sewer authority's sale to Aqua draws political fire",
+       "source_url": "https://inquirer.com/business/delcora-sale-privatization-political-utility-rates-philadelphia-water-20191001.html",
+       "source_type": "news report",
+       "accessed": "2026-12-31"
+      }
+     ],
+     "signs": [
+      "The sale is announced shortly before an election that could change who runs the county or city",
+      "There was no bidding and only one buyer was considered",
+      "The buyer has given campaign money to the party in power",
+      "Officials from the other party say the system is not in financial trouble"
+     ],
+     "rules_out": [
+      "A court or regulator finding that the sale was made for political ends would confirm it; none is reported in the sources opened. Open bidding among several buyers, a documented cost reason such as a deadline to leave another city's treatment plant, and approval by the state regulator after a public hearing point away from it."
      ]
     }
    ],
