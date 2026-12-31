@@ -82,13 +82,86 @@ def first(fn, n): return lambda url: fn(url)[:n]
 def pak_senate(url):
     rows = [[flat(c) for c in re.findall(r'(?is)<td[^>]*>(.*?)</td>', t)] for t in re.findall(r'(?is)<tr[^>]*>(.*?)</tr>', page(url))]
     return [(c[1] if 'ommittee' in c[1] else c[1] + ' (' + c[2] + ')', url, c[3]) for c in rows if len(c) > 4 and re.fullmatch(r'\d+', c[0])]
-def nga(url):        # tables of committee, chairman, vice chairman, some with a serial number first
-    out = {}
-    for t in re.findall(r'(?is)<tr[^>]*>(.*?)</tr>', page(url)):
-        c = [re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', x))).strip() for x in re.findall(r'(?is)<t[dh][^>]*>(.*?)</t[dh]>', t)]
-        if c and re.fullmatch(r'\d*\.?', c[0]): c = c[1:]
-        if len(c) > 1 and 3 < len(c[0]) < 120 and not re.search(r'(?i)committees$|chairm[ae]n', ' '.join(c[:2])): out.setdefault(c[0].lower(), (c[0], url, re.sub(r'^(Sen|Hon)\. *', '', c[1])))
-    return list(out.values())
+def nga_house(url):  # the document "Leadership of the Standing Committees"; its chairs are left out, as it is not dated
+    import io, pypdf
+    t = re.sub(r'\s+', ' ', ' '.join(p.extract_text() for p in pypdf.PdfReader(io.BytesIO(get(url, '*/*'))).pages))
+    return [('House Committee on ' + m[1].strip(), url) for m in re.finditer(r'(?:^| )\d{1,3}\. +([A-Z][^.]{2,110}?) +Hon\.', t)]
+# The Senate's list is a scan (dated 7 August 2023, the 10th Senate, to 2027), typed out here once. The names stand until a new Senate sits.
+NGA_SENATE = """Selection|\
+Rules and Business|\
+Senate Services|\
+Ethics, Code of Conduct and Public Petitions|\
+Public Accounts|\
+National Security and Intelligence|\
+Legislative Compliance|\
+Media and Public Affairs|\
+Agricultural Colleges and Institutions|\
+Agricultural Production, Services and Rural Development|\
+Air Force|\
+Army|\
+Anti-Corruption and Financial Crimes|\
+Appropriations|\
+Aviation|\
+Banking, Insurance and Other Financial Institutions|\
+Capital Market|\
+Communications|\
+Co-operation and Integration in Africa and NEPAD|\
+Culture and Tourism|\
+Customs and Excise|\
+Defence|\
+Diaspora and Non-Governmental Organization|\
+Drugs and Narcotics|\
+Downstream Petroleum Sector|\
+Ecology and Climate Change|\
+Education (Basic and Secondary)|\
+Electoral Matters|\
+Employment, Labour and Productivity|\
+Environment|\
+Establishment and Public Service|\
+Federal Capital Territory|\
+Federal Character and Inter Governmental Affairs|\
+Federal Road Maintenance Agency|\
+Finance|\
+Foreign Affairs|\
+Gas Resources|\
+Health (Secondary and Tertiary)|\
+Housing|\
+Host Community|\
+I.C.T. and Cyber-Crime|\
+Information and National Orientation|\
+Interior|\
+Inter-Parliamentary Affairs|\
+Industries|\
+Judiciary, Human Rights and Legal Matters|\
+Land Transport|\
+Local and Foreign Debts|\
+Local Content|\
+Marine Transport|\
+National Agency for Sciences and Engineering Infrastructure|\
+National Identity Card and National Population|\
+National Planning and Economic Affairs|\
+Nigerian Navy|\
+Niger Delta Affairs|\
+Niger Delta Development Commission|\
+Police Affairs|\
+Power|\
+Poverty Alleviation and Social Welfare|\
+Public Procurement|\
+Primary Health Care and Communicable Diseases|\
+Privatization|\
+Science and Technology|\
+Solid Minerals|\
+Special Duties|\
+Sports and Youth Development|\
+Sustainable Development Goals|\
+States and Local Government|\
+Tertiary Institutions and Tetfund|\
+Trade and Investment|\
+Upstream Petroleum Resources|\
+Water Resources|\
+Women Affairs|\
+Works"""
+def nga_senate(url): return [('Senate Committee on ' + n, url) for n in NGA_SENATE.split('|')]
 def can_house(url):      # a code such as FINA, then the name
     L = [m for m in (re.match(r'([A-Z]{4}) +([A-Z].{3,120})$', x) for x in text(url)) if m]
     return [(m[2] if 'ommittee' in m[2] else 'Standing Committee on ' + m[2], url) for m in L if 'Subcommittee' not in m[2]]
@@ -158,8 +231,8 @@ PAGES = [
  ('LKA', '#2', 'https://www.parliament.lk/en/business-of-parliament/committees-type/sectoral-oversight-committees', lka, 4),
  ('LKA', '#3', 'https://www.parliament.lk/en/business-of-parliament/committees-type/committees-for-special-purposes', lka, 5),
  ('BEL', 'House of Representatives', 'https://www.lachambre.be/kvvcr/showpage.cfm?section=/comm&language=fr&cfm=/site/wwwcfm/comm/LstCom.cfm', links(r'com\.cfm\?com=\d+', skip=r'(?i)assembl|délégation|union interparl|groupe'), 10),
- ('NGA', 'House of Representatives', 'https://nass.gov.ng/about/item/1710', nga, 60),
- ('NGA', 'Senate', 'https://nass.gov.ng/about/item/1714', nga, 40),
+ ('NGA', 'House of Representatives', 'https://nass.gov.ng/documents/download/11073', nga_house, 100),
+ ('NGA', 'Senate', 'https://nass.gov.ng/documents/download/11082', nga_senate, 74),
  ('PAK', 'Senate', 'https://senate.gov.pk/en/all_committees.php?id=-1&catid=90&subcatid=85&cattitle=Committees', pak_senate, 25),
  ('RUS', 'Council of the Federation', 'http://council.gov.ru/structure/committees/', links(r'council\.gov\.ru', want='^Комитет Совета Федерации'), 7),
  ('SRB', '', 'https://www.parlament.gov.rs/narodna-skupstina-/sastav/radna-tela/odbori.895.html', links(r'/radna-tela/', want=r'^(Odbor|Одбор) '), 15),
