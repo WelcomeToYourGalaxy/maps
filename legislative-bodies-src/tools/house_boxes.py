@@ -124,6 +124,12 @@ def officers(f):
             if 3 < len(x) < 60 and not NONAME.search(x) and re.search(r'\w\s+\w|\w{4}', x): out.append([post, x, q.strip(' ,') if len(q) < 60 else ''])
     return out
 DYNAMIC = re.compile(r'(?i)\(\s*\{\{(?!\s*(?:efn|nowrap|small|abbr|color|legend))|\{\{\s*(political party data|#|section transclude|excerpt|\w*composition|parliament of|uk parliament|mexdep|template:|[^{}|]*(political groups|composition|seats)[^{}|]*\b|sum\b)')
+def clean(s):
+    s = re.sub(r'(?is)<!--.*?-->|<style.*?</style>|</?templatestyles[^>]*>|</?nowiki>|<ref[^>]*/>', '', s)
+    while True:        # a note can hold a note
+        t = re.sub(r'(?is)<ref(?:(?!<ref).)*?</ref>', '', s)
+        if t == s: return s
+        s = t
 def dynamic(f): return [k for k in f if re.match(r'political_groups\d*$', k) and f[k] and (DYNAMIC.search(f[k]) or not groups(f[k]))]
 def read(s, done=None):
     """done: group lists whose templates Wikipedia has worked out, by field"""
@@ -179,7 +185,7 @@ def main(raw):
         try: out = api(action='expandtemplates', prop='wikitext', title=batch[0][0], text=''.join('\n@@%d@@\n%s' % (i, x[2]) for i, x in enumerate(batch)))['expandtemplates']['wikitext']
         except Exception as e: print('not worked out:', [x[0] for x in batch], str(e)[:100], flush=True); batch.clear(); return
         for m in re.finditer(r'(?s)@@(\d+)@@(.*?)(?=@@\d+@@|$)', out):
-            t, k, _ = batch[int(m[1])]; done[t][k] = re.sub(r'(?s)<!--.*?-->|<style.*?</style>|<templatestyles[^>]*>', '', m[2])
+            t, k, _ = batch[int(m[1])]; done[t][k] = clean(m[2])
         batch.clear()
     for x in todo:
         alone = re.search(r'(?i)section transclude|excerpt', x[2])

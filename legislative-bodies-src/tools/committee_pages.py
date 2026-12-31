@@ -7,6 +7,7 @@ the last good list stays. When a new term moves a page, change its address here.
 import html, os, re, sys, time, urllib.parse as up
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'officials-tools'))
 import wikitables as WT
+import committee_chairs
 get = None      # fetch_official.py puts its own reader here
 
 def page(url):
@@ -45,15 +46,19 @@ def wikitext(url):
     p = up.urlsplit(url); q = {'action': 'query', 'prop': 'revisions', 'rvprop': 'content', 'rvslots': 'main', 'titles': up.unquote(p.path[6:]), 'redirects': 1, 'format': 'json', 'formatversion': 2}
     time.sleep(2)
     return json.loads(get('https://%s/w/api.php?%s' % (p.netloc, up.urlencode(q))))['query']['pages'][0]['revisions'][0]['slots']['main']['content']
-def wtable(sec, col, skip=r'$^', pre=''):
+CHAIRCOL = re.compile(r'(?i)^(current )?(chair(man|person|woman)?s?|president[ea]?|presidencia|председатель)\b(?!.*(vice|deputy))')
+def wtable(sec, col, skip=r'$^', pre='', chair=False):      # chair: the table is of the term now sitting, so its chairs are shown
     def go(url):
         out = {}
         for t in WT.tables(wikitext(url)):
             i = [k for k, h in enumerate(t['heads']) if re.search(col, h, re.I)]
             if not i or not re.search(sec, t['sec'], re.I): continue
+            c = [k for k, h in enumerate(t['heads']) if chair and CHAIRCOL.search(h) and k != i[0]]
             for r in t['body']:
                 n = re.sub(r'\([^)]*\)$|\[[^\]]*\]', '', r[i[0]]['t']).strip(' /') if len(r) > i[0] else ''
-                if 3 < len(n) < 200 and not re.fullmatch(r'[\d\W]+', n) and not re.search(skip, n) and len({c['t'] for c in r}) > 1: out.setdefault(n.lower(), (pre + n, url))
+                if 3 < len(n) < 200 and not re.fullmatch(r'[\d\W]+', n) and not re.search(skip, n) and len({c['t'] for c in r}) > 1:
+                    ch = next((v for v in (committee_chairs.name(re.sub(r'^.*\d+px |^\w+=\S* ', '', r[k]['t']), '') for k in c if len(r) > k and r[k]['t'] != r[i[0]]['t']) if v), '')      # a colour cell may come first
+                    out.setdefault(n.lower(), (pre + n, url, ch))
         return list(out.values())
     return go
 def wlist(start, stop, skip=r'$^', pre=''):
@@ -164,7 +169,7 @@ Works"""
 def nga_senate(url): return [('Senate Committee on ' + n, url) for n in NGA_SENATE.split('|')]
 def can_house(url):      # a code such as FINA, then the name
     L = [m for m in (re.match(r'([A-Z]{4}) +([A-Z].{3,120})$', x) for x in text(url)) if m]
-    return [(m[2] if 'ommittee' in m[2] else 'Standing Committee on ' + m[2], url) for m in L if 'Subcommittee' not in m[2]]
+    return [(m[2] if 'ommittee' in m[2] else 'Standing Committee on ' + m[2], 'https://www.ourcommons.ca/Committees/en/' + m[1]) for m in L if 'Subcommittee' not in m[2]]
 def dom_senate(url):     # the name, a line on what it does, then the members with their offices
     L = text(url); out = []
     for i, x in enumerate(L):
@@ -186,6 +191,16 @@ def lka(url):       # the list goes back several parliaments: keep those under t
     return list(out.values())
 ZA = {'Portfolio': 'National Assembly', 'Select': 'National Council of Provinces'}
 WP = 'https://%s.wikipedia.org/wiki/%s'
+def rus_duma(url):       # each committee is a heading, with a numbered table of its members and their posts
+    x = wikitext(url); who = {}
+    for t in WT.tables(x):
+        k = t['sec'].split(' > ')[0]
+        for r in t['body'] + ([] if not t['heads'] else [[{'t': h} for h in t['heads']]]):
+            c = [v['t'] for v in r]
+            if any(re.match(r'Председатель комитета', v) for v in c):
+                n = next((v for v in c if re.fullmatch(r'[А-ЯЁ][а-яё-]+ [А-ЯЁ][а-яё]+(?: [А-ЯЁ][а-яё]+)?', v.strip())), '')
+                if n: who.setdefault(k, n)
+    return [(n, u, who.get(n, '')) for n, u in wheads(r'^Комитет Госуда')(url)]
 PAGES = [
  ('ARG', 'Chamber of Deputies', 'https://www.hcdn.gob.ar/comisiones/permanentes/', links(r'/comisiones/permanentes/c\w+', skip=r'(?i)^(permanentes|especiales|buscador|agenda)'), 30),
  ('AZE', '', 'https://meclis.gov.az/cat-comit.php?cat=55&lang=az', links(r'news-comit\.php\?id=\d+', want='komitəsi'), 10),
@@ -239,14 +254,14 @@ PAGES = [
  ('TUR', '', 'https://www.tbmm.gov.tr/ihtisas-komisyonlari/liste', links(r'komisyon', want='KOMİSYONU$'), 14),
  ('AUS', '', WP % ('en', 'Australian_House_of_Representatives_committees'), wtable('List of House', '^Committee', skip='Federation Chamber|Committees'), 15),
  ('AUS', 'Senate', WP % ('en', 'Australian_Senate_committees'), aus_senate, 6),
- ('BGR', '', WP % ('en', '52nd_National_Assembly_of_Bulgaria'), wtable('Permanent Committees', '^Committee'), 12),
- ('ESP', 'Congress of Deputies', WP % ('es', 'Comisiones_de_las_Cortes_Generales'), wtable('Congreso de los Diputados', '^Nombre'), 15),
- ('ESP', 'Senate', WP % ('es', 'Comisiones_de_las_Cortes_Generales'), wtable('> Senado', '^Comisión', skip='conjuntas'), 15),
+ ('BGR', '', WP % ('en', '52nd_National_Assembly_of_Bulgaria'), wtable('Permanent Committees', '^Committee', chair=True), 12),
+ ('ESP', 'Congress of Deputies', WP % ('es', 'Comisiones_de_las_Cortes_Generales'), wtable('Congreso de los Diputados', '^Nombre', chair=True), 15),
+ ('ESP', 'Senate', WP % ('es', 'Comisiones_de_las_Cortes_Generales'), wtable('> Senado', '^Comisión', skip='conjuntas', chair=True), 15),
  ('IND', '', WP % ('en', 'List_of_committees_of_the_Parliament_of_India'), wtable('standing committees', '^Committee'), 25),
  ('NZL', '', WP % ('en', 'New_Zealand_House_of_Representatives_committees'), wtable('54th Parliament', '^Committee'), 12),
- ('PHL', 'House of Representatives', WP % ('en', 'List_of_Philippine_House_of_Representatives_committees'), wtable('.', '^Committee'), 45),
- ('PHL', 'Senate', WP % ('en', 'List_of_Philippine_Senate_committees'), wtable('Standing', '^Committee'), 25),
- ('RUS', 'State Duma', WP % ('ru', 'Комитеты_Государственной_думы_IX_созыва'), wheads(r'^Комитет Госуда'), 20),
+ ('PHL', 'House of Representatives', WP % ('en', 'List_of_Philippine_House_of_Representatives_committees'), wtable('.', '^Committee', chair=True), 45),
+ ('PHL', 'Senate', WP % ('en', 'List_of_Philippine_Senate_committees'), wtable('Standing', '^Committee', chair=True), 25),
+ ('RUS', 'State Duma', WP % ('ru', 'Комитеты_Государственной_думы_IX_созыва'), rus_duma, 20),
  ('THA', 'House of Representatives', WP % ('en', 'Parliamentary_committees_of_Thailand'), wlist(r'== *House of Representatives *==', r'== *Senate'), 25),
  ('VEN', '', WP % ('es', 'Comisiones_de_la_Asamblea_Nacional_de_Venezuela'), wtable('2024-2025', '^Comisión'), 10),
 ]

@@ -13,7 +13,7 @@ import json, os, sys, re, time, urllib.request, urllib.parse
 import xml.etree.ElementTree as ET
 RAW = sys.argv[1]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import committee_pages
+import committee_pages, committee_chairs
 UA = {'User-Agent': 'legislature-list-reader/1.0 (weekly public map build)', 'Accept': 'application/json'}
 def get(url, accept=None, tries=3):
     h = dict(UA)
@@ -36,10 +36,24 @@ def gbr():
                         'src': 'UK Parliament Committees API', 'srcu': 'https://committees-api.parliament.uk/'})
         skip += 100
         if skip >= d.get('totalResults', 0) or not d['items']: break
+    for r in out:
+        try: v = J('https://committees-api.parliament.uk/api/Committees/%s/Members?MembershipStatus=Current&Take=60' % r['web'].split('/')[-2])['items']
+        except Exception: continue
+        ch = [m['name'] for m in v if any((x.get('role') or {}).get('isChair') and not x.get('endDate') for x in m.get('roles') or [])]
+        if len(ch) in (1, 2): r['chair'] = '; '.join(re.sub(r'^(Rt Hon |The )|( MP| KC| CBE| OBE| MBE)+$', '', n) for n in ch)
+        time.sleep(.3)
     return out
 def sco():
-    return [{'iso': 'GBR', 'body': 'Scottish Parliament', 'n': c['Name'], 'email': c.get('CommitteeEmailAddress') or '', 'web': 'https://www.parliament.scot/chamber-and-committees/committees',
-             'src': 'Scottish Parliament open data', 'srcu': 'https://data.parliament.scot/'} for c in J('https://data.parliament.scot/api/committees') if not c.get('ValidUntilDate')]
+    now = time.strftime('%Y-%m-%d'); live = lambda x: not x.get('ValidUntilDate') or x['ValidUntilDate'][:10] > now
+    C = [c for c in J('https://data.parliament.scot/api/committees') if live(c)]; who = {}
+    try:
+        P = {m['PersonID']: m['ParliamentaryName'] for m in J('https://data.parliament.scot/api/members')}
+        for x in J('https://data.parliament.scot/api/personcommitteeroles'):
+            if x['CommitteeRoleID'] == 3 and live(x): who.setdefault(x['CommitteeID'], []).append(P.get(x['PersonID'], ''))
+    except Exception as e: print('Scottish conveners not read:', str(e)[:80])
+    turn = lambda n: ' '.join(reversed(n.split(', ', 1)))
+    return [{'iso': 'GBR', 'body': 'Scottish Parliament', 'n': c['Name'], 'chair': turn(who[c['ID']][0]) if len(who.get(c['ID'], [])) == 1 else '', 'email': c.get('CommitteeEmailAddress') or '', 'web': 'https://www.parliament.scot/chamber-and-committees/committees',
+             'src': 'Scottish Parliament open data', 'srcu': 'https://data.parliament.scot/'} for c in C]
 def nor():
     return [{'iso': 'NOR', 'house': 'Storting', 'n': c['navn'], 'web': 'https://www.stortinget.no/no/Representanter-og-komiteer/Komiteene/', 'src': 'Stortinget open data', 'srcu': 'https://data.stortinget.no/'}
             for c in J('https://data.stortinget.no/eksport/komiteer?format=json')['komiteer_liste']]
@@ -51,7 +65,12 @@ def bra():
     out = []
     for cod, kind in ((2, 'Comissão Permanente'),):
         d = J('https://dadosabertos.camara.leg.br/api/v2/orgaos?codTipoOrgao=%d&itens=100' % cod)
-        out += [{'iso': 'BRA', 'house': 'Chamber of Deputies', 'n': x['nome'], 'kind': kind, 'web': 'https://www.camara.leg.br/comissoes/comissoes-permanentes', 'src': 'Câmara dos Deputados, Dados Abertos', 'srcu': 'https://dadosabertos.camara.leg.br/'} for x in d['dados']]
+        out += [{'iso': 'BRA', 'house': 'Chamber of Deputies', 'n': x['nome'], 'kind': kind, 'web': 'https://www.camara.leg.br/comissoes/comissoes-permanentes', 'src': 'Câmara dos Deputados, Dados Abertos', 'srcu': 'https://dadosabertos.camara.leg.br/', 'id': x['id']} for x in d['dados']]
+    for r in out:
+        try: ch = {m['nome'] for m in J('https://dadosabertos.camara.leg.br/api/v2/orgaos/%s/membros?itens=100' % r.pop('id'))['dados'] if m['titulo'] == 'Presidente' and not m.get('dataFim')}
+        except Exception: continue
+        if len(ch) == 1: r['chair'] = ch.pop()
+        time.sleep(.5)
     return out
 def pol():
     out = []
@@ -78,30 +97,55 @@ def chl():
              'web': 'https://www.camara.cl/legislacion/comisiones/comisiones_permanentes.aspx', 'src': 'Cámara de Diputadas y Diputados, datos abiertos', 'srcu': 'https://opendata.camara.cl/'} for c in r.findall(ns + 'Comision')]
 def nld():
     v = J("https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Commissie?$filter=Verwijderd%20eq%20false%20and%20DatumInactief%20eq%20null%20and%20DatumActief%20ne%20null&$top=250")['value']
-    return [{'iso': 'NLD', 'house': 'House of Representatives', 'n': x['NaamNL'], 'en': x.get('NaamEN') or '', 'kind': x.get('Inhoudsopgave') or '', 'web': 'https://www.tweedekamer.nl/kamerleden_en_commissies/commissies',
+    who = {}
+    try:
+        for z in J("https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/CommissieZetelVastPersoon?$filter=Functie%20eq%20'Voorzitter'%20and%20TotEnMet%20eq%20null%20and%20Verwijderd%20eq%20false&$expand=Persoon,CommissieZetel($expand=Commissie)&$top=250")['value']:
+            p = z.get('Persoon') or {}; k = ((z.get('CommissieZetel') or {}).get('Commissie') or {}).get('Id')
+            if k and p.get('Achternaam'): who.setdefault(k, set()).add(' '.join(w for w in (p.get('Roepnaam'), p.get('Tussenvoegsel'), p['Achternaam']) if w))
+    except Exception as e: print('Dutch chairs not read:', str(e)[:80])
+    return [{'iso': 'NLD', 'house': 'House of Representatives', 'chair': ''.join(who[x['Id']]) if len(who.get(x['Id'], ())) == 1 else '', 'n': x['NaamNL'], 'en': x.get('NaamEN') or '', 'kind': x.get('Inhoudsopgave') or '', 'web': 'https://www.tweedekamer.nl/kamerleden_en_commissies/commissies',
              'src': 'Tweede Kamer open data', 'srcu': 'https://opendata.tweedekamer.nl/'} for x in v if x.get('NaamNL')]
 def isl():
     r = ET.fromstring(get('https://www.althingi.is/altext/xml/nefndir/', 'application/xml'))
-    out = []
+    out = []; who = {}; day = time.strftime('%Y-%m-%d')
+    try:
+        for t in range(160, 154, -1):        # the newest assembly that has sat
+            m = ET.fromstring(get('https://www.althingi.is/altext/xml/nefndir/nefndarmenn/?lthing=%d' % t, 'application/xml'))
+            for c in m.findall('nefnd'):
+                for p in c.findall('nefndarmaður'):
+                    if (p.findtext('staða') or '').strip() == 'formaður' and (p.findtext('nefndasetulauk') or '9') >= day: who[(c.findtext('heiti') or '').strip()] = (p.findtext('nafn') or '').strip()
+            if who: break
+    except Exception as e: print('Icelandic chairs not read:', str(e)[:80])
     for c in r.findall('nefnd'):
         t = c.find('tímabil')
         if t is not None and t.find('síðastaþing') is None:
-            out.append({'iso': 'ISL', 'house': 'Althingi', 'n': (c.findtext('heiti') or '').strip(), 'web': 'https://www.althingi.is/thingnefndir/', 'src': 'Althingi XML', 'srcu': 'https://www.althingi.is/altext/xml/'})
+            out.append({'iso': 'ISL', 'house': 'Althingi', 'n': (c.findtext('heiti') or '').strip(), 'chair': who.get((c.findtext('heiti') or '').strip(), ''), 'web': 'https://www.althingi.is/thingnefndir/', 'src': 'Althingi XML', 'srcu': 'https://www.althingi.is/altext/xml/'})
     return out
 def usa():
     import yaml
     d = yaml.safe_load(get('https://raw.githubusercontent.com/unitedstates/congress-legislators/main/committees-current.yaml', 'text/plain'))
     H = {'house': 'House of Representatives', 'senate': 'Senate', 'joint': ''}
+    try: M = yaml.safe_load(get('https://raw.githubusercontent.com/unitedstates/congress-legislators/main/committee-membership-current.yaml', 'text/plain'))
+    except Exception: M = {}
+    lead = lambda k: next((m['name'] for m in M.get(k) or [] if m.get('title') in ('Chairman', 'Chairwoman', 'Chair')), '')
     out = []
     for c in d:
         base = {'iso': 'USA', 'house': H.get(c.get('type'), ''), 'src': 'unitedstates/congress-legislators, committees-current', 'srcu': 'https://github.com/unitedstates/congress-legislators'}
-        out.append(dict(base, n=c['name'], web=c.get('url', ''), kind=(c.get('type') or '').capitalize() + ' committee'))
+        out.append(dict(base, n=c['name'], chair=lead(c.get('thomas_id')), web=c.get('url', ''), kind=(c.get('type') or '').capitalize() + ' committee'))
         for s in c.get('subcommittees') or []:
-            out.append(dict(base, n=c['name'] + ': Subcommittee on ' + s['name'], parent=c['name'], web=c.get('url', ''), kind='Subcommittee'))
+            out.append(dict(base, n=c['name'] + ': Subcommittee on ' + s['name'], chair=lead(str(c.get('thomas_id')) + str(s.get('thomas_id'))), parent=c['name'], web=c.get('url', ''), kind='Subcommittee'))
     return out
 
+def ltu():
+    r = ET.fromstring(get('https://apps.lrs.lt/sip/p2b.ad_seimo_komitetai', 'application/xml')); out = []
+    for c in r.iter('SeimoKomitetas'):
+        ch = [m for m in c.iter('SeimoKomitetoNarys') if re.match(r'Komiteto pirminink(as|ė)$', m.get('pareigos') or '')]
+        out.append({'iso': 'LTU', 'house': '', 'n': c.get('padalinio_pavadinimas'), 'chair': ch[0].get('vardas') + ' ' + ch[0].get('pavardė') if len(ch) == 1 else '', 'members': len(list(c.iter('SeimoKomitetoNarys'))) or None,
+                    'web': 'https://www.lrs.lt/sip/portal.show?p_r=35733&p_k=1', 'src': 'Seimas open data', 'srcu': 'https://www.lrs.lt/sip/portal.show?p_r=35391&p_k=1'})
+    return out if len(out) > 8 else []
+
 # dnk() is not run: Folketinget's data gives a committee no end date, so a current one cannot be told from a past one.
-ADAPTERS = {'GBR': gbr, 'GBR-SCT': sco, 'NOR': nor, 'BRA': bra, 'POL': pol, 'ISR': isr, 'CHL': chl, 'NLD': nld, 'ISL': isl, 'USA': usa}
+ADAPTERS = {'GBR': gbr, 'GBR-SCT': sco, 'NOR': nor, 'BRA': bra, 'POL': pol, 'ISR': isr, 'CHL': chl, 'NLD': nld, 'ISL': isl, 'USA': usa, 'LTU': ltu}
 committee_pages.get = get
 ADAPTERS.update(committee_pages.ADAPTERS)
 def main():
@@ -116,5 +160,15 @@ def main():
         except Exception as e:
             if key in old: out[key] = old[key]; print(key, 'not read today (%s); keeping the %d from %s' % (str(e)[:80], len(old[key]['rows']), old[key]['read']), flush=True)
             else: print(key, 'not read (%s)' % str(e)[:120], flush=True)
+    try: committee_chairs.fill(out)
+    except Exception as e: print('chairs not read:', str(e)[:200], flush=True)
+    # a chair that could not be read today stays for a while: the page is asked again next week
+    for key, d in out.items():
+        was = {(r.get('house'), r['n']): r for r in (old.get(key) or {}).get('rows', [])}
+        for r in d['rows']:
+            o = was.get((r.get('house'), r['n'])) or {}
+            if r.get('chair'): r['seen'] = today
+            elif o.get('chair') and o.get('seen', '') > time.strftime('%Y-%m-%d', time.gmtime(time.time() - 35 * 86400)): r['chair'] = o['chair']; r['seen'] = o['seen']
+    print('committees', sum(len(d['rows']) for d in out.values()), 'with a chair', sum(bool(r.get('chair')) for d in out.values() for r in d['rows']), flush=True)
     json.dump(out, open(path, 'w'), ensure_ascii=False)
 if __name__ == '__main__': main()
