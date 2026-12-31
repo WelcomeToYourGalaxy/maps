@@ -269,6 +269,12 @@ worldwide and to say so.
   machine itself was already mapped), the Gemayel family (Lebanon). 305 groups in 140 countries.
 - Read and not written: Félix Tshisekedi (page names no relatives in posts). Shaimiev family pages not found.
 
+## Round 22 (31 December 2026)
+- Four nests: the Khunpluems (Chonburi), the Saadis (Catamarca), the Remullas (Cavite), the Hakims (Iraq).
+  309 groups in 140 countries.
+- Read and not written: the Menem family (the page read names the brother and nephew but gives no offices
+  for them and nothing on the Yoma in-laws; needs another source).
+
 ## Still to do
 - Check the 12 remaining `unchecked` records (run `research/fetch.py` somewhere that can reach Wikipedia).
 - Candidates not yet written for want of a checked source: Palestine (not in `iso3.json`), Fiji, Croatia, Kosovo (the 2016 'Pronto' recordings), Slovakia, Burundi, Spain (the prime minister's brother's trial),
