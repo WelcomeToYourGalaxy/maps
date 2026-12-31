@@ -38,6 +38,7 @@ def data(html):
         assert f["id"] not in ids, f["id"]; ids.add(f["id"])
         assert 0 <= f["part"] < len(T.PARTS)
         for x in f["src"]: urls.add(x["u"])
+        assert "<br" not in f["sum"], (f["id"], "an introduction is one paragraph")
         for s in f["steps"]:
             slides += 1
             if s.pop("top", False): s["pl"] = list(top)
@@ -48,7 +49,8 @@ def data(html):
             for r in s["rows"]: assert r in rows and r not in link_rows, (s["cap"], r)
             for a in s["arcs"]: assert abs(a[0][0] - a[1][0]) < 180, (s["cap"], a)   # no line may cross the Pacific and split the flat map
             for p in s["pins"]: assert len(p) == 3
-            assert s["src"] and s["m"] and s["t"] and s["cap"], s.get("cap")
+            assert s["src"] and s["t"] and s["cap"], s.get("cap")
+            assert "<br" not in s["t"], (s["cap"], "a slide is one paragraph")
             assert len(s["ll"]) == 2 and -180 <= s["ll"][0] <= 180
             for x in s["src"]: urls.add(x["u"])
         f["nsteps"] = len(f["steps"])

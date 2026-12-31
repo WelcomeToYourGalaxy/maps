@@ -177,12 +177,32 @@ function pad() {
   var pw = ($("stPanel") && $("stPanel").classList.contains("on")) ? $("stPanel").getBoundingClientRect().width + 28 : 24;
   return { left: 84, right: pw, top: 64, bottom: 96 };      /* the chapter list is a narrow rail until the pointer is on it */
 }
-function worldZoom(p) { var c = M().getContainer(), W = c.clientWidth - p.left - p.right; return Math.log2(Math.max(0.5, W / 512 * 0.98)); }
+/* The whole world, drawn once, as large as the open space between the boxes allows; when it is taller than that space the far south is what is cut. */
+function worldView(p) {
+  var c = M().getContainer(), W = Math.max(200, c.clientWidth - p.left - p.right), H = Math.max(160, c.clientHeight - p.top - p.bottom);
+  var size = Math.min(W * 0.98, H * 1.3), y = Math.min(0.5, H / 2 / size + 0.02);
+  return { zoom: Math.log2(size / 512), center: [0, Math.atan(Math.sinh(Math.PI * (1 - 2 * y))) * 180 / Math.PI] };
+}
+var LOWZ = -2;
 function camera(st) {
   var m = M(); if (!m) return;
-  var p = pad(), wz = worldZoom(p), c = st.z < 1.45 ? [12, 22] : st.ll;
-  var z = st.z < 1.7 ? wz + (st.z - 1.2) : Math.max(wz, st.z + Math.log2(Math.min(1, Math.max(0.45, (m.getContainer().clientWidth - p.left - p.right) / 760))));
-  try { m.easeTo({ center: c, zoom: z, padding: p, bearing: 0, pitch: 0, duration: 1400 }); } catch (e) {}
+  var p = pad(), w = worldView(p), all = !st || st.z < 1.45;
+  var z = all ? w.zoom : Math.max(w.zoom, st.z + Math.log2(Math.min(1, Math.max(0.45, (m.getContainer().clientWidth - p.left - p.right) / 760))));
+  LOWZ = Math.max(-2, w.zoom - 0.4);      /* zooming out stops a little past the whole world */
+  try { m.easeTo({ center: all ? w.center : st.ll, zoom: z, padding: p, bearing: 0, pitch: 0, duration: 1400 }); } catch (e) {}
+}
+/* While the story plays the flat world is drawn once, with the page's stars around it. The library would otherwise zoom in until
+   the map filled the window, so its limit on the camera is replaced by one that only keeps the centre on the map. */
+function flatWorld(on) {
+  var m = M(); if (!m) return;
+  try {
+    m.setRenderWorldCopies(false);
+    m.setTransformConstrain(on ? function (c, z) {
+      return { center: new window.maplibregl.LngLat(Math.max(-180, Math.min(180, c.lng)), Math.max(-84, Math.min(84, c.lat))), zoom: Math.max(LOWZ, Math.min(17, +z)) };
+    } : null);
+    if (m.getLayer("space")) m.setLayoutProperty("space", "visibility", on ? "none" : "visible");      /* the plain ground behind the tiles would hide the stars */
+    var at = m.getContainer().querySelector(".maplibregl-ctrl-attrib"); if (at && on) { at.classList.remove("maplibregl-compact-show"); at.removeAttribute("open"); }
+  } catch (e) { console.warn("[story] flat world", e); }
 }
 
 /* ---------------------------------------------------------------- glossary: a dotted underline, explained on hover */
@@ -228,7 +248,9 @@ function startStory(fi) {
   var b = $("playStory"); if (b) b.querySelector(".ps-l").textContent = "Close the story";
   saveMap();
   var m = M(); setProj("mercator");                     /* flat, so that a slide about the whole world shows the whole world */
-  try { ST.minZ = m.getMinZoom(); m.setMinZoom(0); m.setRenderWorldCopies(true); m.resize(); } catch (e) {}   /* with copies of the world allowed, the whole world fits between the boxes */
+  try { ST.minZ = m.getMinZoom(); m.setMinZoom(-2); } catch (e) {}
+  flatWorld(true);
+  try { m.resize(); } catch (e) {}
   ST.playing = true; ST.panelShut = false; updPlay();
   buildChapters();
   goChapter(fi || 0);
@@ -242,8 +264,8 @@ function exitStory() {
   repaint();
   var m = M();
   if (m) {
-    setProj("globe");
-    try { m.setRenderWorldCopies(false); if (ST.minZ != null) m.setMinZoom(ST.minZ); m.jumpTo({ center: [10, 22], zoom: 1.7, bearing: 0, pitch: 0, padding: { left: 0, right: 0, top: 0, bottom: 0 } }); G().lastPad = 0; } catch (e) {}
+    flatWorld(false); setProj("globe");
+    try { if (ST.minZ != null) m.setMinZoom(ST.minZ); m.jumpTo({ center: [10, 22], zoom: 1.7, bearing: 0, pitch: 0, padding: { left: 0, right: 0, top: 0, bottom: 0 } }); G().lastPad = 0; } catch (e) {}
   }
   restoreMap();
   if (ST.wasFlat) { try { setGlobe(false); } catch (e) {} ST.wasFlat = false; }
@@ -256,11 +278,11 @@ function goChapter(fi) {
   ART = blank();
   setRows([]); repaint();
   $("stPanel").classList.remove("on"); $("stTab").classList.remove("on");     /* during an introduction only the middle box shows */
-  var m = M(); if (m) { try { var p = pad(); m.easeTo({ center: [12, 22], zoom: worldZoom(p), padding: p, bearing: 0, pitch: 0, duration: 1400 }); } catch (e) {} }
+  camera(null);
   $("stIntro").innerHTML =
     (prev && prev.rec ? '<div class="st-in-rec"><b>Recap.</b> ' + esc(prev.rec) + "</div>" : "") +
     '<div class="st-in-part">Part ' + (f.part + 1) + " &middot; " + esc(PARTS[f.part].t) + "</div>" +
-    '<div class="st-in-n">Chapter ' + (fi + 1) + " of " + FLOWS.length + "</div><h2>" + esc(f.title) + '</h2><div class="st-imp">' + esc(f.kick) + "</div>" +
+    '<div class="st-in-n">Chapter ' + (fi + 1) + " of " + FLOWS.length + "</div><h2>" + esc(f.title) + "</h2>" +
     '<div class="st-in-sum">' + paras(f.sum) + "</div>" +
     ((f.src && f.src.length) ? '<div class="st-in-rd"><b>Further reading:</b> ' + f.src.map(function (x) { return '<a href="' + esc(x.u) + '" target="_blank" rel="noopener">' + esc(x.t) + "</a>"; }).join("; ") + "</div>" : "") +
     '<div class="st-in-go"><button type="button" data-st="begin">Begin the chapter &rarr;</button></div>';
@@ -269,7 +291,7 @@ function goChapter(fi) {
   $("stProg").innerHTML = progHtml();
   $("stPos").textContent = "Part " + (f.part + 1) + " \u00b7 Chapter " + (fi + 1) + " of " + FLOWS.length + " \u00b7 Introduction";
   markChapters();
-  if (RD.on) rdSpeakCurrent(); else schedule(f.sum + " " + f.kick);
+  if (RD.on) rdSpeakCurrent(); else schedule(f.sum);
 }
 function goStep(si) {
   var f = FLOWS[ST.fi], st = f.steps[si]; if (!st) return;
@@ -308,7 +330,7 @@ function renderPanel() {
   $("stPBody").innerHTML =
     '<div class="st-meta">Chapter ' + (ST.fi + 1) + " of " + FLOWS.length + " &middot; Slide " + (ST.si + 1) + " of " + f.steps.length + " &middot; " + esc(st.y) + " &middot; " + esc(st.p) + "</div>" +
     "<h2>" + esc(st.cap) + '</h2><div class="st-text">' + paras(st.t) + "</div>" +
-    '<div class="st-note"><b>On the map.</b> ' + esc(st.m || "") + "</div>" + '<div id="stRows">' + rowsHtml(st.rows) + "</div>" + orgs + srcHtml(st.src);
+    (st.m ? '<div class="st-note"><b>On the map.</b> ' + esc(st.m) + "</div>" : "") + '<div id="stRows">' + rowsHtml(st.rows) + "</div>" + orgs + srcHtml(st.src);
   glossify($("stPBody")); $("stPBody").scrollTop = 0;
   $("stPanel").classList.toggle("on", !ST.panelShut); $("stTab").classList.toggle("on", ST.panelShut);
   $("stProg").innerHTML = progHtml();
@@ -383,7 +405,7 @@ function rdSay(text, done) {
 }
 function rdSpeakCurrent() {
   if (!RD.on || !ST.on) return;
-  var f = FLOWS[ST.fi], txt = ST.si < 0 ? (f.title + ". " + f.kick + " " + f.sum) : (f.steps[ST.si].cap + ". " + f.steps[ST.si].t);
+  var f = FLOWS[ST.fi], txt = ST.si < 0 ? (f.title + ". " + f.sum) : (f.steps[ST.si].cap + ". " + f.steps[ST.si].t);
   rdSay(txt, function () { if (ST.playing && RD.on) next(); });
 }
 function setRead(on) {

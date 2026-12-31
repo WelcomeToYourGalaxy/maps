@@ -2,8 +2,8 @@
 
 `wars_militaries_weapons.html` carries the story *Chain of Command*, which plays on the map when
 **Play the story** (top of the left panel) is pressed. It explains how the world's armed forces are
-organised from the top down: the rules written for all states, the alliances, the chain inside one
-country from the head of state to the soldier, and the money.
+organised from the top down: the rules written for all states, the alliances, the national governments
+that command and pay, and the commands, bases and units that carry out their orders.
 
 ## Files
 
@@ -34,6 +34,16 @@ on the globe go to the story first, and the wars timeline does not move the came
 
 While the story plays, the map's own layers are switched off and the globe is laid flat; both are
 put back when the story closes.
+
+The flat world is drawn once, with the page's stars around it (`flatWorld` and `worldView` in story.js).
+
+## How it is written
+
+- Strictly from the top down: the world's rules, alliances, national governments, commands and bases, units.
+  No chapter or slide explains the structure from the bottom up.
+- News style: lead with the fact, name the source in the sentence, no staccato runs or closing maxims.
+- One paragraph for each introduction and each slide. The build refuses a `<br>` in either.
+- The map note (`m`) says only what the lists under it do not; it can be left empty.
 
 ## Sourcing
 
