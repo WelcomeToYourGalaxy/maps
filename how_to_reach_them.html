@@ -9782,6 +9782,33 @@ const normName = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-
   .replace(/\b(county|parish|borough|district|province|region|state|city|municipality|prefecture|department|governorate|oblast|canton|voivodeship)\b/g,'')
   .replace(/[^a-z0-9]/g,'');
 const normExact = s => String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+/* Round forty-two: the boundary files often name a unit in the country's
+   own language ("Toscana", "powiat tatrza\u0144ski"), and the list above is
+   matched on its English label. When that finds nothing, the same list is
+   asked for each unit's names in the country's official languages, with
+   other names it goes by. The query carries the longest plain-letter run of
+   the name, so only labels that could match come back. */
+const LOCWORDS=/(^|[^\p{L}])(regierungsbezirk|government|landkreis|kreis|kreisfreie|stadt|bezirk|kanton|powiat|wojew[o\u00f3]dztwo|regione|provincia|libero|consorzio|comunale|citt[a\u00e0]|metropolitana|d[e\u00e9]partement|departamento|provincie|provinz|comunidad|aut[o\u00f3]noma|estado|estat|kommune|kommun|kunta|fylke|l[a\u00e4]n|region|county|district|province|city|state|municipality|commune|of|di|de|della|del|dell|d|l|la|le|il)(?=$|[^\p{L}])/giu;
+const normLoc = s => { let x=String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u0142/g,'l'), y;
+  do { y=x; x=x.replace(LOCWORDS,'$1'); } while(x!==y);
+  return x.replace(/[^\p{L}\p{N}]/gu,''); };
+async function subdivByLocalName(nm, parentQ, countryQ, want){
+  const t=normLoc(nm); if(!t || !isQ(parentQ) || !isQ(countryQ)) return null;
+  const runs=(String(nm).toLowerCase().match(/[a-z]{3,}/g)||[]).filter(w=>normLoc(w));
+  const run=runs.sort((a,b)=>b.length-a.length)[0]; if(!run) return null;
+  const rows=await sparql('SELECT DISTINCT ?d ?dLabel ?l WHERE { wd:'+parentQ+' wdt:P150 ?d . '+
+    'FILTER NOT EXISTS { ?d wdt:P576 [] } FILTER NOT EXISTS { ?d wdt:P1366 [] } '+
+    '{ ?d rdfs:label ?l } UNION { ?d skos:altLabel ?l } BIND(LANG(?l) AS ?g) '+
+    'FILTER(CONTAINS(LCASE(STR(?l)),"'+run+'")) FILTER(?g="en" || EXISTS { wd:'+countryQ+' wdt:P37/wdt:P424 ?g }) '+
+    'SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul" } } LIMIT 800', 'subloc:'+parentQ+':'+run);
+  const hit={};
+  rows.forEach(r=>{ if(normLoc(r.l.value)===t) hit[qid(r.d.value)]=(r.dLabel&&r.dLabel.value)||nm; });
+  const ids=Object.keys(hit); if(!ids.length) return null;
+  /* one name for a city and for the district around it: the one that says
+     it is a unit of the level being looked for */
+  const id=ids.find(q=>want && want.test(hit[q])) || ids[0];
+  return {id:id, label:hit[id], types:[]};
+}
 const SUFFIXES = ['', ' County', ' Province', ' District', ' Region', ' Municipality', ' City',
   ' Department', ' Governorate', ' Prefecture', ' State', ' Parish', ' Borough', ' Canton',
   ' Oblast', ' District Council', ' Metropolitan Municipality'];
@@ -9821,6 +9848,8 @@ async function resolveUnitIn(nm, countryQ, want, parentQ){
         if(sc<bestS){ best={id:qid(r.d.value), label:l, types:[]}; bestS=sc; }
       }
       if(best) return best;
+      const loc=await subdivByLocalName(nm, parentQ, countryQ, want);
+      if(loc) return loc;
     }catch(e){ console.warn('resolve: subdivisions of '+parentQ, e); }
   }
   const vals = SUFFIXES.map(s=>'"'+(nm+s).replace(/"/g,'\\"')+'"@en').join(' ');
@@ -9882,6 +9911,8 @@ async function resolveUnit(nm){
         if(normName(l)===t) return {id:qid(r.d.value), label:l}; }
       for(const r of subs){ const l=(r.dLabel&&r.dLabel.value)||''; const n=normName(l);
         if(n && t && (n.startsWith(t)||t.startsWith(n))) return {id:qid(r.d.value), label:l}; }
+      const loc=await subdivByLocalName(nm, parent.q, STACK[0] && STACK[0].q, null);
+      if(loc) return loc;
     }catch(e){}
   }
   /* then: a label lookup scoped to the country, ranked by what the

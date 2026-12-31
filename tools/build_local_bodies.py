@@ -161,10 +161,11 @@ C['CRI']=[L('canton of Costa Rica',['Q953822'],('Municipal council','concejo mun
 C['SLV']=[L('municipality of El Salvador',['Q3556889'],('Municipal council','concejo municipal'),('Mayor','alcalde'),'sits on the council, which is elected for three years',[cp('El_Salvador_2014','El Salvador','art. 202')],osm=True)]
 C['URY']=[L('department of Uruguay',['Q56059'],('Departmental board','junta departamental'),('Intendant','intendente'),'',[cp('Uruguay_2004','Uruguay','art. 262')])]
 exec(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'build_local_bodies_41.py'),encoding='utf-8').read())
+exec(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'build_local_bodies_42.py'),encoding='utf-8').read())
 out={'about':'What the law itself says every local unit of a level has: its council and its head, with the article that requires them. '
      'Read by how_to_reach_them.html, which adds the council or the head to a place\u2019s page only where the record for that place has none. '
      'Built by hand in round forty from each constitution\u2019s own text (Constitute Project) and, where the constitution names no body, the national act. '
      'A field is left out where the cited text does not state it.',
-     'round':41,'c':{k:{'levels':v} for k,v in C.items()}}
+     'round':42,'c':{k:{'levels':v} for k,v in C.items()}}
 json.dump(out,open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'local_bodies.json'),'w'),ensure_ascii=False,indent=1)
 print(len(C),'countries',sum(len(v) for v in C.values()),'levels')

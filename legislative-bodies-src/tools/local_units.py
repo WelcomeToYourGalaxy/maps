@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import q
 from first_level import LAWS
 STATE = {c for r in LAWS for c in r[1]} | set('Q16110 Q150093 Q215655 Q590080 Q1776764 Q5098 Q36784 Q4925355 Q482821 Q50337 Q15057583 Q12775789'.split())
-LANG = {'ALB': 'sq', 'BGR': 'bg', 'BRA': 'pt', 'PRT': 'pt', 'CZE': 'cs', 'DEU': 'de', 'FRA': 'fr', 'HRV': 'hr', 'HUN': 'hu', 'IDN': 'id', 'ITA': 'it', 'JPN': 'ja', 'KOR': 'ko', 'LTU': 'lt', 'NLD': 'nl', 'NOR': 'nb', 'POL': 'pl', 'ROU': 'ro', 'RUS': 'ru', 'SRB': 'sr', 'SVK': 'sk', 'SWE': 'sv', 'UKR': 'uk'}
+LANG = {'ALB': 'sq', 'BGR': 'bg', 'BRA': 'pt', 'PRT': 'pt', 'CZE': 'cs', 'DEU': 'de', 'FRA': 'fr', 'HRV': 'hr', 'HUN': 'hu', 'IDN': 'id', 'ITA': 'it', 'JPN': 'ja', 'KOR': 'ko', 'LTU': 'lt', 'NLD': 'nl', 'NOR': 'nb', 'POL': 'pl', 'ROU': 'ro', 'RUS': 'ru', 'SRB': 'sr', 'SVK': 'sk', 'SWE': 'sv', 'UKR': 'uk', 'AUT': 'de', 'BEL': 'nl', 'DNK': 'da', 'EST': 'et', 'FIN': 'fi', 'GEO': 'ka', 'GRC': 'el', 'ISL': 'is', 'LUX': 'fr', 'LVA': 'lv', 'MDA': 'ro', 'SVN': 'sl', 'BLR': 'be', 'TUR': 'tr', 'IRN': 'fa', 'KAZ': 'kk', 'MNG': 'mn', 'THA': 'th', 'TWN': 'zh', 'UZB': 'uz', 'DZA': 'fr', 'MAR': 'fr', 'SEN': 'fr', 'BDI': 'fr', 'MOZ': 'pt', 'STP': 'pt'}
 LAST = [0.0]; SHUT = [0.0]     # when the last question was put; until when QLever asked to be left alone
 SKIP = {'city of Ukraine',             # since 2020 a city's council is the council of its hromada, which is read
         'municipality of Spain'}       # Wikidata has an item for the council of every one
@@ -57,12 +57,12 @@ BUDGET = 25     # minutes
 def main(raw):
     p = raw + '/local_units.json'; D = json.load(open(p)) if os.path.exists(p) else {}
     law = json.load(open(os.path.join(HERE, '..', '..', 'tools', 'local_bodies.json')))['c']; tot = 0
-    t0 = time.time(); age = lambda iso: min([D[iso + ' ' + l['unit']]['read'] if iso + ' ' + l['unit'] in D else '' for l in law[iso]['levels'] if l['unit'] not in SKIP and any(x not in STATE for x in l['cls'])] or ['9'])
+    t0 = time.time(); age = lambda iso: min([D[iso + ' ' + l['unit']]['read'] if iso + ' ' + l['unit'] in D else '' for l in law[iso]['levels'] if l['unit'] not in SKIP and not l.get('first') and any(x not in STATE for x in l['cls'])] or ['9'])
     for iso, c in sorted(law.items(), key=lambda kv: age(kv[0])):      # the oldest first; what the time does not reach is read next week
         if time.time() - t0 > BUDGET * 60: print('time is up at', iso, flush=True); break
         groups = collections.defaultdict(list)
         for n, l in enumerate(c['levels']):
-            if l['unit'] in SKIP: continue
+            if l['unit'] in SKIP or l.get('first'): continue      # `first`: a state, province or region, which first_level.py reads
             cls = tuple(x for x in l['cls'] if x not in STATE and x not in GONE)
             if cls and l.get('c'): groups[cls, tuple(l.get('notcls') or [])].append((n, l))
         for (cls, no), ls in groups.items():

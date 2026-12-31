@@ -1,6 +1,6 @@
 {
  "about": "What the law itself says every local unit of a level has: its council and its head, with the article that requires them. Read by how_to_reach_them.html, which adds the council or the head to a place’s page only where the record for that place has none. Built by hand in round forty from each constitution’s own text (Constitute Project) and, where the constitution names no body, the national act. A field is left out where the cited text does not state it.",
- "round": 41,
+ "round": 42,
  "c": {
   "FRA": {
    "levels": [
@@ -443,6 +443,28 @@
        "u": "https://www.constituteproject.org/constitution/Peru_2023?lang=en"
       }
      ]
+    },
+    {
+     "unit": "region of Peru",
+     "cls": [
+      "Q861184"
+     ],
+     "c": {
+      "en": "Regional council",
+      "loc": "consejo regional"
+     },
+     "h": {
+      "en": "Regional governor",
+      "loc": "gobernador regional"
+     },
+     "hs": "the region’s executive",
+     "law": [
+      {
+       "l": "Constitution of Peru, art. 191 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Peru_2023?lang=en"
+      }
+     ],
+     "first": true
     }
    ]
   },
@@ -1011,6 +1033,33 @@
        "u": "https://www.constituteproject.org/constitution/Republic_of_Korea_1987?lang=en"
       }
      ]
+    },
+    {
+     "unit": "city, county or autonomous district of South Korea",
+     "cls": [
+      "Q29045252",
+      "Q17143371",
+      "Q15901936",
+      "Q15634846",
+      "Q18545121",
+      "Q18545295"
+     ],
+     "c": {
+      "en": "Local council",
+      "loc": "의회"
+     },
+     "law": [
+      {
+       "l": "Constitution of the Republic of Korea, art. 118 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Republic_of_Korea_1987?lang=en"
+      }
+     ],
+     "osm": true,
+     "notin": [
+      "Q42142",
+      "Q42103",
+      "Q27289020"
+     ]
     }
    ]
   },
@@ -1137,6 +1186,22 @@
      "c": {
       "en": "Oblast council",
       "loc": "обласна рада"
+     },
+     "law": [
+      {
+       "l": "Constitution of Ukraine, art. 141 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Ukraine_2019?lang=en"
+      }
+     ]
+    },
+    {
+     "unit": "raion of Ukraine",
+     "cls": [
+      "Q1267632"
+     ],
+     "c": {
+      "en": "Raion council",
+      "loc": "районна рада"
      },
      "law": [
       {
@@ -1309,6 +1374,23 @@
       }
      ],
      "osm": true
+    },
+    {
+     "unit": "metropolitan or district municipality of South Africa",
+     "cls": [
+      "Q1530824",
+      "Q1589568"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "municipal council"
+     },
+     "law": [
+      {
+       "l": "Constitution of South Africa, secs. 155 and 157 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/South_Africa_2012?lang=en"
+      }
+     ]
     }
    ]
   },
@@ -1335,6 +1417,23 @@
       }
      ],
      "osm": true
+    },
+    {
+     "unit": "county of Albania",
+     "cls": [
+      "Q104251"
+     ],
+     "c": {
+      "en": "County council",
+      "loc": "këshilli i qarkut"
+     },
+     "law": [
+      {
+       "l": "Constitution of Albania, art. 110 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Albania_2016?lang=en"
+      }
+     ],
+     "first": true
     }
    ]
   },
@@ -3845,6 +3944,2052 @@
        "u": "https://faolex.fao.org/docs/pdf/phi93246.pdf"
       }
      ]
+    }
+   ]
+  },
+  "AUT": {
+   "levels": [
+    {
+     "unit": "municipality of Austria",
+     "cls": [
+      "Q667509"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "Gemeinderat"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "Bürgermeister"
+     },
+     "law": [
+      {
+       "l": "Constitution of Austria, art. 117(1) (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Austria_2013?lang=en"
+      }
+     ],
+     "osm": true,
+     "notin": [
+      "Q1741"
+     ]
+    },
+    {
+     "unit": "state (Land) of Austria",
+     "cls": [
+      "Q261543"
+     ],
+     "c": {
+      "en": "State parliament",
+      "loc": "Landtag"
+     },
+     "h": {
+      "en": "Governor",
+      "loc": "Landeshauptmann"
+     },
+     "hs": "heads the state government, which the state parliament elects",
+     "law": [
+      {
+       "l": "Constitution of Austria, arts. 95 and 101 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Austria_2013?lang=en"
+      }
+     ],
+     "first": true
+    }
+   ]
+  },
+  "BEL": {
+   "levels": [
+    {
+     "unit": "municipality of Belgium",
+     "cls": [
+      "Q493522"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "gemeenteraad / conseil communal"
+     },
+     "law": [
+      {
+       "l": "Constitution of Belgium, arts. 41 and 162 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Belgium_2025?lang=en"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "province of Belgium",
+     "cls": [
+      "Q83116"
+     ],
+     "c": {
+      "en": "Provincial council",
+      "loc": "provincieraad / conseil provincial"
+     },
+     "law": [
+      {
+       "l": "Constitution of Belgium, arts. 41 and 162 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Belgium_2025?lang=en"
+      }
+     ],
+     "first": true
+    }
+   ]
+  },
+  "DNK": {
+   "levels": [
+    {
+     "unit": "municipality of Denmark",
+     "cls": [
+      "Q2177636"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "kommunalbestyrelse"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "borgmester"
+     },
+     "hs": "elected by the council from among its members; chairs the council",
+     "law": [
+      {
+       "l": "Local Government Act (kommunestyrelsesloven), ss. 2, 3 and 6, ministry translation",
+       "u": "https://admin.elections.im.dk/local-elections/act-on-local-government-web-accessible"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "region of Denmark",
+     "cls": [
+      "Q62326"
+     ],
+     "c": {
+      "en": "Regional council",
+      "loc": "regionsråd"
+     },
+     "h": {
+      "en": "Chair of the regional council",
+      "loc": "regionsrådsformand"
+     },
+     "law": [
+      {
+       "l": "Act on Regions (regionsloven), s. 3, ministry translation",
+       "u": "https://www.elections.im.dk/Media/638061785153051178/Act%20on%20Regions.pdf"
+      }
+     ],
+     "first": true
+    }
+   ]
+  },
+  "EST": {
+   "levels": [
+    {
+     "unit": "municipality of Estonia",
+     "cls": [
+      "Q28122896",
+      "Q21583365"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "volikogu"
+     },
+     "law": [
+      {
+       "l": "Constitution of Estonia, arts. 155 and 156 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Estonia_2015?lang=en"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "FIN": {
+   "levels": [
+    {
+     "unit": "municipality of Finland",
+     "cls": [
+      "Q856076"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "valtuusto"
+     },
+     "law": [
+      {
+       "l": "Municipalities Act (410/2015), s. 14, ministry translation",
+       "u": "https://www.finlex.fi/en/legislation/translations/2015/eng/410"
+      }
+     ],
+     "osm": true,
+     "notin": [
+      "Q5689"
+     ]
+    }
+   ]
+  },
+  "GEO": {
+   "levels": [
+    {
+     "unit": "municipality of Georgia",
+     "cls": [
+      "Q2655841",
+      "Q141223668"
+     ],
+     "c": {
+      "en": "Municipal assembly",
+      "loc": "საკრებულო (sakrebulo)"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "მერი (meri)"
+     },
+     "hs": "the municipality’s highest official and its executive body",
+     "law": [
+      {
+       "l": "Organic Law of Georgia, Local Self-Government Code, arts. 23 and 48",
+       "u": "https://matsne.gov.ge/en/document/view/2244429"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "GRC": {
+   "levels": [
+    {
+     "unit": "municipality of Greece",
+     "cls": [
+      "Q1349648"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "δημοτικό συμβούλιο"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "δήμαρχος"
+     },
+     "law": [
+      {
+       "l": "Law 5056/2023, art. 3 (a municipality’s organs: the council, the municipal committee and the mayor), Interior Ministry circular 1275 of 2023",
+       "u": "https://www.ypes.gr/wp-content/uploads/2023/12/eggr103635-egk1275-20231201.pdf"
+      },
+      {
+       "l": "Constitution of Greece, art. 102 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Greece_2019?lang=en"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "ISL": {
+   "levels": [
+    {
+     "unit": "municipality of Iceland",
+     "cls": [
+      "Q955655"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "sveitarstjórn"
+     },
+     "h": {
+      "en": "Municipal administrator (mayor)",
+      "loc": "sveitarstjóri, bæjarstjóri or borgarstjóri"
+     },
+     "hs": "employed by the council to carry out its decisions",
+     "law": [
+      {
+       "l": "Local Authorities Act No. 138/2011, arts. 1, 8, 10 and 54, ministry translation",
+       "u": "https://stjornarradid.is/library/02-Rit--skyrslur-og-skrar/Ensk%20%C3%BE%C3%BD%C3%B0ing%20sveitarstj%C3%B3rnarlaga.pdf"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "IRL": {
+   "levels": [
+    {
+     "unit": "county of Ireland",
+     "cls": [
+      "Q179872",
+      "Q85637361"
+     ],
+     "c": {
+      "en": "County council",
+      "loc": "county council"
+     },
+     "h": {
+      "en": "Chair (Cathaoirleach)",
+      "loc": "Cathaoirleach"
+     },
+     "hs": "chairs the council and is elected under the act; a mayor in some places",
+     "law": [
+      {
+       "l": "Local Government Act 2001, s. 11 (county and city councils)",
+       "u": "https://www.irishstatutebook.ie/eli/2001/act/37/section/11/enacted/en/html"
+      },
+      {
+       "l": "s. 31 (the Cathaoirleach)",
+       "u": "https://www.irishstatutebook.ie/eli/2001/act/37/section/31/enacted/en/html"
+      }
+     ],
+     "osm": true,
+     "notin": [
+      "Q173500"
+     ]
+    },
+    {
+     "unit": "city of Ireland",
+     "cls": [
+      "Q13455645"
+     ],
+     "c": {
+      "en": "City council",
+      "loc": "city council"
+     },
+     "h": {
+      "en": "Chair (Cathaoirleach or Lord Mayor)",
+      "loc": "Cathaoirleach"
+     },
+     "hs": "chairs the council and is elected under the act; a mayor in some places",
+     "law": [
+      {
+       "l": "Local Government Act 2001, s. 11 (county and city councils)",
+       "u": "https://www.irishstatutebook.ie/eli/2001/act/37/section/11/enacted/en/html"
+      },
+      {
+       "l": "s. 31 (the Cathaoirleach)",
+       "u": "https://www.irishstatutebook.ie/eli/2001/act/37/section/31/enacted/en/html"
+      }
+     ],
+     "notin": [
+      "Q133315"
+     ]
+    }
+   ]
+  },
+  "XKX": {
+   "levels": [
+    {
+     "unit": "municipality of Kosovo",
+     "cls": [
+      "Q2989682"
+     ],
+     "c": {
+      "en": "Municipal assembly",
+      "loc": "kuvendi komunal / skupština opštine"
+     },
+     "law": [
+      {
+       "l": "Constitution of Kosovo, arts. 62 and 123 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Kosovo_2020?lang=en"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "LUX": {
+   "levels": [
+    {
+     "unit": "commune of Luxembourg",
+     "cls": [
+      "Q2919801"
+     ],
+     "c": {
+      "en": "Communal council",
+      "loc": "conseil communal"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "bourgmestre"
+     },
+     "hs": "governs with the aldermen as the college of mayor and aldermen",
+     "law": [
+      {
+       "l": "Constitution of Luxembourg as in force since 1 July 2023, art. 122",
+       "u": "https://www.te.gob.mx/vota_elections/page/download/16693"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "LVA": {
+   "levels": [
+    {
+     "unit": "municipality of Latvia",
+     "cls": [
+      "Q3345345",
+      "Q109329953"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "dome"
+     },
+     "h": {
+      "en": "Chair of the council",
+      "loc": "domes priekšsēdētājs"
+     },
+     "hs": "elected by the council from among its members",
+     "law": [
+      {
+       "l": "Local Government Law (Pašvaldību likums), ss. 2, 9 and 12",
+       "u": "https://likumi.lv/ta/en/en/id/336956"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "MLT": {
+   "levels": [
+    {
+     "unit": "locality of Malta",
+     "cls": [
+      "Q719592"
+     ],
+     "c": {
+      "en": "Local council",
+      "loc": "kunsill lokali"
+     },
+     "law": [
+      {
+       "l": "Constitution of Malta, art. 115A (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Malta_2016?lang=en"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "MDA": {
+   "levels": [
+    {
+     "unit": "village, commune or town of Moldova",
+     "cls": [
+      "Q4229812",
+      "Q1963041"
+     ],
+     "c": {
+      "en": "Local council",
+      "loc": "consiliu local"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "primar"
+     },
+     "hs": "elected, as the law provides",
+     "law": [
+      {
+       "l": "Constitution of Moldova, art. 112 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Moldova_2024?lang=en"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "district of Moldova",
+     "cls": [
+      "Q15068450"
+     ],
+     "c": {
+      "en": "District council",
+      "loc": "consiliu raional"
+     },
+     "law": [
+      {
+       "l": "Constitution of Moldova, art. 113 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Moldova_2024?lang=en"
+      }
+     ]
+    }
+   ]
+  },
+  "MNE": {
+   "levels": [
+    {
+     "unit": "municipality of Montenegro",
+     "cls": [
+      "Q838549"
+     ],
+     "c": {
+      "en": "Municipal assembly",
+      "loc": "skupština opštine"
+     },
+     "h": {
+      "en": "President of the municipality",
+      "loc": "predsjednik opštine"
+     },
+     "law": [
+      {
+       "l": "Constitution of Montenegro, art. 115 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Montenegro_2013?lang=en"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "SVN": {
+   "levels": [
+    {
+     "unit": "municipality of Slovenia",
+     "cls": [
+      "Q328584",
+      "Q6960199"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "občinski svet"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "župan"
+     },
+     "hs": "elected by the residents every four years",
+     "law": [
+      {
+       "l": "Zakon o lokalni samoupravi, art. 28 (a municipality’s organs), as set out by the Government of Slovenia",
+       "u": "https://www.gov.si/teme/obcinski-organi/"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "BLR": {
+   "levels": [
+    {
+     "unit": "district of Belarus",
+     "cls": [
+      "Q2043199"
+     ],
+     "c": {
+      "en": "District council of deputies",
+      "loc": "раённы Савет дэпутатаў / районный Совет депутатов"
+     },
+     "law": [
+      {
+       "l": "Constitution of Belarus, arts. 117 and 118 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Belarus_2004?lang=en"
+      }
+     ]
+    },
+    {
+     "unit": "rural council area of Belarus",
+     "cls": [
+      "Q15071808"
+     ],
+     "c": {
+      "en": "Local council of deputies",
+      "loc": "сельскі Савет дэпутатаў / сельский Совет депутатов"
+     },
+     "law": [
+      {
+       "l": "Constitution of Belarus, arts. 117 and 118 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Belarus_2004?lang=en"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "GBR": {
+   "levels": [
+    {
+     "unit": "district or unitary area of England",
+     "cls": [
+      "Q1187580",
+      "Q1002812",
+      "Q1136601"
+     ],
+     "c": {
+      "en": "Council",
+      "loc": "district, borough or city council"
+     },
+     "law": [
+      {
+       "l": "Local Government Act 1972, s. 2 (councils for counties and districts)",
+       "u": "https://www.legislation.gov.uk/ukpga/1972/70/section/2"
+      }
+     ],
+     "osm": true,
+     "notcls": [
+      "Q15979307",
+      "Q15060255"
+     ]
+    },
+    {
+     "unit": "county of England with a county council",
+     "cls": [
+      "Q769603"
+     ],
+     "c": {
+      "en": "County council",
+      "loc": "county council"
+     },
+     "law": [
+      {
+       "l": "Local Government Act 1972, s. 2 (councils for counties and districts)",
+       "u": "https://www.legislation.gov.uk/ukpga/1972/70/section/2"
+      }
+     ],
+     "notin": [
+      "Q23220"
+     ]
+    },
+    {
+     "unit": "London borough",
+     "cls": [
+      "Q211690"
+     ],
+     "c": {
+      "en": "Borough council",
+      "loc": "borough council"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "mayor"
+     },
+     "hs": "elected each year by the council from among its members, unless the borough elects its mayor directly",
+     "law": [
+      {
+       "l": "Local Government Act 1972, sch. 2, paras. 1 and 2",
+       "u": "https://www.legislation.gov.uk/ukpga/1972/70/schedule/2"
+      }
+     ]
+    },
+    {
+     "unit": "principal area of Wales",
+     "cls": [
+      "Q15979307"
+     ],
+     "c": {
+      "en": "Council",
+      "loc": "cyngor / county or county borough council"
+     },
+     "law": [
+      {
+       "l": "Local Government Act 1972, s. 21",
+       "u": "https://www.legislation.gov.uk/ukpga/1972/70/section/21"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "council area of Scotland",
+     "cls": [
+      "Q15060255"
+     ],
+     "c": {
+      "en": "Council",
+      "loc": "council"
+     },
+     "law": [
+      {
+       "l": "Local Government etc. (Scotland) Act 1994, s. 2",
+       "u": "https://www.legislation.gov.uk/ukpga/1994/39/section/2"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "district of Northern Ireland",
+     "cls": [
+      "Q1049540"
+     ],
+     "c": {
+      "en": "District council",
+      "loc": "district council"
+     },
+     "law": [
+      {
+       "l": "Local Government Act (Northern Ireland) 1972, s. 1",
+       "u": "https://www.legislation.gov.uk/apni/1972/9/section/1"
+      }
+     ],
+     "osm": true,
+     "in": [
+      "Q26"
+     ],
+     "notcls": [
+      "Q1317848",
+      "Q21497886"
+     ]
+    }
+   ]
+  },
+  "TUR": {
+   "levels": [
+    {
+     "unit": "municipality of Turkey",
+     "cls": [
+      "Q815324",
+      "Q2460358",
+      "Q2716259",
+      "Q123165444"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "belediye meclisi"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "belediye başkanı"
+     },
+     "hs": "elected; heads the municipal administration",
+     "law": [
+      {
+       "l": "Belediye Kanunu (Law No. 5393), arts. 17 and 37",
+       "u": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5393.pdf"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "district centre of Turkey",
+     "cls": [
+      "Q1147395"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "belediye meclisi"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "belediye başkanı"
+     },
+     "hs": "elected; heads the municipal administration",
+     "law": [
+      {
+       "l": "Belediye Kanunu (Law No. 5393), arts. 4, 17 and 37",
+       "u": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5393.pdf"
+      }
+     ]
+    },
+    {
+     "unit": "province of Turkey without a metropolitan municipality",
+     "cls": [
+      "Q48336"
+     ],
+     "c": {
+      "en": "Provincial assembly",
+      "loc": "il genel meclisi"
+     },
+     "h": {
+      "en": "Governor",
+      "loc": "vali"
+     },
+     "hs": "heads the provincial administration",
+     "law": [
+      {
+       "l": "İl Özel İdaresi Kanunu (Law No. 5302), arts. 9 and 29",
+       "u": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5302.pdf"
+      }
+     ],
+     "notin": [
+      "Q40249",
+      "Q43690",
+      "Q40549",
+      "Q47117",
+      "Q79846",
+      "Q80550",
+      "Q81551",
+      "Q82096",
+      "Q83069",
+      "Q83081",
+      "Q83965",
+      "Q123934",
+      "Q129387",
+      "Q130553",
+      "Q131293",
+      "Q83274",
+      "Q132637",
+      "Q131384",
+      "Q344490",
+      "Q376797",
+      "Q388469",
+      "Q483040",
+      "Q388995",
+      "Q482834",
+      "Q483053",
+      "Q483472",
+      "Q483154",
+      "Q534799",
+      "Q483180",
+      "Q2297724"
+     ],
+     "first": true
+    }
+   ]
+  },
+  "ARG": {
+   "levels": [
+    {
+     "unit": "province of Argentina",
+     "cls": [
+      "Q44753"
+     ],
+     "c": {
+      "en": "Provincial legislature",
+      "loc": "legislatura provincial"
+     },
+     "h": {
+      "en": "Governor",
+      "loc": "gobernador"
+     },
+     "hs": "elected by the province",
+     "law": [
+      {
+       "l": "Constitution of Argentina, art. 122 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Argentina_1994?lang=en"
+      }
+     ],
+     "first": true
+    }
+   ]
+  },
+  "GTM": {
+   "levels": [
+    {
+     "unit": "municipality of Guatemala",
+     "cls": [
+      "Q1872284"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "concejo municipal"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "alcalde"
+     },
+     "hs": "elected directly for four years; sits on the council",
+     "law": [
+      {
+       "l": "Constitution of Guatemala, art. 254 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Guatemala_1993?lang=en"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "HND": {
+   "levels": [
+    {
+     "unit": "municipality of Honduras",
+     "cls": [
+      "Q2602693"
+     ],
+     "c": {
+      "en": "Municipal corporation",
+      "loc": "corporación municipal"
+     },
+     "law": [
+      {
+       "l": "Constitution of Honduras, art. 294 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Honduras_2013?lang=en"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "NIC": {
+   "levels": [
+    {
+     "unit": "municipality of Nicaragua",
+     "cls": [
+      "Q318727"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "concejo municipal"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "alcalde"
+     },
+     "hs": "elected by the people with the vice mayor and the councillors",
+     "law": [
+      {
+       "l": "Constitution of Nicaragua, art. 178 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Nicaragua_2014?lang=en"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "PAN": {
+   "levels": [
+    {
+     "unit": "district of Panama",
+     "cls": [
+      "Q3710488"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "concejo municipal"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "alcalde"
+     },
+     "hs": "elected by direct popular vote for five years",
+     "law": [
+      {
+       "l": "Constitution of Panama, arts. 237 and 241 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Panama_2004?lang=en"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "PRY": {
+   "levels": [
+    {
+     "unit": "municipality of Paraguay",
+     "cls": [
+      "Q917092"
+     ],
+     "c": {
+      "en": "Municipal board",
+      "loc": "junta municipal"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "intendente"
+     },
+     "hs": "elected by direct suffrage",
+     "law": [
+      {
+       "l": "Constitution of Paraguay, art. 167 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Paraguay_2011?lang=en"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "department of Paraguay",
+     "cls": [
+      "Q815068"
+     ],
+     "c": {
+      "en": "Departmental board",
+      "loc": "junta departamental"
+     },
+     "h": {
+      "en": "Governor",
+      "loc": "gobernador"
+     },
+     "hs": "elected by direct vote for five years",
+     "law": [
+      {
+       "l": "Constitution of Paraguay, art. 161 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Paraguay_2011?lang=en"
+      }
+     ],
+     "first": true
+    }
+   ]
+  },
+  "VEN": {
+   "levels": [
+    {
+     "unit": "municipality of Venezuela",
+     "cls": [
+      "Q3327920"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "concejo municipal"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "alcalde"
+     },
+     "hs": "elected for four years",
+     "law": [
+      {
+       "l": "Constitution of Venezuela, arts. 174 and 175 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Venezuela_2009?lang=en"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "state of Venezuela",
+     "cls": [
+      "Q501094"
+     ],
+     "c": {
+      "en": "Legislative council",
+      "loc": "consejo legislativo"
+     },
+     "h": {
+      "en": "Governor",
+      "loc": "gobernador"
+     },
+     "hs": "elected for four years",
+     "law": [
+      {
+       "l": "Constitution of Venezuela, arts. 160 and 162 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Venezuela_2009?lang=en"
+      }
+     ],
+     "first": true
+    }
+   ]
+  },
+  "GUY": {
+   "levels": [
+    {
+     "unit": "region of Guyana",
+     "cls": [
+      "Q2087773"
+     ],
+     "c": {
+      "en": "Regional democratic council",
+      "loc": "regional democratic council"
+     },
+     "law": [
+      {
+       "l": "Constitution of Guyana, art. 73 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Guyana_2016?lang=en"
+      }
+     ],
+     "first": true
+    }
+   ]
+  },
+  "BDI": {
+   "levels": [
+    {
+     "unit": "commune of Burundi",
+     "cls": [
+      "Q1577513"
+     ],
+     "c": {
+      "en": "Communal council",
+      "loc": "conseil communal"
+     },
+     "h": {
+      "en": "Communal administrator",
+      "loc": "administrateur communal"
+     },
+     "hs": "manages the commune under the communal council’s supervision",
+     "law": [
+      {
+       "l": "Constitution of Burundi, art. 271 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Burundi_2018?lang=en"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "DZA": {
+   "levels": [
+    {
+     "unit": "commune of Algeria",
+     "cls": [
+      "Q2989398"
+     ],
+     "c": {
+      "en": "Communal people’s assembly",
+      "loc": "assemblée populaire communale / المجلس الشعبي البلدي"
+     },
+     "h": {
+      "en": "President of the communal people’s assembly",
+      "loc": "président de l’assemblée populaire communale"
+     },
+     "hs": "elected for the assembly’s term; heads the commune’s executive",
+     "law": [
+      {
+       "l": "Loi n° 11-10 du 22 juin 2011 relative à la commune, arts. 15 and 62, Journal officiel No. 37 of 2011",
+       "u": "https://www.joradp.dz/FTP/JO-FRANCAIS/2011/F2011037.pdf"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "CMR": {
+   "levels": [
+    {
+     "unit": "region of Cameroon",
+     "cls": [
+      "Q869042"
+     ],
+     "c": {
+      "en": "Regional council",
+      "loc": "conseil régional"
+     },
+     "h": {
+      "en": "President of the regional council",
+      "loc": "président du conseil régional"
+     },
+     "law": [
+      {
+       "l": "Constitution of Cameroon, art. 57 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Cameroon_2008?lang=en"
+      }
+     ],
+     "first": true
+    }
+   ]
+  },
+  "COD": {
+   "levels": [
+    {
+     "unit": "province of the Democratic Republic of the Congo",
+     "cls": [
+      "Q654140"
+     ],
+     "c": {
+      "en": "Provincial assembly",
+      "loc": "assemblée provinciale"
+     },
+     "h": {
+      "en": "Governor",
+      "loc": "gouverneur"
+     },
+     "hs": "elected by the provincial deputies for five years",
+     "law": [
+      {
+       "l": "Constitution of the Democratic Republic of the Congo, arts. 197 and 198 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Democratic_Republic_of_the_Congo_2011?lang=en"
+      }
+     ],
+     "first": true
+    }
+   ]
+  },
+  "ETH": {
+   "levels": [
+    {
+     "unit": "regional state of Ethiopia",
+     "cls": [
+      "Q1057504"
+     ],
+     "c": {
+      "en": "State council",
+      "loc": "state council"
+     },
+     "law": [
+      {
+       "l": "Constitution of Ethiopia, art. 50 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Ethiopia_1994?lang=en"
+      }
+     ],
+     "notin": [
+      "Q3624",
+      "Q193486"
+     ],
+     "first": true
+    }
+   ]
+  },
+  "GHA": {
+   "levels": [
+    {
+     "unit": "district of Ghana",
+     "cls": [
+      "Q545769"
+     ],
+     "c": {
+      "en": "District assembly",
+      "loc": "district, municipal or metropolitan assembly"
+     },
+     "h": {
+      "en": "District chief executive",
+      "loc": "district chief executive"
+     },
+     "hs": "appointed by the President with the approval of two thirds of the assembly members present",
+     "law": [
+      {
+       "l": "Constitution of Ghana, arts. 241, 242 and 243 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Ghana_1996?lang=en"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "GMB": {
+   "levels": [
+    {
+     "unit": "local government area of the Gambia",
+     "cls": [
+      "Q2054441"
+     ],
+     "c": {
+      "en": "Area or city council",
+      "loc": "area, municipal or city council"
+     },
+     "h": {
+      "en": "Mayor or chairperson",
+      "loc": "mayor or chairperson"
+     },
+     "hs": "elected directly",
+     "law": [
+      {
+       "l": "Constitution of the Gambia, secs. 193 and 194 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Gambia_2018?lang=en"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "MWI": {
+   "levels": [
+    {
+     "unit": "district of Malawi",
+     "cls": [
+      "Q1058387"
+     ],
+     "c": {
+      "en": "District council",
+      "loc": "district council"
+     },
+     "law": [
+      {
+       "l": "Constitution of Malawi, secs. 146 and 147 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Malawi_2017?lang=en"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "MAR": {
+   "levels": [
+    {
+     "unit": "commune of Morocco",
+     "cls": [
+      "Q2989400",
+      "Q17318027",
+      "Q3327862"
+     ],
+     "c": {
+      "en": "Communal council",
+      "loc": "conseil communal"
+     },
+     "h": {
+      "en": "President of the council",
+      "loc": "président du conseil communal"
+     },
+     "hs": "carries out the council’s decisions",
+     "law": [
+      {
+       "l": "Constitution of Morocco, arts. 135 and 138 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Morocco_2011?lang=en"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "region of Morocco",
+     "cls": [
+      "Q845643"
+     ],
+     "c": {
+      "en": "Regional council",
+      "loc": "conseil régional"
+     },
+     "h": {
+      "en": "President of the council",
+      "loc": "président du conseil régional"
+     },
+     "hs": "carries out the council’s decisions",
+     "law": [
+      {
+       "l": "Constitution of Morocco, arts. 135 and 138 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Morocco_2011?lang=en"
+      }
+     ],
+     "first": true
+    }
+   ]
+  },
+  "MOZ": {
+   "levels": [
+    {
+     "unit": "municipality of Mozambique",
+     "cls": [
+      "Q56036687"
+     ],
+     "c": {
+      "en": "Municipal assembly",
+      "loc": "assembleia municipal"
+     },
+     "h": {
+      "en": "President of the municipal council",
+      "loc": "presidente do conselho municipal"
+     },
+     "hs": "elected; heads the municipal executive",
+     "law": [
+      {
+       "l": "Constitution of Mozambique, arts. 273 and 275 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Mozambique_2007?lang=en"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "province of Mozambique",
+     "cls": [
+      "Q695469"
+     ],
+     "c": {
+      "en": "Provincial assembly",
+      "loc": "assembleia provincial"
+     },
+     "law": [
+      {
+       "l": "Constitution of Mozambique, art. 142 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Mozambique_2007?lang=en"
+      }
+     ],
+     "first": true
+    }
+   ]
+  },
+  "NAM": {
+   "levels": [
+    {
+     "unit": "region of Namibia",
+     "cls": [
+      "Q608843"
+     ],
+     "c": {
+      "en": "Regional council",
+      "loc": "regional council"
+     },
+     "h": {
+      "en": "Chairperson of the management committee",
+      "loc": "chairperson"
+     },
+     "hs": "elected by the regional council’s members",
+     "law": [
+      {
+       "l": "Constitution of Namibia, arts. 102, 103 and 109 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Namibia_2014?lang=en"
+      }
+     ],
+     "first": true
+    }
+   ]
+  },
+  "STP": {
+   "levels": [
+    {
+     "unit": "district of São Tomé and Príncipe",
+     "cls": [
+      "Q911736"
+     ],
+     "c": {
+      "en": "District assembly",
+      "loc": "assembleia distrital"
+     },
+     "h": {
+      "en": "Chair of the district council",
+      "loc": "presidente da câmara distrital"
+     },
+     "hs": "elected from among the members of the district assembly",
+     "law": [
+      {
+       "l": "Constitution of São Tomé and Príncipe, arts. 139 and 142 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Sao_Tome_and_Principe_2003?lang=en"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "SEN": {
+   "levels": [
+    {
+     "unit": "commune of Senegal",
+     "cls": [
+      "Q2989649"
+     ],
+     "c": {
+      "en": "Municipal council",
+      "loc": "conseil municipal"
+     },
+     "law": [
+      {
+       "l": "Constitution of Senegal, art. 102 (assemblies elected by universal direct suffrage) (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Senegal_2016?lang=en"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "UGA": {
+   "levels": [
+    {
+     "unit": "district of Uganda",
+     "cls": [
+      "Q3539870"
+     ],
+     "c": {
+      "en": "District council",
+      "loc": "district council"
+     },
+     "h": {
+      "en": "District chairperson",
+      "loc": "district chairperson"
+     },
+     "hs": "elected by universal adult suffrage; the district’s political head",
+     "law": [
+      {
+       "l": "Constitution of Uganda, arts. 180, 181 and 183 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Uganda_2017?lang=en"
+      }
+     ],
+     "osm": true,
+     "notin": [
+      "Q3894"
+     ]
+    }
+   ]
+  },
+  "ZMB": {
+   "levels": [
+    {
+     "unit": "district of Zambia",
+     "cls": [
+      "Q2744064"
+     ],
+     "c": {
+      "en": "City, municipal or town council",
+      "loc": "council"
+     },
+     "h": {
+      "en": "Mayor or council chairperson",
+      "loc": "mayor or council chairperson"
+     },
+     "hs": "sits on the council with the elected councillors",
+     "law": [
+      {
+       "l": "Constitution of Zambia, arts. 152, 153 and 154 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Zambia_2016?lang=en"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "ARM": {
+   "levels": [
+    {
+     "unit": "municipality of Armenia",
+     "cls": [
+      "Q3685430"
+     ],
+     "c": {
+      "en": "Community council",
+      "loc": "համայնքի ավագանի"
+     },
+     "h": {
+      "en": "Community mayor",
+      "loc": "համայնքի ղեկավար"
+     },
+     "hs": "elected for five years",
+     "law": [
+      {
+       "l": "Constitution of Armenia, art. 181 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Armenia_2020?lang=en"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "BTN": {
+   "levels": [
+    {
+     "unit": "gewog of Bhutan",
+     "cls": [
+      "Q1352019"
+     ],
+     "c": {
+      "en": "Gewog council",
+      "loc": "gewog tshogde"
+     },
+     "h": {
+      "en": "Gup",
+      "loc": "gup"
+     },
+     "hs": "elected by the people of the gewog; chairs the gewog tshogde",
+     "law": [
+      {
+       "l": "Constitution of Bhutan, art. 22 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Bhutan_2008?lang=en"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "dzongkhag (district) of Bhutan",
+     "cls": [
+      "Q831889"
+     ],
+     "c": {
+      "en": "District council",
+      "loc": "dzongkhag tshogdu"
+     },
+     "law": [
+      {
+       "l": "Constitution of Bhutan, art. 22 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Bhutan_2008?lang=en"
+      }
+     ],
+     "first": true
+    }
+   ]
+  },
+  "IRN": {
+   "levels": [
+    {
+     "unit": "city of Iran",
+     "cls": [
+      "Q56557504"
+     ],
+     "c": {
+      "en": "City council",
+      "loc": "شورای اسلامی شهر"
+     },
+     "law": [
+      {
+       "l": "Constitution of Iran, arts. 7 and 100 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Iran_1989?lang=en"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "district (bakhsh) of Iran",
+     "cls": [
+      "Q11353"
+     ],
+     "c": {
+      "en": "District council",
+      "loc": "شورای اسلامی بخش"
+     },
+     "law": [
+      {
+       "l": "Constitution of Iran, arts. 7 and 100 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Iran_1989?lang=en"
+      }
+     ]
+    },
+    {
+     "unit": "county (shahrestan) of Iran",
+     "cls": [
+      "Q137535"
+     ],
+     "c": {
+      "en": "County council",
+      "loc": "شورای اسلامی شهرستان"
+     },
+     "law": [
+      {
+       "l": "Constitution of Iran, arts. 7 and 100 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Iran_1989?lang=en"
+      }
+     ]
+    },
+    {
+     "unit": "province of Iran",
+     "cls": [
+      "Q1344695"
+     ],
+     "c": {
+      "en": "Provincial council",
+      "loc": "شورای اسلامی استان"
+     },
+     "law": [
+      {
+       "l": "Constitution of Iran, arts. 7 and 100 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Iran_1989?lang=en"
+      }
+     ],
+     "first": true
+    }
+   ]
+  },
+  "KAZ": {
+   "levels": [
+    {
+     "unit": "district or city of Kazakhstan",
+     "cls": [
+      "Q2643128",
+      "Q129725870"
+     ],
+     "c": {
+      "en": "Local representative body",
+      "loc": "мәслихат / маслихат"
+     },
+     "h": {
+      "en": "Akim",
+      "loc": "әкім / аким"
+     },
+     "hs": "heads the local executive and represents the President and the Government",
+     "law": [
+      {
+       "l": "Constitution of Kazakhstan, arts. 88 and 89 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Kazakhstan_2026?lang=en"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "region or city of republican significance of Kazakhstan",
+     "cls": [
+      "Q836672",
+      "Q12266391"
+     ],
+     "c": {
+      "en": "Local representative body",
+      "loc": "мәслихат / маслихат"
+     },
+     "h": {
+      "en": "Akim",
+      "loc": "әкім / аким"
+     },
+     "hs": "appointed by the President with the consent of the maslikhat’s deputies",
+     "law": [
+      {
+       "l": "Constitution of Kazakhstan, arts. 88 and 89 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Kazakhstan_2026?lang=en"
+      }
+     ],
+     "first": true
+    }
+   ]
+  },
+  "MNG": {
+   "levels": [
+    {
+     "unit": "soum of Mongolia",
+     "cls": [
+      "Q1518096"
+     ],
+     "c": {
+      "en": "Assembly of citizens’ representatives",
+      "loc": "Иргэдийн Төлөөлөгчдийн Хурал"
+     },
+     "h": {
+      "en": "Governor",
+      "loc": "Засаг дарга"
+     },
+     "hs": "nominated by the local assembly and appointed by the governor of the province",
+     "law": [
+      {
+       "l": "Constitution of Mongolia, arts. 59 and 60 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Mongolia_2001?lang=en"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "province (aimag) of Mongolia",
+     "cls": [
+      "Q50399"
+     ],
+     "c": {
+      "en": "Assembly of citizens’ representatives",
+      "loc": "Иргэдийн Төлөөлөгчдийн Хурал"
+     },
+     "h": {
+      "en": "Governor",
+      "loc": "Засаг дарга"
+     },
+     "hs": "nominated by the province’s assembly and appointed by the Prime Minister",
+     "law": [
+      {
+       "l": "Constitution of Mongolia, arts. 59 and 60 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Mongolia_2001?lang=en"
+      }
+     ],
+     "first": true
+    }
+   ]
+  },
+  "NPL": {
+   "levels": [
+    {
+     "unit": "rural municipality of Nepal",
+     "cls": [
+      "Q29467088"
+     ],
+     "c": {
+      "en": "Village assembly",
+      "loc": "गाउँ सभा"
+     },
+     "h": {
+      "en": "Head of the village executive",
+      "loc": "गाउँपालिका अध्यक्ष"
+     },
+     "hs": "elected by the voters of the area",
+     "law": [
+      {
+       "l": "Constitution of Nepal, arts. 215, 221 and 222 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Nepal_2016?lang=en"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "municipality of Nepal",
+     "cls": [
+      "Q3492039",
+      "Q28544871"
+     ],
+     "c": {
+      "en": "Municipal assembly",
+      "loc": "नगर सभा"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "नगर प्रमुख"
+     },
+     "hs": "elected by the voters of the municipality",
+     "law": [
+      {
+       "l": "Constitution of Nepal, arts. 216, 221 and 223 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Nepal_2016?lang=en"
+      }
+     ]
+    },
+    {
+     "unit": "district of Nepal",
+     "cls": [
+      "Q2537537"
+     ],
+     "c": {
+      "en": "District assembly",
+      "loc": "जिल्ला सभा"
+     },
+     "law": [
+      {
+       "l": "Constitution of Nepal, art. 220 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Nepal_2016?lang=en"
+      }
+     ]
+    },
+    {
+     "unit": "province of Nepal",
+     "cls": [
+      "Q22049119"
+     ],
+     "c": {
+      "en": "Provincial assembly",
+      "loc": "प्रदेश सभा"
+     },
+     "h": {
+      "en": "Chief minister",
+      "loc": "मुख्यमन्त्री"
+     },
+     "hs": "appointed from the party with a majority in the provincial assembly",
+     "law": [
+      {
+       "l": "Constitution of Nepal, arts. 168 and 175 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Nepal_2016?lang=en"
+      }
+     ],
+     "first": true
+    }
+   ]
+  },
+  "TWN": {
+   "levels": [
+    {
+     "unit": "township or county-administered city of Taiwan",
+     "cls": [
+      "Q2367508",
+      "Q12039044",
+      "Q17194218",
+      "Q713146"
+     ],
+     "c": {
+      "en": "Township or city council",
+      "loc": "鄉鎮市民代表會"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "鄉鎮市長"
+     },
+     "hs": "elected by the residents for four years",
+     "law": [
+      {
+       "l": "Local Government Act (地方制度法), arts. 5, 33 and 57",
+       "u": "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=A0040003"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "county or provincial city of Taiwan",
+     "cls": [
+      "Q706447",
+      "Q83020"
+     ],
+     "c": {
+      "en": "County or city council",
+      "loc": "縣市議會"
+     },
+     "h": {
+      "en": "Magistrate or mayor",
+      "loc": "縣市長"
+     },
+     "hs": "elected by the residents for four years",
+     "law": [
+      {
+       "l": "Local Government Act (地方制度法), arts. 5, 33 and 56",
+       "u": "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=A0040003"
+      }
+     ],
+     "first": true
+    },
+    {
+     "unit": "special municipality of Taiwan",
+     "cls": [
+      "Q2225003"
+     ],
+     "c": {
+      "en": "City council",
+      "loc": "市議會"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "市長"
+     },
+     "hs": "elected by the residents for four years",
+     "law": [
+      {
+       "l": "Local Government Act (地方制度法), arts. 5, 33 and 55",
+       "u": "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=A0040003"
+      }
+     ],
+     "first": true
+    }
+   ]
+  },
+  "TJK": {
+   "levels": [
+    {
+     "unit": "district of Tajikistan",
+     "cls": [
+      "Q4389115"
+     ],
+     "c": {
+      "en": "Assembly of people’s deputies",
+      "loc": "Маҷлиси вакилони халқ"
+     },
+     "h": {
+      "en": "Chairman",
+      "loc": "раис"
+     },
+     "hs": "appointed by the President with the assembly’s approval",
+     "law": [
+      {
+       "l": "Constitution of Tajikistan, arts. 77 and 78 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Tajikistan_2016?lang=en"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "THA": {
+   "levels": [
+    {
+     "unit": "local administrative organisation of Thailand",
+     "cls": [
+      "Q15140073",
+      "Q15141625",
+      "Q13025342",
+      "Q15141632"
+     ],
+     "c": {
+      "en": "Local assembly",
+      "loc": "สภาท้องถิ่น"
+     },
+     "h": {
+      "en": "Local administrator (mayor or chief executive)",
+      "loc": "ผู้บริหารท้องถิ่น"
+     },
+     "hs": "elected, or installed with the local assembly’s approval",
+     "law": [
+      {
+       "l": "Constitution of Thailand, sec. 252 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Thailand_2017?lang=en"
+      }
+     ],
+     "osm": true
+    }
+   ]
+  },
+  "TKM": {
+   "levels": [
+    {
+     "unit": "district or city of Turkmenistan",
+     "cls": [
+      "Q5283544",
+      "Q828658"
+     ],
+     "c": {
+      "en": "People’s council",
+      "loc": "halk maslahaty"
+     },
+     "h": {
+      "en": "Governor (hyakim)",
+      "loc": "häkim"
+     },
+     "hs": "appointed and dismissed by the President",
+     "law": [
+      {
+       "l": "Constitution of Turkmenistan, arts. 109, 111 and 112 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Turkmenistan_2016?lang=en"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "province of Turkmenistan",
+     "cls": [
+      "Q12014176"
+     ],
+     "c": {
+      "en": "People’s council",
+      "loc": "halk maslahaty"
+     },
+     "h": {
+      "en": "Governor (hyakim)",
+      "loc": "häkim"
+     },
+     "hs": "appointed and dismissed by the President",
+     "law": [
+      {
+       "l": "Constitution of Turkmenistan, arts. 109, 111 and 112 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Turkmenistan_2016?lang=en"
+      }
+     ],
+     "first": true
+    }
+   ]
+  },
+  "UZB": {
+   "levels": [
+    {
+     "unit": "district of Uzbekistan",
+     "cls": [
+      "Q2631599"
+     ],
+     "c": {
+      "en": "Council of people’s deputies",
+      "loc": "xalq deputatlari Kengashi"
+     },
+     "h": {
+      "en": "Governor (khokim)",
+      "loc": "hokim"
+     },
+     "hs": "heads the executive; may not chair the council",
+     "law": [
+      {
+       "l": "Constitution of Uzbekistan, arts. 120 and 121 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Uzbekistan_2023?lang=en"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "region of Uzbekistan",
+     "cls": [
+      "Q842420"
+     ],
+     "c": {
+      "en": "Council of people’s deputies",
+      "loc": "xalq deputatlari Kengashi"
+     },
+     "h": {
+      "en": "Governor (khokim)",
+      "loc": "hokim"
+     },
+     "hs": "heads the executive; may not chair the council",
+     "law": [
+      {
+       "l": "Constitution of Uzbekistan, arts. 120 and 121 (Constitute Project translation)",
+       "u": "https://www.constituteproject.org/constitution/Uzbekistan_2023?lang=en"
+      }
+     ],
+     "first": true
+    }
+   ]
+  },
+  "NZL": {
+   "levels": [
+    {
+     "unit": "territorial authority of New Zealand",
+     "cls": [
+      "Q941036",
+      "Q2881272"
+     ],
+     "c": {
+      "en": "City or district council",
+      "loc": "council"
+     },
+     "h": {
+      "en": "Mayor",
+      "loc": "mayor"
+     },
+     "hs": "elected; leads the council’s members",
+     "law": [
+      {
+       "l": "Local Government Act 2002, s. 41(2) and s. 41A (reprint of January 2020)",
+       "u": "https://www.cms.int/cami/sites/default/files/document/cms_nlp_nzl_government_act_2002.pdf"
+      }
+     ],
+     "osm": true
+    },
+    {
+     "unit": "region of New Zealand",
+     "cls": [
+      "Q216712"
+     ],
+     "c": {
+      "en": "Regional council",
+      "loc": "regional council"
+     },
+     "h": {
+      "en": "Chairperson",
+      "loc": "chairperson"
+     },
+     "hs": "elected by the council’s members",
+     "law": [
+      {
+       "l": "Local Government Act 2002, s. 41(1) (reprint of January 2020)",
+       "u": "https://www.cms.int/cami/sites/default/files/document/cms_nlp_nzl_government_act_2002.pdf"
+      }
+     ],
+     "notin": [
+      "Q726917"
+     ],
+     "first": true
     }
    ]
   }
