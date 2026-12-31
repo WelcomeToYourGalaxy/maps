@@ -228,6 +228,12 @@ worldwide and to say so.
   Commission cases and the Commonwealth case; four items taken out of the published-list comparison, each
   named in that list's 'left out' note.
 
+## Round 18 (31 December 2026)
+- Four groups, each with a recorded consequence: the Gupta family and the Zumas (tier 1), Ravalomanana and
+  Tiko, Sasikala and her relatives, Janardhana Reddy of Ballari (tier 2). 249 groups in 129 countries.
+- Checked and already on the map under other spellings: Saleh (Yemen), Bakiyev (Kyrgyzstan), Jammeh (Gambia).
+- Not taken: Bo Xilai, Montesinos (not read this round).
+
 ## Still to do
 - Check the 12 remaining `unchecked` records (run `research/fetch.py` somewhere that can reach Wikipedia).
 - Candidates not yet written for want of a checked source: Palestine (not in `iso3.json`), Fiji, Croatia, Kosovo (the 2016 'Pronto' recordings), Slovakia, Burundi, Spain (the prime minister's brother's trial),
