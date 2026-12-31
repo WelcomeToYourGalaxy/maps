@@ -31,7 +31,7 @@ I("ma", 1, "R", 2018, "Epic Systems Corp. v. Lewis", "Verona, Wisconsin", "Unite
   "The court said Congress told judges in 1925 to enforce arbitration agreements as written, and the later labour law does not clearly say otherwise.",
   "A survey for the Economic Policy Institute found 56 per cent of private-sector workers outside unions bound by such terms, about 60 million people, and about one covered worker in 10,400 filing a claim in a year. In 2022 Congress itself took sexual assault and harassment claims back out of forced arbitration.",
   "C", wp="Epic Systems Corp. v. Lewis", big=1, ch="claim", sc=True)
-I("ma", 0, "S", 1890, "Sherman Antitrust Act", "Cleveland, Ohio", "United States", "Standard Oil Company Building (Cleveland)",
+I("ma", 0, "S", 1890, "Sherman Antitrust Act", "Cleveland, Ohio", "United States", "Cleveland",
   "Bans agreements that restrain trade and attempts to monopolise a market. Most countries now have a competition law of this kind.",
   "Congress acted against the oil, sugar and railway trusts, saying no private body should hold the power of a king over the necessaries of life.",
   wp="Sherman Antitrust Act")

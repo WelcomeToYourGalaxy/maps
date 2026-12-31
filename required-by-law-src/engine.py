@@ -13,8 +13,9 @@ CSS = r'''
 body.story-on.leg-view #rcol:has(#legBox.min){width:min(310px,calc(100vw - 24px))}
 #rcol #legBox.min{align-self:flex-end;width:178px;max-width:100%;padding:7px 10px 7px 12px}
 #rcol #legBox.min .bh{margin-bottom:0}
+@media (max-width:820px){#chapBox,#chapBox.in{transform:none!important;width:auto}}
 @media (min-width:821px){
-body.story-on #chapBox{left:calc(352px + (100% - 364px) / 2);width:min(760px,calc(100% - 384px))}
+body.story-on #chapBox{--w:max(min(560px,100% - 390px),min(760px,100% - 656px));width:calc(var(--w));left:max(50%,calc(366px + var(--w) / 2))}
 #rcol:has(#slide.on){width:min(594px,calc(100vw - 372px))}
 #rcol:has(#slide.mini){width:230px}
 }

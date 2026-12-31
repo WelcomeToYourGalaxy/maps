@@ -124,7 +124,7 @@ I("tx", 1, "S", 1999, "The Double Irish", "Grand Canal Dock, Dublin", "Ireland",
   "Ireland said its tax rules were open to all companies and had brought employers to the country.",
   "Ireland closed the arrangement to new companies in 2015 and ended it in 2020, under pressure from the European Union and the United States. Filings reported by Reuters showed that in 2017 Google moved 19.9 billion euros through a Dutch company to Bermuda by this route.",
   "A", wp="Double Irish arrangement", ch="tax")
-I("tx", 1, "T", 1983, "India-Mauritius tax treaty", "Port Louis", "Mauritius", "Port Louis",
+I("tx", 1, "T", 1982, "India-Mauritius tax treaty", "Port Louis", "Mauritius", "Port Louis",
   "Let a company based in Mauritius sell shares in Indian companies and pay capital gains tax in neither country.",
   "The two governments said the treaty would prevent the same income being taxed twice and encourage investment.",
   "About a third of all foreign investment recorded as entering India between 2000 and 2015 came through Mauritius, an island of 1.3 million people, much of it Indian money sent out and brought back. India renegotiated the treaty in 2016 to tax the gains.",

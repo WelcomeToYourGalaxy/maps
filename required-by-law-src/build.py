@@ -24,11 +24,11 @@ iia = json.load(open(HERE + "data/iia.json")); isds = json.load(open(HERE + "dat
 
 # ---------------------------------------------------------------- the menu
 M = MN.M
-# places whose Wikipedia article has no coordinates in Wikidata: typed from the address of the building or site
-MANUAL = {"International Union for the Protection of New Varieties of Plants": [6.1388, 46.2232], "Standard Oil Company Building (Cleveland)": [-81.6944, 41.4993], "Bisha mine": [37.47, 15.47],
-          "Supreme Court of the Netherlands": [4.3165, 52.0835], "Des Moines Water Works": [-93.6510, 41.5720], "Siemens": [11.5770, 48.1437], "World Bank Group headquarters": [-77.0425, 38.8990],
-          "Food and Agriculture Organization": [12.4886, 41.8826],
-          "International Monetary Fund": [-77.0441, 38.8989], "U.S. Securities and Exchange Commission": [-77.0063, 38.8983], "Xolobeni": [30.08, -31.17]}
+# places whose Wikipedia article has no coordinates in Wikidata: found in OpenStreetMap by the name or address of the building or site
+MANUAL = {"International Union for the Protection of New Varieties of Plants": [6.1367, 46.2220], "Bisha mine": [37.5025, 15.5144],
+          "Supreme Court of the Netherlands": [4.31621, 52.08297], "Des Moines Water Works": [-93.6476, 41.5683], "Siemens": [11.5755, 48.1442], "World Bank Group headquarters": [-77.0426, 38.8988],
+          "Food and Agriculture Organization": [12.4887, 41.8828],
+          "International Monetary Fund": [-77.0442, 38.8989], "U.S. Securities and Exchange Commission": [-77.0042, 38.8975], "Xolobeni": [30.0616, -31.1706]}
 for m in M:
     if not m["flag"]: m["g"] = m["g"] or GY.GREY[m["n"]]; assert m["g"] in MN.GREYS, m["n"]
     assert m["c"] in CTY, m["c"]

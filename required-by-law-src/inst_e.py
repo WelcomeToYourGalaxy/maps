@@ -232,7 +232,7 @@ I("en", 1, "S", 1962, "Common Agricultural Policy, payments by the hectare (Euro
 I("en", 1, "S", 2012, "Export of pesticides banned at home (European Union Regulation 649/2012)", "Brussels", "Belgium", "Berlaymont building",
   "Allows companies to manufacture in the European Union, and export, pesticides that the Union has banned on its own fields for the harm they do to health or the environment, provided the importing country is notified.",
   "The Union says the importing country is told and decides for itself, which respects its sovereignty.",
-  "Export notifications obtained by the Swiss group Public Eye and by Unearthed showed more than 81,000 tonnes of such pesticides planned for export in 2018, most to poorer countries with weaker controls. The European Commission promised in its Chemicals Strategy of 2020 to end the practice. It had not proposed the law by the build date of this map. France and Belgium have passed national bans.",
+  "Export notifications obtained by the Swiss group Public Eye and by Unearthed showed more than 81,000 tonnes of such pesticides planned for export in 2018, most to poorer countries with weaker controls. The European Commission promised in its Chemicals Strategy of 2020 to end the practice. It dropped the promise in June 2026. France and Belgium have passed national bans.",
   "A", wp="Regulation of pesticides in the European Union")
 I("en", 1, "T", 1998, "Rotterdam Convention, the consensus rule", "Rotterdam", "Netherlands", "Rotterdam",
   "A treaty under which a hazardous chemical is put on a list that requires the importing country's consent before trade. Adding a chemical needs the agreement of every member state.",

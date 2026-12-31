@@ -32,7 +32,7 @@ I("co", 0, "D", 1984, "The business judgment rule (Aronson v. Lewis)", "Dover, D
   "Courts do not second-guess a business decision that directors made honestly and with care, even if it turns out badly.",
   "Judges are not managers. A board that could be sued over every decision that lost money would stop taking the risks a business has to take.",
   wp="Business judgment rule")
-I("co", 1, "S", 1899, "Delaware General Corporation Law", "Dover, Delaware", "United States", "Delaware Legislative Hall",
+I("co", 1, "S", 1899, "Delaware General Corporation Law", "Dover, Delaware", "United States", "Old State House (Dover, Delaware)",
   "Sets the rules for the internal affairs of any company that registers in Delaware, wherever it does business. About two thirds of the Fortune 500 are registered there.",
   "Delaware says a flexible law, a specialist court and a large body of case law give companies certainty. The state copied New Jersey's liberal law in 1899 in order to draw registrations and the fees that come with them.",
   "Delaware is paid by the companies whose duties it writes. Fees from registered companies are among the largest sources of the state's revenue, while the workers, customers and neighbours of those companies in other states and countries have no vote in Delaware.",
