@@ -72,6 +72,11 @@ jobs:
           cp legislative-bodies-src/data/local_units.json "$RUNNER_TEMP/raw/" || true
           python3 legislative-bodies-src/tools/local_units.py "$RUNNER_TEMP/raw"
           cp "$RUNNER_TEMP/raw/local_units.json" legislative-bodies-src/data/
+      - name: party groups and officers from each legislature's fact box
+        run: |
+          cp legislative-bodies-src/data/house_boxes.json "$RUNNER_TEMP/raw/" || true
+          python3 legislative-bodies-src/tools/house_boxes.py "$RUNNER_TEMP/raw"
+          cp "$RUNNER_TEMP/raw/house_boxes.json" legislative-bodies-src/data/
       # A house that cannot be read, or comes back too short, keeps its last good list (data/members_read.json).
       - name: member lists from Wikipedia and parliaments' own pages
         run: python3 legislative-bodies-src/tools/fetch_members.py

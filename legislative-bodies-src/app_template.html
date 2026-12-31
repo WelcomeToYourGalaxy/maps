@@ -291,7 +291,7 @@ function buildKey() {
   });
   h += '<div class="frow" style="margin-top:8px"><button class="btn" type="button" id="allOn">All on</button><button class="btn" type="button" id="allOff">All off</button></div>';
   h += '<div class="psec">Shade the countries by</div><select id="lensSel"><option value="">Nothing</option>' + LENSES.map((l) => '<option value="' + l.k + '"' + (S.lens === l.k ? " selected" : "") + '>' + esc(l.label) + '</option>').join("") + '</select><div class="desc" id="lensDesc"></div>';
-  h += '<div class="psec">People, who are not drawn as points</div><div class="desc">' + num(D.members) + ' sitting members and ' + num(D.officers) + ' presiding officers, clerks, floor leaders, whips and committee officers are listed inside each country. Click a country to open its list, or type a name above.</div>';
+  h += '<div class="psec">People, who are not drawn as points</div><div class="desc">' + num(D.members) + ' sitting members and ' + num(D.officers) + ' presiding officers, clerks, floor leaders, whips, committee chairs and committee officers are listed inside each country, house or committee. Click a country to open its list, or type a name above.</div>';
   const fv = $("#find") ? $("#find").value : "";
   $("#keyBody").innerHTML = h;
   $("#lede2").textContent = num(E.length + D.local) + " bodies and " + num(D.people) + " named people in " + num(Object.keys(C).length) + " countries and territories. Rebuilt from its sources every week, last on " + D.built + ".";
@@ -374,6 +374,18 @@ function entSources(e) {
   if (e.q) out.push(link("https://www.wikidata.org/wiki/" + e.q, "Wikidata " + e.q));
   return out.join(" · ");
 }
+// party groups and officers of one house, from its fact box on Wikipedia
+function houses() { return S.housesP || (S.housesP = fetch(DIR + "houses.json").then((r) => r.ok ? r.json() : {}).catch(() => ({}))); }
+function houseBlock(x) {
+  if (!x) return "";
+  let h = "", side = null;
+  if (x.g.length) {
+    h += '<p><span class="mute">Party groups and their seats</span></p>';
+    x.g.forEach((g) => { const s = (g[3] ? g[3] + (g[2] ? ", " : "") : "") + (g[2] || ""); if (s !== side) { side = s; if (s) h += '<div class="pos">' + esc(s) + '</div>'; } h += '<div class="li2">' + esc(g[0]) + '<span class="n">' + num(g[1]) + '</span></div>'; });
+  }
+  if (x.o.length) h += '<p style="margin-top:8px"><span class="mute">Officers and floor leaders</span><br>' + x.o.map((o) => esc(o[0]) + ': <b style="font-weight:400;color:#f0ece4">' + esc(o[1]) + '</b>' + (o[2] ? ' <span class="mute">' + esc(o[2]) + '</span>' : "")).join("<br>") + '</p>';
+  return h + '<p class="mute" style="font-size:11.5px">From ' + link("https://en.wikipedia.org/wiki/" + encodeURIComponent(x.a.replace(/ /g, "_")), "Wikipedia") + ', article last edited ' + esc(x.e) + '. A bloc and the parties in it can both be listed.</p>';
+}
 function openEnt(i, fly) {
   const e = E[i], k = KINDS[e.k], c = C[e.iso];
   if (!S.on[k.k]) { S.on[k.k] = true; buildKey(); buildLegend(); }
@@ -385,8 +397,9 @@ function openEnt(i, fly) {
   if (e.lat == null) h += '<div class="note">No location is recorded for this body, so it has no point on the map.</div>';
   else if (HOW[e.how]) h += '<div class="note">' + HOW[e.how] + '</div>';
   if (e.q) h += '<div class="note" id="liveEnt">Checking Wikidata for changes…</div>';
-  h += '<div class="hp-src">Record: ' + entSources(e) + '</div>';
+  h += '<div id="houseBox" class="cham" style="display:none"></div><div class="hp-src">Record: ' + entSources(e) + '</div>';
   show(h, ["e", i]); if (fly && e.lat != null) flyTo(e.lat, e.lng, k.tier === "below" ? 6 : 9);
+  if (/^(chamber|natwd|state)$/.test(k.k)) houses().then((H) => { const el = $("#houseBox"), t = houseBlock(H[e.q] || H[e.iso + "|" + e.n]); if (el && t && S.sel && S.sel[0] === "e" && S.sel[1] === i) { el.innerHTML = t; el.style.display = ""; } });
   if (e.q) wd('SELECT ?end ?repl ?replLabel ?web WHERE { OPTIONAL { wd:' + e.q + ' wdt:P576 ?end } OPTIONAL { wd:' + e.q + ' wdt:P1366 ?repl } OPTIONAL { wd:' + e.q + ' wdt:P856 ?web } SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul" } } LIMIT 5', "ent:" + e.q).then((rows) => {
     const el = $("#liveEnt"); if (!el || !S.sel || S.sel[0] !== "e" || S.sel[1] !== i) return;
     const r = rows[0] || {}, end = r.end && r.end.value, repl = r.replLabel && r.replLabel.value;
@@ -432,6 +445,7 @@ function chamberBlock(ch) {
   const lk = [link((ch.web || [])[0], "Website"), link((ch.members_url || [])[0], "Its own list of members"), link((ch.rules_url || [])[0], "Rules of procedure")].filter(Boolean).join("");
   if (lk) h += '<div class="lk">' + lk + '</div>';
   const ct = [ch.addr, (ch.phone || [])[0], (ch.email || [])[0]].filter(Boolean).map(esc).join(" · "); if (ct) h += '<p class="mute" style="font-size:12px">' + ct + '</p>';
+  h += '<div class="hbx" data-n="' + esc(ch.n) + '"></div>';
   if (ch.how === "capital") h += '<p class="mute" style="font-size:11.5px">Drawn at the capital.</p>';
   return h + '</div>';
 }
@@ -472,6 +486,7 @@ function openCountry(iso, fly, person) {
     if (s.local) b += '<div class="li2 go" id="showLocal">' + num(s.local) + ' local councils on record. Show them on the map.</div>';
     b += '<div class="hp-src">Houses, presiding officers, clerks, staff and committee counts: ' + link("https://data.ipu.org/", "IPU Parline") + '. Sitting members and other officers: OpenSanctions, Wikidata, Wikipedia member lists and the websites of parliaments. Other bodies: Wikidata. A count of zero means the sources hold none, not that none exists.</div>';
     $("#ctyBody").innerHTML = b; wireCard();
+    houses().then((H) => { if (!S.sel || S.sel[1] !== iso) return; document.querySelectorAll("#ctyBody .hbx").forEach((el) => { const x = H[iso + "|" + el.dataset.n]; if (x) { el.innerHTML = sec("Party groups, officers and floor leaders", x.g.length + x.o.length, houseBlock(x)); wireCard(); } }); });
     more(iso).then((m) => { const el = $("#moreBox"); if (!el || !m || !S.sel || S.sel[1] !== iso) return; el.innerHTML = moreBlock(m); wireCard(); wireMore(el, m); });
     if (c.q) wd('SELECT ?r ?pLabel ?oLabel WHERE { { wd:' + c.q + ' wdt:P35 ?p . BIND("hos" AS ?r) OPTIONAL { wd:' + c.q + ' wdt:P1906 ?o } } UNION { wd:' + c.q + ' wdt:P6 ?p . BIND("hog" AS ?r) OPTIONAL { wd:' + c.q + ' wdt:P1313 ?o } } SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul" } }', "top:" + iso).then((rows) => {
       const el = $("#topLive"); if (!el || !S.sel || S.sel[1] !== iso || !rows.length) return;

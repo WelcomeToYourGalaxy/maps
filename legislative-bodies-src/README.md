@@ -84,6 +84,17 @@ own Wikidata item, writes the rest to `../legislative-bodies/councils_law.json` 
 1,000, steps between item numbers), and drops Ukraine's councils from before the hromada reform. To add a country, add its
 law to `local_bodies.json`; both maps then use it. Cards name the law, not seats or members, which are not known here.
 
+`local_units.tidy()` runs when the map is assembled. It takes out units that Wikidata still lists but that no longer exist
+(Estonia before 2017, Turkey's towns closed in 2014, England's areas planned for 2028) and second items for one place.
+When a new country is added, compare its count with the official one and add a rule there if it is too high.
+
+## Party groups and officers
+
+`tools/house_boxes.py` reads the fact box of each legislature's article on the English Wikipedia: party groups with seats and
+side, speakers, deputies, floor leaders, whips. `data/house_titles.json` says which article is which house; add a line there
+for a house that is missing. The result is `legislative-bodies/houses.json`, loaded when a card opens. Where a list adds up to
+more than the house, an alliance becomes the heading of its own parties, and a second way of counting the same members goes.
+
 ## Rebuild
     python3 -I tools/fetch_parline.py RAW            # IPU Parline: chambers, specialised bodies, parliaments
     python3 tools/fetch_wikidata.py RAW              # Wikidata: one file per kind of body
@@ -119,11 +130,11 @@ so `fetch_wikidata.py` asks for one class at a time and then reads properties 25
 | Houses, presiding officers, clerks | 286 houses | IPU Parline's own list: all of it | none |
 | Sitting members | 42,402 (41,014 of 46,012 seats named) | seats in sitting parliaments; houses Parline marks suspended or replaced are not counted | read the lists still missing; reread the lists not from OpenSanctions |
 | Committees | about 3,600 | 4,124 standing committees reported to Parline by sitting houses; counting no country above what it reports, 2,739 (66%) are on the map | more rows in `committee_pages.py`; Mexico's Senate, Austria, Eswatini, Liberia and Bangladesh are the largest gaps |
-| Party groups | 854 | Parline's per-house counts | same adapters |
-| Officers below the speaker | 752, 668 of them Spain | every committee chair, whip and deputy | same adapters (chairs come with the committee lists) |
+| Party groups | about 6,000 with seats in about 947 legislatures, in the card of each house; 854 more with a point | Parline's per-house counts (1,478 groups in 198 national houses) | houses whose fact box has no list |
+| Officers below the speaker | about 2,500 from the fact boxes, 1,009 committee chairs, 752 others (668 of them Spain) | every committee chair, whip and deputy | committee chairs from the parliaments' own pages |
 | Staff offices | 107 | unknown | Wikidata only |
 | State and provincial legislatures | about 2,270 | every unit in the 64 countries of `first_level.py` (1,385), and Wikidata's own list for the federations | the countries listed as left out above; seats and websites |
-| Local councils | about 117,000, and Russia's 2,400 okrugs and districts at the next read | 191,524 municipalities on Wikidata | laws not read yet: China, Turkey, Iran, Iraq, Vietnam, Thailand, Switzerland, Austria, Belgium, Denmark, Greece, the rest of Africa and Asia; United States cities and towns; Philippine barangays (4,670 of 42,000); Russia's rural settlements |
+| Local councils | about 137,800 in 84 countries by law, plus Wikidata's own | 191,524 municipalities on Wikidata | laws not read yet: China, Iraq, Vietnam, Switzerland, much of Africa and Asia; United States cities and towns; Thailand (1,868 of 7,850), Senegal, Malta and Mozambique are part-read; Turkey's 388 small towns; Philippine barangays (4,670 of 42,000); Russia's rural settlements |
 | Audit offices, ombudsmen, election bodies | 93 / 150 / 257 | INTOSAI, IOI and ACE member lists (about 195 each) | read the member lists |
 | Assemblies above the country | 32 | IPU's list of parliamentary assemblies | read the list |
 

@@ -101,7 +101,9 @@ open_seats = sum(seats(c) or 0 for c in cwith if not shut(c)); named_seats = sum
 tot_seats = sum(seats(c) or 0 for c in cwith)
 rep_comm = sum((ch.get('committees') or 0) for c in cwith for ch in c['ch'])
 rep_staff = sum(((c.get('par') or {}).get('staff') or sum((ch.get('staff') or 0) for ch in sitting(c))) for c in cwith)
-officers = sum(c['sum']['off'] for c in C.values())
+BXC = collections.Counter(W.get('boxes') or {}); chairs = sum(1 for e in W['E'] if e['k'] == 'committee' and e.get('head'))
+officers = sum(c['sum']['off'] for c in C.values()) + BXC['officers_new'] + chairs
+pgroups = BXC['groups_nat'] + BXC['groups_sub']
 cur_countries = sum(1 for c in C.values() if c['sum']['mem'])
 susp = sum(1 for c in cwith if houses(c) == 2)
 local_top = list(W['local_by'].items())[:4]
@@ -112,11 +114,11 @@ SUMMARY = (
  '<div class="bts"><p>A legislature is more than the people who vote in it. Read from the top down, the same parts turn up almost everywhere, and this map draws each one that a public source names.</p>'
  '<p><b>The houses.</b> The Inter-Parliamentary Union lists %s houses in %s countries: %s countries have one house sitting and %s have two. The law provides %s seats between them. In %s more countries the parliament is recorded as suspended.</p>'
  '<p><b>The people who run a house.</b> Each house has a presiding officer, who decides who speaks and what is voted on, and a clerk or secretary general, who runs the staff. Under them come deputy speakers, floor leaders, whips and committee chairs. %s of these officers are named here. The houses report %s permanent staff between them.</p>'
- '<p><b>Committees and party groups.</b> The houses report %s standing committees. This map can name %s committees and %s party groups and caucuses, because only some parliaments have theirs written into an open source.</p>'
+ '<p><b>Committees and party groups.</b> The houses report %s standing committees. This map can name %s committees, and the card of each house lists its party groups with their seats: %s groups in %s legislatures. Another %s groups and caucuses have a record of their own and a point on the map.</p>'
  '<p><b>The members.</b> %s sitting members are named, in %s countries and territories. They are listed inside each country, not drawn as points, because no source gives a location for most of them.</p>'
  '<p><b>The bodies that check it.</b> %s audit offices, ombudsmen, election commissions, anti-corruption agencies, courts and research offices are on the map.</p>'
  '<p><b>Above and below.</b> %s assemblies sit above countries. Below the national level the map holds %s state, provincial and regional legislatures and %s local councils. The most are in %s (%s) and %s (%s). In %s countries they are drawn from the law and the full list of municipalities, districts or counties; elsewhere the map has only the councils Wikidata records.</p></div>'
-) % (num(nch), num(len(cwith)), num(uni), num(bi), num(tot_seats), num(susp), num(officers), num(rep_staff), num(rep_comm), num(n('committee')), num(n('group')), num(W['members']), num(cur_countries),
+) % (num(nch), num(len(cwith)), num(uni), num(bi), num(tot_seats), num(susp), num(officers), num(rep_staff), num(rep_comm), num(n('committee')), num(pgroups), num(BXC['with_groups']), num(n('group')), num(W['members']), num(cur_countries),
      num(watch_n), num(n('intl')), num(n('state')), num(W['local']), C[local_top[0][0]]['n'], num(local_top[0][1]), C[local_top[1][0]]['n'], num(local_top[1][1]), num(W.get('local_iso', 0)))
 
 STORY = (
@@ -142,9 +144,10 @@ ABOUT = (
  '<tr><td>Committees and caucuses on human rights, gender equality, youth, defence, finance and foreign affairs, with chair</td><td>IPU Parline</td><td rowspan="3">%s</td></tr>'
  '<tr><td>Committees of %s</td><td>Each parliament\'s own open data or website, or its current list on Wikipedia, read again every week. It replaces Wikidata\'s list for the houses it covers</td></tr>'
  '<tr><td>Other committees</td><td>Wikidata, directly and through the government charts of How To Make A Law</td></tr>'
- '<tr><td>Party groups and caucuses</td><td>Wikidata</td><td>%s</td></tr>'
+ '<tr><td>Party groups and caucuses with a point</td><td>Wikidata</td><td>%s</td></tr>'
+ '<tr><td>Party groups with their seats, in the card of each house</td><td>The fact boxes of legislatures on the English Wikipedia, read every week</td><td>@@BXG@@</td></tr>'
  '<tr><td>Sitting members and their parties</td><td>OpenSanctions, Wikidata, Wikipedia member lists and parliaments\' own websites (the files in legislative-bodies-src/officials)</td><td>%s</td></tr>'
- '<tr><td>Deputy speakers, floor leaders, whips, committee officers and clerks</td><td>OpenSanctions and the CIA list of chiefs of state, filtered by the title of the post; presiding officers and clerks from IPU Parline</td><td>%s</td></tr>'
+ '<tr><td>Deputy speakers, floor leaders, whips, committee officers and clerks</td><td>OpenSanctions and the CIA list of chiefs of state, filtered by the title of the post; presiding officers and clerks from IPU Parline; speakers, floor leaders and whips of national, state and provincial houses from the fact boxes on Wikipedia</td><td>%s</td></tr>'
  '<tr><td>Offices and services of a legislature (secretariats, libraries, bureaus)</td><td>Wikidata, through the government charts of How To Make A Law</td><td>%s</td></tr>'
  '<tr><td>Posts inside a legislature, with the holder where one is on record</td><td>Wikidata for the post, OpenSanctions for the holder</td><td>%s</td></tr>'
  '<tr><td>The council and head the law gives every local unit</td><td>Each country\'s constitution or local government act, as read for How To Make A Law</td><td>%s countries</td></tr>'
@@ -172,7 +175,7 @@ ABOUT = (
  '<li><b>Local councils come in two kinds.</b> Of the %s here, %s are shown because the law of their country gives every such place a council. Their cards name the law and the place; the point marks the place, and the seats, website and members of the council are not known here. The others have a Wikidata record of their own. Countries whose law has not been read yet have few or none. The <a href="how_to_reach_them.html">How To Make A Law</a> map has contact details for many of them.</li>'
  '@@FNOTE@@'
  '<li><b>Heads are named only where Parline names them.</b> Presiding officers and clerks of national houses, and the chairs of the committees Parline tracks, come from the parliaments themselves. Wikidata also records who chairs many other bodies, but seldom records when that person left, so those names are not shown. Heads of state and government are from Wikidata.</li>'
- '<li><b>Officers below the presiding officer are thin.</b> Apart from the presiding officers and clerks that Parline gives for every house, %s officers are named, and %s of them are in %s, the one parliament whose committee posts the source carries in full.</li>'
+ '<li><b>Officers below the presiding officer are uneven.</b> Wikipedia names speakers, deputies, floor leaders and whips for most houses, and Parline names the chairs of some committees. Beyond those, %s officers are named, and %s of them are in %s, the one parliament whose committee posts the source carries in full. Party groups and officers read from Wikipedia are as current as its editors keep them; each card gives the date of the last edit.</li>'
  '<li><b>Names from Parline have lost their accents and capitals.</b> Parline publishes an officer\'s name only inside a web address, so "McDonald" arrives as "Mcdonald".</li>'
  '<li><b>Members are matched by spelling.</b> A sitting list exists for %s countries and territories. Lists can be out of date or incomplete. They name %s of the %s seats in the parliaments that are sitting. A house that Parline records as dissolved or replaced is not counted among the seats.</li>'
  '<li><b>The checking bodies were not read one by one.</b> They are what Wikidata classes or names as such. A few items may be regional offices or bodies with a narrower job than the heading suggests. The link on each card shows the record.</li>'
@@ -184,7 +187,7 @@ ABOUT = (
      OFFLINKS, num(len(W['official'])), num(rep_comm), num(n('committee')),
      num(W['local']), num(W.get('local_law', 0)), num(W['off_holders']), num(W['off_top'][1]), C[W['off_top'][0]]['n'], num(cur_countries), num(named_seats), num(open_seats),
      num(lo['nolevel']), num(lo['nocountry'].get('committee', 0)), num(lo['nocountry'].get('group', 0)), num(W['unplaced']), BUILT)
-ABOUT = ABOUT.replace('@@FNOTE@@', FNOTE)
+ABOUT = ABOUT.replace('@@FNOTE@@', FNOTE).replace('@@BXG@@', '%s in %s legislatures' % (num(pgroups), num(BXC['with_groups'])))
 
 DATA = {'kinds': kinds, 'tiers': TIERS, 'E': E, 'C': {iso: {'n': c['n'], 'q': c.get('q', ''), 'll': c['ll'], 'par': {'suspended': (c.get('par') or {}).get('suspended')} if c.get('par') else None, 'sum': c['sum'], 'ch': [{'n': ch['n'], 'seats': ch.get('seats')} for ch in sitting(c)]} for iso, c in C.items()},
         'lenses': LENSES, 'local': W['local'], 'members': W['members'], 'officers': officers, 'people': W['people'], 'built': BUILT, 'summary': SUMMARY}

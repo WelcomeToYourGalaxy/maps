@@ -149,6 +149,8 @@ for x, b in W['legislature'].items():
     if x in seen: continue
     iso = country_of(b, ALL)
     if not iso or iso not in C: continue
+    if re.search(r'Artsakh|Nagorno', b['n']): continue            # dissolved in 2023
+    if re.search(r'S[áa]mi (Parliament|Assembly)', b['n']): subn.append((b, iso)); continue      # a people's own assembly, not the national house
     jur = [PL[j] for j in b['jur'] if j in PL]
     is_nat = x in NATQ or any(p in NATQ for p in b['part']) or any(p['iso'] for p in jur)
     cl = ' | '.join(sorted(b['clsn']))
@@ -175,6 +177,8 @@ for iso2, pc in sorted(PAR.items()):
         ll, how = (where(b, iso, ALL, True) if b else (None, ''))
         if not ll or how == 'capital':
             seat = [o for o in cand if o['q'] in NATQ and (o['ll'] or o['hq'])]
+            cap = C.get(iso, {}).get('ll')       # an overseas territory's assembly can hang on the country too: the nearest to the capital is meant
+            if cap: seat = sorted((o for o in seat if abs((o['ll'] or o['hq'])[0] - cap[0]) + abs((o['ll'] or o['hq'])[1] - cap[1]) < 25), key=lambda o: abs((o['ll'] or o['hq'])[0] - cap[0]) + abs((o['ll'] or o['hq'])[1] - cap[1]))
             ll, how = ((seat[0]['ll'] or seat[0]['hq'], 'parliament') if seat else (C.get(iso, {}).get('ll'), 'capital'))
         if b: used_nat.add(b['q']); seen.add(b['q'])
         rec = dict(ch); rec.update({'iso': iso, 'll': ll, 'how': how, 'q': b['q'] if b else '', 'joint': []})
@@ -448,7 +452,8 @@ if os.path.exists(RAW + '/first_level.json'):
 LAWC = {'l': [], 'u': []}
 LAWBY = collections.Counter()
 if os.path.exists(RAW + '/local_units.json'):
-    UN = J(RAW + '/local_units.json')
+    sys.path.insert(0, os.path.join(HERE, 'tools')); import local_units
+    UN = local_units.tidy(J(RAW + '/local_units.json'))
     # Ukraine merged its village, town and city councils into hromadas by 2020; Wikidata still has some 4,500 of the old ones as if they sat
     hro = UN.get('UKR hromada of Ukraine', {}).get('units', [])
     if len(hro) > 1300:
@@ -584,15 +589,43 @@ E = [e for e in E if e['iso'] or e['k'] == 'intl']
 placed = [e for e in E if e['ll']]
 unplaced = [e for e in E if not e['ll']]
 kc = collections.Counter(e['k'] for e in E)
+# ---------------- party groups with their seats, and officers, from each legislature's fact box on Wikipedia ----------------
+# tools/house_boxes.py reads them; data/house_titles.json says which article is which house. Kept in a file of their own, by house.
+HOUSES, hcount = {}, collections.Counter()
+if os.path.exists(RAW + '/house_boxes.json'):
+    BX = J(RAW + '/house_boxes.json'); TT = J(os.path.join(HERE, 'data', 'house_titles.json'))
+    uses = collections.Counter(t for ts in TT.values() for t in ts)
+    SUSP = {(iso, ch['n']) for iso, lst in CH.items() for ch in lst if ch.get('suspended')}
+    upper = lambda n: bool(re.search(r"(?i)senat|council|upper|elders|lords|nationalit|peoples", n))
+    for e in E:
+        if e['k'] not in ('chamber', 'natwd', 'state') or not e['iso'] or (e['k'] == 'chamber' and (e['iso'], e['n']) in SUSP): continue
+        ts = TT.get(e['iso'] + '|' + e['n']) or TT.get(e.get('q') or '')
+        t = next((t for t in ts or [] if t in BX), None)
+        if not t: continue
+        x = BX[t]; g, o = x['groups'], x['officers']; tags = {r[0] for r in g if r[0]}
+        if uses[t] > 1 and e['k'] == 'chamber':       # one article for both houses
+            g = [r for r in g if r[0] and upper(r[0]) == upper(e['n'])] if len(tags) > 1 else []
+            o = [r for r in o if upper(r[0]) == upper(e['n'])]
+        g = [r[1:] + ([r[0]] if len({y[0] for y in g}) > 1 else []) for r in g]
+        if not g and not o: continue
+        rec = {'a': x['a'], 'e': x['edited'], 'g': g, 'o': o}
+        HOUSES[e.get('q') or e['iso'] + '|' + e['n']] = rec
+        if e['k'] == 'chamber': HOUSES[e['iso'] + '|' + e['n']] = rec
+        lvl = 'nat' if e['k'] != 'state' else 'sub'; hcount['houses'] += 1; hcount['groups_' + lvl] += len(g); hcount['officers_' + lvl] += len(o); hcount['with_groups'] += bool(g); hcount['with_groups_' + lvl] += bool(g); hcount['with_officers'] += bool(o)
+        known = {frozenset(norm(p['n']).split()) for ch in CH.get(e['iso'], []) if ch['n'] == e['n'] for p in ch['speakers'] + ch['sg'] if p['n']} if e['k'] == 'chamber' else set()
+        for post, n, party in o:
+            if frozenset(norm(n).split()) not in known: people.append([n, e['iso'], post + ', ' + e['n']]); hcount['officers_new'] += 1
+    print('from the fact boxes:', dict(hcount))
 world = {'C': {iso: {'n': c['n'], 'cap': c.get('cap', ''), 'll': c.get('ll'), 'par': c.get('par'), 'sum': c['sum'], 'pop': c.get('pop', 0), 'ch': [{k: ch.get(k) for k in ('n', 'kind', 'seats', 'sitting', 'committees', 'groups', 'staff', 'suspended')} for ch in CH.get(iso, [])]} for iso, c in C.items() if c.get('sum')},
          'E': E, 'counts': dict(kc), 'placed': len(placed), 'unplaced': len(unplaced), 'local': len(LOCAL) + sum(LAWBY.values()), 'local_law': sum(LAWBY.values()), 'local_iso': len(LAWBY), 'members': allmembers, 'weekly': weekly, 'people': len(people),
          'off_holders': sum(offc.values()), 'off_top': max(offc.items(), key=lambda kv: kv[1]),
-         'first': FIRST,
+         'first': FIRST, 'boxes': dict(hcount),
          'official': OFFICIAL, 'replaced': replaced, 'posts': sum(len(v) for v in POSTS.values()), 'posts_held': sum(1 for v in POSTS.values() for p in v if p[2]), 'locallaw': len(LOCALLAW),
          'left_out': {'nolevel': len(nolevel), 'nocountry': dict(collections.Counter(e['k'] for e in nocountry)), 'dup_national': len(dup_nat)},
          'local_by': dict((collections.Counter(l[1] for l in LOCAL) + LAWBY).most_common())}
 json.dump(world, open(os.path.join(HERE, 'data', 'world.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 json.dump(LOCAL, open(os.path.join(OUTDIR, 'councils.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+json.dump(HOUSES, open(os.path.join(OUTDIR, 'houses.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 json.dump(LAWC, open(os.path.join(OUTDIR, 'councils_law.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 people.sort(key=lambda p: (norm(p[0]), p[1]))
 json.dump(people, open(os.path.join(OUTDIR, 'people.json'), 'w'), ensure_ascii=False, separators=(',', ':'))

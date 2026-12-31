@@ -79,4 +79,39 @@ def main(raw):
                 print(key, len(ks), 'no place', sum(1 for x in ks if U[x][1] is None), 'with a council on Wikidata', sum(1 for x in ks if U[x][3]), flush=True)
         json.dump(D, open(p, 'w'), ensure_ascii=False, separators=(',', ':'))
     print('units read', tot, 'held', sum(len(d['units']) for d in D.values()))
+# ---- what the lists still hold that has no council of its own today: old units nobody dated, plans, and second items for one place
+EE = {t + ' Rural Municipality' for t in """Anija Harku Jõelähtme Kiili Kose Kuusalu Lääne-Harju Raasiku Rae Saku Saue Viimsi Hiiumaa Alutaguse Jõhvi Lüganuse Toila Jõgeva Mustvee Põltsamaa
+ Järva Türi Lääne-Nigula Vormsi Haljala Kadrina Rakvere Tapa Vinni Viru-Nigula Väike-Maarja Kanepi Põlva Räpina Häädemeeste Kihnu Lääneranna Põhja-Pärnumaa Saarde Tori Kehtna Kohila
+ Märjamaa Rapla Muhu Ruhnu Saaremaa Elva Kambja Kastre Luunja Nõo Peipsiääre Tartu Otepää Tõrva Valga Mulgi Põhja-Sakala Viljandi Antsla Rõuge Setomaa Võru""".split()} | {
+ t + ' City' for t in 'Keila Loksa Maardu Tallinn Kohtla-Järve Narva Narva-Jõesuu Sillamäe Paide Haapsalu Rakvere Pärnu Tartu Viljandi Võru'.split()} | {'Tallinn'}     # the 79 since the reform of 2017
+SHIRE = set('Cambridgeshire Derbyshire Devon Essex Gloucestershire Hampshire Hertfordshire Kent Lancashire Leicestershire Lincolnshire Norfolk Nottinghamshire Oxfordshire Staffordshire Suffolk Surrey Warwickshire Worcestershire'.split()) | {'East Sussex', 'West Sussex'}
+ONLY = {'municipality of Estonia': lambda u: u[1] in EE,
+        'district or unitary area of England': lambda u: u[4],      # the rest are areas planned for 2028
+        'county of England with a county council': lambda u: u[1] in SHIRE,
+        'county of Ireland': lambda u: u[4],                         # the rest are the two old Tipperaries and the like
+        'council area of Scotland': lambda u: u[0] < 131000000,
+        'territorial authority of New Zealand': lambda u: 'Borough' not in u[1] and u[0] not in (124733914, 86771569)}
+# Turkey's list of municipalities holds hundreds of small towns turned into neighbourhoods in 2014, undated: only its metropolitan ones are taken
+METRO = set('Adana Ankara Antalya Aydın Balıkesir Bursa Denizli Diyarbakır Erzurum Eskişehir Gaziantep Hatay İstanbul Istanbul İzmir Kahramanmaraş Kayseri Kocaeli Konya Malatya Manisa Mardin Mersin Muğla Ordu Sakarya Samsun Şanlıurfa Tekirdağ Trabzon Van'.split())
+ONLY['municipality of Turkey'] = lambda u: re.sub(r' (Metropolitan Municipality|Metropolitan|Municipality|Province)$', '', u[1]) in METRO
+ONE = {'EST', 'NZL', 'TUR', 'GHA'}      # one place may have two items there; the one kept has a council on record, a position, and is the newer
+def tidy(D):
+    out = {}; near = lambda a, b: a[2] is None or b[2] is None or abs(a[2] - b[2]) + abs(a[3] - b[3]) < .7
+    seen = collections.defaultdict(list)
+    def core(n):
+        n = 'Lower Hutt City' if n == 'Hutt City Council' else n
+        for x in ('council|municipality|province', 'district|city|municipal|metropolitan', 'municipal|metropolitan'): n = re.sub(r'(?i)\s+(%s)$' % x, '', n)
+        return n.strip().lower()
+    for key in sorted(D, key=lambda k: 'district centre' not in k):
+        d = D[key]; iso, unit = key.split(' ', 1); us = [u for u in d['units'] if unit not in ONLY or ONLY[unit](u)]
+        if iso in ONE:
+            keep = []
+            for u in sorted(us, key=lambda u: (not u[4], u[2] is None, -u[0])):
+                k = (iso, u[1].lower() if iso == 'EST' else core(u[1]))
+                if any(iso == 'NZL' or near(u, v) for v in seen[k]): continue
+                seen[k].append(u); keep.append(u)
+            us = sorted(keep)
+        if iso == 'NZL': us = [[u[0], {'Rotorua Lakes Council': 'Rotorua Lakes District', 'Hutt City Council': 'Lower Hutt City'}.get(u[1], re.sub(' Council$', '', u[1])), *u[2:]] for u in us]
+        out[key] = {**d, 'units': us}
+    return out
 if __name__ == '__main__': main(sys.argv[1])
