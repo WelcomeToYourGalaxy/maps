@@ -1,0 +1,144 @@
+# -*- coding: utf-8 -*-
+"""Shared helpers, places and source links for the story files of first_come_first_served.html."""
+import re
+
+# ---- places used for the camera, pins and lines (longitude, latitude)
+P = {
+ "Vienna": (16.42, 48.23), "Geneva": (6.14, 46.22), "Washington": (-77.04, 38.90), "Paris": (2.35, 48.86), "Beijing": (116.40, 39.90), "Moscow": (37.62, 55.75),
+ "Kigali": (30.06, -1.95), "Nuku'alofa": (-175.20, -21.14), "Luxembourg": (6.13, 49.61), "Abu Dhabi": (54.37, 24.45), "Tokyo": (139.69, 35.69), "New Delhi": (77.21, 28.61),
+ "Starbase": (-97.16, 26.00), "Cape Canaveral": (-80.60, 28.52), "Vandenberg": (-120.61, 34.63), "Kourou": (-52.77, 5.24), "Baikonur": (63.31, 45.92), "Plesetsk": (40.58, 62.93),
+ "Jiuquan": (100.29, 40.96), "Xichang": (102.03, 28.25), "Taiyuan": (111.61, 38.85), "Wenchang": (110.95, 19.61), "Sriharikota": (80.23, 13.72), "Mahia": (177.87, -39.26),
+ "Alcantara": (-44.40, -2.37), "Woomera": (136.50, -30.95), "Kherson": (32.62, 46.64), "Turks and Caicos": (-71.80, 21.80), "Xianqiao": (107.20, 26.55),
+ "Ituna": (-103.50, 51.17), "Naples": (-81.79, 26.14), "Mukuku": (37.60, -1.90), "Komorniki": (16.81, 52.34), "Haywood County": (-82.98, 35.56),
+ "Chantilly": (-77.43, 38.89), "Huntsville": (-86.59, 34.73), "San Jose": (-84.09, 9.93), "Darmstadt": (8.65, 49.87), "Boulder": (-105.27, 40.01), "Window Rock": (-109.05, 35.68),
+ "Colorado Springs": (-104.82, 38.83), "New York": (-74.00, 40.71), "Brasilia": (-47.88, -15.79), "Tucson": (-110.97, 32.22), "Canberra": (149.13, -35.28), "Seattle": (-122.33, 47.61),
+ "Miami": (-80.19, 25.76), "Guiyang": (106.63, 26.65), "Shanghai": (121.47, 31.23), "Redmond": (-122.12, 47.67), "Berlin": (13.40, 52.52), "Regina": (-104.62, 50.45), "Great Slave Lake": (-112.0, 62.5), "Alexandria": (-77.05, 38.80),
+}
+WORLD = ((15, 18), 1.15)
+
+
+def para(t):
+    """Blank-line separated text to the engine's <br><br> paragraphs."""
+    t = t.strip()
+    t = re.sub(r"\n[ \t]*\n+", "<br><br>", t)
+    return re.sub(r"\s*\n\s*", " ", t)
+
+
+def S(cap, t, p="The whole world", y="Today", at=None, z=None, w=0, reg=False, add=None, arcs=None, pins=None,
+      pl=None, ex=None, src="", data=None, net=None, rings=0, top=0, m=None, cam=None):
+    """One slide. `at` is a place name in P or a (lng, lat) pair; arcs are pairs of place names; pins are place names
+    or (name, label) pairs."""
+    if at is None:
+        ll, zz = WORLD
+    else:
+        ll = P[at] if isinstance(at, str) else at
+        zz = 4.2
+    if z is not None:
+        zz = z
+    A, AN = [], []
+    for a in (arcs or []):
+        A.append([list(P[a[0]]), list(P[a[1]])]); AN.append([a[0], a[1]])
+    PN = []
+    for q in (pins or []):
+        if isinstance(q, str):
+            PN.append([P[q][0], P[q][1], q])
+        else:
+            PN.append([P[q[0]][0], P[q[0]][1], q[1]])
+    return {"y": y, "p": p, "ll": list(ll), "z": zz, "cap": cap, "t": para(t), "w": 1 if w else 0, "nosrc": False,
+            "reg": bool(reg), "m": m, "plt": None, "add": dict((k, 0) for k in (add or [])), "arcs": A, "an": AN, "pins": PN,
+            "pl": list(pl or []), "ex": list(ex or []), "src": src, "net": net, "data": ({"k": data} if isinstance(data, str) else data),
+            "rings": 1 if rings else 0, **({"top": 1} if top else {}), **({"cam": list(cam)} if cam else {})}
+
+
+def F(id, part, title, kick, sum, bridge, rec, steps, src=None, dg=None):
+    return {"id": id, "part": part, "scope": "world", "title": title, "kick": kick, "sum": para(sum), "out": "",
+            "roles": ["Named on this slide"], "steps": steps, "players": [], "src": src or [], "rec": rec,
+            "bridge": bridge, "dg": dg or []}
+
+
+# ---- source links
+CELES = "https://celestrak.org/satcat/search.php"
+SFREP = "https://payloadspace.com/breaking-down-the-686b-space-economy/"
+SFPDF = "https://www.spacefoundation.org/wp-content/uploads/2026/07/SF-GSE-REPORT-2026July-FOR-RELEASE.pdf"
+NOVA25 = "https://nova.space/press-release/global-space-spending-reaches-137b-marking-a-defense-led-era/"
+NOVA24 = "https://www.advanced-television.com/2025/01/16/report-government-space-budgets-hit-135bn-in-2024"
+NOVACTY = "https://newspaceeconomy.ca/2026/01/26/137-billion-reasons-why-the-space-economy-is-just-getting-started/"
+BRYCE = "https://brycetech.com/reports/report-documents/global-orbital-activity-2025/BryceTech_Orbital_Launches_2025.pdf"
+FOOL = "https://www.aol.com/articles/spacex-rsquo-market-share-commercial-153006348.html"
+XAI = "https://axios.com/2026/02/02/elon-musk-spacex-xai"
+IPONPR = "https://www.npr.org/2026/06/12/nx-s1-5855004/stock-ai-spacex-ipo-elon-musk"
+IPOCBS = "https://www.cbsnews.com/news/spacex-stock-price-ipo-spcx-initial-public-offering/"
+IPOREU = "https://thedailyrecord.com/2026/06/12/spacex-prices-record-ipo/"
+FCCODC = "https://docs.fcc.gov/public/attachments/DA-26-113A1.pdf"
+MCDOWELL = "https://satnews.com/2026/02/01/musk-wants-another-1-million-satellites/"
+CHINA200 = "https://satnews.com/2026/01/23/the-200000-satellite-filing-when-commercial-loopholes-become-state-weapons/"
+RWANDA = "https://www.advanced-television.com/2021/10/18/rwanda-files-with-itu-for-327000-satellites"
+ESASTAT = "https://sdup.esoc.esa.int/discosweb/statistics/"
+ESA26 = "https://www.esa.int/Space_Safety/Space_Debris/ESA_Space_Environment_Report_2026"
+ESA25 = "https://www.esa.int/Space_Safety/Space_Debris/ESA_Space_Environment_Report_2025"
+CRASH = "https://arxiv.org/abs/2512.09643"
+CRASHNEWS = "https://www.theweathernetwork.com/en/news/science/space/crash-clock-tracks-collision-risks-in-low-earth-orbit"
+WAPO = "https://www.washingtonpost.com/technology/interactive/2025/elon-musk-business-government-contracts-funding/"
+SFBUD = "https://www.govexec.com/management/2026/04/space-force-workers-budget-increase/413033/"
+SFBUD2 = "https://www.airandspaceforces.com/space-force-80-percent-funding-boost-2027-budget"
+GDOME = "https://www.washingtonexaminer.com/?p=4513894"
+OIG = "https://oig.nasa.gov/docs/IG-22-003.pdf"
+OIGSLS = "https://oig.nasa.gov/wp-content/uploads/2024/02/IG-23-015.pdf"
+ARTEMIS = "https://www.nasa.gov/news-release/nasa-celebrates-as-artemis-accords-surpasses-75-signatories/"
+ARTWIKI = "https://en.wikipedia.org/wiki/Artemis_Accords"
+ACCTEXT = "https://www.nasa.gov/artemis-accords/"
+SWF = "https://www.swfound.org/publications-and-reports/insight-jul2026-copuos-at-a-turning-point-balancing-a-vital-mandate-with-membership-growth-and-global-realities"
+UNSTATUS = "https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/status/index.html"
+OSTTEXT = "https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/outerspacetreaty.html"
+OSTWIKI = "https://en.wikipedia.org/wiki/Outer_Space_Treaty"
+MOONWIKI = "https://en.wikipedia.org/wiki/Moon_Treaty"
+MOONTEXT = "https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/moon-agreement.html"
+ILRSWIKI = "https://en.wikipedia.org/wiki/International_Lunar_Research_Station"
+MANEUV = "https://space.com/space-exploration/satellites/every-spacex-starlink-satellite-has-to-dodge-a-collision-almost-weekly-and-experts-fear-the-worst"
+SUBS = "https://broadbandbreakfast.com/starlink-reaches-13-6-million-subscribers-globally-as-spacex-revenue-jumps-161/"
+ASAT = "https://www.armscontrol.org/act/2021-12/news/russian-asat-test-creates-massive-debris"
+ASATCSET = "https://cset.georgetown.edu/publication/mapping-space-debris/"
+ASATVC = "https://www.visualcapitalist.com/anti-satellite-weapons/"
+NOAA23 = "https://csl.noaa.gov/news/2023/388_1016.html"
+NOAA25 = "https://csl.noaa.gov/news/2025/427_0428.html"
+ALUMINA = "https://www.scientificamerican.com/article/satellite-mega-constellations-could-jeopardize-ozone-hole-recovery"
+STARSHIP = "https://www.rnz.co.nz/news/top/544170/240-flights-disrupted-by-musk-s-latest-starship-failure"
+PROPUB = "https://www.propublica.org/article/spacex-faa-launch-airlines-safety-explosions-florida-caribbean"
+ALCAN = "https://www.socioambiental.org/en/socio-environmental-news/In-a-historic-decision--Brazil-is-condemned-for-violating-the-rights-of-quilombolas"
+ALCANCT = "https://corteidh.or.cr/docs/comunicados/cp_18_2025.pdf"
+GAOFCC = "https://www.gao.gov/products/gao-23-105005"
+INDEM = "https://sgp.fas.org/crs/space/IF12403.pdf"
+HUBBLE = "https://pmc.ncbi.nlm.nih.gov/articles/PMC12675296"
+RESLAW = "https://cjil.uchicago.edu/online-archive/who-dares-wins-how-property-rights-space-could-be-dictated-countries-willing-make"
+EO13914 = "https://uscode.house.gov/us/usc/119-118/t51/s51302/"
+KHERSON = "https://kyivindependent.com/musk-ordered-starlink-shutdown-over-kherson-during-ukraines-2022-counteroffensive-reuters-reports"
+INJURY = "https://www.npr.org/2023/11/16/1213401059/at-spacex-worker-injuries-soar-in-elon-musks-rush-to-mars-reuters-reports"
+INJURY2 = "https://techcrunch.com/2025/07/18/starbase-injury-rates-outpace-rivals-as-spacex-chases-its-mars-moonshot"
+FALLPL = "https://www.space.com/space-exploration/launches-spacecraft/spacex-falcon-9-rocket-debris-creates-dramatic-fireball-over-europe-crashes-in-poland"
+FALLSK = "https://www.scientificamerican.com/article/spacex-dropped-space-junk-on-my-neighbors-farm-heres-what-happened-next/"
+FALLWIKI = "https://en.wikipedia.org/wiki/List_of_space_debris_fall_incidents"
+CHINABOOST = "https://gizmodo.com/china-rocket-booster-crash-leaking-toxic-fuel-1851557049"
+LOBBY = "https://political.org/2026/11/20/spacex-hires-five-democratic-lobbyists-from-mehlman-consulting-as-democrats-prepare-probes-of-elon-musks-company/"
+STOCK = "https://news.bloomberglaw.com/texas-brief/trump-officials-held-millions-of-dollars-of-spacex-ahead-of-ipo"
+STARSHIELD = "https://www.timesofisrael.com/elon-musks-spacex-building-spy-satellite-network-for-us-intel-agency-sources-say/"
+OZONE = "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12148926/"
+ART2 = "https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/"
+DISPLACE = "https://room.eu.com/article/space-architecture-on-earth"
+KOUROU = "https://thecommonsjournal.org/articles/10.5334/ijc.1284"
+STARBASE = "https://www.scientificamerican.com/article/elon-musks-spacex-city-starbase-faces-opposition-from-its-texas-neighbors/"
+STARBEACH = "https://www.texastribune.org/2025/06/01/texas-legislature-starbase-elon-musk-spacex-beach/"
+NAVAJO = "https://www.npr.org/2024/01/07/1223377817/navajo-moon-human-remains"
+TONGA = "https://en.wikipedia.org/wiki/Tongasat"
+PAPER = "https://www.nyulawglobal.org/globalex/paper_satellites_free_use_outer_space1.html"
+GEO82 = "https://cil.nus.edu.sg/?p=98638"
+ISAAC = "https://www.cbsnews.com/news/jared-isaacman-confirmed-nasa-administrator"
+GEN2 = "https://docs.fcc.gov/public/attachments/DOC-417881A1.pdf"
+CONST = "https://keeptrack.space/top-10/10-satellite-constellations-being-built-right-now"
+ITUFF = "https://www.itu.int/en/mediacentre/Pages/PR-2025-11-17-Facts-and-Figures.aspx"
+SOUTHPOLE = "https://spacenews.com/nasa-and-china-are-eyeing-the-same-landing-sites-near-the-lunar-south-pole/"
+HE3 = "https://thediplomat.com/2025/09/malacca-of-the-moon-asia-amid-the-china-us-lunar-race"
+K954 = "https://en.wikipedia.org/wiki/Kosmos_954"
+GPSGOV = "https://www.gps.gov/systems/gps/"
+ITUABOUT = "https://www.itu.int/en/ITU-R/space/Pages/default.aspx"
+KESSLER = "https://en.wikipedia.org/wiki/Kessler_syndrome"
+FCC5 = "https://www.fcc.gov/document/fcc-adopts-new-5-year-rule-deorbiting-satellites"
