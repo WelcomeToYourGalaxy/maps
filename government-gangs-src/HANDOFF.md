@@ -247,6 +247,14 @@ worldwide and to say so.
 - Still out as single acts: both European Commission appointments, the Commonwealth contract, the Indonesian
   president's nephew, the Mexican president's son, and the first audit's lone successions and one-off deals.
 
+## Round 19 (31 December 2026)
+- Four regional nests: the Moreira brothers (Coahuila), the Ferreira Gomes family (Ceará), the Juárez couple
+  (Santiago del Estero), the Sapags and their party (Neuquén). 298 groups in 139 countries.
+- Read but not written, because the pages fetched did not support a nest: Carlos Fabra of Castellón (only the
+  airport page loaded), the Shaimiev family of Tatarstan (the page names no relatives or holdings).
+- The Juárez record rests on a short passage; his intermediate terms and the reasons for the 2004 removal
+  were not on the page read and are not stated.
+
 ## Still to do
 - Check the 12 remaining `unchecked` records (run `research/fetch.py` somewhere that can reach Wikipedia).
 - Candidates not yet written for want of a checked source: Palestine (not in `iso3.json`), Fiji, Croatia, Kosovo (the 2016 'Pronto' recordings), Slovakia, Burundi, Spain (the prime minister's brother's trial),
