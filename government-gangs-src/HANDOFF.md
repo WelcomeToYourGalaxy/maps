@@ -341,3 +341,7 @@ details; push updates straight to the repo.
 ## Commit routine
 Add `government-gangs-src` and `government_gangs.html`, commit as Claude <noreply@anthropic.com>,
 `git fetch && git rebase origin/main && git push` (the wire Actions commit often).
+
+## 31 December 2026: country accounts checked against the groups now mapped
+
+All 143 accounts were read against the titles on and off the map. Changed: Argentina, Brazil (second-tier paragraphs merged, counts fixed), Colombia, Costa Rica, Ecuador, India, Iraq, Lebanon, Libya (repeated sentences removed), Philippines, Syria, Tanzania, Venezuela (mention of the removed Maduro son post taken out). "Added in the fifth/seventh round" wording removed, since accounts describe the map and not how it was made. The others needed no change.
