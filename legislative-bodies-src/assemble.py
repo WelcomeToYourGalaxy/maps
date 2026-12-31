@@ -396,6 +396,53 @@ print('from the government charts:', dict(gt_added), '; posts:', sum(len(v) for 
 
 LOCALLAW = J(os.path.join(HERE, '..', 'tools', 'local_bodies.json')).get('c', {})
 
+# ---------------- the assembly of every state, province or region whose law gives it one ----------------
+# tools/first_level.py reads the units themselves; where Wikidata has no item for a unit's assembly, the unit and the law stand for it.
+OLD = re.compile(r"^(Canterbury|Taranaki|Wellington|Marlborough|Nelson|Auckland|Otago|Westland|Southland|Hawke's Bay) Provincial Council$|^ARMM Regional Legislative Assembly$|^People's Government of |^Région |^South Chungcheong$")
+twice = {}
+for e in E:      # Wikidata has some legislatures twice under one name; the item with more on it stays
+    if e['k'] == 'state' and norm(e['n']): twice.setdefault((e['iso'], norm(e['n'])), []).append(e)
+twice = {id(e) for v in twice.values() for e in sorted(v, key=lambda e: -sum(bool(e.get(k)) for k in ('web', 'seats', 'll', 'sub', 'inc')))[1:]}
+E = [e for e in E if not (e['k'] == 'state' and (OLD.search(e['n']) or e['sub'] == 'States General')) and id(e) not in twice]      # New Zealand's were abolished in 1876, ARMM's in 2019; the last is an executive
+FIRST = {}
+UNITW = r"(?i)^(province|municipality|department|region|state) of (the )?| (autonomous region|regional state|province|region|county|governorate|department|prefecture|state|district|oblast)$"
+stem = lambda n: re.sub(UNITW, '', n.strip()) or n
+if os.path.exists(RAW + '/first_level.json'):
+    LW = {}
+    for iso, c in LOCALLAW.items():
+        for l in c['levels']:
+            for q in l.get('cls', []): LW[iso, q] = (l.get('law') or [{}])[0]
+    for iso, d in J(RAW + '/first_level.json').items():
+        if iso not in C: continue
+        law = (next((LW[iso, q] for q in d['cls'] if (iso, q) in LW), None) or {'l': '', 'u': ''}) if d['src'] == 'local_bodies' else {'l': d['src'], 'u': d['url']}
+        kw = [w for w in re.findall(r'[A-Z][a-z]+', re.sub(r'%[sS]', '', d['en'])) if w not in ('Provincial', 'Regional', 'People', 'Of')][-1:]      # Council, Assembly ...
+        ST = [e for e in E if e['iso'] == iso and e['k'] == 'state']; LO = [l for l in LOCAL if l[1] == iso]
+        t = collections.Counter()
+        for u in d['units']:
+            t['units'] += 1; sn = norm(stem(u['n']))
+            byq = [e for e in ST if e['q'] in u['legs']]
+            same = lambda n, sub: norm(stem(sub)) == sn if sub else norm(re.sub(r'(?i)\b(council|assembly|provincial|regional|departmental|county|legislative|legislature|state|board|oblast|m.slihat|maslikhat|congress|people.?s|general|of|the)\b', ' ', n)) == sn
+            body = d['en'].replace('%S', u['n']).replace('%s', stem(u['n']))
+            hit = byq or [e for e in ST if (not e.get('first') and same(e['n'], e['sub'])) or norm(e['n']) == norm(body)]
+            if hit:
+                t['had'] += 1
+                for e in hit: e['sub'] = e['sub'] or u['n']
+                continue
+            loc = [l for l in LO if l[6] in u['legs']] or [l for l in LO if norm(l[0]) == norm(body)]
+            ll, how = pt(u['ll']), 'place'
+            e = {'k': 'state', 'n': body, 'iso': iso, 'll': ll, 'how': how, 'sub': u['n'], 'head': '', 'seats': None, 'web': '', 'q': '', 'local': d['loc'], 'inc': '', 'so': law.get('l', ''), 'su': law.get('u', ''), 'read': d['read'], 'first': 1}
+            if loc:
+                l = loc[0]; LOCAL.remove(l); LO.remove(l); t['moved'] += 1
+                e.update(ll=[l[2], l[3]], how='own', web=l[5], q=l[6], seats=l[7] or None, so='', su='')
+                if re.search(r'(?i)council|assembly|congress\b|board|legislat|parliament', l[0]): e['n'] = l[0]
+                else: e['local'] = l[0]
+            else: t['added'] += 1
+            E.append(e); ST.append(e)
+        FIRST[iso] = dict(t)
+    ft = collections.Counter()
+    for t in FIRST.values(): ft.update(t)
+    print('first-level assemblies:', dict(ft), 'in', len(FIRST), 'countries')
+
 # Wikidata's record of who chairs or heads a body carries no end date in most cases, so a person who left years ago still
 # reads as the head. Those names are not shown. Heads are kept only where IPU Parline gives them.
 for e in E:
@@ -494,6 +541,7 @@ kc = collections.Counter(e['k'] for e in E)
 world = {'C': {iso: {'n': c['n'], 'cap': c.get('cap', ''), 'll': c.get('ll'), 'par': c.get('par'), 'sum': c['sum'], 'pop': c.get('pop', 0), 'ch': [{k: ch.get(k) for k in ('n', 'kind', 'seats', 'sitting', 'committees', 'groups', 'staff', 'suspended')} for ch in CH.get(iso, [])]} for iso, c in C.items() if c.get('sum')},
          'E': E, 'counts': dict(kc), 'placed': len(placed), 'unplaced': len(unplaced), 'local': len(LOCAL), 'members': allmembers, 'weekly': weekly, 'people': len(people),
          'off_holders': sum(offc.values()), 'off_top': max(offc.items(), key=lambda kv: kv[1]),
+         'first': FIRST,
          'official': OFFICIAL, 'replaced': replaced, 'posts': sum(len(v) for v in POSTS.values()), 'posts_held': sum(1 for v in POSTS.values() for p in v if p[2]), 'locallaw': len(LOCALLAW),
          'left_out': {'nolevel': len(nolevel), 'nocountry': dict(collections.Counter(e['k'] for e in nocountry)), 'dup_national': len(dup_nat)},
          'local_by': dict(collections.Counter(l[1] for l in LOCAL).most_common())}

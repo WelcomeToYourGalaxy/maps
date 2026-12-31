@@ -14,7 +14,7 @@ LB = 'local_bodies'     # the rule is already in ../../tools/local_bodies.json, 
 METRO = 'Adana Ankara Antalya Aydın Balıkesir Bursa Denizli Diyarbakır Erzurum Eskişehir Gaziantep Hatay Istanbul İzmir Kahramanmaraş Kayseri Kocaeli Konya Malatya Manisa Mardin Mersin Muğla Ordu Sakarya Samsun Şanlıurfa Tekirdağ Trabzon Van'
 LAWS = [
  ('ALB', ['Q104251'], '%s County Council', 'këshilli i qarkut', 12, 'Constitution of Albania, article 110', CON % 'Albania_2016', ''),
- ('DZA', ['Q240601'], "People's Provincial Assembly of %s", 'المجلس الشعبي الولائي', 58, "Wikipedia, People's Provincial Assembly", WP + "People%27s_Provincial_Assembly", ''),
+ ('DZA', ['Q240601'], "People's Provincial Assembly of %s", 'المجلس الشعبي الولائي', 69, "Wikipedia, People's Provincial Assembly", WP + "People%27s_Provincial_Assembly", ''),
  ('BEL', ['Q83116'], 'Provincial Council of %s', 'provincieraad / conseil provincial', 10, 'Constitution of Belgium, article 162', CON % 'Belgium_2025', ''),
  ('BTN', ['Q831889'], '%s Dzongkhag Tshogdu', '', 20, 'Constitution of Bhutan, article 22', CON % 'Bhutan_2008', ''),
  ('BOL', ['Q250050'], 'Departmental Legislative Assembly of %s', 'asamblea legislativa departamental', 9, LB, '', ''),
@@ -23,13 +23,13 @@ LAWS = [
  ('CMR', ['Q869042'], '%s Regional Council', 'conseil régional', 10, 'Constitution of Cameroon, article 57', CON % 'Cameroon_2008', ''),
  ('TCD', ['Q640262'], 'Provincial Council of %s', 'conseil provincial', 23, 'Tchadinfos, how the provincial councils work, March 2025', 'https://tchadinfos.com/2025/03/01/voici-comment-fonctionnent-les-conseils-provinciaux/', "N'Djamena"),
  ('COD', ['Q654140'], 'Provincial Assembly of %s', 'assemblée provinciale', 26, 'Constitution of the Democratic Republic of the Congo, article 197', CON % 'Democratic_Republic_of_the_Congo_2011', 'Kasai-Oriental'),
- ('HRV', ['Q57053'], '%s County Assembly', 'županijska skupština', 20, LB, '', ''),
+ ('HRV', ['Q57053'], '%s County Assembly', 'županijska skupština', 20, LB, '', '=Zagreb'),
  ('CUB', ['Q115291'], 'Provincial Council of %s', 'consejo provincial', 15, 'Wikipedia, Provinces of Cuba', WP + 'Provinces_of_Cuba', ''),
  ('CZE', ['Q38911'], '%s Regional Assembly', 'zastupitelstvo kraje', 13, LB, '', 'Prague'),
  ('ECU', ['Q719987'], 'Provincial Council of %s', 'consejo provincial', 24, LB, '', ''),
  ('ETH', ['Q1057504'], 'State Council of %s', '', 12, 'Constitution of Ethiopia, article 50', CON % 'Ethiopia_1994', 'Addis_Ababa Dire_Dawa'),
  ('FJI', ['Q3064474'], '%s Provincial Council', '', 14, 'Wikipedia, Provinces of Fiji', WP + 'Provinces_of_Fiji', ''),
- ('FRA', ['Q6465'], 'Departmental Council of %s', 'conseil départemental', 94, LB, '', 'Paris'),
+ ('FRA', ['Q6465'], 'Departmental Council of %s', 'conseil départemental', 91, LB, '', 'Paris Bas-Rhin Haut-Rhin Corse-du-Sud Haute-Corse departmental'),
  ('GRC', ['Q207299'], 'Regional Council of %s', 'περιφερειακό συμβούλιο', 13, 'Wikipedia, Administrative regions of Greece', WP + 'Regions_of_Greece', 'Athos'),
  ('GUY', ['Q2087773'], '%s Regional Democratic Council', '', 10, 'Constitution of Guyana, articles 72 and 73', CON % 'Guyana_2016', ''),
  ('HUN', ['Q188604'], '%s County Assembly', 'vármegyei közgyűlés', 19, LB, '', ''),
@@ -37,7 +37,7 @@ LAWS = [
  ('IRQ', ['Q841753'], '%s Governorate Council', 'مجلس المحافظة', 15, 'Constitution of Iraq, article 122', CON % 'Iraq_2005', 'Erbil Duhok Dohuk Sulaymaniyah Halabja'),
  ('KAZ', ['Q836672', 'Q12266391'], '%S Maslikhat', 'мәслихат', 20, 'Constitution of Kazakhstan (2026), the articles on maslikhats', CON % 'Kazakhstan_2026', 'Baikonur'),
  ('KEN', ['Q269218'], '%s County Assembly', '', 47, LB, '', ''),
- ('KOR', ['iso:KR'], '%s Council', '의회', 17, LB, '', ''),
+ ('KOR', ['iso:KR'], '%s Council', '의회', 16, LB, '', ''),
  ('LAO', ['Q15673297'], "%S People's Assembly", 'ສະພາປະຊາຊົນແຂວງ', 18, 'Constitution of Laos (2025), article 78', CON % 'Laos_2025', ''),
  ('MRT', ['Q846327'], 'Regional Council of %s', 'conseil régional', 13, 'Wikipedia, Regional councils of Mauritania', WP + 'Regional_councils_of_Mauritania', 'Nouakchott'),
  ('MDA', ['Q15068450'], '%s District Council', 'consiliul raional', 32, 'Constitution of Moldova, article 113', CON % 'Moldova_2024', ''),
@@ -53,12 +53,12 @@ LAWS = [
  ('PAN', ['Q1382893'], 'Provincial Council of %s', 'consejo provincial', 10, 'Constitution of Panama, article 254', CON % 'Panama_2004', ''),
  ('PNG', ['Q1053630'], '%s Provincial Assembly', '', 20, 'Constitution of Papua New Guinea, Part VIA', CON % 'Papua_New_Guinea_2016', 'Capital'),
  ('PER', ['Q861184'], 'Regional Council of %s', 'consejo regional', 24, 'Constitution of Peru, article 191', CON % 'Peru_2023', 'Lima'),
- ('PHL', ['Q24746'], '%s Provincial Board', 'Sangguniang Panlalawigan', 82, LB, '', ''),
+ ('PHL', ['Q24746'], '%s Provincial Board', 'Sangguniang Panlalawigan', 82, LB, '', '=Misamis'),
  ('SAU', ['iso:SA'], '%s Province Council', 'مجلس المنطقة', 13, 'Law of the Provinces of Saudi Arabia, article 15', CON % 'Saudi_Arabia_2013', ''),
  ('SVK', ['Q15057583'], '%s Regional Council', 'zastupiteľstvo samosprávneho kraja', 8, LB, '', ''),
  ('SLB', ['Q1025116'], '%s Provincial Assembly', '', 9, 'Constitution of Solomon Islands, section 114', CON % 'Solomon_Islands_2018', ''),
  ('SSD', ['Q496539'], '%s State Legislative Assembly', '', 10, 'Transitional Constitution of South Sudan, article 164', CON % 'South_Sudan_2013', 'Abyei Administrative Central_Upper_Nile_State'),
- ('ESP', ['Q162620'], 'Provincial Council of %s', 'diputación provincial', 38, LB, '', 'Asturias Cantabria Madrid Murcia Navarre Rioja Balearic Palmas Tenerife Biscay Gipuzkoa Álava Araba Ceuta Melilla'),
+ ('ESP', ['Q162620'], 'Provincial Council of %s', 'diputación provincial', 38, LB, '', 'Asturias Cantabria Madrid Murcia Navarre Rioja Balearic Palmas Tenerife Biscay Gipuzkoa Álava Araba Ceuta Melilla Oviedo Santander'),
  ('SUR', ['Q1649296'], '%s District Council', 'districtsraad', 10, 'Constitution of Suriname, chapter XXI', CON % 'Surinam_1992', ''),
  ('SWE', ['Q200547'], '%s Regional Assembly', 'regionfullmäktige', 20, LB, '', 'Gotland'),
  ('THA', ['Q50198'], '%s Provincial Administrative Organization Council', 'สภาองค์การบริหารส่วนจังหวัด', 76, 'Wikipedia, Provincial Administrative Organization', WP + 'Provincial_Administrative_Organization', 'Bangkok'),
@@ -73,12 +73,13 @@ LAWS = [
  ('VEN', ['Q501094'], 'Legislative Council of %s', 'consejo legislativo', 23, 'Wikipedia, States of Venezuela', WP + 'States_of_Venezuela', ''),
  ('VNM', ['Q2824648', 'Q1381899'], "People's Council of %s", 'Hội đồng nhân dân', 34, 'Constitution of Vietnam, article 113', CON % 'Socialist_Republic_of_Vietnam_2013',
   'only:Hanoi Haiphong Huế Da_Nang Ho_Chi_Minh_City Cần_Thơ An_Giang Bắc_Ninh Cà_Mau Cao_Bằng Đắk_Lắk Điện_Biên Đồng_Nai Đồng_Tháp Gia_Lai Hà_Tĩnh Hưng_Yên Khánh_Hòa Lai_Châu Lâm_Đồng Lạng_Sơn Lào_Cai Nghệ_An Ninh_Bình Phú_Thọ Quảng_Ngãi Quảng_Ninh Quảng_Trị Sơn_La Tây_Ninh Thái_Nguyên Thanh_Hóa Tuyên_Quang Vĩnh_Long'),
- ('CIV', ['Q851830'], 'Regional Council of %s', 'conseil régional', 31, 'Wikipedia, Regions of Ivory Coast', WP + 'Regions_of_Ivory_Coast', ''),
+ ('CIV', ['Q851830'], 'Regional Council of %s', 'conseil régional', 31, 'Wikipedia, Regions of Ivory Coast', WP + 'Regions_of_Ivory_Coast', 'Daoukro Dimbokro Divo Duékoué Korhogo'),
  ('JPN', ['iso:JP'], '%s Prefectural Assembly', '議会', 47, LB, '', ''),
  ('CHN', ['iso:CN'], "%s People's Congress", '人民代表大会', 31, 'Constitution of China, article 95', CON % 'China_2018', 'Taiwan Hong Macau Macao'),
- ('NIC', ['iso:NI'], 'Regional Council of the %s', 'consejo regional autónomo', 2, 'Constitution of Nicaragua, on the autonomous regions', CON % 'Nicaragua_2014', 'Department'),
+ ('NIC', ['iso:NI'], 'Regional Council of the %s', 'consejo regional autónomo', 2, 'Constitution of Nicaragua, on the autonomous regions', CON % 'Nicaragua_2014', 'Department Zelaya'),
  ('FSM', ['Q15618452'], '%s State Legislature', '', 4, 'Constitution of the Federated States of Micronesia, article I', CON % 'Micronesia_1990', ''),
- ('FIN', ['find:wellbeing services county', 'find:wellbeing services county of Finland'], '%s Wellbeing Services County Council', 'aluevaltuusto', 21, 'Wikipedia, Wellbeing services counties of Finland', WP + 'Wellbeing_services_counties_of_Finland', ''),
+ # Finland's wellbeing services counties have elected councils, but Wikidata has no class that holds all 21
+ #('FIN', ['find:wellbeing services county', 'find:wellbeing services county of Finland'], '%s Wellbeing Services County Council', 'aluevaltuusto', 21, 'Wikipedia, Wellbeing services counties of Finland', WP + 'Wellbeing_services_counties_of_Finland', ''),
 ]
 LAB = 'SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul,fr,es,de,pt,ru,ar,zh,ja" }'
 def read(iso, cls):
@@ -103,14 +104,14 @@ def read(iso, cls):
 def wanted(name, rule):
     ws = {w.replace('_', ' ') for w in rule.replace('only:', '').split()}
     if rule.startswith('only:'): return name in ws or re.sub(r' (Province|City)$', '', name) in ws
-    return not (name in ws or set(re.split(r'[\s-]', name)) & {w for w in ws if '-' not in w})
+    return not (name in ws or '=' + name in ws or set(re.split(r'[\s-]', name)) & {w for w in ws if '-' not in w})
 def main(raw):
     p = raw + '/first_level.json'; D = json.load(open(p)) if os.path.exists(p) else {}
     for iso, cls, en, loc, n, src, url, out in LAWS:
         try:
             us = [u for u in read(iso, cls) if wanted(u['n'], out)]
             if not n * .8 <= len(us) <= n * 1.25 + 1: raise ValueError('%d units, expected about %d: %s' % (len(us), n, ', '.join(sorted(u['n'] for u in us))[:900]))
-            D[iso] = {'read': datetime.date.today().isoformat(), 'en': en, 'loc': loc, 'n': n, 'src': src, 'url': url, 'units': sorted(us, key=lambda u: u['n'])}
+            D[iso] = {'read': datetime.date.today().isoformat(), 'en': en, 'loc': loc, 'n': n, 'src': src, 'url': url, 'cls': cls, 'units': sorted(us, key=lambda u: u['n'])}
             print(iso, len(us), 'of', n, '; with a legislature on Wikidata:', sum(1 for u in us if u['legs']), flush=True)
         except Exception as e: print(iso, 'not read:', str(e)[:1200], flush=True)
         time.sleep(1.5)

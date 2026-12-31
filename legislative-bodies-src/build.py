@@ -86,10 +86,12 @@ LENSES = [
 # ---------- figures for the text ----------
 _srcs = {}
 for e in W['E']:
-    if e.get('so'):
+    if e.get('so') and e['k'] == 'committee':
         own = e['so'].startswith('The '); lab = C[e['iso']]['n'] + ': ' + e['so'][0].lower() + e['so'][1:] if own else e['so']
         _srcs.setdefault((lab, e['su'] if own else ''), [e['su'], e.get('read', ''), 0])[2] += 1
 OFFLINKS = '; '.join('<a href="%s" target="_blank" rel="noopener">%s</a> (%s committees%s)' % (v[0], k[0], num(v[2]), ', ' + v[1] if v[1] else '') for k, v in sorted(_srcs.items()))
+FIRST = W.get('first') or {}
+FNOTE = '<li><b>State and provincial assemblies named from the law.</b> In %s countries the law gives every province, region or county its own assembly, but Wikidata has an item for few of them. There this map reads the list of provinces every week and shows one assembly for each: %s in all, %s of them known only this way. Those are drawn at the capital of the province, link to the law that creates them, and carry an English name that describes the body and may not be its official one. The law says the body should exist; it does not show that it is sitting today. Provincial councils that were dissolved and not elected again, as in Sri Lanka, are left out.</li>' % (num(len(FIRST)), num(sum(t.get('units', 0) for t in FIRST.values())), num(sum(t.get('added', 0) for t in FIRST.values()))) if FIRST else ''
 OFFNAMES = ', '.join(sorted(C[i]['n'] for i in W['official'] if i in C))
 kc = collections.Counter(e[0] for e in E)
 n = lambda k: kc.get(KI[k], 0)
@@ -149,7 +151,7 @@ ABOUT = (
  '<tr><td>Heads of state and government</td><td>Wikidata, read again each time a country is opened</td><td></td></tr>'
  '<tr><td>Audit offices, ombudsmen, election commissions, anti-corruption agencies, courts, libraries, research, budget and ethics offices</td><td>Wikidata</td><td>%s</td></tr>'
  '<tr><td>Assemblies above the country</td><td>Wikidata</td><td>%s</td></tr>'
- '<tr><td>Legislatures of territories and unlisted states; state, provincial and regional legislatures</td><td>Wikidata</td><td>%s</td></tr>'
+ '<tr><td>Legislatures of territories and unlisted states; state, provincial and regional legislatures</td><td>Wikidata; the constitutions and local government laws of the countries concerned (Constitute Project, Wikipedia and the law links in How To Make A Law)</td><td>%s</td></tr>'
  '<tr><td>Local councils</td><td>Wikidata</td><td>%s</td></tr></table>'
  '<h3>How it stays current</h3>'
  '<p>The whole map is rebuilt every Monday by a script that runs on GitHub. It reads Parline, Wikidata and each parliament\'s open data again, so a new speaker, a renamed committee or a dissolved body reaches the map within a week of reaching its source. If a source cannot be read that day, the last good copy of that source is kept and the rest is still rebuilt. The officeholders are rebuilt weekly by their own script and picked up here. So are the member lists: %s of the %s members are on lists read again every week, from OpenSanctions, from Wikipedia\'s member lists or from a parliament\'s own site. A weekly list that comes back much too short, or cannot be read, is not used and the last good one stays. The other members are on lists read once, in December 2026, from Wikidata, Wikipedia or a parliament\'s own site. Some names are in the script of the source, such as Arabic or Cyrillic.</p>'
@@ -168,6 +170,7 @@ ABOUT = (
  '<h3>Limits</h3><ul>'
  '<li><b>Committees are read from a full list for %s parliaments and are a sample for the rest.</b> For those parliaments the list comes from the parliament itself or from Wikipedia, and for some of them only one of the two houses has a list that could be read. Elsewhere the committees are whatever Wikidata holds, which can include one that was wound up and never given an end date. The houses themselves report %s standing committees to Parline; this map names %s committees in all, standing or not.</li>'
  '<li><b>Local councils follow where volunteers worked.</b> %s of the %s are in %s. Most countries have none on record. The <a href="how_to_reach_them.html">How To Reach Them</a> map covers local government far more fully.</li>'
+ '@@FNOTE@@'
  '<li><b>Heads are named only where Parline names them.</b> Presiding officers and clerks of national houses, and the chairs of the committees Parline tracks, come from the parliaments themselves. Wikidata also records who chairs many other bodies, but seldom records when that person left, so those names are not shown. Heads of state and government are from Wikidata.</li>'
  '<li><b>Officers below the presiding officer are thin.</b> Apart from the presiding officers and clerks that Parline gives for every house, %s officers are named, and %s of them are in %s, the one parliament whose committee posts the source carries in full.</li>'
  '<li><b>Names from Parline have lost their accents and capitals.</b> Parline publishes an officer\'s name only inside a web address, so "McDonald" arrives as "Mcdonald".</li>'
@@ -181,6 +184,7 @@ ABOUT = (
      OFFLINKS, num(len(W['official'])), num(rep_comm), num(n('committee')),
      num(local_top[0][1] + local_top[1][1]), num(W['local']), C[local_top[0][0]]['n'] + ' and ' + C[local_top[1][0]]['n'], num(W['off_holders']), num(W['off_top'][1]), C[W['off_top'][0]]['n'], num(cur_countries), num(named_seats), num(open_seats),
      num(lo['nolevel']), num(lo['nocountry'].get('committee', 0)), num(lo['nocountry'].get('group', 0)), num(W['unplaced']), BUILT)
+ABOUT = ABOUT.replace('@@FNOTE@@', FNOTE)
 
 DATA = {'kinds': kinds, 'tiers': TIERS, 'E': E, 'C': {iso: {'n': c['n'], 'q': c.get('q', ''), 'll': c['ll'], 'par': {'suspended': (c.get('par') or {}).get('suspended')} if c.get('par') else None, 'sum': c['sum'], 'ch': [{'n': ch['n'], 'seats': ch.get('seats')} for ch in sitting(c)]} for iso, c in C.items()},
         'lenses': LENSES, 'local': W['local'], 'members': W['members'], 'officers': officers, 'people': W['people'], 'built': BUILT, 'summary': SUMMARY}

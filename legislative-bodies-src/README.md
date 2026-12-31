@@ -66,11 +66,22 @@ page as sent: Austria, Hungary, Slovakia, Montenegro, Albania, Guatemala, Tunisi
 Senate, Kenya's Senate. Wikipedia's lists for Bangladesh and for Nigeria are out of date and not used.
 Not tried or not written: Denmark (no end dates in its data), Finland, France, Germany, Italy, Switzerland, Brazil's Senate, Taiwan.
 
+## State and provincial assemblies from the law
+`tools/first_level.py` has one row per country whose law gives every province, region or county an assembly (`LAWS`: the
+Wikidata class of the unit, the body's name, units expected, the article or page that says so, units to leave out). It
+reads the units each week; `assemble.py` keeps the bodies Wikidata already has, moves the ones filed as local councils
+(Japan, China, South Korea) up to this layer, and adds the rest. Last good copy: `data/first_level.json`.
+Left out, for want of a source or because no council sits: Sri Lanka (dissolved 2017 to 2019), Finland's 21 wellbeing
+counties (no usable class), Congo, Djibouti, Somalia, Tajikistan, the Maldives, Sudan, Syria, Yemen, Egypt, Zimbabwe,
+Burkina Faso, Mali, Niger, Madagascar, Nouakchott, and South Jeolla with Gwangju. Taiwan's and Ireland's county councils
+are on the map as local councils.
+
 ## Rebuild
     python3 -I tools/fetch_parline.py RAW            # IPU Parline: chambers, specialised bodies, parliaments
     python3 tools/fetch_wikidata.py RAW              # Wikidata: one file per kind of body
     python3 tools/fetch_wikidata_extra.py RAW        # countries, places, bodies found by name, chart coordinates, excluded classes
     cp data/official_committees.json RAW/ ; python3 tools/fetch_official.py RAW ; cp RAW/official_committees.json data/
+    cp data/first_level.json RAW/ ; python3 tools/first_level.py RAW ; cp RAW/first_level.json data/
     python3 -I prep_parline.py RAW                   # -> data/parline.json
     python3 -I assemble.py RAW OFFICIALS_DIR         # -> data/world.json and ../legislative-bodies/
     python3 make_plate.py                            # only when the Infiltration Map's plate changes
@@ -102,7 +113,7 @@ so `fetch_wikidata.py` asks for one class at a time and then reads properties 25
 | Party groups | 854 | Parline's per-house counts | same adapters |
 | Officers below the speaker | 752, 668 of them Spain | every committee chair, whip and deputy | same adapters (chairs come with the committee lists) |
 | Staff offices | 107 | unknown | Wikidata only |
-| State and provincial legislatures | 1,034 | 813 first-level divisions with a lawmaking body on Wikidata, plus second houses | measure against How To Make A Law's first-level list |
+| State and provincial legislatures | about 2,270 | every unit in the 64 countries of `first_level.py` (1,385), and Wikidata's own list for the federations | the countries listed as left out above; seats and websites |
 | Local councils | 17,177 | 191,524 municipalities on Wikidata | derive a council for every municipality where `local_bodies.json` says the law gives one |
 | Audit offices, ombudsmen, election bodies | 93 / 150 / 257 | INTOSAI, IOI and ACE member lists (about 195 each) | read the member lists |
 | Assemblies above the country | 32 | IPU's list of parliamentary assemblies | read the list |
