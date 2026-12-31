@@ -171,3 +171,15 @@ Commander approved 21 merges and 5 adds (344 -> 328). Where a draft item was rea
 - Spot-checks that matched the live page: Hawaii senator English plea, Illinois airport tax break ruling (6-1), Tax Practitioners Board ban on the former PwC partner, Kenya house allowance ruling, GAO B-337375.
 - Placement calls for Commander: L183 German heating-law case in band 4 rests on a preliminary order (court did not rule on rights), Kenya Finance Act 2023 in band 5 since the Supreme Court later upheld it; L187 Scott Benton in band 4 on a Commons rules breach, mensalao from a mid-trial report; L188 Sita Soren and Chaytor are immunity rulings; L189 Ley Televisa in band 3; L191 Palestine Action ruling in band 4 though under appeal; L192 Texas HB 2127 in band 3; L194 SEC v. New Jersey in band 5; L195 Chaytor expenses plea is a loose fit; L196 Public Citizen report labelled investigative report.
 - Thin: L187 (9 cases), L184 and L194 (three countries), L196 (9 of 12 cases US national), L195 (four countries).
+
+## Round 14 follow-up (2026-12-31, Commander: "whatever's best")
+- Thin spots topped up: L184 (+6 cases, DEU AUS NGA PHL), L187 (+7), L194 (+6, KEN PRT BRA AUS), L196 (+7, PHL BRA CAN ZAF).
+- Placement: L183 German heating-law case moved to a band 5 "(alleged)" twin (early order, no finding). L195 false expense claims reason removed (not a why for a pay rise). Kept in band 4: Benton (Standards Committee finding), Palestine Action (court finding, appeal noted), L188 immunity rulings (worded as such).
+- Rule added for agents (/tmp/work/limits.md): an early court order with no finding on the merits goes in band 5.
+
+## Round 15 (2026-12-31): situations 197-215, M. Executive branch and agencies
+- 161 reasons, 243 cases, 198 unverified leads moved to _meta.json. 215 of 328 built.
+- The hourly page-open limit was the bottleneck; M207, M208 and M209 needed a second pass.
+- Spot-checks that matched the live page: Yoon insurrection verdict, Learning Resources v. Trump, Manuel Chang sentence, Dutch Clearview fine, David Drumm conviction. A sixth was refused by the page limit.
+- Placement calls: M207 Fujimori pardon in band 5 (2018 annulment later revoked); M202 Yoon drone case in band 5 (motive only argued by prosecutors); M204 Chicago video in band 4 on a judge's release order; M215 Kenya railway in band 3 (Court of Appeal finding, Supreme Court 2023 judgment unread), JPMorgan/Jefferson County in band 5; M210 Voice of America in band 2; M199 SARS/Nugent in band 4 on an inquiry finding; M208 Deokaran murder in band 4 though no court finding on who ordered it; M214 Serco tagging fraud left out as not a why.
+- Thin: M200 (USA and GBR only), M198 (10 cases), M199 (10), M205 (mostly one case per reason), M215 band 2 (one case).
