@@ -448,8 +448,16 @@ if os.path.exists(RAW + '/first_level.json'):
 LAWC = {'l': [], 'u': []}
 LAWBY = collections.Counter()
 if os.path.exists(RAW + '/local_units.json'):
+    UN = J(RAW + '/local_units.json')
+    # Ukraine merged its village, town and city councils into hromadas by 2020; Wikidata still has some 4,500 of the old ones as if they sat
+    hro = UN.get('UKR hromada of Ukraine', {}).get('units', [])
+    if len(hro) > 1300:
+        now = {x for u in hro for x in u[4]}; was = len(LOCAL)
+        LOCAL[:] = [l for l in LOCAL if l[1] != 'UKR' or l[6] in now]; print('abolished councils of Ukraine left out:', was - len(LOCAL))
     legs = {l[6] for l in LOCAL} | {e['q'] for e in E if e.get('q')}
-    taken = set()
+    taken = set(); twin = set()
+    NOCOUNCIL = {2844}       # Brasília: the Federal District has a legislature and no municipal chamber
+    KOSOVO = set('Rahovec Suhareka Malishevë Deçan Klina Viti Drenas Podujeva Gora Istog Skenderaj Kaçanik Kamenica Štrpce Leposavić Zvečan Ferizaj Prizren Peja Gjilan Dragash Prishtina Gjakova Vushtrri Obiliq Shtime Lipjan'.split()) | {'Fushë Kosovë', 'Zubin Potok', 'Novo Brdo'}
     core = lambda n: re.sub(r'^(municipality|city|town|county|district) of | (municipality|city|town|county|district|regency|raion|hromada|urban hromada)$', '', norm(n))
     ends = collections.defaultdict(list)
     for l in LOCAL: ends[l[1]].append((core(l[4]) if l[4] else '', norm(l[0]), l))
@@ -460,7 +468,6 @@ if os.path.exists(RAW + '/local_units.json'):
             else:
                 m = re.search(r'(?:council|assembly|board|chamber|corporation|rada|commission) of (?:the )?(.+)$', n) or re.match(r'(.+?) (?:city |town |county |district |borough |municipal |regency |village )*(?:council|assembly|board|corporation|commission|regional house)', n)
                 if m: KNOWN[i][core(m[1])].append(l)
-    UN = J(RAW + '/local_units.json')
     for iso, c in LOCALLAW.items():
         if iso not in C: continue
         for lv in c['levels']:
@@ -468,13 +475,17 @@ if os.path.exists(RAW + '/local_units.json'):
             if not d or not lv.get('c'): continue
             cols = [[], [], [], []]
             for q, n, la, ln, lg in d['units']:
-                if q in taken or la is None or any(x in legs for x in lg): continue
+                if q in taken or la is None or any(x in legs for x in lg) or q in NOCOUNCIL: continue
+                if iso == 'SRB':      # Kosovo's municipalities are under Kosovo's law, not Serbia's; and some towns are on Wikidata twice
+                    if n.split(' Municipality')[0] in KOSOVO: continue
+                    if (core(re.sub(' City| Municipality', '', n)), round(la, 1)) in twin: continue
+                    twin.add((core(re.sub(' City| Municipality', '', n)), round(la, 1)))
                 if any(abs(l[2] - la) < .25 and abs(l[3] - ln) < .4 for l in KNOWN.get(iso, {}).get(core(n), [])): continue
                 taken.add(q)
                 for col, v in zip(cols, (n, round(la * 1000), round(ln * 1000), q)): col.append(v)
             if not cols[0]: continue
-            w = (lv.get('law') or [{}])[0]; LAWBY[iso] += len(cols[0])
-            LAWC['l'].append([iso, re.sub(r' \(.*', '', lv['c']['en']), lv['c'].get('loc', ''), lv['unit'], w.get('l', ''), w.get('u', '')])
+            art = (lv.get('law') or [{}])[0]; LAWBY[iso] += len(cols[0])
+            LAWC['l'].append([iso, re.sub(r' \(.*', '', lv['c']['en']), lv['c'].get('loc', ''), lv['unit'], art.get('l', ''), art.get('u', '')])
             LAWC['u'].append([cols[0], cols[1], cols[2], [b - a for a, b in zip([0] + cols[3], cols[3])]])
     print('councils from the law:', sum(LAWBY.values()), 'in', len(LAWBY), 'countries; Wikidata councils:', len(LOCAL))
 

@@ -328,8 +328,8 @@ function find(qs) {
   let m = 0; for (let i = 0; i < E.length && m < 40; i++) if (hit(EFOLD[i])) { const e = E[i]; h += '<div class="fi" data-e="' + i + '"><span><b>' + esc(e.n) + '</b><span class="n">' + esc(KINDS[e.k].one) + (C[e.iso] ? " · " + esc(C[e.iso].n) : "") + '</span></span></div>'; m++; }
   let p = 0; if (S.people) { for (let i = 0; i < S.people.length && p < 60; i++) if (hit(S.pfold[i])) { const x = S.people[i]; h += '<div class="fi" data-p="' + i + '"><span><b>' + esc(x[0]) + '</b><span class="n">' + esc(x[2]) + (C[x[1]] ? " · " + esc(C[x[1]].n) : "") + '</span></span></div>'; p++; } }
   else h += '<div class="desc">Loading the list of people…</div>';
-  if (S.councils) { let c = 0; if (!S.cfold || S.cfold.length !== S.councils.length) S.cfold = S.councils.map((x) => fold(cname(x))); for (let i = 0; i < S.councils.length && c < 15; i++) if (hit(S.cfold[i])) { const x = S.councils[i]; h += '<div class="fi" data-l="' + i + '"><span><b>' + esc(cname(x)) + '</b><span class="n">Local council' + (C[x[1]] ? " · " + esc(C[x[1]].n) : "") + '</span></span></div>'; c++; } }
-  if (!n && !m && !p) h += '<div class="desc">Nothing on the map matches.' + (S.councils ? "" : " Local councils are searched once their layer has loaded.") + '</div>';
+  let c = 0; if (S.councils) { if (!S.cfold || S.cfold.length !== S.councils.length) S.cfold = S.councils.map((x) => fold(cname(x))); for (let i = 0; i < S.councils.length && c < 15; i++) if (hit(S.cfold[i])) { const x = S.councils[i]; h += '<div class="fi" data-l="' + i + '"><span><b>' + esc(cname(x)) + '</b><span class="n">Local council' + (C[x[1]] ? " · " + esc(C[x[1]].n) : "") + '</span></span></div>'; c++; } }
+  if (!n && !m && !p && !c) h += '<div class="desc">Nothing on the map matches.' + (S.councils ? "" : " Local councils are searched once their layer has loaded.") + '</div>';
   else if (m >= 40 || p >= 60) h += '<div class="desc">More matches than are shown. Add a word to narrow it.</div>';
   box.innerHTML = h;
   box.querySelectorAll(".fi").forEach((el) => el.addEventListener("click", () => {
@@ -349,7 +349,7 @@ function loadCouncils() {
       d.u.forEach((u, k) => { let q = 0; const L = d.l[k]; for (let i = 0; i < u[0].length; i++) { q += u[3][i]; S.councils.push([u[0][i], L[0], u[1][i] / 1000, u[2][i] / 1000, u[0][i], "", "Q" + q, 0, k + 1]); } }); draw(); }).catch(() => {});
     (window.requestIdleCallback || ((f) => setTimeout(f, 1500)))(more, { timeout: 4000 }); }).catch(() => { S.councilsP = null; });
 }
-const cname = (x) => x[8] ? S.claw[x[8] - 1][1] + " of " + x[0] : x[0];
+const cname = (x) => x[8] ? S.claw[x[8] - 1][1] + " of " + x[0].replace(/^(Province|Metropolitan City|Municipality|County|City) of (the )?/, "") : x[0];
 const cobj = (i) => { const x = S.councils[i]; return { n: cname(x), iso: x[1], j: x[4], w: x[5], q: x[6], s: x[7], lat: x[2], lng: x[3], law: x[8] ? S.claw[x[8] - 1] : null }; };
 
 /* ---------- cards ---------- */

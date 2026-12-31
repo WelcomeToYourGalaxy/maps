@@ -76,12 +76,21 @@ counties (no usable class), Congo, Djibouti, Somalia, Tajikistan, the Maldives, 
 Burkina Faso, Mali, Niger, Madagascar, Nouakchott, and South Jeolla with Gwangju. Taiwan's and Ireland's county councils
 are on the map as local councils.
 
+## Local councils from the law
+`tools/local_units.py` reads every municipality, district and county that `../tools/local_bodies.json` says has a council,
+from Wikidata (QLever, one question every ten seconds, for 25 minutes at most; the oldest lists first, so what is not reached
+one week is read the next). Last good copy: `data/local_units.json`. `assemble.py` leaves out a place whose council has its
+own Wikidata item, writes the rest to `../legislative-bodies/councils_law.json` (columns: name, latitude and longitude times
+1,000, steps between item numbers), and drops Ukraine's councils from before the hromada reform. To add a country, add its
+law to `local_bodies.json`; both maps then use it. Cards name the law, not seats or members, which are not known here.
+
 ## Rebuild
     python3 -I tools/fetch_parline.py RAW            # IPU Parline: chambers, specialised bodies, parliaments
     python3 tools/fetch_wikidata.py RAW              # Wikidata: one file per kind of body
     python3 tools/fetch_wikidata_extra.py RAW        # countries, places, bodies found by name, chart coordinates, excluded classes
     cp data/official_committees.json RAW/ ; python3 tools/fetch_official.py RAW ; cp RAW/official_committees.json data/
     cp data/first_level.json RAW/ ; python3 tools/first_level.py RAW ; cp RAW/first_level.json data/
+    cp data/local_units.json RAW/ ; python3 tools/local_units.py RAW ; cp RAW/local_units.json data/
     python3 -I prep_parline.py RAW                   # -> data/parline.json
     python3 -I assemble.py RAW OFFICIALS_DIR         # -> data/world.json and ../legislative-bodies/
     python3 make_plate.py                            # only when the Infiltration Map's plate changes
