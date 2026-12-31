@@ -1,4 +1,5 @@
-import subprocess,sys,os,json,shutil
-H=os.path.dirname(os.path.abspath(__file__)); D=H+'/../legislative-bodies-src/data/official_committees.json'; os.makedirs('/tmp/raw',exist_ok=True)
-if os.path.exists(D): shutil.copy(D,'/tmp/raw/')
-subprocess.run([sys.executable,H+'/../legislative-bodies-src/tools/fetch_official.py','/tmp/raw'],check=True); shutil.copy('/tmp/raw/official_committees.json',H+'/oc.json')
+import urllib.request,os,time
+H=os.path.dirname(os.path.abspath(__file__)); os.makedirs(H+'/web4',exist_ok=True)
+for k,u in (('NGS','https://nass.gov.ng/documents/download/11082'),('NGH','https://nass.gov.ng/documents/download/11073')):
+    try: b=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'legislature-list-reader/1.0'}),timeout=60).read(); open(H+'/web4/'+k,'wb').write(b); print(k,len(b),b[:8])
+    except Exception as e: print(k,e)
