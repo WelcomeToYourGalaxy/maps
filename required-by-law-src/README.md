@@ -1,0 +1,41 @@
+# required_by_law.html — Required by Law
+
+Source for round 2 (30 December 2026). The page is built on the shared story-map engine as it stands in `stock_market.html`.
+
+Run from this folder:
+
+    python3 prep.py ../        # world data for the slides  -> data/series.json
+    python3 verify.py          # checks the menu against Wikidata and Oyez -> data/wiki.json
+    python3 build.py ../ ../required_by_law.html
+
+- `menu.py` — the twelve families of law, the kinds of instrument, the four tests, and the entry helper
+- `inst_a.py` to `inst_d.py` — the menu: 208 legal instruments, each with what it does, the reason its makers gave and, for the 97 in red, the test that reason fails and the evidence
+- `people.py` — more people tied to red entries (signers, sponsors, heads of government)
+- `story.py` — parts, chapters, slides and the connecting line shown beside the story
+- `orgs.py`, `records.py` — the bodies drawn as ringed circles and the documented records
+- `pages.py` — the About and Method text, filled with counts by `build.py`
+- `engine.py` — the changes made to the engine for this map
+- `prep.py` — builds the world data series
+- `verify.py` — existence of each Wikipedia article and coordinates of each place (Wikidata), votes in sixteen Supreme Court rulings (Oyez)
+- `wp.py` — cached fetches; replies are kept in `cache/`, which is not committed
+- `make_plate.py` — letters the Atlas plate's cartouche; run inside `data/` as `python3 ../make_plate.py plate0.webp`
+
+What changed in round 2
+
+- The map now starts from a menu of the whole field: twelve families of law, with the rules whose stated reasons fail a test marked in red and the rest listed without judgment. The button "The whole picture" opens it.
+- Every entry gives the reason its makers gave. Red is decided by four tests: taken back, disproved, stretched, one-sided.
+- People tied to the red entries are named on each card and listed under "The people".
+- Each slide shades the world by a measure that bears on it. Sources are in the Method box and in `prep.py`.
+- Each entry is one dot at its own place; entries that share a place share a dot. Bodies are drawn at their own addresses. Nothing is fanned out in a ring.
+- The On the map box narrows when folded.
+
+Data read on 30 December 2026
+
+- Series reused from this repository's other story maps, read out of their pages: `police_corruption.html` (V-Dem access to justice, bribes to ministers, compliance with courts; World Justice Project sub-factor 2.3), `legislature.html` (V-Dem power by wealth), `real_estate.html` (Land Matrix), `offshore.html` (EU Tax Observatory profit shifting, Tax Justice Network secrecy score), `finance.html` (value of listed companies), `insurance.html` (out-of-pocket health spending), `intellectual_property.html` (UPOV membership)
+- World Bank API: mineral rents, oil rents, safely managed drinking water, new business density; Doing Business 2020 (source 1): ease of shareholder suits, extent of director liability, insolvency recovery rate
+- Our World in Data: prison population rate, cocoa bean production
+- International Labour Organization, ILOSTAT: trade union density
+- CIA World Factbook open-data mirror (github.com/factbook/factbook.json): the "Legal system" field of each country
+- UNCTAD investment treaty and dispute files kept from the first build (`data/iia.json`, `data/isds.json`)
+- Wikipedia: the vote on the UN Declaration on the Rights of Indigenous Peoples (`data/wikipedia_undrip.json`) and the table of laws on board seats for workers (`data/wikipedia_board_representation.json`)
+- `data/cinzel.ttf` — Cinzel, SIL Open Font License
