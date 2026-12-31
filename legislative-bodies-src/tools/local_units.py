@@ -9,12 +9,15 @@ import q
 from first_level import LAWS
 STATE = {c for r in LAWS for c in r[1]} | set('Q16110 Q150093 Q215655 Q590080 Q1776764 Q5098 Q36784 Q4925355 Q482821 Q50337 Q15057583 Q12775789'.split())
 LANG = {'ALB': 'sq', 'BGR': 'bg', 'BRA': 'pt', 'PRT': 'pt', 'CZE': 'cs', 'DEU': 'de', 'FRA': 'fr', 'HRV': 'hr', 'HUN': 'hu', 'IDN': 'id', 'ITA': 'it', 'JPN': 'ja', 'KOR': 'ko', 'LTU': 'lt', 'NLD': 'nl', 'NOR': 'nb', 'POL': 'pl', 'ROU': 'ro', 'RUS': 'ru', 'SRB': 'sr', 'SVK': 'sk', 'SWE': 'sv', 'UKR': 'uk'}
-LAST = [0.0]
+LAST = [0.0]; SHUT = [0.0]     # when the last question was put; until when QLever asked to be left alone
+SKIP = {'city of Ukraine',             # since 2020 a city's council is the council of its hromada, which is read
+        'municipality of Spain'}       # Wikidata has an item for the council of every one
 def ask(x):
     """One question every ten seconds. When QLever says it has had enough, wait as long as it asks, then put the question to Wikidata's own service."""
     import urllib.request as U, urllib.parse as P
     data = P.urlencode({'query': q.PFX + x}).encode(); err = None
     for ep, wait in (('https://qlever.dev/api/wikidata', 60), ('https://qlever.dev/api/wikidata', 5), ('https://query.wikidata.org/sparql', 30), ('https://query.wikidata.org/sparql', 0)):
+        if 'qlever' in ep and time.time() < SHUT[0]: continue
         time.sleep(max(0, LAST[0] + 10 - time.time())); LAST[0] = time.time()
         try:
             r = U.Request(ep, data=data, headers={'Accept': 'application/sparql-results+json', 'User-Agent': 'legislature-list-reader/1.0 (civic education map build)'})
@@ -22,7 +25,10 @@ def ask(x):
             return [{k: v['value'].replace('http://www.wikidata.org/entity/', '') for k, v in b.items()} for b in d['results']['bindings']]
         except Exception as e:
             err = e; h = getattr(e, 'headers', None) or {}; ra = h.get('Retry-After') or ''
-            print('   ', ep.split('/')[2], str(e)[:80], 'Retry-After', ra, flush=True); time.sleep(min(300, int(ra)) if ra.isdigit() else wait)
+            print('   ', ep.split('/')[2], str(e)[:80], 'Retry-After', ra, flush=True); 
+            if ra.isdigit() and 'qlever' in ep and int(ra) > 60: SHUT[0] = time.time() + int(ra) + 5
+            elif ra.isdigit() and int(ra) > 300: raise
+            else: time.sleep(int(ra) + 1 if ra.isdigit() else wait)
     raise err
 # in these countries the class of the law has classes beneath it (county of Texas, municipality of Catalonia) that hold the places
 BELOW = set('USA DEU CAN AUS ESP PHL RUS IND NOR ZAF SLV'.split())
@@ -49,11 +55,12 @@ BUDGET = 25     # minutes
 def main(raw):
     p = raw + '/local_units.json'; D = json.load(open(p)) if os.path.exists(p) else {}
     law = json.load(open(os.path.join(HERE, '..', '..', 'tools', 'local_bodies.json')))['c']; tot = 0
-    t0 = time.time(); age = lambda iso: min([D[iso + ' ' + l['unit']]['read'] if iso + ' ' + l['unit'] in D else '' for l in law[iso]['levels'] if any(x not in STATE for x in l['cls'])] or ['9'])
+    t0 = time.time(); age = lambda iso: min([D[iso + ' ' + l['unit']]['read'] if iso + ' ' + l['unit'] in D else '' for l in law[iso]['levels'] if l['unit'] not in SKIP and any(x not in STATE for x in l['cls'])] or ['9'])
     for iso, c in sorted(law.items(), key=lambda kv: age(kv[0])):      # the oldest first; what the time does not reach is read next week
         if time.time() - t0 > BUDGET * 60: print('time is up at', iso, flush=True); break
         groups = collections.defaultdict(list)
         for n, l in enumerate(c['levels']):
+            if l['unit'] in SKIP: continue
             cls = tuple(x for x in l['cls'] if x not in STATE)
             if cls and l.get('c'): groups[cls, tuple(l.get('notcls') or [])].append((n, l))
         for (cls, no), ls in groups.items():
