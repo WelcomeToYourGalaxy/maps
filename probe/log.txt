@@ -1,226 +1,164 @@
-AND_General_Council  [0]
-ARE_Federal_National_Council  ['<urlopen error timed out>']
-AFG_House_of_the_People  ['<urlopen error [Errno -2] Name or servic']
-AFG_House_of_Elders  ['<urlopen error [Errno -2] Name or servic']
-ATG_House_of_Representatives  [0]
-ATG_Senate  [0]
-ALB_Parliament  [0]
-ARM_National_Assembly  [2, 2, 2]
-AGO_National_Assembly  [0]
-ARG_Chamber_of_Deputies  [12, 8, 6, 260, 6, 2, 6, 2, 2]
-ARG_Senate  [5, 79, 79, 79, 79, 32, 33, 0, 0]
-AUT_National_Council  [0, 0]
-AUT_Federal_Council  [0, 0]
-AUS_House_of_Representatives  ['HTTP Error 403: Forbidden']
-AUS_Senate  ['HTTP Error 403: Forbidden']
-AZE_National_Assembly  [0]
-BIH_House_of_Representatives  [51, 109, 105, 65, 77, 77, 77, 154, 260]
-BIH_House_of_Peoples  [51, 109, 105, 65, 77, 77, 77, 154, 260]
-BRB_House_of_Assembly  [0]
-BRB_Senate  [0]
-BGD_Parliament  ['<urlopen error [Errno 111] Connection re']
-BEL_House_of_Representatives  [7, 7, 5, "'ascii' codec can't encode character '\\x", 5, 5, 8]
-BEL_Senate  ['<urlopen error [SSL: CERTIFICATE_VERIFY_']
-BGR_National_Assembly  [0]
-BHR_Council_of_Representatives  ['HTTP Error 403: Forbidden']
-BHR_Shura_Council  [1, 0]
-BDI_National_Assembly  ['The read operation timed out']
-BDI_Senate  [3, 2, 2, 2]
-BOL_Chamber_of_Deputies  [0]
-BOL_Chamber_of_Senators  [0]
-BHS_House_of_Assembly  [0]
-BHS_Senate  [0]
-BTN_National_Assembly  ['<urlopen error [SSL: TLSV1_UNRECOGNIZED_']
-BTN_National_Council  ['<urlopen error timed out>']
-BWA_National_Assembly  ['<urlopen error [SSL: CERTIFICATE_VERIFY_']
-BLR_House_of_Representatives  ['<urlopen error timed out>']
-BLR_Council_of_the_Republic  [8, 9, 10, 8, 8, 8, 12, 8, 7]
-BLZ_House_of_Representatives  ['<urlopen error timed out>']
-BLZ_Senate  ['<urlopen error timed out>']
-CAN_House_of_Commons  [0]
-CAN_Senate  [0]
-COD_Senate  [4, 8, 8, 8, 9]
-CAF_National_Assembly  [0]
-COG_National_Assembly  [0]
-COG_Senate  ['<urlopen error [SSL: CERTIFICATE_VERIFY_']
-CIV_National_Assembly  [17, 'HTTP Error 404: Not Found', 21, 17, 21, 21]
-CIV_Senate  [1, 3]
-CHL_Chamber_of_Deputies  ['HTTP Error 403: Forbidden']
-CHL_Senate  [0]
-CMR_National_Assembly  [0, '<urlopen error [Errno 111] Connection re', 2, 1, 1]
-CMR_Senate  [4, 3, 4]
-COL_House_of_Representatives  [23, 49, 50, 49, 54, 48, 50, 50, 43]
-COL_Senate  [45, 52, 41, 72, 86, 61, 60, 48, 75]
-CRI_Legislative_Assembly  ['<urlopen error timed out>']
-CUB_National_Assembly_of_the_Peopl  [6, 24, 2, 2, 24, 22, 3, 3, 3]
-CYP_House_of_Representatives  [4, 27, "'ascii' codec can't encode characters in", "'ascii' codec can't encode characters in", "'ascii' codec can't encode characters in", 27, "'ascii' codec can't encode characters in", "'ascii' codec can't encode characters in", "'ascii' codec can't encode characters in"]
-DJI_National_Assembly  ['<urlopen error [SSL: CERTIFICATE_VERIFY_']
-DMA_House_of_Assembly  [0]
-DOM_Chamber_of_Deputies  [15, 12, 13, 16, 28, 28, 17, 15, 0]
-DOM_Senate  [7, 9, 28, 28, 8, 28, 12, 7, 0]
-DZA_National_People_s_Assembly  [0]
-DZA_Council_of_the_Nation  ['<urlopen error timed out>']
-ECU_National_Assembly  [2, 22, 6, 'HTTP Error 404: Not Found', 'HTTP Error 404: Not Found', 'HTTP Error 404: Not Found', 'HTTP Error 404: Not Found', 'HTTP Error 404: Not Found', 'HTTP Error 404: Not Found']
-EST_The_Estonian_Parliament  [3, 26, 3, 1, 0, 8, 6, 8, 6]
-EGY_House_of_Representatives  ['<urlopen error timed out>']
-ESP_Congress_of_Deputies  [5, 14, 16, 14, 6, 14, 14, 'HTTP Error 403: Forbidden', 'HTTP Error 403: Forbidden']
-ESP_Senate  [1, 51, 51, 51, 51, 51, 51, 51, 51]
-ETH_House_of_Peoples_Representativ  [0]
-ETH_House_of_the_Federation  [0]
-FSM_Congress  [21, 19, 30, 22, 19, 19, 19, 19, 19]
-GAB_National_Assembly  ['<urlopen error [SSL: CERTIFICATE_VERIFY_']
-GAB_Senate  ['robots']
-GRD_House_of_Representatives  [0]
-GRD_Senate  [0]
-GHA_Parliament  [3, 54, 3, 10, 10, 10, 10, 10, 10]
-GMB_National_Assembly  [2, 33, 4, 4, 6, 4, 4, 4, 4]
-GIN_National_Assembly  [8, 11, 11, 18, 18, 18, 11, 'HTTP Error 404: Not Found', 23]
-GNQ_Senate  ['<urlopen error [SSL: CERTIFICATE_VERIFY_']
-GRC_Hellenic_Parliament  [3, 5, 3, 3, 5, 10]
-GTM_Congress_of_the_Republic  [5, 2]
-GNB_People_s_National_Assembly  [0]
-GNB_Transitional_National_Council  [0]
-GUY_National_Assembly  [13, 31, 65, 30, 31, 32, 32, 32, 32]
-HND_National_Congress  [0]
-HRV_Croatian_Parliament  [1, 31, 37, 7, 7, 7, 7, 7, 7]
-HTI_Chamber_of_Deputies  [0]
-HTI_Senate  [0]
-HUN_National_Assembly  [0]
-IRL_House_of_Representatives  [15, 'HTTP Error 405: Not Allowed', 'HTTP Error 405: Not Allowed', 208, 24, 30, 25, 26, 31]
-IRL_Senate  [15, 'HTTP Error 405: Not Allowed', 'HTTP Error 405: Not Allowed', 208, 24, 30, 25, 26, 31]
-IND_House_of_the_People  [0]
-IND_Council_of_States  [1, 1]
-IRQ_Council_of_Representatives_of_  ['HTTP Error 403: Forbidden']
-IRN_Islamic_Parliament_of_Iran  ['<urlopen error [Errno -2] Name or servic']
-JAM_House_of_Representatives  [0]
-JAM_Senate  [0]
-JOR_House_of_Representatives  ['<urlopen error timed out>']
-JOR_Senate  ['<urlopen error [Errno -2] Name or servic']
-JPN_House_of_Representatives  [10, 2, 'HTTP Error 404: Not Found', 4, 25, 24, 1, 0, 2]
-JPN_Senate  [4, 0, 0, 0, 0]
-KEN_National_Assembly  [53, 57, 53, 103, 75, 66, 72, 112, 140]
-KEN_Senate  [53, 57, 53, 103, 75, 66, 72, 112, 140]
-KGZ_Supreme_Council  ['<urlopen error timed out>']
-KIR_House_of_Assembly  [6, 11, 14, 13, 12, 12]
-COM_Assembly_of_the_Union  ['HTTP Error 403: Forbidden']
-KNA_National_Assembly  [0]
-PRK_Supreme_People_s_Assembly  ['<urlopen error [Errno -3] Temporary fail']
-KWT_National_Assembly  [4, 7, 7, 3, 10, 10, 10]
-KAZ_Kurultai  [0]
-LAO_National_Assembly  [0, 0]
-LBN_National_Assembly  ['The read operation timed out']
-LCA_House_of_Assembly  [0]
-LCA_Senate  [0]
-LIE_Parliament  [0, 0]
-LKA_Parliament  [0, 10, 51, 17, 14, 33, 12, 9, 9]
-LBR_House_of_Representatives  [0]
-LBR_The_Liberian_Senate  [0]
-LSO_National_Assembly  [0]
-LSO_Senate  [0]
-LTU_Parliament  ['HTTP Error 403: Forbidden']
-LUX_Chamber_of_Deputies  [5, 4, 47, 9, 4, 10, 49, 44, 47]
-LVA_Parliament  [3, 2, 3, 10, 9]
-LBY_House_of_Representatives  [6, 15, 59, 13, 5, 13, 13, 13, 13]
-LBY_General_People_s_Congress  [6, 15, 59, 13, 5, 13, 13, 13, 13]
-MAR_House_of_Representatives  ['HTTP Error 403: Forbidden']
-MAR_House_of_Councillors  [4, 12, 11, 6, "'ascii' codec can't encode characters in", 12, 18, 3, 3]
-MDA_Parliament  ['HTTP Error 403: Forbidden']
-MNE_Parliament  [0]
-MDG_National_Assembly  [2, 10, 2, 2, 2, 2, 2, 2, 10]
-MDG_Senate  [0]
-MHL_Parliament  [0]
-MKD_Assembly_of_the_Republic  ['HTTP Error 403: Forbidden']
-MLI_National_Assembly  ['HTTP Error 403: Forbidden']
-MLI_Transitional_National_Council  ['HTTP Error 403: Forbidden']
-MMR_House_of_Representatives  ['<urlopen error [Errno -2] Name or servic']
-MMR_House_of_Nationalities  [0]
-MNG_State_Great_Hural  [0]
-MRT_National_Assembly  [3, 1]
-MLT_House_of_Representatives  ['HTTP Error 403: Forbidden']
-MUS_National_Assembly  [7, 16]
-MDV_People_s_Majlis  ['HTTP Error 403: Forbidden']
-MWI_National_Assembly  ['HTTP Error 403: Forbidden']
-MEX_Chamber_of_Deputies  [0]
-MEX_Senate  ['HTTP Error 403: Forbidden']
-MOZ_Assembly_of_the_Republic  [2]
-NAM_National_Assembly  ['<urlopen error timed out>']
-NAM_National_Council  ['<urlopen error timed out>']
-NGA_House_of_Representatives  [7, 2, 2, 26, 0, 1, 4]
-NGA_Senate  [7, 2, 2, 26, 0, 1, 4]
-NIC_National_Assembly  [2, '<urlopen error [SSL: CERTIFICATE_VERIFY_']
-NLD_House_of_Representatives  [1, 44, 9, 8, 8, 8, 8, 7, 8]
-NLD_Senate  [6, 23, 10, 11, 10, 14, 14, 19, 6]
-NPL_House_of_Representatives  ['<urlopen error [SSL: CERTIFICATE_VERIFY_']
-NPL_National_Assembly  ['<urlopen error [SSL: CERTIFICATE_VERIFY_']
-NRU_Parliament  [1, 11, 25, 7, 19, 8]
-NZL_House_of_Representatives  [0]
-OMN_Shura_Council  [9, 9, 9, 30, "'ascii' codec can't encode characters in", "'ascii' codec can't encode characters in", "'ascii' codec can't encode characters in", 9, 9]
-OMN_State_Council  [16, 10, 8, 1, 16, 16, 16, 16, 16]
-PAN_National_Assembly  ['<urlopen error [SSL: CERTIFICATE_VERIFY_']
-PER_Chamber_of_Deputies  [6, 42, 0, 0, 0, 42, 18, 18, 6]
-PER_Senate  [4, 32, 0, 0, 32, 24, 24, 24, 24]
-PNG_National_Parliament  [2, 8, '<urlopen error [Errno -2] Name or servic']
-PHL_House_of_Representatives  ['HTTP Error 403: Forbidden']
-PHL_Senate  ['HTTP Error 403: Forbidden']
-PAK_National_Assembly  ['<urlopen error [SSL: CERTIFICATE_VERIFY_']
-PAK_Senate  [10, 8, 7, 8, 8, 62, 11, 8, 8]
-PRT_Assembly_of_the_Republic  ['HTTP Error 403: Forbidden']
-PRY_Chamber_of_Deputies  [9, 'HTTP Error 404: Not Found', 2, 12, 9, 57, 'HTTP Error 500: Internal Server Error', 9, 10]
-PRY_Senate  ['HTTP Error 500: Internal Server Error']
-QAT_Shura_Council  [8, 8, 8, 8, 8, 9, 7, 8, 8]
-ROU_Chamber_of_Deputies  ['<urlopen error timed out>']
-ROU_Senate  [2, 2, 2]
-SRB_National_Assembly  [58, "'ascii' codec can't encode characters in", "'ascii' codec can't encode characters in", "'ascii' codec can't encode characters in", "'ascii' codec can't encode characters in", "'ascii' codec can't encode characters in", "'ascii' codec can't encode characters in", "'ascii' codec can't encode characters in", "'ascii' codec can't encode characters in"]
-RUS_State_Duma  [5, '<urlopen error timed out>', '<urlopen error timed out>']
-RUS_Council_of_the_Federation  [4, 14, 28, 46, 53, 35, 19, 28, 21]
-RWA_Chamber_of_Deputies  [0, 0]
-RWA_Senate  [0, 0]
-SAU_Shura_Council  ['<urlopen error timed out>']
-SLB_National_Parliament  [8, 8, 19, 13, 49, 24, 'HTTP Error 404: Not Found', 'HTTP Error 404: Not Found', 'HTTP Error 404: Not Found']
-SYC_National_Assembly  [0]
-SDN_National_Assembly  [0]
-SDN_Council_of_States  ['<urlopen error [Errno -3] Temporary fail']
-SGP_Parliament  [0]
-SVN_National_Assembly  ['[Errno 104] Connection reset by peer']
-SVN_National_Council  [1]
-SVK_National_Council  [0]
-SLE_Parliament  ['<urlopen error [SSL: CERTIFICATE_VERIFY_']
-SEN_National_Assembly  [0]
-SOM_House_of_the_People  [1, 34, 7, 7, 3, 6, 7, 6, 7]
-SOM_Upper_House  [0]
-SUR_National_Assembly  [5, 28, 1, 1, 1, 1, 4, 4, 4]
-SSD_Transitional_National_Legislat  ['<urlopen error [SSL: CERTIFICATE_VERIFY_']
-SSD_National_Legislative_Assembly  ['<urlopen error [SSL: CERTIFICATE_VERIFY_']
-SLV_Legislative_Assembly  ['<urlopen error [SSL: CERTIFICATE_VERIFY_']
-SYR_People_s_Assembly  ['<urlopen error [Errno -2] Name or servic']
-SYR_People_s_Assembly  ['<urlopen error [Errno -2] Name or servic']
-SWZ_House_of_Assembly  ['<urlopen error [SSL: CERTIFICATE_VERIFY_']
-SWZ_Senate  ['<urlopen error [SSL: CERTIFICATE_VERIFY_']
-TCD_National_Assembly  ['<urlopen error [Errno -3] Temporary fail']
-TCD_Senate  [7, 6, 7, 7]
-THA_House_of_Representatives  [0]
-THA_Senate  [85, 'The read operation timed out', "'ascii' codec can't encode characters in", "'ascii' codec can't encode characters in", 10, 10, 15, 16, 11]
-TJK_House_of_Representatives  ['<urlopen error timed out>']
-TJK_National_Assembly  [4, 3, 1, 1]
-TKM_Assembly  [1, 14, 14, 14, 14, 14, 14, 14, 14]
-TUN_Assembly_of_People_s_Represent  ['<urlopen error timed out>']
-TON_Legislative_Assembly  [1, 13]
-TUR_Grand_National_Assembly_of_Tür  [11, 35, 16, 16, 16, 152, 16, 27, 16]
-TTO_House_of_Representatives  [7, 12, 10, 10, 10, 20, 6, 10, 10]
-TTO_Senate  [7, 12, 10, 10, 10, 20, 6, 10, 10]
-TZA_National_Assembly  [13, 20, 39, 24, 260, 'HTTP Error 404: Not Found', 'HTTP Error 404: Not Found', 'HTTP Error 404: Not Found', 'HTTP Error 404: Not Found']
-UGA_Parliament  ['<urlopen error [SSL: CERTIFICATE_VERIFY_']
-URY_House_of_Representatives  ['HTTP Error 403: Forbidden']
-URY_Senate  ['HTTP Error 403: Forbidden']
-UZB_Legislative_Chamber  [0]
-UZB_Senate  [0]
-VEN_National_Assembly  ['<urlopen error [Errno -3] Temporary fail']
-VUT_Parliament  [3, 7, 1, 7, 7, 7, 7, 7, 7]
-WSM_Legislative_Assembly  [2, 35, 3]
-YEM_House_of_Representatives  [1, 'HTTP Error 404: Not Found']
-YEM_Shura_Council  ['<urlopen error timed out>']
-ZAF_National_Assembly  [21, 30, 79, 19, 27, 24, 24, 25, 6]
-ZAF_National_Council_of_Provinces  [20, 24, 76, 26, 24, 24, 27, 6, 26]
-ZMB_National_Assembly  ['<urlopen error [SSL: CERTIFICATE_VERIFY_']
-ZWE_National_Assembly  ['<urlopen error timed out>']
-ZWE_Senate  ['<urlopen error timed out>']
+PHL House  ['HTTP Error 403: Forbidden'] https://www.congress.gov.ph/committees/
+PHL House  ['HTTP Error 403: Forbidden'] https://www.congress.gov.ph/house-members/committees/
+PHL Senate  ['HTTP Error 403: Forbidden'] https://web.senate.gov.ph/committee/
+PHL Senate  ['HTTP Error 403: Forbidden'] https://senate.gov.ph/committee/list.asp
+wiki en Committees of the Philippine House ['List of Philippine Senate committees', 'List of Philippine House of Representatives commit', 'Philippine House Committee on Accounts', 'Philippine House Committee on Justice']
+IND LS  ['HTTP Error 404: Not Found'] https://sansad.in/ls/committee
+IND LSapi  ['HTTP Error 400: Bad Request'] https://sansad.in/api_ls/committee/getAllCommittees?locale=en
+IND RS  ['HTTP Error 404: Not Found'] https://sansad.in/rs/committees
+MEX Dip  [0] https://web.diputados.gob.mx/inicio/comisiones
+wiki en List of Philippine Senate committees ['List of Philippine Senate committees', 'List of Philippine House of Representatives commit', 'Philippine Senate Committee on Rules', 'List of current senators of the Philippines']
+MEX Dip  [51, 2, 2, 2, 2] http://sitl.diputados.gob.mx/LXVI_leg/listado_de_comisioneslxvi.php?tct=1
+MEX Sen  ['HTTP Error 403: Forbidden'] https://www.senado.gob.mx/66/comisiones/ordinarias
+MEX Sen  ['HTTP Error 403: Forbidden'] https://www.senado.gob.mx/66/comisiones
+PAK NA  ['<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] ce'] https://na.gov.pk/en/committees.php
+PAK NA  ['<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] ce'] https://na.gov.pk/en/committees.php?type=1
+wiki en List of Indian parliamentary committees ['Joint parliamentary committee', 'Standing committee (India)', 'List of Indian commissions', 'List of committees of the Parliament of India']
+wiki en Committees of the Parliament of India standing ['Public Accounts Committee (India)', 'Standing committee (India)', 'List of committees of the Parliament of India', 'Standing committee (parliamentary system)']
+wiki en Committees of the National Assembly of Pakistan ['Senate of Pakistan', 'National Assembly of Pakistan', 'Grand National Assembly of Turkey', 'Constituent Assembly of India']
+wiki en Committees of the Senate of Nigeria ['Senate of Nigeria', 'Senate committee', 'List of committees of the National Assembly of Nig', 'Aniekan Bassey']
+wiki en Committees of the House of Representatives of Nigeria ['Senate of Nigeria', 'Deputy speaker', 'House Committee on Finance', 'House Committee on Banking and Currency (Nigeria)']
+PAK Sen  [53, 8, 8, 62, 11] https://senate.gov.pk/en/all_committees.php?id=-1&catid=90&subcatid=85&cattitle=Committees
+AUT NR  [13, 13, 6, 7, 6] https://www.parlament.gv.at/recherchieren/ausschuesse/
+AUT NR  ['HTTP Error 404: Not Found'] https://www.parlament.gv.at/verstehen/das-hohe-haus/ausschuesse/
+wiki en Australian House of Representatives committees ['Australian House of Representatives', 'Speaker of the Australian House of Representatives', 'Australian Senate committees', 'Australian House of Representatives committees']
+wiki en List of Australian Senate committees ['Australian Senate', 'President of the Australian Senate', 'Australian Senate committees', 'Australian Senate estimates']
+wiki en Committees of the Parliament of Bangladesh Jatiya Sangsad standing committees ['Jatiya Sangsad', 'Jatiya Sangsad Bhaban', 'Speaker of the Jatiya Sangsad', 'Parliamentary committees of Bangladesh']
+wiki en Committees of the Parliament of Romania ['Palace of the Parliament', 'Chamber of Deputies (Romania)', 'Committees of the European Parliament', 'Parliament of Romania']
+wiki en Committees of the National Assembly of Thailand ['House of Representatives (Thailand)', 'National Assembly of Thailand', 'President of the National Assembly of Thailand', 'Parliamentary committees of Thailand']
+wiki en Committees of the Parliament of Eswatini ['Eswatini', 'History of Eswatini', 'Outline of Eswatini', 'Government of Eswatini']
+wiki en Committees of the Legislature of Liberia ['Flag of Liberia', 'President of Liberia', 'House of Representatives (Liberia)', 'List of speakers of the House of Representatives o']
+wiki en New Zealand select committees ['New Zealand House of Representatives', 'Select committee (parliamentary system)', 'New Zealand', 'New Zealand House of Representatives committees']
+wiki en Committees of the State Duma ['State Duma', 'Provisional Committee of the State Duma', 'Chairman of the State Duma', 'State Duma (Russian Empire)']
+ROU CD  ['<urlopen error timed out>'] https://www.cdep.ro/co/sedinte.lista?tip=0
+ROU CD  ['<urlopen error timed out>'] https://www.cdep.ro/pls/parlam/structura2015.co?idl=1
+ROU Sen  [2, 2, 2] https://www.senat.ro/EnumComisii.aspx?Permanenta=1
+CAN HC  [166, 72, 33, 101, 70] https://www.ourcommons.ca/Committees/en/List
+CAN Sen  [51, 50, 39, 39, 40] https://sencanada.ca/en/committees/
+URY Rep  ['HTTP Error 403: Forbidden'] https://parlamento.gub.uy/camarasycomisiones/representantes/comisiones
+URY Sen  ['HTTP Error 403: Forbidden'] https://parlamento.gub.uy/camarasycomisiones/senadores/comisiones
+HRV Sab  [2, 31, 31, 37, 7] https://www.sabor.hr/hr/radna-tijela
+HRV Sab  ['HTTP Error 404: Not Found'] https://www.sabor.hr/en/committees
+SVN DZ  ['<urlopen error [Errno 111] Connection refused>'] https://www.dz-rs.si/wps/portal/en/Home/about/workingBodies
+SVN DZ  ['<urlopen error [Errno 104] Connection reset by pee'] https://www.dz-rs.si/wps/portal/Home/odz/telesa
+GTM Con  [8, 2] https://www.congreso.gob.gt/comisiones
+HND Con  [0] https://congresonacional.hn/comisiones/
+CHL Sen  ['HTTP Error 403: Forbidden'] https://www.senado.cl/comisiones
+CHL Sen  ['HTTP Error 403: Forbidden'] https://www.senado.cl/actividad-legislativa/comisiones
+BGR NS  [0] https://www.parliament.bg/api/v1/coll-list/bg/3
+BGR NS  [0] https://www.parliament.bg/bg/parliamentarycommittees
+SVK NR  [0] https://www.nrsr.sk/web/?sid=vybory
+GRC V  [32, 3, 3, 9, 9] https://www.hellenicparliament.gr/en/Koinovouleftikes-Epitropes/Katigories/
+HUN OGY  [0] https://www.parlament.hu/web/guest/bizottsagok
+HUN OGY  [0] https://www.parlament.hu/web/house-of-the-national-assembly/standing-committees
+MLT P  ['HTTP Error 403: Forbidden'] https://www.parlament.mt/en/14th-leg/standing-committees/
+MLT P  ['HTTP Error 403: Forbidden'] https://www.parlament.mt/en/menues/committees/
+LTU S  [0] https://apps.lrs.lt/sip/p2b.ad_seimo_komitetai
+LTU S  [0] https://apps.lrs.lt/sip/p2b.ad_seimo_komisijos
+LTU S  ['HTTP Error 403: Forbidden'] https://www.lrs.lt/sip/portal.show?p_r=35733&p_k=2
+NZL P  [0] https://www3.parliament.nz/en/pb/sc/
+PRT AR  ['HTTP Error 403: Forbidden'] https://www.parlamento.pt/sites/com/Paginas/default.aspx
+PRT AR  ['HTTP Error 403: Forbidden'] https://www.parlamento.pt/Paginas/Comissoes.aspx
+BRB P  ['HTTP Error 404: Not Found'] https://www.barbadosparliament.com/committee
+CRI AL  ['<urlopen error timed out>'] https://www.asamblea.go.cr/ca/Lists/Consultas%20Biblioteca/Comisiones.aspx
+CRI AL  ['<urlopen error timed out>'] https://www.asamblea.go.cr/Diputados/SitePages/Comisiones.aspx
+PAN AN  ['<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] ce'] https://www.asamblea.gob.pa/comisiones
+ECU AN  ['HTTP Error 404: Not Found'] https://www.asambleanacional.gob.ec/es/comisiones-asamblea
+BOL Dip  [27, 27, 20, 'HTTP Error 404: Not Found', 22] https://diputados.gob.bo/comisiones/
+BOL Sen  ['<urlopen error [Errno -2] Name or service not know'] https://web.senado.gob.bo/comisiones
+VEN AN  ['<urlopen error [Errno -3] Temporary failure in nam'] https://www.asambleanacional.gob.ve/comisiones
+MKD S  ['HTTP Error 403: Forbidden'] https://www.sobranie.mk/rabotni-tela.nspx
+MNE S  [0] https://www.skupstina.me/me/radna-tijela
+ALB K  [0] https://www.parlament.al/struktura/komisionet
+MDA P  ['HTTP Error 403: Forbidden'] https://www.parlament.md/StructuraParlamentului/Comisiipermanente/tabid/84/language/ro-RO/Default.aspx
+TUN ARP  [12, 12, 12] https://www.arp.tn/ar_SY/commissions
+LBN P  [40, 40, 24, 24, 24] https://www.lp.gov.lb/Committees
+ARM NA  ['HTTP Error 404: Not Found'] http://www.parliament.am/committees.php?lang=eng
+AZE MM  ['HTTP Error 404: Not Found'] https://meclis.gov.az/cat-komite.php?cat=9&lang=az
+AZE MM  [9, 19, 22, 4, 4] https://meclis.gov.az/?/en/content/27
+UZB LC  [3] https://parliament.gov.uz/committees
+SEN AN  ['<urlopen error [Errno 111] Connection refused>'] https://www.assemblee-nationale.sn/commissions
+LBR HR  ['<urlopen error [Errno -2] Name or service not know'] https://www.legislature.gov.lr/house/committees
+LBR Sen  [0] https://www.senate.gov.lr/committees
+SWZ HA  ['<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] ce'] https://www.parliament.gov.sz/committees/
+ZWE NA  ['<urlopen error timed out>'] https://parlzim.gov.zw/portfolio-committees/
+ZWE NA  ['<urlopen error timed out>'] https://parlzim.gov.zw/committees/
+ZMB NA  ['<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] ce'] https://www.parliament.gov.zm/committees
+UGA P  ['<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] ce'] https://www.parliament.go.ug/committees
+UGA P  ['<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] ce'] https://www.parliament.go.ug/page/standing-committees
+UGA P  ['<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] ce'] https://www.parliament.go.ug/page/sectoral-committees
+NPL HR  ['<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] ce'] https://hr.parliament.gov.np/en/committees
+NPL NA  ['<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] ce'] https://na.parliament.gov.np/en/committees
+JPN HC  ['HTTP Error 404: Not Found'] https://www.sangiin.go.jp/japanese/kon_kokkaijyoho/index.htm
+JPN HC  ['HTTP Error 404: Not Found'] https://www.sangiin.go.jp/eng/guide/committee/index.htm
+JAM HR  [13] https://japarliament.gov.jm/index.php/committees
+NAM NA  ['<urlopen error timed out>'] https://www.parliament.na/committees/
+BWA NA  ['<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] ce'] https://www.parliament.gov.bw/index.php/committees
+RWA CD  ['HTTP Error 404: Not Found'] https://www.parliament.gov.rw/chamber-of-deputies/committees
+JOR HR  ['<urlopen error timed out>'] https://representatives.jo/Ar/Pages/اللجان_الدائمة
+DZA APN  [0] https://www.apn.dz/fr/organes-de-l-apn/les-commissions-permanentes
+EGY HR  ['<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] ce'] https://www.parliament.gov.eg/committees.aspx
+IRQ CR  ['HTTP Error 403: Forbidden'] https://iq.parliament.iq/اللجان-النيابية/
+MDG AN  [10, 2, 2, 2, 2] https://www.assemblee-nationale.mg/commissions/
+GRD P  ['HTTP Error 404: Not Found'] https://grenadaparliament.gd/committees/
+BLZ HR  ['<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] ce'] https://www.nationalassembly.gov.bz/committees-of-the-house/
+PLW S  ['HTTP Error 404: Not Found'] https://palauoek.net/senate/senate-committees/
+PLW H  ['HTTP Error 404: Not Found'] https://www.palauoek.net/house/committees/
+RUS GD  ['HTTP Error 404: Not Found'] http://duma.gov.ru/duma/committees/
+wiki en Committees of the Parliament of Zimbabwe ['Zimbabwe', 'Subdivisions of Zimbabwe', 'Constitution of Zimbabwe', '8th Parliament of Zimbabwe']
+wiki en Committees of the National Assembly of Hungary ['National Assembly (Hungary)', 'Grand National Assembly of Turkey', 'András Gyürk', 'Government of Hungary']
+wiki en Standing committees Grand National Assembly of Turkey ['International Conference of Asian Political Partie', '2002 Turkish general election', 'Turkey–European Union relations', 'Permanent organ of the supreme state organ of powe']
+wiki en Committees of the Croatian Parliament ['Croatian Parliament', 'Gordan Jandroković', 'Croatian Committee', 'Ivan Šipić']
+wiki en Parliamentary committees Hellenic Parliament ['Parliamentary system', 'Hellenic Parliament', 'Parliamentary Committees (Greece)', '2027 Greek parliamentary election']
+wiki en Standing committees of Majlis Iran ['Iran', "People's Majlis", '1950 Iranian legislative election', '2025–2026 Iranian protests']
+wiki en Committees of the National Assembly (Bulgaria) ['National Assembly (Bulgaria)', '50th National Assembly of Bulgaria', '51st National Assembly of Bulgaria', '52nd National Assembly of Bulgaria']
+wiki en Committees House of Commons of Canada list ['House of Commons of Canada', 'Speaker of the House of Commons (Canada)', 'Clerk of the House of Commons (Canada)', 'Lists of members of the Canadian House of Commons']
+wiki en Standing committees Riksdag ['Parliamentary committees in the Riksdag', 'Committee on Civil-Law Legislation', 'First Law Committee', 'Committee of Ways and Means (Sweden)']
+RUS GD  [36, '<urlopen error timed out>', '<urlopen error timed out>', '<urlopen error timed out>', '<urlopen error timed out>'] http://duma.gov.ru/duma/commissions/
+LKA P  ['HTTP Error 404: Not Found'] https://www.parliament.lk/en/business-of-parliament/committees-type/oversight-committees
+LKA P  ['HTTP Error 404: Not Found'] https://www.parliament.lk/en/committees/list-of-committees
+BEL CR  [8, 7, 5, 5, 5] https://www.lachambre.be/kvvcr/showpage.cfm?section=/comm&language=fr&cfm=/site/wwwcfm/comm/LstCom.cfm
+BEL Sen  ['HTTP Error 403: Forbidden'] https://www.senate.be/www/?MIval=/index_senate&MENUID=12100&LANG=fr
+SGP P  [0] https://www.parliament.gov.sg/about-us/structure/select-committees
+KAZ M  ['<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] ce'] https://www.parlam.kz/ru/mazhilis/committees
+KGZ JK  [2, 2, 2] https://kenesh.kg/ru/committee/list
+MNG P  [0] https://www.parliament.mn/standing-committees
+NIC AN  ['HTTP Error 404: Not Found'] https://www.asamblea.gob.ni/comisiones/
+SLV AL  ['<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] ce'] https://www.asamblea.gob.sv/asamblea/comisiones
+DEU BR  ['<urlopen error _ssl.c:1001: The handshake operatio'] https://www.bundesrat.de/DE/bundesrat/ausschuesse/ausschuesse-node.html
+TZA NA  [20, 39, 24, 260, '<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] ce'] https://www.parliament.go.tz/committee-types-list
+GEO P  ['HTTP Error 403: Forbidden'] https://parliament.ge/en/parliament/committees
+SAU S  ['<urlopen error timed out>'] https://www.shura.gov.sa/wps/wcm/connect/ShuraEn/internet/Committees
+AGO AN  [0] https://www.parlamento.ao/comissoes
+CMR AN  ['HTTP Error 404: Not Found'] https://www.assnat.cm/index.php/en/committees
+TON LA  ['HTTP Error 404: Not Found'] https://parliament.gov.to/parliamentary-business/committees
+WSM LA  ['HTTP Error 404: Not Found'] https://palemene.ws/parliamentary-business/committees/
+FJI P  ['HTTP Error 307: Temporary Redirect'] https://www.parliament.gov.fj/committees/
+MWI NA  ['HTTP Error 403: Forbidden'] https://www.parliament.gov.mw/committees
+SLE P  ['<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] ce'] https://www.parliament.gov.sl/committees.html
+CIV AN  [32, 'HTTP Error 404: Not Found', 21, 21] https://www.assnat.ci/?commissions-permanentes
+BGD JS  ['<urlopen error [Errno 104] Connection reset by pee'] https://www.parliament.gov.bd/committees
+BGD JS  ['<urlopen error [Errno 111] Connection refused>'] http://www.parliament.gov.bd/index.php/en/parliamentary-business/committees
+THA HR  ['HTTP Error 404: Not Found'] https://www.parliament.go.th/ewtcommittee/ewt/committee/
+MAR CR  ['HTTP Error 403: Forbidden'] https://www.chambredesrepresentants.ma/fr/les-commissions-permanentes
+KHM NA  ['HTTP Error 404: Not Found'] https://nac.org.kh/commissions
+VNM QH  ['unknown encoding: utf-8,gbk'] https://quochoi.vn/hoidongdantoc
+wiki en Committees of the Parliament of Uganda ['Parliament of Uganda', 'Public Accounts Committee (Uganda)', 'Committee on National Economy (Uganda)', 'Speaker of Parliament (Uganda)']
+wiki es Anexo:Comisiones de la Cámara de Diputados de México ['Anexo:LVII Legislatura del Congreso de la Unión de', 'Anexo:LI Legislatura del Congreso de la Unión de M', 'Anexo:LX Legislatura del Congreso de la Unión de M', 'Anexo:Presidentes de la Cámara de Diputados (Méxic']
+wiki es Comisiones del Senado de la República México LXVI Legislatura ['Senado de México', 'Claudia Anaya Mota', 'Jasmine Bugarín Rodríguez', 'José Máximo García López']
+wiki es Comisiones Congreso de los Diputados XV legislatura ['Congreso de los Diputados', 'Comisión de Igualdad del Congreso de los Diputados', 'Mesa del Congreso de los Diputados', 'Comisiones de las Cortes Generales']
+wiki es Comisiones Cámara de Diputados Argentina ['Cámara de Diputados de la Nación Argentina', 'Senado de la Nación Argentina', 'Presidente de la Cámara de Diputados de la Nación ', 'Cámara de Diputados de la Provincia del Chaco']
+wiki es Comisiones Asamblea Legislativa Costa Rica ['Constitución Política de Costa Rica', 'Período legislativo de 2010 a 2014 de Costa Rica', 'Presidente de la Asamblea Legislativa de Costa Ric', 'Asamblea Legislativa de Costa Rica']
+wiki es Comisiones Senado Chile permanentes ['Comisión de Obras Públicas del Senado de Chile', 'Comisión de Constitución, Legislación, Justicia y ', 'Comisión de Minería y Energía del Senado de Chile', 'Comisión de Economía del Senado de Chile']
+wiki es Comisiones Congreso de Guatemala ['Presidente de Guatemala', 'Congreso de la República de Guatemala', 'Presidente del Congreso de la República de Guatema', 'Comisión Internacional Contra la Impunidad en Guat']
+wiki es Comisiones Asamblea Nacional Venezuela ['Asamblea Nacional de Venezuela', 'Comisiones de la Asamblea Nacional de Venezuela', 'Primer vicepresidente de la Asamblea Nacional de V', 'Ataque a la Asamblea Nacional de Venezuela de 2017']
+wiki de Ausschüsse Nationalrat Österreich Gesetzgebungsperiode ['Nationalrat (Österreich)', 'Präsident des Nationalrates', 'Pamela Rendi-Wagner', 'Liste der Abgeordneten zum Österreichischen Nation']
+wiki de Ausschüsse des Bundesrates Deutschland ['Bundesrat (Deutschland)', 'Politisches System der Bundesrepublik Deutschland', 'Gemeinsamer Ausschuss', 'Mitglied des Bundesrates (Deutschland)']
+wiki ro Comisiile Camerei Deputaților ['Camera Deputaților din România', 'Valeriu Ștefan Zgonea', 'Legislatura 2008-2012 (Camera Deputaților)', 'Biroul Permanent al Camerei Deputaților din Români']
+wiki ro Comisiile Senatului României ['Senatul României', 'Camera Deputaților din România', 'Parlamentul României', 'Ion Rotaru (senator)']
+wiki th คณะกรรมาธิการสามัญประจำสภาผู้แทนราษฎร ['สภาผู้แทนราษฎรไทย', 'สภาผู้แทนราษฎรไทย ชุดที่ 24', 'สภาผู้แทนราษฎรไทย ชุดที่ 20', 'สภาผู้แทนราษฎรไทย ชุดที่ 25']
+wiki ru Комитеты Государственной думы VIII созыва ['Государственная дума Российской Федерации VIII соз', 'Комитет Государственной думы VIII созыва по регион', 'Государственная дума Российской Федерации IX созыв', 'Комитеты Государственной думы IX созыва']
+wiki ru Комитеты Государственной думы IX созыва ['Государственная дума Российской Федерации VIII соз', 'Государственная дума Российской Федерации IX созыв', 'Список депутатов Государственной думы Российской Ф', 'Комитеты Государственной думы IX созыва']
+wiki ja 参議院 常任委員会 一覧 ['衆議院', '予算委員会', '常任委員会', '参議院']
+wiki bn জাতীয় সংসদের স্থায়ী কমিটি ['জাতীয় সংসদ', 'বাংলাদেশের সংসদীয় কমিটিসমূহ', 'ভিয়েতনামের জাতীয় পরিষদ', 'কমিটি']
+wiki fr Commissions permanentes Chambre des représentants Belgique ['53e législature de la Chambre des représentants de', '54e législature de la Chambre des représentants de', '55e législature de la Chambre des représentants de', '56e législature de la Chambre des représentants de']
