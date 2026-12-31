@@ -297,6 +297,13 @@ worldwide and to say so.
 - Read and not written: César Acuña of Peru (party and universities but no relatives named), Musa Aman of
   Sabah (charges withdrawn; the page gives no offices for his relatives).
 
+## Round 26 (31 December 2026)
+- Four nests: the Collor de Mello family (Alagoas), the Romeros (Salta), the Hatoyamas (Japan), and
+  N. Srinivasan's family in Indian and world cricket (bk='intl', drawn in Chennai). 324 groups in 143
+  countries; eight international cases.
+- Read and not written: Omar al-Bashir's brothers (the first 100,000 characters of the page do not mention
+  them); 'Osmeña family' page not found.
+
 ## Still to do
 - Check the 12 remaining `unchecked` records (run `research/fetch.py` somewhere that can reach Wikipedia).
 - Candidates not yet written for want of a checked source: Palestine (not in `iso3.json`), Fiji, Croatia, Kosovo (the 2016 'Pronto' recordings), Slovakia, Burundi, Spain (the prime minister's brother's trial),
