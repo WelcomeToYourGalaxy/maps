@@ -14,8 +14,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
+      - run: python3 legislative-bodies-src/tools/fetch_members.py 2>&1 | tee probe/fetch.txt
       - run: python3 probe/probe.py 2>&1 | tee probe/log.txt
       - run: |
           git config user.name legislative-bodies-bot
           git config user.email legislative-bodies-bot@users.noreply.github.com
-          git add -A probe && git commit -qm "probe output [skip ci]" && git push
+          git add -A probe legislative-bodies-src/data/members_read.json && git commit -qm "probe output [skip ci]" && git push

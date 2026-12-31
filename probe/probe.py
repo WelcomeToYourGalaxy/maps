@@ -1,105 +1,52 @@
-"""What each source holds about sitting members, for the countries the map is short of. Output: probe/out/<ISO3>.json"""
+"""Second look: houses still without a usable list."""
 import json, os, re, sys, time, urllib.request, urllib.parse
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE)
-sys.path.insert(0, ROOT+'/legislative-bodies-src/officials-tools'); sys.path.insert(0, ROOT+'/legislative-bodies-src/tools')
-import wikitables, q
-UA={'User-Agent':'WelcomeToYourGalaxy-maps/1.0 (civic education map build)'}
+sys.path.insert(0, ROOT+'/legislative-bodies-src/tools'); import fetch_members as F
 def api(lang,**k):
-    k.update(format='json',formatversion='2',maxlag='5'); u='https://%s.wikipedia.org/w/api.php?'%lang+urllib.parse.urlencode(k)
-    err=None
-    for t in range(5):
-        try:
-            d=json.load(urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=60))
-            if 'error' in d: raise Exception(d['error'].get('code'))
-            time.sleep(.25); return d
-        except Exception as e: err=e; time.sleep(3*(t+1))
-    print('api fail',lang,k.get('srsearch') or k.get('titles','')[:60],err); return {}
+    k.update(format='json',formatversion='2'); return json.loads(F.get('https://%s.wikipedia.org/w/api.php?'%lang+urllib.parse.urlencode(k)))
 T={
-'CUB':[('es','diputados Asamblea Nacional del Poder Popular Cuba X legislatura'),('en','List of members National Assembly of People\'s Power Cuba')],
-'YEM':[('ar','قائمة أعضاء مجلس النواب اليمني'),('ar','أعضاء مجلس الشورى اليمني'),('en','members House of Representatives Yemen')],
-'LBY':[('ar','قائمة أعضاء مجلس النواب الليبي'),('en','members House of Representatives Libya')],
-'NER':[('fr','Conseil consultatif de la refondation Niger membres')],'MLI':[('fr','Conseil national de transition Mali liste des membres')],
-'BFA':[('fr','Assemblée législative de transition Burkina Faso liste des membres')],'GNB':[('pt','Conselho Nacional de Transição Guiné-Bissau membros'),('pt','deputados Assembleia Nacional Popular Guiné-Bissau')],
-'SYR':[('en','List of members People\'s Assembly Syria 2026'),('ar','قائمة أعضاء مجلس الشعب السوري')],
-'SSD':[('en','members Transitional National Legislative Assembly South Sudan'),('en','Council of States South Sudan members')],
-'ETH':[('en','List of members House of Peoples\' Representatives Ethiopia 2026'),('en','House of Federation Ethiopia members')],
-'EGY':[('ar','قائمة أعضاء مجلس الشيوخ المصري'),('en','List of members Senate Egypt')],
-'MOZ':[('pt','Lista de deputados Assembleia da República Moçambique legislatura'),('en','List of members Assembly of the Republic Mozambique')],
-'SRB':[('en','List of members of the National Assembly of Serbia'),('sr','Списак народних посланика Народне скупштине Србије сазив')],
-'IRN':[('en','List of members 12th Islamic Consultative Assembly Iran'),('fa','فهرست نمایندگان دوره دوازدهم مجلس شورای اسلامی')],
-'GIN':[('fr','Liste des députés Guinée 2026 Assemblée nationale'),('fr','sénateurs Guinée 2026')],
-'COG':[('fr','Liste des députés République du Congo législature 2022'),('fr','Liste des sénateurs République du Congo')],
-'MWI':[('en','List of members National Assembly Malawi 2025'),('en','2025 Malawian parliament members constituencies')],
-'ESP':[('es','Anexo diputados XV legislatura de España'),('en','List of members Congress of Deputies 15th')],
-'TCD':[('fr','Liste des députés Tchad législature 2024')],
-'MRT':[('fr','Liste des députés Mauritanie 2023'),('ar','قائمة أعضاء الجمعية الوطنية الموريتانية 2023')],
-'GNQ':[('es','diputados Cámara de los Diputados Guinea Ecuatorial'),('es','senadores Guinea Ecuatorial')],
-'SLE':[('en','List of members of the Parliament of Sierra Leone 2023'),('en','6th Parliament of Sierra Leone members')],
-'HTI':[('fr','Liste des députés Haïti législature')],'UKR':[('uk','Список народних депутатів України 9 скликання'),('en','List of members Verkhovna Rada 9th convocation')],
-'CAF':[('fr','Liste des députés République centrafricaine 2025 législature'),('en','List of members National Assembly Central African Republic')],
-'COD':[('fr','Liste des sénateurs République démocratique du Congo 2024')],
-'ZAF':[('en','List of National Council of Provinces members of the 28th Parliament of South Africa')],
-'PNG':[('en','Members of the National Parliament of Papua New Guinea 2022–2027')],'MDV':[('en','List of members 20th People\'s Majlis')],
-'NAM':[('en','List of members of the 8th National Assembly of Namibia'),('en','List of members of the National Council of Namibia')],
-'NGA':[('en','List of members of the House of Representatives of Nigeria, 2023–2027'),('en','List of members of the Senate of Nigeria 10th')],
-'BLR':[('ru','Список депутатов Палаты представителей Белоруссии 8 созыв'),('be','Дэпутаты Палаты прадстаўнікоў 8 склікання')],
-'DOM':[('es','diputados República Dominicana 2024-2028'),('en','List of members Chamber of Deputies Dominican Republic')],
-'TGO':[('fr','sénateurs Togo 2025 liste'),('fr','Liste des députés Togo 2024')],'DEU':[('de','Liste der Mitglieder des deutschen Bundesrates')],
-'HRV':[('hr','Zastupnici Hrvatski sabor 11. saziv popis'),('en','List of members of the Sabor, 2024–present')],
-'TJK':[('ru','Депутаты Маджлиси намояндагон 2025 список')],'DJI':[('fr','Liste des députés Djibouti 2023')],
-'KHM':[('en','List of members Senate Cambodia 2024')],'JAM':[('en','List of members Parliament of Jamaica 2025 House of Representatives')],
-'GEO':[('ka','საქართველოს მე-11 მოწვევის პარლამენტის წევრების სია'),('en','List of members Parliament of Georgia 2024')],
-'BRN':[('en','Legislative Council of Brunei members'),('ms','Ahli Majlis Mesyuarat Negara Brunei')],'LSO':[('en','Senate of Lesotho members')],
-'SYC':[('en','List of members National Assembly of Seychelles 2025')],'COM':[('fr','Liste des députés Comores 2025')],
-'ZMB':[('en','List of members of the National Assembly of Zambia 2026')],
-'WSM':[('en','List of members of the Legislative Assembly of Samoa (2025–2030)')],'LBR':[('en','Senate of Liberia current senators 55th Legislature')],
-'CYP':[('en','List of members House of Representatives Cyprus 2026'),('el','Κατάλογος βουλευτών Κύπρου 2026')],
-'VCT':[('en','members House of Assembly Saint Vincent and the Grenadines 2025')],'BEN':[('fr','sénateurs Bénin 2026')],
-'MYS':[('en','Members of the Dewan Negara 15th Malaysian Parliament')],
-'ZWE':[('en','List of members of the 10th Parliament of Zimbabwe')],'MDG':[('fr','sénateurs Madagascar')],'ATG':[('en','Senate of Antigua and Barbuda members')],
-'LCA':[('en','Senate of Saint Lucia members')],'BDI':[('fr','sénateurs Burundi 2025')],'DNK':[('da','Folketingsmedlemmer valgt i 2026'),('en','List of members of the Folketing, 2026–present')],
-'DMA':[('en','members House of Assembly of Dominica 2022')],'PLW':[('en','Senate of Palau members')],'MMR':[('en','List of members Pyithu Hluttaw 2026'),('en','members Amyotha Hluttaw')],
-'CMR':[('fr','Liste des sénateurs Cameroun')],'DZA':[('ar','قائمة أعضاء مجلس الأمة الجزائري')],
+'CAF':[('fr','Élections législatives centrafricaines de 2025'),('en','2025 Central African general election National Assembly elected')],
+'MOZ':[('en','List of members Assembly of the Republic Mozambique'),('pt','deputados Assembleia da República Moçambique 2025 lista')],
+'GNB':[('pt','Conselho Nacional de Transição Guiné-Bissau 2025 membros')],
+'NAM':[('en','List of members of the 8th National Assembly of Namibia'),('en','National Council (Namibia) members')],
+'DEU':[('de','Liste der Mitglieder des deutschen Bundesrates')],'KHM':[('en','List of members Senate of Cambodia 5th legislature')],
+'LBR':[('en','Senate of Liberia members 55th Legislature')],'MYS':[('en','Members of the Dewan Negara, 15th Malaysian Parliament')],
+'BDI':[('fr','Sénat du Burundi sénateurs')],'MMR':[('en','List of members Pyithu Hluttaw third 2026')],
+'TGO':[('en','2024 Togolese parliamentary election'),('fr','Élections législatives togolaises de 2024')],
+'NGA':[('en','10th Senate of Nigeria list of senators'),('en','List of members of the Senate of Nigeria, 2023–2027')],
+'SLE':[('en','2023 Sierra Leonean general election parliament members elected'),('en','Sixth Parliament of the Second Republic of Sierra Leone')],
+'JAM':[('en','2025 Jamaican general election'),('en','List of members of the House of Representatives of Jamaica')],
+'MWI':[('en','Members of the National Assembly of Malawi 2025–2030')],
+'MDV':[('en','2024 Maldivian parliamentary election'),('en','20th People\'s Majlis')],'SYC':[('en','2025 Seychellois general election')],
+'COG':[('en','2022 Republic of the Congo parliamentary election')],'DJI':[('fr','Élections législatives djiboutiennes de 2023')],
+'ETH':[('en','House of the Federation (Ethiopia)')],'EGY':[('ar','مجلس الشيوخ المصري 2025 قائمة الأعضاء')],
+'LCA':[('en','Senate of Saint Lucia')],'VCT':[('en','2025 Vincentian general election'),('en','House of Assembly of Saint Vincent and the Grenadines')],
+'GIN':[('fr','Élections législatives guinéennes de 2026')],'TCD':[('fr','Élections législatives tchadiennes de 2024')],
+'LBY':[('ar','أعضاء مجلس النواب الليبي 2014')],'GBR':[],'BLR':[('ru','Палата представителей Национального собрания Беларуси VIII созыва')],
+'GEO':[('en','11th Parliament of Georgia')],'CYP':[('en','List of members of the parliament of Cyprus, 2026–2031')],
 }
-for d in ('out','wt','web'): os.makedirs(HERE+'/'+d,exist_ok=True)
+os.makedirs(HERE+'/out2',exist_ok=True); os.makedirs(HERE+'/wt2',exist_ok=True); os.makedirs(HERE+'/web2',exist_ok=True)
+t0=time.time()
 for iso,qs in T.items():
-    out=[]; seen=set()
+    out=[]
     for lang,s in qs:
-        r=api(lang,action='query',list='search',srsearch=s,srlimit='8',srnamespace='0|104')
-        ts=[x['title'] for x in r.get('query',{}).get('search',[]) if (lang,x['title']) not in seen][:8]
-        if not ts: print(iso,lang,'no hits'); continue
-        seen|={(lang,t) for t in ts}
-        d=api(lang,action='query',prop='revisions',rvprop='content|timestamp',rvslots='main',titles='|'.join(ts))
-        for p in d.get('query',{}).get('pages',[]):
-            try: rv=p['revisions'][0]; x=rv['slots']['main']['content']
-            except Exception: continue
-            tb=[]
-            try:
-                for t in wikitables.tables(x):
-                    if len(t['body'])>=8: tb.append({'sec':t['sec'],'heads':t['heads'][:9],'n':len(t['body']),'ex':[[c['t'][:40] for c in r[:8]] for r in t['body'][3:6]]})
-            except Exception as e: tb=[{'err':str(e)}]
-            li=len(re.findall(r'^[*#]+\s*.*\[\[',x,re.M))
-            out.append({'lang':lang,'t':p['title'],'ts':rv['timestamp'][:10],'size':len(x),'li':li,'tables':tb})
-            if (sum(t.get('n',0) for t in tb)>=20 or li>=20) and len(x)<900000:
-                fn=re.sub(r'\W+','_',iso+'_'+lang+'_'+p['title'])[:60]; open(HERE+'/wt/'+fn+'.txt','w').write(x); out[-1]['f']=fn
-    json.dump(out,open(HERE+'/out/%s.json'%iso,'w'),ensure_ascii=False,indent=0); print(iso,len(out),flush=True)
-P=json.load(open(ROOT+'/legislative-bodies-src/data/parline.json')); ISO=json.load(open(ROOT+'/legislative-bodies-src/data/iso.json'))['iso2']
-web=[]
-for a,v in P.items():
-    iso=ISO.get(a,a)
-    if iso not in T: continue
-    for c in v['chambers']:
-        if c['suspended']: continue
-        for u in (c['members_url'] or [])+(c['web'] or []):
-            try:
-                r=urllib.request.urlopen(urllib.request.Request(urllib.parse.quote(u,safe=':/?&=%#.,;+@~!()*'),headers=UA),timeout=25); b=r.read(3000000).decode('utf8','replace')
-                fn=re.sub(r'\W+','_',iso+'_'+c['code']+'_'+u[8:])[:70]
-                open(HERE+'/web/'+fn+'.html','w').write(b[:500000])
-                web.append([iso,c['code'],c['n'],u,r.status,len(b),b.count('<a '),b.count('<img'),fn])
-            except Exception as e: web.append([iso,c['code'],c['n'],u,str(e)[:90]])
-            print(web[-1],flush=True)
-json.dump(web,open(HERE+'/web.json','w'),ensure_ascii=False,indent=0)
-try:
-    rows=q.run('''SELECT ?pos (SAMPLE(?pl) AS ?l) ?c (COUNT(DISTINCT ?p) AS ?n) (MAX(?s) AS ?last) WHERE { ?pos wdt:P279+ wd:Q4175034 . ?pos wdt:P1001 ?c . ?c wdt:P31 wd:Q3624078 . ?p p:P39 ?st . ?st ps:P39 ?pos . MINUS { ?st pq:P582 ?e } MINUS { ?p wdt:P570 ?d } ?st pq:P580 ?s . FILTER(YEAR(?s)>=2018) OPTIONAL { ?pos rdfs:label ?pl . FILTER(LANG(?pl)="en") } } GROUP BY ?pos ?c ORDER BY DESC(?n)''')
-    json.dump(rows,open(HERE+'/wd.json','w'),ensure_ascii=False,indent=0); print('wd',len(rows))
-except Exception as e: print('wd failed',e)
+        if time.time()-t0>1500: print('time is up at',iso); break
+        try:
+            ts=[x['title'] for x in api(lang,action='query',list='search',srsearch=s,srlimit='6')['query']['search']]
+            pages=api(lang,action='query',prop='revisions',rvprop='content|timestamp',rvslots='main',titles='|'.join(ts))['query']['pages'] if ts else []
+        except Exception as e: print(iso,lang,s,e,flush=True); continue
+        for p in pages:
+            if 'revisions' not in p: continue
+            x=p['revisions'][0]['slots']['main']['content']; tb=[]
+            try: tb=[{'sec':t['sec'],'heads':t['heads'][:9],'n':len(t['body']),'ex':[[c['t'][:40] for c in r[:8]] for r in t['body'][3:5]]} for t in F.WT.tables(x) if len(t['body'])>=8]
+            except Exception as e: pass
+            fn='%s_%s_%03d'%(iso,lang,len(out)); out.append({'lang':lang,'t':p['title'],'ts':p['revisions'][0]['timestamp'][:10],'li':len(re.findall(r'^[*#]+\s*.*\[\[',x,re.M)),'tables':tb,'f':fn})
+            if len(x)<600000: open(HERE+'/wt2/'+fn+'.txt','w').write(x)
+    json.dump(out,open(HERE+'/out2/%s.json'%iso,'w'),ensure_ascii=False,indent=0); print(iso,len(out),flush=True)
+WEB={'YEM':['https://parliament-ye.com/index.php/category/members-of-parliament/','https://parliament-ye.com/index.php/category/members-of-parliament/page/2/'],
+'BRN':['https://www.majlis-mesyuarat.gov.bn/keahlian-mmn/'],'MOZ':['https://www.parlamento.mz/?page_id=13574'],'NGA':['https://nass.gov.ng/mps/members','https://nass.gov.ng/mps/senators'],
+'CUB':['https://www.parlamentocubano.gob.cu/diputados'],'TCD':['https://data.ipu.org/app/uploads/Chad_List-of-Deputies-2025-2029.pdf'],'WSM':['https://palemene.ws/members-of-parliament/'],'GIN':['https://assembleenationale.gov.gn/deputes/']}
+for iso,us in WEB.items():
+    for k,u in enumerate(us):
+        try: b=F.get(u); open(HERE+'/web2/%s_%d%s'%(iso,k,'.pdf' if b[:4]==b'%PDF' else '.html'),'wb').write(b[:2500000]); print(iso,u,len(b),flush=True)
+        except Exception as e: print(iso,u,e,flush=True)
