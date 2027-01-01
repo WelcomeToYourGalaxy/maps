@@ -4,10 +4,10 @@ Source for `space_industry.html`: a map of every upcoming launch, every spacepor
 
 The page opens on the map. The story opens from the Story map button (in the title box and at the bottom of the screen).
 
-- `story.py` — the story: six parts, six chapters, 22 slides, one paragraph each. Five levels, top down: groups of countries, space agencies, builders, the ground, beside the pad; then all five on one slide. Every slide that states a fact carries its source link in `src`. The sixth argument of `F` is the chapter's own one-line recap, which the page shows at the top of the next chapter
+- `story.py` — the story: eight parts, eight chapters, 23 slides, one paragraph each. Seven levels, top down: groups of countries, space agencies, builders, factories and test stands, launch sites, control rooms and antennas, the land beside the pads; then all seven on one slide. **Infrastructure only**: each slide describes standing parts (what it is, where, who owns it, what it connects to). No missions, deals, budgets, launch counts, test results or plans. Every slide that states a fact carries its source link in `src`. The sixth argument of `F` is the chapter's own one-line recap, which the page shows at the top of the next chapter
 - `common.py` — the slide and chapter helpers, the places used for the camera and pins, and the source links
-- `orgs.py` — the directory: `O`, 68 bodies in ten kinds; `P`, 35 people, each with post, body, start date where the source gives one, and the dated source the post was checked against (December 2026); `LINKS`, what each body pays for, owns or controls, drawn as lines from its card
-- `records.py` — the 17 documented records and the hover glossary
+- `orgs.py` — the directory: `O`, 99 bodies in eleven kinds, including agency centres, factories and test stands; cards say what a body is, makes, runs or owns, not its news; `P`, 35 people, each with post, body, start date where the source gives one, and the dated source the post was checked against (December 2026); `LINKS`, what each body pays for, owns or controls, drawn as lines from its card
+- `records.py` — the hover glossary. The list of documented records is empty, because the records described events; `build.py` leaves their switch, index and counts out of the page
 - `essays.py` — the reference library: four essays
 - `prep.py`, `prep2.py`, `prep3.py`, `wpsites.py`, `prep4.py`, `headliners.py` — the data steps described below; unchanged
 - `build.py` — assembles everything into `../space_industry.html`, writes the About and Method text from the counts, letters the Atlas plate and checks every figure quoted from the data files
@@ -20,9 +20,9 @@ The page opens on the map. The story opens from the Story map button (in the tit
 
 Run `python3 build.py` from this folder. It reads `../offshore.html` as the engine template and writes `../space_industry.html`.
 
-## What changed on 31 December 2026 (second build)
+## What changed on 31 December 2026 (second and third builds)
 
-The story was rewritten from a clean slate as a plain rundown of who does what, level by level. The earlier thematic chapters (public money, the Starship test flights, injuries, the south pole) are gone from the story; the four library essays are kept. The directory grew from 32 bodies to 68 and gained people. Engine changes made in `build.py` for this: people are a kind of directory entry (`ppl`) drawn as hollow rings (`isPP`, `plFill`, `plStroke`), with their own card layout and an index of their own; a body's card lists its people and the bodies it pays, owns or controls; the title box leads with the map's counts and a Story map button, with the chapter list folded under it; the switch for the story's connecting lines is left out because this story draws none.
+The story was rewritten twice as a plain rundown: first level by level, then with everything about the industry's activities taken out. The four library essays are kept as they were. Engine changes made in `build.py`: people are a kind of directory entry (`ppl`) drawn as hollow rings (`isPP`, `plFill`, `plStroke`), with their own card layout and an index of their own; a body's card lists its people and the bodies it pays, owns or controls; the title box leads with the map's counts and a Story map button, with the chapter list folded under it; the switch for the story's connecting lines is left out; `frameBox` centres on the middle of the area (the template counted the side panels twice).
 
 People are only included where the current holder of the post could be confirmed from a source dated 2025 or 2026. When updating, re-check each entry in `P` and change the date in the card wording in `build.py` ("checked against the linked source in December 2026").
 

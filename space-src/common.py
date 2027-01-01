@@ -196,3 +196,29 @@ ESTRACK = "https://en.wikipedia.org/wiki/ESTRACK"
 CDSN = "https://en.wikipedia.org/wiki/Chinese_Deep_Space_Network"
 ASTRO32 = "https://abc7.com/story/want-fly-moon-nasa-is-looking-new-astronauts-help-grow-artemis-program/20026559/"
 WORKFORCE = "https://www.cbsnews.com/news/nasa-workforce-employees-leave-agency"
+
+# ---- added for the infrastructure rundown: factories, test stands, agency centres
+P.update({"Noordwijk": (4.42, 52.22), "Michoud": (-89.92, 30.02), "Stennis": (-89.60, 30.36), "Decatur": (-87.08, 34.63), "McGregor": (-97.46, 31.40), "Van Horn": (-104.76, 31.42),
+          "Rocket Park": (-80.69, 28.52), "Les Mureaux": (1.91, 48.99), "Vernon": (1.48, 49.09), "Lampoldshausen": (9.38, 49.29), "Colleferro": (13.00, 41.73), "Tianjin": (117.73, 39.09),
+          "Xi'an": (108.95, 34.20), "Samara": (50.28, 53.22), "Khimki": (37.44, 55.90), "Tobishima": (136.78, 35.08), "Thiruvananthapuram": (76.87, 8.53), "Mahendragiri": (77.56, 8.28),
+          "Greenbelt": (-76.85, 38.99), "Cleveland": (-81.86, 41.41), "Moffett Field": (-122.06, 37.41), "Hampton": (-76.38, 37.09), "Edwards": (-117.88, 34.95), "Le Havre": (0.11, 49.48), "Sagamihara": (139.40, 35.56)})
+ISECG = "https://www.nasa.gov/?p=140748"
+CCSDS = "https://ccsds.org/about"
+NASAFAC = "https://en.wikipedia.org/wiki/NASA_facilities"
+CNMERGE = "https://pandaily.com/change-7-moon-new-chapter-china-lunar-program-aug2026"
+ISROCEN = "https://www.nrsc.gov.in/nrscnew/isro_centers.php"
+CASCSTR = "https://eng.yidaiyilu.gov.cn/p/1915.html"
+ROSSTR = "https://newspaceeconomy.ca/2025/12/13/russia-space-governance/"
+MICHOUD = "https://www.nasa.gov/reference/michoud-assembly-facility"
+A6PARTS = "https://cnes.fr/actualites/lanceurs-de-nouvelles-usines-ariane-6"
+A6SHIP = "https://esa.int/ESA_Multimedia/Images/2024/02/Ariane_6_rocket_ship_docked"
+ARGSITES = "https://ariane.group/?p=1023"
+LM5SHIP = "https://spaceflightnow.com/2019/10/31/china-on-pace-to-resume-long-march-5-launches-by-end-of-year/"
+H3PLANT = "https://www.mhi.com/business/products-services/space-defense/launch-service/mhi-launch-services"
+BLUEFAC = "https://www.blueorigin.com/news/florida-investment-matches-ambitious-growth-plans"
+BLUETRUCK = "https://finance.yahoo.com/sectors/technology/articles/blue-origin-announces-600m-florida-204505127.html"
+SPXFAC = "https://costar.com/article/1367721202/inside-the-real-estate-supporting-spacexs-growth-ambitions"
+STENNIS = "https://www.nasa.gov/centers/stennis/news/image-feature/2021/NASAs-Space-Launch-System-Core-Stage-Heads-to-Kennedy-Space-Center"
+UTAHRAIL = "https://www.nasa.gov/?p=55694"
+ORIONFAC = "https://www.nasa.gov/?p=1004121"
+HAINAN = "https://www.chinaservicesinfo.com/s/202208/09/WS62f20a98498ea274927a06e6/commercial-space-launch-site-begins-construction.html"
