@@ -9,7 +9,7 @@ import menu as MN, inst_a, inst_b, inst_c, inst_d, inst_e, grey as GY, story as 
 REPO = sys.argv[1] if len(sys.argv) > 1 else HERE + "../"
 OUT = sys.argv[2] if len(sys.argv) > 2 else REPO + "required_by_law.html"
 TEMPLATE = REPO + "stock_market.html"
-BUILT = "30 December 2026"
+BUILT = "1 January 2027"
 
 h = open(TEMPLATE, encoding="utf-8").read()
 a = h.index("window.STOCK_DATA = ") + len("window.STOCK_DATA = "); b = h.index("\n", a)
@@ -62,6 +62,12 @@ for fn in ("writeups_1.txt", "writeups_2.txt"):
         assert len(hit) == 1, (fn, head, hit); assert hit[0] not in WR, ("written twice", head)
         WR[hit[0]] = [x.strip().replace("\n", " ") for x in body.strip().split("\n\n")]
 missw = [m["n"] for m in M if m["n"] not in WR]; assert not missw, ("no account for", missw)
+# what each instrument has to do with the rest of the field: how far it reaches beyond its own case or country. 3 worldwide, 2 several countries or world trade, 1 mostly its own country, 0 little beyond itself
+REACH = {}
+for part in ("\n" + open(HERE + "reach.txt", encoding="utf-8").read()).split("\n@ ")[1:]:
+    head, body = part.split("\n", 1); nm_, k_ = head.rsplit(" | ", 1); assert nm_ in IDX and nm_ not in REACH, nm_
+    REACH[nm_] = (int(k_), [x.strip() for x in body.strip().split("\n\n")])
+assert len(REACH) == len(M), [m["n"] for m in M if m["n"] not in REACH]
 
 # ---------------------------------------------------------------- the people
 OYN = {"Anthony M. Kennedy": "Anthony Kennedy", "David H. Souter": "David Souter", "Stephen G. Breyer": "Stephen Breyer", "William H. Rehnquist": "William Rehnquist", "John G. Roberts, Jr.": "John Roberts",
@@ -160,7 +166,7 @@ def link(t, ppl):
     for i, x in enumerate(hold): t = t.replace("\x00%d\x01" % i, x)
     return t
 def block(i):
-    m = M[i]; ps = paras(m); done = set(); out = []
+    m = M[i]; ps = paras(m) + REACH[m["n"]][1]; done = set(); out = []
     for q in ps:
         here = [n for n, _ in m.get("people", []) if n not in done and n in q]; done.update(here); out.append("<p>" + link(q, here) + "</p>")
     ref = '<a href="' + e(m["ref"]) + '" target="_blank" rel="noopener">' + e(host(m["ref"])) + '</a>' + (', <a href="' + e(m["ref2"]) + '" target="_blank" rel="noopener">' + e(host(m["ref2"])) + '</a>' if m["ref2"] else "")
@@ -185,7 +191,7 @@ for m in M:
 for i in range(len(M)): block(i)
 assert not BADN, BADN
 MENU = {"fams": [{"k": f[0], "n": f[1], "d": f[2], "ch": sorted(FAMCH[f[0]]), "items": sorted([i for i, m in enumerate(M) if m["fam"] == f[0]], key=lambda i: (-M[i]["flag"], M[i]["y"]))} for f in MN.FAM],
-        "inst": [{"n": m["n"], "y": m["y"], "f": m["flag"], "s": SITEOF[i], "c": m["ch"], "h": block(i)} for i, m in enumerate(M)], "people": PL, "porder": PORDER}
+        "inst": [{"n": m["n"], "y": m["y"], "f": m["flag"], "s": SITEOF[i], "c": m["ch"], "k": max(1, REACH[m["n"]][0]), "h": block(i)} for i, m in enumerate(M)], "people": PL, "porder": PORDER}
 
 # ---------------------------------------------------------------- counts used in the text
 kc = collections.Counter(m["kind"] for m in M); tc = collections.Counter(t for m in M for t in m["test"]); fc = collections.Counter(m["fam"] for m in M); fr = collections.Counter(m["fam"] for m in M if m["flag"])
@@ -298,17 +304,18 @@ for k in SER:
     SEROUT[k] = s_
 print("series used:", sorted(used_ser), "| not used:", sorted(set(SER) - used_ser))
 
-DATA_OUT = {"meta": {"built": "2026-12-30", "title": PG.TITLE}, "types": OG.TYPES, "regions": REG, "parts": S.PARTS, "flows": FLOWS, "players": PLAY, "ex": EX,
+DATA_OUT = {"meta": {"built": "2027-01-01", "title": PG.TITLE}, "types": OG.TYPES, "regions": REG, "parts": S.PARTS, "flows": FLOWS, "players": PLAY, "ex": EX,
             "cty": CTY, "gloss": RC.GLOSS, "cen": CEN, "series": SEROUT, "pts": PTS, "pow": {"total": len(M), "file": ""}, "menu": MENU, "ppts": PPTS, "ess": [], "thr": S.THR}
 nslides = sum(len(x["steps"]) for x in FLOWS)
 wordsn = sum(len(re.sub(r"<[^>]+>", " ", x["sum"] + " " + x["bridge"]).split()) + sum(len(s["t"].split()) for s in x["steps"]) for x in FLOWS)
 print(len(S.PARTS), "parts", len(FLOWS), "chapters", nslides, "slides", len(PLAY), "bodies", len(EX), "records", len(M), "instruments", len(PTS), "places", len(PL), "people", wordsn, "story words")
 testlist = "".join("<p><b>" + e(v[0]) + ".</b> " + e(v[1]) + " " + str(tc[k]) + " entries fail it.</p>" for k, v in MN.TESTS.items())
 serlist = "".join("<tr><td>" + e(s["label"]) + "</td><td><a href=\"" + e(s["src"]) + "\" target=\"_blank\" rel=\"noopener\">" + e(s["srcname"]) + "</a></td><td>" + str(len(s["v"])) + "</td></tr>" for k, s in SEROUT.items())
-PN = dict(N); PN.update(parts=len(S.PARTS), chapters=len(FLOWS), slides=nslides, orgs=len(PLAY), built=BUILT, testlist=testlist, serlist=serlist, nser=len(SEROUT),
+rk = collections.Counter(v[0] for v in REACH.values())
+PN = dict(N); PN.update(rk3=rk[3], rk2=rk[2], rk1=rk[1] + rk[0], rk0=words(rk[0]), parts=len(S.PARTS), chapters=len(FLOWS), slides=nslides, orgs=len(PLAY), built=BUILT, testlist=testlist, serlist=serlist, nser=len(SEROUT),
                         wiki_n=sum(1 for m in M if "wikipedia.org" in m["ref"]), oyez_n=sum(1 for n in sc_red if n not in OLD), old_n=len(OLD), manual_n=len({m["wpp"] or m["n"] for m in M if not m["wpp"] or m["wpp"] in MANUAL}), pman_n=sum(1 for q in PLC.P if isinstance(q[0], list) or q[0] in MANUAL))
 ABOUT = PG.ABOUT % PN; METHOD = PG.METHOD % PN
-alltext = json.dumps(FLOWS, ensure_ascii=False) + ABOUT + METHOD + json.dumps(PLAY, ensure_ascii=False) + json.dumps(EX, ensure_ascii=False) + json.dumps(M, ensure_ascii=False) + json.dumps(PL, ensure_ascii=False) + json.dumps(WR, ensure_ascii=False) + json.dumps(PPTS, ensure_ascii=False)
+alltext = json.dumps(FLOWS, ensure_ascii=False) + ABOUT + METHOD + json.dumps(PLAY, ensure_ascii=False) + json.dumps(EX, ensure_ascii=False) + json.dumps(M, ensure_ascii=False) + json.dumps(PL, ensure_ascii=False) + json.dumps(WR, ensure_ascii=False) + json.dumps(REACH, ensure_ascii=False) + json.dumps(PPTS, ensure_ascii=False)
 alltext = alltext.replace("Our World in Data", "")
 for bad in ["dearer", "Welcome to Your Galaxy", " our ", "Our ", " we ", "We ", " us ", "investigat", "—", "%("]:
     assert bad not in alltext, (bad, alltext[max(0, alltext.find(bad) - 80):alltext.find(bad) + 40])

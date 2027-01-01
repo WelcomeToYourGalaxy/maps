@@ -31,7 +31,7 @@ ABOUT = """
 
 <h3>Finding Your Way Around</h3>
 
-<p>The arrows at the bottom of the screen move through the story, and the list on the left opens any chapter. The buttons at the top open the whole picture, which lists every instrument by subject, and the people. Both open in one box in the middle of the map. A link on a page opens in the same box, and the arrows at its top go back and forward. On the map itself, click a dot for a rule and a small figure for a person.</p>
+<p>The arrows at the bottom of the screen move through the story, and the list on the left opens any chapter. The buttons at the top open the whole picture, which lists every instrument by subject, and the people. Both open in one box in the middle of the map, and the map moves to the place of the rule or the person whose page is open. A link on a page opens in the same box, and the arrows at its top go back and forward. On the map itself, click a dot for a rule and a small figure for a person.</p>
 
 <p>How the entries were chosen, how red was decided, what has been checked and what has not are in Method and Sources.</p>
 """
@@ -47,6 +47,8 @@ METHOD = """
 <p>I set twelve subjects first, so that between them they cover the law that decides how money is made and who carries the cost. Under each I listed the instruments that the rest of that subject is built on or measured against, and the ones most often named in writing about corporate and government abuse. The list holds %(n_R)s court rulings, %(n_S)s statutes and regulations, %(n_T)s treaties and other international texts, %(n_D)s doctrines and %(n_C)s constitutional texts.</p>
 
 <p>Entries are chosen by how far their consequences reach across the world: how many people, how much land or how much money. They are not chosen to give each country a share. %(us_n)s are from the United States. Part of that is reach, since Delaware law governs most large companies, New York courts rule on other countries' debts, and American trade law is applied to other countries' patents. Part of it is that American courts publish their reasons in full and that it is the law I know best. So the number is not a measure of anything.</p>
+
+<p>Each page ends with what the entry has to do with the rest of the field: who copied it, which later rules were built on it or written against it, and what reaches other countries through trade. The small bars in the list sum this up. Three bars, for %(rk3)s entries, mean that the rule applies, was copied or is felt across much of the world. Two bars, for %(rk2)s, mean several countries or a large share of some world market. One bar, for %(rk1)s, means mostly its own country. Of those, %(rk0)s have had little effect beyond themselves, and are here as examples of something widespread or as a comparison. Their pages say so. The grading is my own.</p>
 
 
 <h2>How Red and Grey Were Decided</h2>
@@ -64,7 +66,7 @@ METHOD = """
 
 <p><b>Checked against a source while building.</b> Every figure on the slides comes from the source linked there or from the table below, except where a slide repeats an account given on an entry's page. Each of the %(wiki_n)s Wikipedia articles linked as a reference exists under that title. The coordinates of the places were taken from Wikidata, or from OpenStreetMap by name or address. The vote of each justice in %(oyez_n)s rulings of the United States Supreme Court is from the Oyez record of the case. Individual facts looked up include the Bhopal claims paid by 2003, the award against Greenpeace and its reduction, the end of BHP's immunity in Papua New Guinea, the count of missing trainees in Japan, Cambodia's moratorium, the history of the Swiss banking law, the detention bed quota, the claim against Honduras and the ruling on its zones, the blocking of asbestos under the Rotterdam Convention, the signature on the 1959 tax regulation for social welfare groups, the officials named for 28 entries that had named no one, royalties forgone in the Gulf of Mexico, the tonnage of banned pesticides exported from Europe in 2018 and the European Commission's decision in 2026 to drop its plan to end those exports, the American rule of August 2026 on company owners, and the date identity checks began at the British company register.</p>
 
-<p><b>From my own knowledge, not re-read while building.</b> Most of the accounts on the entries' pages, including many figures, the accounts of the people, and the text of the slides that draws on them. Words of courts are given without quotation marks for that reason. These should be read against the references before being quoted elsewhere. %(old_n)s rulings have their judges typed by hand from the published opinions. Links to official pages outside Wikipedia were mostly written from memory and not opened.</p>
+<p><b>From my own knowledge, not re-read while building.</b> Most of the accounts on the influence of each entry, most of the accounts on the entries' pages, including many figures, the accounts of the people, and the text of the slides that draws on them. Words of courts are given without quotation marks for that reason. These should be read against the references before being quoted elsewhere. %(old_n)s rulings have their judges typed by hand from the published opinions. Links to official pages outside Wikipedia were mostly written from memory and not opened.</p>
 
 
 <h2>The People</h2>
@@ -76,7 +78,7 @@ METHOD = """
 
 <p>A ruling is placed where its dispute arose. A statute is placed where the event that led to it or its best-known use took place, when there is one, and otherwise at the legislature that passed it. A treaty is placed where it was signed or where the body that keeps it sits, and a doctrine where it was first set down. Entries that share a place share one dot.</p>
 
-<p>A person is placed at the building he or she worked from when the act on the map was done: a justice at the court, a president at the presidential office, an executive at the company's head office. Where only the town is known, the figure stands in the town, and the person's page says which it is. Nobody is moved aside to make room. When several people share a building, or stand too close together to tell apart at the current zoom, one figure stands at one of those places with their number on it. Zooming in separates them, and clicking it lists them.</p>
+<p>A person is placed at the building he or she worked from when the act on the map was done: a justice at the court, a president at the presidential office, an executive at the company's head office. Where only the town is known, the figure stands in the town. Nobody is moved aside to make room. When several people share a building, or stand too close together to tell apart at the current zoom, one figure stands at one of those places with their number on it. Zooming in separates them, and clicking it lists them.</p>
 
 <p>%(manual_n)s places of rules and %(pman_n)s of people have coordinates from OpenStreetMap, looked up by the name or address of the building, because Wikidata had none. The rest are Wikidata's. For Chisso's president only the district of the company's head office is shown, because its address in 1959 was not found.</p>
 
@@ -92,5 +94,5 @@ METHOD = """
 
 <h2>Limits</h2>
 
-<p>The subjects are meant to be complete. The lists under them are not. China, Russia, Africa, Latin America and the Pacific are covered more thinly than the consequences there warrant, because I read those laws through sources in English. Some rulings have been partly reversed by later statutes or are being contested now. Where I know of a later change, the page says so.</p>
+<p>The subjects are meant to be complete. The lists under them are not. My own estimate is that the map holds about 60 per cent of the rules of this kind with worldwide reach. I counted those I could name that are missing, such as the trust laws of Jersey and the company law of the Cayman Islands, and set them against the ones included. China, Russia, Africa, Latin America and the Pacific are covered more thinly than the consequences there warrant, because I read those laws through sources in English. Some rulings have been partly reversed by later statutes or are being contested now. Where I know of a later change, the page says so.</p>
 """

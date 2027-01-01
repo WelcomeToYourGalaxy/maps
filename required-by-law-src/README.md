@@ -1,6 +1,6 @@
 # required_by_law.html — Required by Law
 
-Source for round 5 (30 December 2026). The page is built on the shared story-map engine as it stands in `stock_market.html`.
+Source for round 6 (1 January 2027). The page is built on the shared story-map engine as it stands in `stock_market.html`.
 
 Run from this folder:
 
@@ -11,6 +11,7 @@ Run from this folder:
 - `menu.py` — the twelve families of law, the kinds of instrument, the four tests, and the entry helper
 - `inst_a.py` to `inst_e.py` — the menu: 292 legal instruments, each with what it does, the reason its makers gave and, for the 154 in red, the test that reason fails and the evidence. `inst_e.py` is round 3: entries added by the reach of their consequences worldwide
 - `writeups_1.txt`, `writeups_2.txt` — the account shown on each instrument's page, as prose; the what, why and fail fields in the `inst_` files are the working notes behind it
+- `reach.txt` — the last paragraph of each instrument's page: how far it reaches beyond its own case or country. The number after the name grades it: 3 much of the world, 2 several countries or a world market, 1 mostly its own country, 0 little beyond itself (shown as 1)
 - `places.py` — the building or town where each person is drawn; coordinates from Wikidata, or from OpenStreetMap where Wikidata has none
 - `grey.py` — which of four kinds of grey each grey entry of rounds 1 and 2 is (a check on the red rules, a building block, a reason that stands, disputed)
 - `who.py` — a short account of each named person, shown on that person's page
@@ -55,3 +56,9 @@ What changed in round 5
 - Every coordinate that had been typed by hand was looked up again in Wikidata or OpenStreetMap.
 - Corrected: the India-Mauritius treaty was signed in 1982; the European Commission dropped its pledge on banned pesticide exports in June 2026; South Africa left the Special 301 list in December 1999.
 - The chapter's opening box sits about 26 pixels right of centre at 1440 px, just clear of How the Parts Connect.
+
+What changed in round 6
+
+- Every instrument's page now ends with what it has to do with the rest of the field (`reach.txt`), and the list shows the same as small bars.
+- The map moves by itself to the place of the page that is open; the buttons for that and the line on where a figure stands are gone. The box of a single page fits its text and sits below the marked place.
+- The whole picture and The people are at the top centre. Read aloud is shown only while the story is open.
