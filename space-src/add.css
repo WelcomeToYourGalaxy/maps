@@ -63,8 +63,11 @@ body.story-on.lau-story #rcol:has(#lauBox.min) #viewSw button,body.story-on.leg-
 }
 #lauBox.min #lauUp{display:none}
 #lauBox.min .psec,#legBox.min .psec{white-space:nowrap}
-/* the Story map button in the title box, and hollow swatches for people */
-.sgo{display:block;width:100%;margin:6px 0 8px;font:15px 'Marcellus',serif;padding:8px 12px;border-radius:7px;border:1px solid var(--accent-hi);background:var(--accent);color:#fff;cursor:pointer}
-.sgo:hover{filter:brightness(1.12)}
+/* read aloud belongs to the story map, so it shows only while the story is open */
+body:not(.story-on) #rd{display:none}
+/* the section heads of the library guides */
+.essay h4{margin:17px 0 7px;font:400 12px/1.4 'Marcellus',serif;letter-spacing:1.3px;text-transform:uppercase;color:var(--accent-hi)}
+.essay p i{font-style:italic}
+/* hollow swatches for people */
 details.chap{margin-top:2px}
 .fc[data-t="ppl"] .sw.dot{background:transparent!important;box-shadow:inset 0 0 0 2px var(--rc)}

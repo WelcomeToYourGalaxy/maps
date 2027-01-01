@@ -152,14 +152,13 @@ for (rid, n, country, place, y, status, inside, d, cite, url, org, who) in RC.R:
 
 # ---------------------------------------------------------------- the story
 PARTS = [
- {"t": "Level 1: Groups of Countries", "d": "The coordinating bodies, the two Moon groups and Europe's shared agency."},
- {"t": "Level 2: Space Agencies", "d": "The six agencies that pay, who heads them, and the centres they run."},
- {"t": "Level 3: Builders", "d": "The companies and state corporations that make the hardware, and who owns it."},
- {"t": "Level 4: Factories and Test Stands", "d": "Where rockets are built, where engines are tested, and how the pieces travel."},
- {"t": "Level 5: Launch Sites", "d": "What a launch site is made of, who owns the main ones, and every site in the world."},
- {"t": "Level 6: Control Rooms and Antennas", "d": "Where craft are flown from and heard, and where crews train."},
- {"t": "Level 7: The Land Beside the Pads", "d": "The ground the launch sites stand on and the people who lived there."},
- {"t": "All Seven Levels", "d": "Every level on one slide, and the bodies with the most weight."},
+ {"t": "Level 1: Groups of Countries", "d": "The two Moon groups, Europe's shared agency and the coordinating bodies."},
+ {"t": "Level 2: Space Agencies", "d": "The six agencies that pay, who heads them, the centres they run, and the smaller agencies."},
+ {"t": "Level 3: Builders", "d": "Who makes the hardware, where it is made and tested, and who owns it."},
+ {"t": "Level 4: The Ground, Before Launch", "d": "Where crews train, and how the pieces of a rocket reach the pad."},
+ {"t": "Levels 4 and 5: Launch Sites and the People Beside Them", "d": "What a launch site is made of, who owns the main ones, every site in the world, and who was moved to make room."},
+ {"t": "Level 4: The Ground, After Launch", "d": "Where craft are steered from and heard, and where they come down."},
+ {"t": "All Five Levels", "d": "Every level together, and the bodies with the most weight."},
 ]
 FLOWS = story.FLOWS
 NOTE_W = "This slide shades no country, because it explains something that applies everywhere."
@@ -231,13 +230,23 @@ ntop = sum(p["top"] for p in PLAYERS); nsm = sum(p["sm"] for p in PLAYERS)
 bytype = collections.Counter(p["t"] for p in PLAYERS); toptype = collections.Counter(p["t"] for p in PLAYERS if p["top"])
 byreg = collections.Counter(p["r"] for p in PLAYERS); REGNAME = {r["k"]: r["n"] for r in REG}
 pct = lambda x, n: "%d per cent" % round(100.0 * x / n)
-PARTDESC = ["Level 1 is the groups of countries.", "Level 2 is the space agencies that pay, and the centres they run.", "Level 3 is the builders, and who owns what they make.",
-            "Level 4 is the factories and test stands, and how the pieces travel.", "Level 5 is the launch sites.", "Level 6 is the control rooms and antennas.",
-            "Level 7 is the land beside the pads and the people who lived on it.", "The last part puts the seven levels on one slide."]
+PARTDESC = ["Level 1 is the groups of countries.", "Level 2 is the space agencies that pay, and the centres they run.", "Level 3 is the builders, with their factories and test stands.",
+            "Level 4 is the ground. It is split in two: the training centres and the journey to the pad come before the launch sites, and the control rooms, antennas and landing grounds come after.",
+            "Level 5, the people beside the pads, is told with the launch sites.", "The last part puts the five levels together."]
+# ---------------------------------------------------------------- the share of launch sites people were moved from
+SPNAMES = {o["n"] for o in SP}; MV = C.MOVED
+for m in MV: assert m[0] in SPNAMES, m[0]
+NOTLAND = {"Sea Launch platform, Pacific", "Yellow Sea launch area (China)", "Air launch, Pacific off California", "Air launch, Atlantic off Florida", "San Marco platform, off Kenya", "South China Sea launch area (China)",
+           "Submarine launch, Barents Sea", "Air launch, off the Canary Islands", "Sea launch area off Jiangsu (China)"}
+RN = {r[3]: r[2] for r in D["rings"]}; assert NOTLAND <= set(RN)
+LANDR = {k: v for k, v in RN.items() if k not in NOTLAND}; MVR = {m[1] for m in MV if m[1]}; assert MVR <= set(LANDR), MVR - set(LANDR)
+assert len(LANDR) == 29 and len(MVR) == 11 and round(100 * len(MVR) / len(LANDR)) == 38 and sum(RN[k] for k in MVR) / sum(RN.values()) > 0.5
+assert len(MV) == len({m[0] for m in MV}) == 21 and round(100 * len(MV) / len(SP)) == 9
+rows_mv = "".join('<tr><td><b>%s</b>%s<div class="mute">%s</div></td><td><a href="%s" target="_blank" rel="noopener">%s</a></td></tr>' % (H.escape(m[0]), " *" if m[1] else "", H.escape(m[2]), H.escape(m[4]), H.escape(m[3])) for m in MV)
 ABOUT = """
 <h2>About This Map</h2>
 
-<p class="big">This is a map of who runs the space industry: every launch on the public calendar, every spaceport, and the agencies, companies and people behind them. A short story map, opened with the Story map button, explains how the industry is put together from the top down.</p>
+<p class="big">This is a map of who runs the space industry: every launch on the public calendar, every spaceport, and the agencies, companies and people behind them. A story map, opened with the Story map button at the bottom of the screen, explains how the industry is put together from the top down.</p>
 
 <p>It covers the side of the industry that sends people and machines to the Moon, the planets and the asteroids. It is written for a reader who has never been taught any of this, and terms are explained where they first appear.</p>
 
@@ -246,7 +255,7 @@ ABOUT = """
 
 <p><b>Upcoming launches.</b> The box on the right lists every flight on the public launch calendar, soonest first: %(nlau)d when this map was built. Each tab carries a date. Where no launch day has been announced, the date is the last day of the month, quarter or year the calendar gives, and the tab says so. <i>Moon and planets</i> shows the %(nby)d flights that leave Earth orbit. The %(nhl)d headliners are highlighted, each with a line on what it is. <i>Military</i> and <i>Secret</i> pick out flights for armed forces and for spy agencies. Hovering over a button says what it covers. Clicking a launch takes the map in close to its spaceport. The − button pulls the box up out of the way.</p>
 
-<p><b>Organisations.</b> The larger dots are the %(norg)d bodies in the directory, coloured by kind: groups of countries, space agencies and their centres, rocket builders, contractors and suppliers, spacecraft builders, Moon delivery firms, factories and test stands, and the control rooms, antennas and training centres. Clicking one opens its card, which says what it does and draws lines to the bodies it pays, owns or controls.</p>
+<p><b>Organisations.</b> The larger dots are the %(norg)d bodies in the directory, coloured by kind: groups of countries, space agencies and their centres, rocket builders, contractors and suppliers, spacecraft builders, Moon, mining and passenger firms, factories and test stands, and the control rooms, antennas, training centres and archives. Clicking one opens its card, which says what it does and draws lines to the bodies it pays, owns or controls.</p>
 
 <p><b>People.</b> The hollow rings are %(nppl)d people: the heads of the agencies and companies, and the crews of Artemis II and Artemis III. Each sits at the body they lead or work for. Every post was checked against a dated source in December 2026, and the card links to it.</p>
 
@@ -266,21 +275,21 @@ ABOUT = """
 
 <h3>The Story Map</h3>
 
-<p>The Story map button opens a rundown of the industry in %(nsl)d slides. Each slide covers a standing part of the industry: what it is, where it is, who owns it and what it connects to. It goes down seven levels. %(parts)s</p>
+<p>The Story map button at the bottom of the screen opens a rundown of the industry in %(nsl)d slides. Each slide covers a standing part of the industry: what it is, where it is, who owns it and what it connects to. The industry is stacked in five levels. %(parts)s</p>
 
 <p>Each chapter opens with a box holding a one-line recap of the chapter before and the new chapter's introduction. The box fades as the slides begin, and each slide's text appears in the panel on the right. The buttons along the bottom play or pause, move one slide forward or back, switch chapters, change the reading speed and show or hide the slide text. Words with a dotted underline are defined when you hover over them. Closing the story returns to the main map.</p>
 
-<p>Slides marked <i>Regional Example</i> show one country's case of a wider pattern. Slides that compare countries shade every country the source has a figure for, and hovering over a country gives its figure.</p>
+<p>One slide, on the two Moon groups, shades every country signed up to either, and hovering over a country says which.</p>
 
 
 <h3>Hearing the Story Read Aloud</h3>
 
-<p>The <i>Read aloud</i> control at the top of the screen reads each chapter introduction and each slide in turn, and moves to the next when it finishes. With an essay from the reference library open, it reads the essay instead. <i>Female</i> and <i>Male</i> choose the voice. The voices are the ones built into the reader's own browser and device, so they differ from one computer or phone to another.</p>
+<p>The <i>Read aloud</i> control appears at the top of the screen once the story map is open. It reads each chapter introduction and each slide in turn, and moves to the next when it finishes. With an essay from the reference library open over the story, it reads the essay instead. <i>Female</i> and <i>Male</i> choose the voice. The voices are the ones built into the reader's own browser and device, so they differ from one computer or phone to another.</p>
 
 
 <h3>The Reference Library</h3>
 
-<p>The Reference Library of %(ness)d essays sits under the title box. They are longer reading on how few flights, pads and antennas exploration runs on, what the Moon landers cost and who keeps them, the land under the launch sites, and the Moon's south pole.</p>
+<p>The Reference Library of %(ness)d guides sits under the title box. They are longer reading, written to the reader: how to read the launch calendar, how a Moon lander gets paid for, how land becomes a launch site, and how to pick a spot on the Moon. Each ends with where to look things up.</p>
 
 <p class="mute">The Method section explains how slides are sourced, where the data comes from and what is not covered.</p>
 """ % {"nsl": nslides, "parts": " ".join(PARTDESC), "norg": NORG, "nppl": NPPL, "nrings": len(RINGS), "nex": len(EX), "nsm": nsm, "ntop": ntop, "ness": len(ES.ESSAYS), "nwd": len(PTS), "nsp": len(SP), "nlau": len(LA["rows"]), "nhl": NHL, "nby": len(BYR)}
@@ -305,7 +314,7 @@ METHOD = """
 
 <p><b>Counts made for this map.</b> Launches by year and by site were counted from the public satellite catalogue as published by CelesTrak on %(asof)s. The catalogue is the United States Space Force's record of tracked objects. The figures for flights leaving Earth orbit were counted from the launch calendar stored in this page, by the rule given below.</p>
 
-<p><b>Statements of common knowledge.</b> Some background facts are stated without their own link because they are matters of public record: the sites and centres of the agencies; the antenna sites and control rooms of NASA, the European Space Agency, China, Russia, Japan and India; where crews train; who builds which rocket, engine and probe; who owns which launch site; and the head-office cities and descriptions of the organisations in the directory. Readers who rely on any of these should check them.</p>
+<p><b>Statements of common knowledge.</b> Some background facts are stated without their own link because they are matters of public record: the sites and centres of the agencies; the antenna sites and control rooms of NASA, the European Space Agency, China, Russia, Japan and India; where crews train; where craft and samples come down and are kept; who builds which rocket, engine, capsule and probe; who owns which launch site; and the head-office cities and descriptions of the organisations in the directory. Readers who rely on any of these should check them.</p>
 
 
 <h2>The Country Data</h2>
@@ -361,20 +370,39 @@ METHOD = """
 <p><b>Headliners.</b> The %(nhl)d headliners were picked for this map. A launch is highlighted if it carries people or a craft built for them, goes to the Moon, a planet, an asteroid or a comet, carries a major telescope, is the first flight of a large new rocket, or is a first of its kind in business. The list takes in every future mission on the site When Rockets Fly.</p>
 
 
-<h2>What Is Not Covered</h2>
+<h2>Launch Sites People Were Moved From</h2>
+
+<p>No one publishes a count of this, so it was made for this map in December 2026. A site is counted if a source says that people living there, or using the land, were moved or bought out to make room for it or for the base it stands on, or to clear the ground under its rockets. Sales are counted with removals, because most governments paid something, and a buyer with the power to take the land is not making an ordinary offer.</p>
+
+<p><b>The sites that have reached orbit.</b> There are %(nrings)d, and 9 of them are at sea, in the air or under water. Of the 29 on land, 11 are counted, which is 38 per cent. They are marked * below. Cape Canaveral and Kennedy Space Center are one site in the launch records and count once here. Together the 11 account for 55 per cent of all launches to orbit since 1957.</p>
+
+<p><b>All %(nsp)d sites.</b> At least 21 are counted, which is 9 per cent. A Wikipedia article was found and searched for about 60 per cent of the sites, and the larger ones were also looked up in news and history sources in several languages.</p>
+
+<p><b>Read both as minimums.</b> No record was found for the other sites, which is not the same as a record that nobody was moved. Most of the small and closed ones have almost nothing written about them, and nothing could be found either way for Baikonur, Xichang, Taiyuan or Vandenberg, which are among the busiest. Starbase is counted because most of the village was bought up. SpaceX says it put no pressure on the owners, and several of them have said otherwise. The source for Kapustin Yar is a newspaper that names no archive.</p>
+
+<table class="cov">
+<tr><th>Site and what happened</th><th>Source</th></tr>
+%(rows_mv)s
+</table>
+
+
+<h2>What Is Covered and What Is Not</h2>
+
+<p>Satellites are left out of the story, and so are the industry's finances, its law and its contracts, apart from what the reference library says about them.</p>
 
 <table class="cov">
 <tr><th>Subject and what the story covers</th><th>Depth</th></tr>
-<tr><td><b>Groups of countries</b><div class="mute">Four coordinating bodies, the two Moon groups and the European Space Agency. Missing: the space station partnership, and regional bodies in Africa, Latin America and the Arab world.</div></td><td>Partial</td></tr>
-<tr><td><b>Agencies</b><div class="mute">The six largest, their heads and their main centres. Missing: the smaller national agencies, which are on the map as small dots.</div></td><td>Broad</td></tr>
-<tr><td><b>Builders</b><div class="mute">The builders of the large rockets, NASA's Moon rocket, the crew landers and the planetary craft, and the main smaller firms. Missing: the thousands of parts suppliers, and China's private rocket companies.</div></td><td>Moderate; mostly United States</td></tr>
+<tr><td><b>Groups of countries</b><div class="mute">The two Moon groups, the European Space Agency, the space station partners and four coordinating bodies. Missing: regional bodies in Africa, Latin America and the Arab world.</div></td><td>Broad</td></tr>
+<tr><td><b>Agencies</b><div class="mute">The six largest, their heads and main centres, and nine smaller ones. Missing: dozens of small national agencies, some of which are on the map as small dots.</div></td><td>Broad</td></tr>
+<tr><td><b>Builders</b><div class="mute">Rockets, large and small, in the United States, Europe, China, Russia, India, Japan and Israel; capsules; space stations; Moon landers, cars and suits; robot craft; passenger flights; mining firms; engines, chips, parachutes and nuclear batteries. Missing: thousands of parts suppliers, most of China's newer firms, and universities.</div></td><td>Broad; fullest for the United States</td></tr>
 <tr><td><b>Factories and test stands</b><div class="mute">The main rocket factories and the test stands of the United States, Europe and India. Missing: the test stands of China, Russia and Japan, and most parts factories.</div></td><td>Partial</td></tr>
-<tr><td><b>Launch sites, control rooms and antennas</b><div class="mute">Every launch site on the public record, the main control rooms, the deep space antennas and the training centres. Missing: tracking ships and the smaller ground stations.</div></td><td>Broad</td></tr>
-<tr><td><b>The land beside the pads</b><div class="mute">Four places people were moved from and one company town. Missing: other displacements and pollution around the pads.</div></td><td>Partial</td></tr>
+<tr><td><b>Training and transport</b><div class="mute">The main training centre of each crewed programme and the main routes to the pads. Missing: practice sites in deserts, caves and under the sea.</div></td><td>Moderate</td></tr>
+<tr><td><b>Launch sites, control rooms, antennas, landing grounds and archives</b><div class="mute">Every launch site on the public record, the main control rooms, the deep space antennas, the landing places and the main collections of samples and data. Missing: tracking ships and the smaller ground stations.</div></td><td>Broad</td></tr>
+<tr><td><b>The people beside the pads</b><div class="mute">A count of the sites people were moved from. Missing: what happened to them afterwards, and pollution and falling debris, which the reference library touches on.</div></td><td>Partial</td></tr>
 </table>
 
 <p>Most of the named examples are from the United States. That reflects where most of the money is spent and where auditors and reporters have published the most.</p>
-""" % {"built": BUILT, "asof": ASOF, "ndata": ndata, "li_ser": li_ser, "nrings": len(RINGS), "rows_type": rows_type, "rows_reg": rows_reg,
+""" % {"built": BUILT, "asof": ASOF, "ndata": ndata, "li_ser": li_ser, "nrings": len(RINGS), "rows_type": rows_type, "rows_reg": rows_reg, "rows_mv": rows_mv,
        "nwd": len(PTS), "wdasof": WD["asof"], "norg": NORG, "nppl": NPPL, "wdus": WDC["United States"], "wdnolabel": WDNONAME,
        "wdkinds": "; ".join("%s %d" % (H.escape(WDKIND[k].lower()), WDN[k]) for k in ["agency", "launch", "spaceco", "industry", "maker", "aero"] if WDN[k]),
        "nsp": len(SP), "s0": SPN[0], "s1": SPN[1], "s2": SPN[2], "s3": SPN[3], "nlib": len(LIB), "nx": len(LA["rows"]) - len(LIB), "nhl": NHL, "nby": len(BYR), "nlau": len(LA["rows"]), "nmil": LTY["Government/Top Secret"], "nsec": NSEC, "narm": LTY["Government/Top Secret"] - NSEC}
@@ -478,12 +506,16 @@ rep("The largest bodies in the offshore system, and the researchers, journalists
 rep("The regulators and registers of the largest centres, the states behind them, the four accounting firms, the largest offshore law firms, formation firms and private banks, and the bodies that write the rules.",
     "The agencies with the largest budgets, the companies that build the rockets and landers, and the people at the head of each.")
 rep("Ticked, the map hides the smaller bodies, such as a promotional body, a mid-sized firm or a research group, and leaves every large one.", "Ticked, the map hides the smaller bodies, such as a small national agency, a mid-sized firm or a single antenna site, and leaves every large one.")
-resub(r"Each essay takes one of the main criticisms made of the offshore system[^<']*", "Longer reading on what the slides pass over quickly. Click a title to read it.")
+resub(r"Each essay takes one of the main criticisms made of the offshore system[^<']*", "Four short guides to what the slides pass over quickly. Click a title to read one.")
 resub(r"  h \+= '<div class=\"psec\">The Story, Chapter by Chapter</div>.*?Click a chapter to start there\.</div>';",
-      """  h += '<div class="psec">Story Map</div><div class="desc" style="margin-top:0">How the industry is put together, from groups of countries down to the people beside the launch pad, in ' + FLOWS.reduce((a, f) => a + f.steps.length, 0) + ' slides.</div>' +
-    '<button id="storyGo" type="button" class="sgo">&#9654;&nbsp; Story map</button><details class="index chap"' + (S.chOpen ? " open" : "") + '><summary>Chapters (' + FLOWS.length + ')</summary><div class="desc" style="margin-top:2px">Click a chapter to start there.</div>';""")
+      """  h += '<div class="psec">Story Map</div><div class="desc" style="margin-top:0">How the industry is put together, from groups of countries down to the people beside the launch pad, in ' + FLOWS.reduce((a, f) => a + f.steps.length, 0) + ' slides. Open it with the Story map button at the bottom of the screen.</div>' +
+    '<details class="index chap"' + (S.chOpen ? " open" : "") + '><summary>Chapters (' + FLOWS.length + ')</summary><div class="desc" style="margin-top:2px">Click a chapter to start there.</div>';""")
 rep('  $("#keyBody").innerHTML = h;\n  $("#find").addEventListener("input", findNow);',
-    '  h += "</details>";\n  $("#keyBody").innerHTML = h;\n  $("#storyGo").addEventListener("click", () => openFlow(FLOWS[0].id, true, true));\n  { const ch = $("#keyBody details.chap"); ch.addEventListener("toggle", () => { S.chOpen = ch.open; }); }\n  $("#find").addEventListener("input", findNow);')
+    '  h += "</details>";\n  $("#keyBody").innerHTML = h;\n  { const ch = $("#keyBody details.chap"); ch.addEventListener("toggle", () => { S.chOpen = ch.open; }); }\n  $("#find").addEventListener("input", findNow);')
+rep(". Every figure in the essay is sourced on the slide or record where it first appears.</div>'", ".</div>'")
+rep('<span id="libN"></span> Long Essays', '<span id="libN"></span> Guides')
+rep("rdPlain(m.kick) + \" \" + rdPlain(m.html)", "rdPlain(m.kick) + \" \" + rdPlain(m.html.replace(/<\\/h4>/g, \". </h4>\"))")
+rep("Reference library \u00b7 essay '", "Reference library \u00b7 guide '")
 # ---- the spaceport layer and the launch box (add.js, add.css)
 rep("</style>\n</head>", open(HERE + "add.css", encoding="utf-8").read() + "</style>\n</head>") if "</style>\n</head>" in h else resub(r"</style>", open(HERE + "add.css", encoding="utf-8").read() + "</style>")
 rep("/* ---------- tooltip and glossary ---------- */", open(HERE + "add.js", encoding="utf-8").read() + "\n/* ---------- tooltip and glossary ---------- */")
@@ -536,14 +568,14 @@ rep('"circle-color": P.ln, "circle-opacity": 0.3,\n             "circle-stroke-c
 rep('setPaintProperty("ba", "circle-stroke-color", "#ffffff")', 'setPaintProperty("ba", "circle-stroke-color", P.ln)')
 # entering the story folds the library away with the title box, so the two stay stacked and clear of the chapter box
 rep('const k = $("#key"); k.classList.add("min"); $("#toggleKey").textContent = "+";\n    const t = $("#tr")', 'const k = $("#key"); k.classList.add("min"); $("#toggleKey").textContent = "+";\n    const lb = $("#lib"); lb.classList.add("min"); $("#libTog").innerHTML = "+";\n    const t = $("#tr")')
-# ---- the main view is the map; the story opens from a Story map button
+# ---- the main view is the map; the story opens from the Story map button at the bottom of the screen
 rep('<button id="playBig" type="button">&#9654;&nbsp; Play the story</button>', '<button id="playBig" type="button">&#9654;&nbsp; Story map</button>')
 resub(r"function lede\(\) \{.*?\n\}",
       """function lede() {
   const ns = FLOWS.reduce((a, f) => a + f.steps.length, 0), np = PLAY.filter((p) => p.t === "ppl").length;
   $("#lede2").innerHTML = esc(D.lau.rows.length + " upcoming launches, " + D.lau.rows.filter((r) => new RegExp(D.lau.by).test(r.n)).length + " of them beyond Earth orbit \u00b7 " + PORTS.length + " spaceports") + '<br>' +
     esc((PLAY.length - np) + " organisations and " + np + " people with cards" + (GIGA ? " \u00b7 " + GIGA.total.toLocaleString("en") + " more organisations from the public record" : "")) + '<br>' +
-    esc("Story map of " + ns + " slides \u00b7 " + ESSAYS.length + " essays");
+    esc("Story map of " + ns + " slides \u00b7 " + ESSAYS.length + " guides");
 }""")
 # index: organisations and people apart
 rep("""const ixP = PLAY.map((p) => [p.n, "p", p.k, TYPES[TYPE_I[p.t]][1] + " \u00b7 " + p.city]).sort(az);""",

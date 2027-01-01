@@ -222,3 +222,48 @@ STENNIS = "https://www.nasa.gov/centers/stennis/news/image-feature/2021/NASAs-Sp
 UTAHRAIL = "https://www.nasa.gov/?p=55694"
 ORIONFAC = "https://www.nasa.gov/?p=1004121"
 HAINAN = "https://www.chinaservicesinfo.com/s/202208/09/WS62f20a98498ea274927a06e6/commercial-space-launch-site-begins-construction.html"
+
+# ---- added for the five-level story: smaller agencies, capsules and stations, newer rocket firms, suppliers, training, landing grounds, archives
+P.update({"Rome": (12.48, 41.89), "Dubai": (55.31, 25.27), "Sacheon": (128.04, 35.05), "Lod": (34.89, 31.97), "Tehran": (51.39, 35.69), "Adelaide": (138.60, -34.93), "Long Beach": (-118.16, 33.82),
+          "Louisville": (-105.15, 39.96), "Ottobrunn": (11.77, 48.10), "Augsburg": (10.90, 48.37), "Elche": (-0.70, 38.27), "Hyderabad": (78.47, 17.37), "Chennai": (80.27, 13.08), "Guangzhou": (113.55, 22.80),
+          "Mesa": (-111.66, 33.31), "Manassas": (-77.48, 38.75), "Santa Ana": (-117.87, 33.71), "Oak Ridge": (-84.31, 35.93), "Los Alamos": (-106.30, 35.88), "Idaho Falls": (-112.66, 43.59),
+          "San Diego": (-118.60, 32.50), "Zhezkazgan": (69.60, 47.30), "Dugway": (-113.00, 40.20), "Siziwang": (111.50, 42.30), "Baltimore": (-76.62, 39.33), "Villanueva": (-3.95, 40.44),
+          "Kapustin Yar": (45.72, 48.57), "Kwajalein": (167.73, 8.72), "Sohae": (124.71, 39.66)})
+AGLIST = "https://en.wikipedia.org/wiki/List_of_government_space_agencies"
+STATIONS = "https://www.nasaspaceflight.com/2026/02/vast-axiom-2026-pam/"
+NEWROCK = "https://newmarketpitch.com/blogs/news/space-launch-services-top-startups"
+IFRI = "https://www.ifri.org/sites/default/files/2026-09/ifri_senechal-perrouault_lanceurs_chinois_2026.pdf"
+TOURISM = "https://spacedaily.com/t-suborbital-space-tourism-blue-origin-virgin-galactic-pause/"
+RTG = "https://en.wikipedia.org/wiki/Multi-mission_radioisotope_thermoelectric_generator"
+NBL = "https://en.wikipedia.org/wiki/Neutral_Buoyancy_Laboratory"
+LUNLAB = "https://en.wikipedia.org/wiki/Lunar_Sample_Laboratory_Facility"
+SIZI = "https://en.wikipedia.org/wiki/Siziwang_Banner"
+EXOV = "https://exovera.com/wp-content/uploads/2025/08/Commercial-Launch-Sichuan-Site.pdf"
+CNESEXP = "https://centrespatialguyanais.cnes.fr/en/algerie"
+JIUQ = "https://www.cna.com.tw/news/acn/201610170050.aspx"
+THUMBA = "https://www.onmanorama.com/news/kerala/2019/11/26/latin-church-india-space-mission-vssc-title-deed.html"
+
+# ---- launch sites where a source records that people were moved or bought out: (name in data/spaceports.json, name of its ring or None, what happened, source, link)
+MOVED = [
+ ("Jiuquan Satellite Launch Center", "Jiuquan", "About 1,400 Mongol herders from more than 300 households, moved from 1958 and several times after", "Central News Agency, quoting the Beijing Times", JIUQ),
+ ("Plesetsk Cosmodrome", "Plesetsk", "About 4,000 people living in the area, resettled in 1958", "Wikipedia, Mirny", "https://en.wikipedia.org/wiki/Mirny,_Arkhangelsk_Oblast"),
+ ("Kapustin Yar", "Kapustin Yar", "Kazakh villagers of the Urda district, 1946; the report says more than 10,000 people and their descendants and names no archive", "Caravan, a Kazakh newspaper", "https://www.caravan.kz/news/osvoenie-mirovogo-kosmosa-nachalos-s-vyseleniya-kazakhov-832675/"),
+ ("Cape Canaveral Space Force Station", "Cape Canaveral and Kennedy Space Center, Florida", "Homes around DeSoto Beach bought or condemned from 1949; the last residents were removed through the courts", "Spaceline, History of Cape Canaveral", "https://spaceline.org/?p=6322"),
+ ("Kennedy Space Center", "Cape Canaveral and Kennedy Space Center, Florida", "Citrus growers and workers and small towns on Merritt Island, among them Allenhurst and Shiloh, bought out or condemned from 1962", "University of Maryland thesis on the communities of north Merritt Island", "https://drum.lib.umd.edu/items/87a34829-f1c8-4cb8-b027-f0deb5b83f2a"),
+ ("Guiana Space Centre, Kourou", "Kourou, French Guiana", "Creole and Indigenous land expropriated; the village of Malmanoury, 264 people in 1962, emptied in 1964", "French space agency; Wikipedia, Malmanoury", CNESEXP),
+ ("Woomera Range Complex", "Woomera", "About 20 Martu women and children taken from the Percival Lakes in 1964, before rocket stages were due to fall there", "Museum of Australian Democracy, Yuwali Nixon", "https://marnti-warajanga.moadoph.gov.au/yuwali_nixon.html"),
+ ("Satish Dhawan Space Centre", "Sriharikota", "The Yanadi people of the island, around 1970", "Room: The Space Journal", DISPLACE),
+ ("Wenchang Space Launch Site", "Wenchang, Hainan", "More than 3,000 farmers moved to new housing during construction, from 2009", "Alwihda Info, carrying the People's Daily", "https://www.alwihdainfo.com/township-in-s-china-s-hainan-sees-tourism-boom-after-forging-ties-with-aerospace-projects-a96042/"),
+ ("Reagan Test Site, Kwajalein Atoll", "Kwajalein Atoll", "Islanders of Roi-Namur, Lib and the 13 inhabited islands in the middle of the atoll, moved to Ebeye and elsewhere in the 1960s", "University of Illinois timeline of Marshallese removals", "https://mste.illinois.edu/users/dildine/lis450/450timeline.pdf"),
+ ("Sohae Satellite Launching Station", "Sohae", "The village of Pongdong-ri, on whose ground it was built", "Wikipedia, Sohae Satellite Launching Station", "https://en.wikipedia.org/wiki/Sohae_Satellite_Launching_Station"),
+ ("Starbase, Texas", "Starbase, Texas", "Most of the roughly 30 houses of Boca Chica Village bought by SpaceX from 2019. Residents said they feared being forced out; the company says it refused to use compulsory purchase", "NBC News; Business Today", "https://www.nbcnews.com/tech/tech-news/disgruntled-neighbors-dwindling-shorebirds-jeopardize-spacex-expansion-rcna7792"),
+ ("Wenchang Commercial Space Launch Site", None, "Residents paid to leave the land of its newest pads, 2025", "China in Space", "https://www.china-in-space.com/p/hainan-and-coastal-launch-facilities"),
+ ("Alc\u00e2ntara Space Center", None, "312 families from communities founded by people who had escaped slavery, moved inland in the 1980s", "Inter-American Court of Human Rights", ALCANCT),
+ ("Thumba Equatorial Rocket Launching Station", None, "183 fishing families and their church, 1962", "Onmanorama", THUMBA),
+ ("Kulasekarapattinam Spaceport", None, "Long-established communities, during construction now under way", "Room: The Space Journal", DISPLACE),
+ ("White Sands Missile Range", None, "Ranching families ordered out in 1942 for a bombing range that became the rocket range, and never allowed back", "Rangelands journal", "https://journals.uair.arizona.edu/index.php/rangelands/article/download/11848/11121"),
+ ("Peenem\u00fcnde", None, "Most of the village's roughly 500 residents, by 1940", "Wikipedia, Peenem\u00fcnde", "https://en.wikipedia.org/wiki/Peenem%C3%BCnde"),
+ ("Pituffik Space Base", None, "Inughuit families moved north in 1953 to clear ground beside the air base; a Danish court later ruled it an expropriation", "Wikipedia, Pituffik Space Base", "https://en.wikipedia.org/wiki/Pituffik_Space_Base"),
+ ("Gan Island", None, "The island's inhabitants, moved to neighbouring islands for the British base", "Wikipedia, Gan", "https://en.wikipedia.org/wiki/Gan_(Addu_Atoll)"),
+ ("Rocket Propulsion Test Complex", None, "About 700 families and five small towns in Mississippi, cleared in the 1960s for what is now Stennis Space Center", "Wikipedia, Stennis Space Center", "https://en.wikipedia.org/wiki/Stennis_Space_Center"),
+]
