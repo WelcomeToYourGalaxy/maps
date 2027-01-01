@@ -34,17 +34,35 @@ def wp(l,t):
     except Exception as e: print(t,str(e)[:120],flush=True)
     time.sleep(2)
 
-for n,u in (('ia1','https://www.iaaca.net/about-iaaca/membership'),('ia2','https://iaaca.net/index.php/about-iaaca/membership'),('ia3','https://iaaca.net/en/about-iaaca/membership'),('ia0','https://iaaca.net/')): one(n,u)
-print([x for x in re.findall(r'href="([^"]*)"',D.get('ia0','')+D.get('ia1','')) if 'member' in x][:10])
-base='https://api.data.ipu.org/v1/parliaments?page%5Bsize%5D=100&page%5Bnumber%5D='
-k={}
-for p in (1,2):
-    try:
-        for r in json.loads(raw(base+str(p)))['data']:
-            for a,v in r['attributes'].items():
-                if re.search('(?i)librar|research|budget|site|analysis|secretar|structure|body|unit',a): k.setdefault(a,[]).append([r['id'],v])
-            k.setdefault('_keys',sorted(r['attributes']))
-    except Exception as e: print(e)
-D['parl']=json.dumps(k); print({a:len(v) for a,v in k.items()})
-for c in ('Brazil','Uganda'): one('bcn_'+c,'https://www.bcn.cl/wdlrsp/list?country='+c)
-gzip.open('probe/offices4.json.gz','wt').write(json.dumps(D,ensure_ascii=False))
+def api(l,**q):
+    q.update(format='json',formatversion=2); h='www.wikidata.org' if l=='wd' else l+'.wikipedia.org'
+    time.sleep(1); return json.loads(raw('https://%s/w/api.php?%s'%(h,up.urlencode(q))))
+def cat(l,t,depth=1,seen=None):
+    seen=seen if seen is not None else set(); out={}
+    if t in seen: return out
+    seen.add(t); c={}
+    while 1:
+        r=api(l,action='query',generator='categorymembers',gcmtitle=t,gcmlimit=500,prop='pageprops',ppprop='wikibase_item',**c)
+        for p in r.get('query',{}).get('pages',[]):
+            if p['ns']==0 and p.get('pageprops'): out[p['pageprops']['wikibase_item']]=[p['title'],t]
+            elif p['ns']==14 and depth: 
+                for k,v in cat(l,p['title'],depth-1,seen).items(): out.setdefault(k,v)
+        if 'continue' not in r: break
+        c=r['continue']
+    return out
+for k,l,t,d in [('aca','en','Category:Anti-corruption agencies',1),('lib','en','Category:Legislative libraries',1),('lib2','en','Category:Parliamentary libraries',1),('fis','en','Category:Fiscal councils',1),('pbo','en','Category:Parliamentary budget offices',1),('sup','en','Category:National supreme courts',1),('con','en','Category:Constitutional courts',1),('aca_fr','fr','Catégorie:Organisme de lutte contre la corruption',1),('lib_fr','fr','Catégorie:Bibliothèque parlementaire',1),('lib_de','de','Kategorie:Parlamentsbibliothek',1),('aca_es','es','Categoría:Organizaciones contra la corrupción',1),('ipi','en','Category:Parliamentary assemblies',1),('ipi2','en','Category:Supranational legislatures',0),('eth','en','Category:Ethics commissions',1)]:
+    try: D['cat|'+k]=cat(l,t,d); print(k,len(D['cat|'+k]),flush=True)
+    except BaseException as e: print(k,str(e)[:100],flush=True)
+ids=sorted({q for k in D if k.startswith('cat|') for q in D[k]}); print(len(ids)); W={}
+for i in range(0,len(ids),50):
+    try: r=api('wd',action='wbgetentities',ids='|'.join(ids[i:i+50]),props='labels|descriptions|claims',languages='en|fr|es|de|mul')
+    except Exception as e: print(e); continue
+    for q,v in r.get('entities',{}).items():
+        W[q]={'l':{a:b['value'] for a,b in v.get('labels',{}).items()},'d':(v.get('descriptions',{}).get('en')or{}).get('value',''),'c':{p:[(c['mainsnak'].get('datavalue')or{}).get('value') for c in v.get('claims',{}).get(p,[])] for p in('P17','P31','P576','P856','P625','P159','P1001','P1366','P361','P131') if p in v.get('claims',{})}}
+D['wd']=W; print(len(W))
+for n,u in (('uncac','https://unodc.org/compauth_uncac/en/index.html'),('uncac2','https://www.unodc.org/compauth_uncac/en/index.html')): one(n,u)
+print([x for x in re.findall(r'(?:href|src)="([^"]*)"',D.get('uncac','')+D.get('uncac2','')) if 'compauth' in x or '.js' in x][:40])
+for c in re.findall(r'list\?country=([^"]+)"',json.load(gzip.open('probe/offices3.json.gz','rt'))['bcn_inst']):
+    u='https://www.bcn.cl/wdlrsp/list?country='+up.quote(c.replace('&amp;','&')); one('bcn|'+c,u)
+for x in sorted({x for k in D if k.startswith('bcn|') for x in re.findall(r'view_institution\?id_register=(\d+)',D[k])}): one('bcni|'+x,'https://www.bcn.cl/wdlrsp/view_institution?id_register='+x)
+gzip.open('probe/offices5.json.gz','wt').write(json.dumps(D,ensure_ascii=False))
