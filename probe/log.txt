@@ -1,11 +1,72 @@
-site https://rmioag.com/ list index out of range
-site https://audit.gov.to/ list index out of range
-site https://www.cgr.gob.ve/ list index out of range
-site https://www.ago.gov.pg/ list index out of range
-site https://www.dhr.go.cr/ list index out of range
-site https://cndh.ci/ list index out of range
-site https://www.knchr.org/ list index out of range
-site https://www.hatvp.fr/ list index out of range
-site https://www.inpplc.ma/ list index out of range
-site https://tsj.bo/ list index out of range
-sites 262 165
+site https://www.shura.bh/En list index out of range
+q 282
+ql 0 3858
+ql 0 26
+site https://www.bundestag.de/ list index out of range
+ql 60 3610
+site https://www.dpr.go.id/ list index out of range
+site https://sansad.in/ls list index out of range
+site https://www.japarliament.gov.jm/ list index out of range
+site https://www.japarliament.gov.jm/ list index out of range
+ql 60 64
+site https://archive.is/20120710073025/http://legislature.gov.lr/ list index out of range
+ql 120 3583
+ql 120 46
+ql Unterminated string starting at: line 1 column 3000454 (char 3000453)
+site https://senat.td list index out of range
+ql 180 47
+site https://parliament.gov.uz/ list index out of range
+site http://senat.uz/ list index out of range
+ql 240 3238
+ql 240 43
+txt 5411 1912
+9161 https://dadosabertos.camara.leg.br/api/v2/legislaturas/57/mesa
+8703 https://dadosabertos.camara.leg.br/api/v2/legislaturas/57/lideres
+109 https://dadosabertos.camara.leg.br/api/v2/legislaturas/58/mesa
+2220 https://legis.senado.leg.br/dadosabertos/composicao/mesaSF.json
+187773 https://legis.senado.leg.br/dadosabertos/composicao/lideranca.json
+40103 https://api.sejm.gov.pl/sejm/term10/clubs
+1238 https://data.stortinget.no/eksport/presidentskapet?format=json
+3581 https://data.stortinget.no/eksport/stortingsperioder?format=json
+51108 https://members-api.parliament.uk/api/Posts/GovernmentPosts
+47025 https://members-api.parliament.uk/api/Posts/OppositionPosts
+4569 https://members-api.parliament.uk/api/Posts/SpeakerAndDeputies/2027-01-01
+ERR https://www.ourcommons.ca/Members/en/party-leaders HTTP Error 404: Not Found
+169546 https://www.ourcommons.ca/members/en/house-officers
+135725 https://www.ourcommons.ca/Parliamentarians/en/officers
+1469113 https://unitedstates.github.io/congress-legislators/legislators-current.json
+2990383 https://data.riksdagen.se/personlista/?utformat=json&rdlstatus=tjanst
+16462 https://apps.lrs.lt/sip/p2b.ad_seimo_frakcijos
+629078 https://apps.lrs.lt/sip/p2b.ad_seimo_nariai
+ERR https://api.riigikogu.ee/api/factions HTTP Error 404: 
+428513 https://api.riigikogu.ee/api/plenary-members
+13182 https://www.althingi.is/altext/xml/thingflokkar/
+1188619 https://www.althingi.is/altext/xml/thingmenn/
+5842 https://knesset.gov.il/Odata/ParliamentInfo.svc/KNS_Position?$format=json
+48035 https://knesset.gov.il/Odata/ParliamentInfo.svc/KNS_PersonToPosition?$format=json&$filter=IsCurrent%20eq%20true&$top=100
+ERR https://data.oireachtas.ie/v1/members?date_start=2026-12-01&limit=300 HTTP Error 403: Forbidden
+8089 https://opendata.congreso.cl/wscamaradiputados.asmx
+ERR https://avoindata.eduskunta.fi/api/v1/tables/ HTTP Error 403: Forbidden
+ERR https://ws-old.parlament.ch/factions?format=json HTTP Error 403: Forbidden
+ERR https://ws-old.parlament.ch/councillors/basicdetails?format=json HTTP Error 403: Forbidden
+562 https://data.assemblee-nationale.fr/acteurs/deputes-en-exercice
+562 https://data.assemblee-nationale.fr/static/openData/repository/17/amo/deputes_actifs_mandats_actifs_organes/AMO10_deputes_actifs_mandats_actifs_organes.json.zip
+ERR https://data.senat.fr/data/senateurs/ODSEN_BUR.json HTTP Error 404: Not Found
+1127698 https://data.senat.fr/data/senateurs/ODSEN_GENERAL.json
+358899 https://www.bundestag.de/parlament/praesidium
+28309 https://www.psp.cz/sqw/organy.sqw
+62710 https://data.gov.ua/dataset
+ERR https://data.rada.gov.ua/open/data/mps HTTP Error 429: Too Many Requests
+ERR https://www.aph.gov.au/Senators_and_Members/Members/Members_Leadership HTTP Error 403: Forbidden
+ERR https://www.aph.gov.au/About_Parliament/Parliamentary_Departments/Parliamentary_Library/Research/Parliamentary_Handbook/Current_Parliamentarians/Party_leadership HTTP Error 403: Forbidden
+104976 https://www.congreso.es/es/mesa
+ERR https://www.camara.it/leg19/46 HTTP Error 404: Not Found
+2319 https://www.senato.it/composizione/il-consiglio-di-presidenza/composizione
+ERR https://www.sejm.gov.pl/Sejm10.nsf/page.xsp/prezydium HTTP Error 404: Not Found
+ERR https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/syu/yakuin_eng.htm HTTP Error 404: Not Found
+ERR https://www.sangiin.go.jp/eng/member/index.htm HTTP Error 404: Not Found
+ERR https://www.sansad.in/api_ls/member/presidingOfficers?locale=en HTTP Error 500: Internal Server Error
+ERR https://sansad.in/ls/presiding-officer/deputy-speaker HTTP Error 404: Not Found
+ERR https://congress.gov.ph/leadership/ HTTP Error 403: Forbidden
+ERR https://senate.gov.ph/senators/leadership HTTP Error 403: Forbidden
+sites 263 2027
