@@ -17,6 +17,7 @@ P = {
  "kuwait78": ["Kuwait Institute for Scientific Research"], "hungary": ["Hungarian Defence Forces"], "cubacad": ["Academy of Sciences of Cuba"], "mufonmaroc": ["@mufon|Mutual UFO Network"],
  "ceifo": ["Ministry of National Defence"], "sedena": ["Mexican Air Force", "Ministry of National Defence (SEDENA)"], "citefa": ["Ministry of Defence"], "lapan": ["Indonesian Air Force and the space agency LAPAN"], "pagasa": ["PAGASA, the weather service", "Department of Science and Technology"],
  "twinkle": [AF, W], "stork": ["@battelle|Battelle", CONTRACT + "Air Force"], "aoimsg": ["Under secretary for intelligence and security", W],
+ "atic": [AF, W], "uaforces": ["Ministry of Defence"], "plpetition": ["Petitions committee of the Sejm"], "dhs": ["Executive branch"], "xppac": ["@prg|Paradigm Research Group"], "acern": ["Independent group"], "oufoil": ["@ufoil|UFO Investigators League"],
  # hidden programmes
  "aawsap": ["@dia|Defense Intelligence Agency", W], "konablue": ["Proposed to the Department of Homeland Security"], "yankee": [AF, W], "mogul": ["Army Air Forces, then Air Force", W], "moondust": [AF, W], "area51": ["@cia|Central Intelligence Agency", "with the Air Force"],
  "robertson": ["Office of Scientific Intelligence", "@cia|Central Intelligence Agency"], "bennewitz": ["@afosi|Air Force Office of Special Investigations", AF, W], "inst22": ["Academy of Sciences and Ministry of Defence", "Soviet Union"],
@@ -25,6 +26,11 @@ P = {
  "dod": ["Executive branch"], "usaf": [W], "afosi": [AF, W], "cia": ["@odni|Director of National Intelligence", "Executive branch"], "dia": [W], "fbi": ["Department of Justice"], "doe": ["Executive branch"], "norad": ["Joint command of the United States and Canada"],
  "congress": ["Legislative branch"], "mexcong": ["Legislative branch"], "skycan": ["Office of the Chief Science Advisor"], "un": ["International body"], "odni": ["Executive branch"], "nsa": [W], "nro": [W], "nga": [W], "navy": [W], "faa": ["Department of Transportation"],
  "nara": ["National Archives and Records Administration"], "taskforce": ["House Oversight Committee", "House of Representatives", "@congress|Congress"], "cadors": ["Transport Canada"], "japleague": ["National Diet"], "euparl": ["European Union"], "frassem": ["Parliament"], "indarmy": ["Ministry of Defence"],
+ # states, towns and committees
+ "nj_uap": ["Secretary of Higher Education", "State of New Jersey"], "vt_uap": ["House of Representatives", "State of Vermont"], "ct_uap": ["General Assembly", "State of Connecticut"], "nvhwy": ["Department of Transportation", "State of Nevada"],
+ "stpaul": ["Town of St. Paul", "Province of Alberta"], "ares": ["Town of Arès"], "chateau": ["Town of Châteauneuf-du-Pape"], "varginha": ["City of Varginha", "State of Minas Gerais"], "hakui": ["City of Hakui", "Ishikawa Prefecture"],
+ "lajas": ["Municipality of Lajas", "Puerto Rico"], "denver": ["City of Denver", "State of Colorado"], "capilla": ["Town of Capilla del Monte", "Province of Córdoba"], "sanclem": ["National tourism service (Sernatur)"], "exeter": ["Exeter Kiwanis club"], "emilcin": ["@nautilus|Fundacja Nautilus"],
+ "ssci": ["Senate", "@congress|Congress"], "hpsci": ["House of Representatives", "@congress|Congress"], "sasc": ["Senate", "@congress|Congress"], "rusnavy": ["Soviet Navy", "Soviet Union"],
  # universities, societies and hosts
  "galileo": ["Harvard University"], "hessdalen": ["Volunteers, with Østfold University College"], "ifex": ["University of Würzburg"], "sigma2": ["3AF, the French aerospace society"], "kyivobs": ["National Academy of Sciences of Ukraine"], "uapx": ["University at Albany", "State University of New York"],
  "aiaa": ["American Institute of Aeronautics and Astronautics"], "rgs": ["Russian Geographical Society"], "iceu": ["Indian Astrobiology Research Foundation"], "iino": ["City of Fukushima"], "csi": ["Center for Inquiry"], "nids": ["Private institute of Robert Bigelow"],

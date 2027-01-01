@@ -7,7 +7,7 @@ import entries as X
 rd = lambda p: open(p, encoding="utf-8").read()
 OUT = sys.argv[1] if len(sys.argv) > 1 else HERE + "../uap.html"
 TITLE = "Nothing to See Here"
-LEDE = "The entire UFO industry on one map. It covers the government offices, secret programmes, armed forces, scientists, volunteers, companies, media and public figures of 65 countries, and every sighting report that can be placed."
+LEDE = "The entire UFO industry on one map. It covers the government offices, secret programmes, armed forces, scientists, volunteers, companies, media and public figures of 66 countries, and every sighting report that can be placed."
 scripts = re.findall(r"<script>.*?</script>", rd(HERE + "../intellectual_property.html"), flags=re.S)
 def one(mark):
     m = [s for s in scripts if mark in s]; assert len(m) == 1, (mark, len(m)); return m[0]
@@ -31,8 +31,8 @@ old = sum(v for y, v in U["entries_by_year"].items() if int(y) < 1900)
 RT = json.load(open(HERE + "data/rates.json"))
 # hidden programmes that studied reports. The rest hid something else, such as a spy balloon.
 STUDY = ["aawsap", "robertson", "inst22", "condign", "fswp", "prato"]; assert set(STUDY) <= {q["k"] for q in X.E}
-import parents, prose, where; where.add(X.E, json.load(open(HERE + "data/centres.json"))); parents.add(X.E); prose.add(X.E)
-data = {"official": json.load(open(HERE + "data/official.json")), "start": 1933, "study": STUDY, "kinds": X.KINDS, "roles": X.ROLES, "e": X.E, "pre": PRE, "war": WAR, "money": X.MONEY, "people": X.PEOPLE,
+import levels, parents, prose, where; levels.add(X.E); where.add(X.E, json.load(open(HERE + "data/centres.json"))); parents.add(X.E); prose.add(X.E)
+data = {"official": json.load(open(HERE + "data/official.json")), "start": 1933, "study": STUDY, "kinds": X.KINDS, "roles": X.ROLES, "levels": levels.LEVELS, "e": X.E, "pre": PRE, "war": WAR, "money": X.MONEY, "people": X.PEOPLE,
         "stats": {"area": RT["area"], "entries": U["entries"] + LATE["nuforc"] + LATE["geipan"], "mapped": MAPPED + LATE["n"], "open": len({q["c"] for q in X.E if q["t"] == "gov"})}}
 n = lambda v: format(v, ",")
 method = rd(HERE + "method.html")
