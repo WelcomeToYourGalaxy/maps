@@ -1,12 +1,12 @@
 import unicodedata,json,re,time,gzip,html,threading,queue,ssl,urllib.request as ur,urllib.parse as up,urllib.robotparser as rp
-UA='legislature-list-reader/1.0 (weekly public map build)'; D={'site':{},'ent':{},'find':{},'txt':{},'rev':[]}; N=json.load(open('probe/ho.json')); T0=time.time(); L=threading.Lock()
+UA='legislature-list-reader/1.0 (weekly public map build)'; D={'site':{},'ent':{},'find':{},'txt':{},'rev':[]}; N=[]; T0=time.time(); L=threading.Lock()
 def one(u,timeout=20,limit=25,acc='text/html,application/json,*/*',data=None):
     t=time.time(); r=ur.urlopen(ur.Request(u,data=data,headers={'User-Agent':UA,'Accept':acc}),timeout=timeout); b=b''
     while True:
         c=r.read1(65536)
         if not c: break
         b+=c
-        if len(b)>3000000 or time.time()-t>limit: break
+        if len(b)>9000000 or time.time()-t>limit: break
     m=re.search(r'charset=([\w-]+)',r.headers.get('Content-Type') or '') or re.search(rb'charset=["\']?([\w-]+)',b[:3000]); cs=m[1] if m else 'utf8'; cs=cs.decode() if isinstance(cs,bytes) else cs
     try: return r.geturl(),b.decode(cs,'replace')
     except LookupError: return r.geturl(),b.decode('utf8','replace')
@@ -21,155 +21,184 @@ def rob(u):
     try: R.parse(one('%s://%s/robots.txt'%(s.scheme,s.netloc),10,10)[1].splitlines())
     except Exception: return lambda x: True
     return lambda x: R.can_fetch(UA,x)
-def site(o):
-    K=[] and [w for w in re.split(r'[^\w]+',unicodedata.normalize('NFKD',o.get('cand','')).encode('ascii','ignore').decode().lower()) if len(w)>3]
-    F=lambda x: unicodedata.normalize('NFKD',x).encode('ascii','ignore').decode().lower()
-    u=o['web'] if o['web'].startswith('http') else 'http://'+o['web']; out={'p':[]}
-    try: ok=rob(u)
+
+U="""https://www.bundestag.de/parlament/fraktionen/cducsu
+https://www.bundestag.de/parlament/fraktionen
+https://www.bundesrat.de/DE/bundesrat/praesidium/praesidium-node.html
+https://www.camera.it/leg19/46
+https://www.camera.it/leg19/217
+https://www.camera.it/leg19/28
+https://www.senato.it/composizione/gruppi-parlamentari
+https://www.senato.it/leg/19/BGT/Schede/Gruppi/Grp.htm
+https://www.senato.it/composizione/il-presidente-e-il-consiglio-di-presidenza
+https://www.congreso.es/es/grupos/composicion-en-la-legislatura
+https://www.congreso.es/es/junta-de-portavoces
+https://www.congreso.es/es/organos/composicion-en-la-legislatura
+https://www.senado.es/web/composicionorganizacion/gruposparlamentarios/index.html
+https://www.senado.es/web/composicionorganizacion/organossenado/juntaportavoces/index.html
+https://www.assemblee-nationale.fr/dyn/les-groupes-politiques
+https://www2.assemblee-nationale.fr/17/les-groupes-politiques
+https://www2.assemblee-nationale.fr/17/le-bureau-de-l-assemblee-nationale
+https://www.assemblee-nationale.fr/dyn/17/organes/conference-des-presidents
+https://www.senat.fr/vos-senateurs/groupes-politiques.html
+https://www.senat.fr/vos-senateurs/organisation-interne/conference-des-presidents.html
+https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/FractieZetelPersoon?$filter=Verwijderd%20eq%20false%20and%20TotEnMet%20eq%20null%20and%20Functie%20ne%20'Lid'&$expand=Persoon,FractieZetel($expand=Fractie)
+https://www.tweedekamer.nl/kamerleden-en-commissies/presidium
+https://www.eerstekamer.nl/fracties
+https://www.eerstekamer.nl/fractievoorzitters
+https://www.eerstekamer.nl/college_van_voorzitter_en
+https://www.dekamer.be/kvvcr/showpage.cfm?section=/depute&language=nl&cfm=/site/wwwcfm/depute/cvlist54.cfm?sorttype=group
+https://www.lachambre.be/kvvcr/showpage.cfm?section=/none&language=fr&cfm=/site/wwwcfm/rajoe/presidence.cfm
+https://www.lachambre.be/kvvcr/showpage.cfm?section=/organisation&language=fr
+https://www.parlament.gv.at/verstehen/das-hohe-haus/parlamentarische-klubs/
+https://www.parlament.gv.at/recherchieren/personen/nationalrat/praesidium
+https://www.parlament.gv.at/recherchieren/personen/bundesrat/praesidium
+https://www.psp.cz/sqw/snem.sqw?o=10
+https://www.psp.cz/sqw/organy2.sqw?k=1
+https://www.psp.cz/eknih/cdrom/opendata/index.htm
+https://www.senat.cz/organy/index.php?lng=cz&O=15
+https://www.senat.cz/senatori/index.php?lng=cz&par_2=2
+https://www.nrsr.sk/web/default.aspx?sid=poslanci/kluby/zoznam
+https://www.nrsr.sk/web/?sid=poslanci/kluby
+https://www.senat.gov.pl/sklad/kluby-i-kolo/
+https://www.senat.gov.pl/sklad/prezydium-senatu/
+https://www.parlamento.pt/DeputadoGP/Paginas/GruposParlamentares.aspx
+https://www.parlamento.pt/sites/com/Paginas/default.aspx
+https://www.parlamento.pt/Parlamento/Paginas/Conferencia-Lideres.aspx
+https://www.parlamento.pt/Parlamento/Paginas/mesa-da-assembleia.aspx
+https://www.cdep.ro/pls/parlam/structura2015.gp?idl=1
+https://www.cdep.ro/pls/parlam/structura2015.bp?idl=1
+https://www.senat.ro/ComponentaGrupuri.aspx
+https://www.senat.ro/componentabiroupermanent.aspx
+https://www.parliament.bg/api/v1/coll-list/bg/2
+https://www.parliament.bg/en/parliamentarygroups
+http://www.parlament.gov.rs/narodna-skupstina-/sastav/poslanicke-grupe.910.html
+https://www.parlament.gov.rs/national-assembly/composition/parliamentary-groups.912.html
+https://www.skupstina.me/me/poslanici/poslanicki-klubovi
+https://www.parlament.md/en/parliamentary-factions
+https://www.parlament.md/StructuraParlamentului/Fractiuniparlamentare/tabid/83/language/ro-RO/Default.aspx
+https://www.saeima.lv/en/about-saeima/parliamentary-groups
+https://www.saeima.lv/lv/par-saeimu/prezidijs
+https://www.saeima.lv/lv/par-saeimu/frakcijas
+https://www.riigikogu.ee/riigikogu/fraktsioonid/
+https://www.riigikogu.ee/en/parliament-of-estonia/factions/
+https://www.chd.lu/fr/groupes
+https://www.chd.lu/fr/groupes-politiques
+https://w1.c1.rada.gov.ua/pls/site2/p_fractions
+http://w1.c1.rada.gov.ua/pls/site2/p_fractions
+http://duma.gov.ru/duma/factions/
+http://duma.gov.ru/duma/factions/72100024/
+http://council.gov.ru/structure/council/
+https://www.sangiin.go.jp/japanese/joho1/kousei/giin/221/kaiha.htm
+https://www.sangiin.go.jp/japanese/aramashi/yakuin.html
+https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/syu/yakuin.htm
+https://www.ft.dk/da/medlemmer/gruppeformaend
+https://www.ft.dk/da/partier
+https://www.ft.dk/da/organisation/praesidium
+https://www.stortinget.no/no/Representanter-og-komiteer/Partiene/
+https://www.stortinget.no/no/Representanter-og-komiteer/Partiene/Partienes-gruppestyrer/
+https://www.eduskunta.fi/EN/kansanedustajat/eduskuntaryhmat/Pages/default.aspx
+https://parliament.ge/en/parliament/factions
+https://parliament.ge/en/parliament-members/leaders
+https://web.diputados.gob.mx/inicio/mesaDirectiva
+https://web.diputados.gob.mx/inicio/juntaCoordinacionPolitica
+https://www.chambredesrepresentants.ma/fr/groupes-et-groupements-parlementaires
+https://www.chambredesrepresentants.ma/fr/bureau
+https://www.chambredesconseillers.ma/ar/تركيبة-مكتب-مجلس-المستشارين
+https://www.assnat.ci/?-vice-presidence-
+https://www.assnat.cm/index.php/fr/bureau
+https://www.assemblee-nationale.sn/bureau
+https://www.apn.dz/
+https://www.majliselouma.dz/
+https://www.parlamento.mz/
+https://www.asamblea.gob.ni/junta-directiva/
+https://www.asambleanacional.gob.ec/es/contenido/jefes-de-bancada
+https://www.asamblea.go.cr/Diputados/SitePages/Inicio.aspx
+https://www.asamblea.go.cr/p/jefaturas_fraccion.aspx
+https://www.congreso.gob.pe/GruposParlamentarios/
+https://www.dz-rs.si/wps/portal/en/Home/dz/predsednik
+https://www.parl.na/
+https://www.parliament.go.tz/
+https://www.parlzim.gov.zw/
+https://www.parliament.gov.sg/mps/leadership
+https://www.house.gov/leadership
+https://www.senate.gov/senators/leadership.htm
+https://www.oireachtas.ie/en/members/office-holders/
+https://www.parliament.al/kryesia
+https://www.sobranie.mk/koordinatori-na-prateni-ki-grupi.nspx
+https://www.althingi.is/thingmenn/thingflokkar/
+https://www.althingi.is/thingmenn/forsaetisnefnd/
+https://www.parliament.cy/en/composition/parliamentary-groups
+https://house.mn/
+https://parliament.am/deputies.php?lang=eng&sel=factions
+http://www.parliament.am/factions.php?lang=eng
+https://www.camara.gov.co/mesa-directiva
+https://www.senado.gov.co/index.php/el-senado/mesa-directiva
+https://www.asamblea.gob.sv/asamblea/grupos-parlamentarios
+https://www.asamblea.gob.pa/
+https://www.congreso.gob.gt/bloques_legislativos
+https://www.congreso.gob.gt/junta_directiva
+https://www.congresonacional.hn/
+https://www.asambleanacional.gob.ve/diputados
+https://www.parlamento.tl/
+https://www.hluttaw.mm/
+https://www.nationalassembly.gov.la/
+https://www.parliament.gov.rw/chamber-of-deputies
+https://senat.cd/
+https://www.assemblee-nationale.cd/""".split('\n')
+D={}
+RX=re.compile(r"(?i)group|grup|klub|frac\w|frak|фракц|bureau|presid|mesa|bancada|bloque|portavo|vice|talman|whip|leader|líder|biro|kaiha|会派|役員|هيئة|مكتب")
+H={}
+for u in U: H.setdefault(up.urlsplit(u).netloc,[]).append(u)
+def asc(u):
+    s=up.urlsplit(u); return up.urlunsplit((s.scheme,s.netloc,up.quote(s.path,safe="/%():@,;=+'$"),up.quote(s.query,safe="/%():@,;=+&'$?"),''))
+def go(us):
+    try: ok=rob(us[0])
     except Exception: ok=lambda x:True
-    def read(u):
-        if not ok(u): out['p'].append([u,'robots']); return None
-        try: v,h=one(u)
-        except Exception as e: out['p'].append([u,'err '+str(e)[:70]]); return None
-        ls=lines(h); keep=set()
-        for i,x in enumerate(ls):
-            if (TOP.search(x) and len(x)<400) or (K and len(x)<1500 and any(k in F(x) for k in K)): keep|=set(range(max(0,i-3),i+4))
-        out['p'].append([v,[[i,ls[i][:300]] for i in sorted(keep)][:260]]); return v,h
-    r=read(u)
-    if r:
-        v,h=r; C={}; base=up.urlsplit(v).netloc.replace('www.','')
-        for m in re.finditer(r'(?is)<a\b[^>]*?href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>',h):
-            try: t=up.urljoin(v,html.unescape(m[1]).strip()); s=up.urlsplit(t)
-            except ValueError: continue
-            a=' '.join(lines(m[2]))[:80]
-            if s.scheme not in('http','https') or s.netloc.replace('www.','')!=base or re.search(r'(?i)\.(pdf|docx?|jpe?g|png|zip|xlsx?)$',s.path) or t.rstrip('/')==v.rstrip('/'): continue
-            sc=0; x=a+' '+up.unquote(s.path)
-            for rx,w in((r'(?i)bureau|presidium|präsidium|vice|deputy|whip|mesa[- ]?directiva|mesa\b|fraktion|fraction|faction|groupe|group|bancada|bloque|lider|líder|leader|frakc|фракц|президи|pimpinan|fraksi|başkanlık|kluby|klub|presidência|役員|会派|의장단|교섭|هيئة|كتل',5),(r'(?i)speaker|officers|leadership|presid|organi[sz]ation|structure',3),(GO.pattern,1)):
-                if re.search(rx,x): sc+=w
-            if re.search(r'(?i)news|press|event|20[12]\d|tender|vacanc|job|speech|noticia|actualit|novost|article|login|faq|election-results',x): sc-=5
-            if sc>0 and len(a)<70: C[t]=max(C.get(t,0),sc)
-        for t in sorted(C,key=lambda t:(-C[t],len(t)))[:8]:
-            if time.time()-T0>2700: break
-            time.sleep(1); read(t)
-    with L: D['site'][str(o['id'])]=out
-Q=queue.Queue(); hosts={}
-for o in N:
-    if o['web']: hosts.setdefault(up.urlsplit(o['web'] if '//' in o['web'] else 'http://'+o['web']).netloc,[]).append(o)
-for h in hosts.values(): Q.put(h)
+    seen=set(); extra={}
+    def rd(u,depth):
+        if u in seen or time.time()-T0>2400: return
+        seen.add(u)
+        if not ok(u): D[u]='robots'; return
+        try: v,h=one(asc(u),40,60)
+        except Exception as e: D[u]='err '+str(e)[:80]; return
+        if h.lstrip()[:1] in '{[': D[u]=h[:900000]; return
+        D[u]=[x[:220] for x in lines(h)][:900]
+        if depth==0:
+            base=up.urlsplit(v).netloc
+            for m in re.finditer(r'(?is)<a\b[^>]*?href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>',h):
+                try: t=up.urljoin(v,html.unescape(m[1]).strip())
+                except ValueError: continue
+                a=' '.join(lines(m[2]))[:80]
+                if up.urlsplit(t).netloc!=base or not RX.search(a) or len(a)>70 or re.search(r'(?i)\.(pdf|docx?|zip)$|news|press',t): continue
+                extra.setdefault(t,(a,u))
+        time.sleep(1)
+    for u in us: rd(u,0)
+    D['links '+up.urlsplit(us[0]).netloc]=[[t,a] for t,(a,_) in extra.items()][:150]
+    strong=re.compile(r"(?i)klub|frac|frak|фракц|group|grup|bancada|bloque|portavo|vice|bureau|mesa|whip|leader|presid")
+    for t in sorted(extra,key=lambda t:-len(strong.findall(extra[t][0]+' '+t)))[:14]: rd(t,1)
+Q=queue.Queue(); [Q.put(v) for v in H.values()]
 def work():
-    while time.time()-T0<2640:
-        try: h=Q.get_nowait()
+    while 1:
+        try: x=Q.get_nowait()
         except queue.Empty: return
-        for o in h:
-            try: site(o)
-            except Exception as e: print('site',o['web'],str(e)[:80],flush=True)
+        try: go(x)
+        except Exception as e: print('go',x[0],str(e)[:80],flush=True)
 W=[threading.Thread(target=work,daemon=True) for _ in range(24)]
 for t in W: t.start()
-def save():
-    with L: s=json.dumps(D,ensure_ascii=False)
-    gzip.open('probe/ho1.json.gz','wt').write(s)
-
-def raw(u,data=None,acc='application/json'):
-    for i in range(4):
-        try: return one(u,40,60,acc,data)[1]
-        except Exception as e:
-            er=e; w=(getattr(e,'headers',None) or {}).get('Retry-After') or ''
-            if getattr(e,'code',0) in(403,404): break
-            time.sleep(min(120,int(w) if w.isdigit() else 10))
-    raise er
-def api(h,**q):
-    q.update(format='json',formatversion=2); time.sleep(.7)
-    try: return json.loads(raw('https://%s/w/api.php'%h,up.urlencode(q).encode()))
-    except Exception as e: print('api',h,str(e)[:90],flush=True); return {}
-PRE='PREFIX wd: <http://www.wikidata.org/entity/> PREFIX p: <http://www.wikidata.org/prop/> PREFIX ps: <http://www.wikidata.org/prop/statement/> PREFIX pq: <http://www.wikidata.org/prop/qualifier/> PREFIX wdt: <http://www.wikidata.org/prop/direct/> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> '
-t2q={}; TT=sorted({o['t'] for o in N if o['t']})
-for i in range(0,len(TT),50):
-    d=api('en.wikipedia.org',action='query',prop='pageprops',ppprop='wikibase_item',titles='|'.join(TT[i:i+50]),redirects=1).get('query',{}); m={r['from']:r['to'] for r in d.get('normalized',[])+d.get('redirects',[])}; pq={x['title']:x.get('pageprops',{}).get('wikibase_item','') for x in d.get('pages',[])}
-    for t in TT[i:i+50]: u=m.get(t,t); u=m.get(u,u); t2q[t]=pq.get(u,'')
-for o in N: o['q']=t2q.get(o['t']) or o['q']
-D['q']={o['id']:o['q'] for o in N}; print('q',sum(bool(o['q']) for o in N),flush=True)
-ids=sorted({o['q'] for o in N if o['q']})
-for i in range(0,len(ids),60):
-    v=' '.join('wd:'+x for x in ids[i:i+60])
-    for q in('SELECT DISTINCT ?o ?pos ?pl ?h ?l ?a ?b WHERE { VALUES ?o { %s } ?pos wdt:P361|wdt:P2389|wdt:P1001|wdt:P642 ?o . ?h p:P39 ?s . ?s ps:P39 ?pos . ?s pq:P580 ?a . FILTER(YEAR(?a) >= 2021) OPTIONAL { ?s pq:P582 ?b } OPTIONAL { ?h rdfs:label ?l . FILTER(LANG(?l)="en") } OPTIONAL { ?pos rdfs:label ?pl . FILTER(LANG(?pl)="en") } }'%v,
-             'SELECT DISTINCT ?o ?pos ?pl ?h ?l ?a ?b WHERE { VALUES ?o { %s } VALUES ?pr { wdt:P361 wdt:P749 wdt:P1269 } ?g ?pr ?o . ?g p:P488 ?s . ?s ps:P488 ?h . BIND(?g AS ?pos) OPTIONAL { ?s pq:P580 ?a } OPTIONAL { ?s pq:P582 ?b } OPTIONAL { ?h rdfs:label ?l . FILTER(LANG(?l)="en") } OPTIONAL { ?g rdfs:label ?pl . FILTER(LANG(?pl)="en") } }'%v):
-        try:
-            r=json.loads(raw('https://qlever.dev/api/wikidata?'+up.urlencode({'query':PRE+q}),acc='application/sparql-results+json'))['results']['bindings']
-            D['rev']+=[[b[k]['value'].split('/')[-1] if k in b and k in('o','pos','h') else b[k]['value'][:90] if k in b else '' for k in('o','pos','pl','h','l','a','b')] for b in r]; print('ql',i,len(r),flush=True)
-        except Exception as e: print('ql',str(e)[:120],flush=True)
-        time.sleep(12)
-save()
-M=[o for o in N if o['q']]; by={}
-for i in range(0,len(M),50):
-    for q,v in api('www.wikidata.org',action='wbgetentities',ids='|'.join(o['q'] for o in M[i:i+50]),props='sitelinks').get('entities',{}).items():
-        for k,z in v.get('sitelinks',{}).items():
-            if k.endswith('wiki') and k[:-4] in 'en es fr pt de it ru ar uk pl ro cs sk sl sr hr bg mk sq el tr fa he ka hy az uz ky tg kk id ms vi th ko ja zh nl sv no da fi is et lv lt hu ca mn sw km lo my ne si bn dz'.split(): by.setdefault(k[:-4],{})[z['title']]=q
-for l in by:
-    T=list(by[l])
-    for i in range(0,len(T),20):
-        for p in api(l+'.wikipedia.org',action='query',prop='revisions|pageprops',ppprop='wikibase_item',rvprop='content|timestamp',rvslots='main',titles='|'.join(T[i:i+20]),redirects=1).get('query',{}).get('pages',[]):
-            try: c=p['revisions'][0]['slots']['main']['content']
-            except Exception: continue
-            ls=c.split('\n'); keep=set()
-            for j,x in enumerate(ls):
-                if j<70 or (TOP.search(x) and len(x)<700): keep|=set(range(max(0,j-1),j+4))
-            D['txt'][l+'|'+p['title']]={'q':p.get('pageprops',{}).get('wikibase_item',''),'t':'\n'.join('%d\t%s'%(j,ls[j][:500]) for j in sorted(keep) if j<len(ls))[:24000],'d':p['revisions'][0]['timestamp'][:10]}
-    if time.time()-T0>2700: break
-print('txt',len(D['txt']),int(time.time()-T0),flush=True); save()
-OPEN="""https://dadosabertos.camara.leg.br/api/v2/legislaturas/57/mesa
-https://dadosabertos.camara.leg.br/api/v2/legislaturas/57/lideres
-https://dadosabertos.camara.leg.br/api/v2/legislaturas/58/mesa
-https://legis.senado.leg.br/dadosabertos/composicao/mesaSF.json
-https://legis.senado.leg.br/dadosabertos/composicao/lideranca.json
-https://api.sejm.gov.pl/sejm/term10/clubs
-https://data.stortinget.no/eksport/presidentskapet?format=json
-https://data.stortinget.no/eksport/stortingsperioder?format=json
-https://members-api.parliament.uk/api/Posts/GovernmentPosts
-https://members-api.parliament.uk/api/Posts/OppositionPosts
-https://members-api.parliament.uk/api/Posts/SpeakerAndDeputies/2027-01-01
-https://www.ourcommons.ca/Members/en/party-leaders
-https://www.ourcommons.ca/members/en/house-officers
-https://www.ourcommons.ca/Parliamentarians/en/officers
-https://unitedstates.github.io/congress-legislators/legislators-current.json
-https://data.riksdagen.se/personlista/?utformat=json&rdlstatus=tjanst
-https://apps.lrs.lt/sip/p2b.ad_seimo_frakcijos
-https://apps.lrs.lt/sip/p2b.ad_seimo_nariai
-https://api.riigikogu.ee/api/factions
-https://api.riigikogu.ee/api/plenary-members
-https://www.althingi.is/altext/xml/thingflokkar/
-https://www.althingi.is/altext/xml/thingmenn/
-https://knesset.gov.il/Odata/ParliamentInfo.svc/KNS_Position?$format=json
-https://knesset.gov.il/Odata/ParliamentInfo.svc/KNS_PersonToPosition?$format=json&$filter=IsCurrent%20eq%20true&$top=100
-https://data.oireachtas.ie/v1/members?date_start=2026-12-01&limit=300
-https://opendata.congreso.cl/wscamaradiputados.asmx
-https://avoindata.eduskunta.fi/api/v1/tables/
-https://ws-old.parlament.ch/factions?format=json
-https://ws-old.parlament.ch/councillors/basicdetails?format=json
-https://data.assemblee-nationale.fr/acteurs/deputes-en-exercice
-https://data.assemblee-nationale.fr/static/openData/repository/17/amo/deputes_actifs_mandats_actifs_organes/AMO10_deputes_actifs_mandats_actifs_organes.json.zip
-https://data.senat.fr/data/senateurs/ODSEN_BUR.json
-https://data.senat.fr/data/senateurs/ODSEN_GENERAL.json
-https://www.bundestag.de/parlament/praesidium
-https://www.psp.cz/sqw/organy.sqw
-https://data.gov.ua/dataset
-https://data.rada.gov.ua/open/data/mps
-https://www.aph.gov.au/Senators_and_Members/Members/Members_Leadership
-https://www.aph.gov.au/About_Parliament/Parliamentary_Departments/Parliamentary_Library/Research/Parliamentary_Handbook/Current_Parliamentarians/Party_leadership
-https://www.congreso.es/es/mesa
-https://www.camara.it/leg19/46
-https://www.senato.it/composizione/il-consiglio-di-presidenza/composizione
-https://www.sejm.gov.pl/Sejm10.nsf/page.xsp/prezydium
-https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/syu/yakuin_eng.htm
-https://www.sangiin.go.jp/eng/member/index.htm
-https://www.sansad.in/api_ls/member/presidingOfficers?locale=en
-https://sansad.in/ls/presiding-officer/deputy-speaker
-https://congress.gov.ph/leadership/
-https://senate.gov.ph/senators/leadership""".split('\n')
-D['open']={}
-for u in OPEN:
-    try: v,h=one(u,40,60); D['open'][u]=h[:200000] if not h.lstrip().startswith('<!') else '\n'.join(lines(h))[:30000]; print(len(h),u,flush=True)
-    except Exception as e: D['open'][u]='ERR '+str(e)[:100]; print('ERR',u,str(e)[:80],flush=True)
-    time.sleep(1)
-for t in W: t.join(max(1,2950-(time.time()-T0)))
-save(); print('sites',len(D['site']),int(time.time()-T0),flush=True)
+for u in ['https://data.riksdagen.se/personlista/?utformat=json&rdlstatus=tjanst']:
+    try:
+        P=json.loads(one(u,60,120)[1])['personlista']['person']; out=[]
+        for p in P:
+            x=(p.get('personuppdrag') or {}).get('uppdrag') or []; x=x if isinstance(x,list) else [x]
+            for q in x:
+                if re.search(r'(?i)gruppled|talman',json.dumps([q.get('roll_kod'),q.get('uppgift')],ensure_ascii=False)) and q.get('tom','')>='2026-12': out.append([p['tilltalsnamn'],p['efternamn'],p['parti'],p['status'],q])
+        D['riksdag']=out; print('riksdag',len(P),len(out),flush=True)
+    except Exception as e: print('riksdag',str(e)[:100],flush=True)
+for n in ('FRA','x'):
+    if n=='FRA':
+        R=json.loads(one('https://data.senat.fr/data/senateurs/ODSEN_GENERAL.json',60,120)[1])['results']; D['senatfr']=[r for r in R if r['Etat']=='ACTIF' and (r.get('Fonction_au_Bureau_du_Senat') or r.get('Type_d_app_au_grp_politique') not in(None,'Membre'))]; print('senatfr',len(D['senatfr']),flush=True)
+for t in W: t.join(max(1,2700-(time.time()-T0)))
+for k in D: print(k[:130],len(D[k]) if not isinstance(D[k],str) else D[k][:60])
+gzip.open('probe/ho2.json.gz','wt').write(json.dumps(D,ensure_ascii=False))
 import os; os._exit(0)
