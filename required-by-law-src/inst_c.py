@@ -98,11 +98,6 @@ I("en", 1, "S", 2002, "Mining Code of 2002 (Democratic Republic of the Congo)", 
   "The government and the bank said low and stable taxes were needed to bring investors back after the war.",
   "The Congolese state rewrote the code in 2018, raising royalties and ending the ten-year freeze, on the ground that the country had gained too little from the mining boom. The country supplies most of the world's cobalt.",
   "A", wp="Mining industry of the Democratic Republic of the Congo")
-I("en", 1, "S", 2001, "Ok Tedi Mine Continuation Act (Papua New Guinea)", "Ok Tedi mine", "Papua New Guinea", "Ok Tedi Mine",
-  "Let the mining company BHP leave the Ok Tedi copper and gold mine, whose waste had been released into the river system since 1984, and gave it legal immunity for the environmental damage.",
-  "The government said the mine provided a large share of national revenue and closing it early would do more harm. BHP gave its 52 per cent share to a development fund.",
-  "Parliament removed the immunity in 2013. About 50,000 people live along the rivers the waste has affected.",
-  "A", wp="Ok Tedi environmental disaster")
 I("en", 1, "S", 1972, "Aboriginal Heritage Act 1972, section 18 (Western Australia)", "Juukan Gorge, Pilbara", "Australia", "Juukan Gorge",
   "Let a minister consent to the destruction of an Aboriginal site. The landholder could appeal a refusal. The site's traditional owners could not appeal a consent.",
   "The state said the Act balanced the protection of heritage with the use of land.",
@@ -150,21 +145,6 @@ I("cr", 1, "S", 1984, "Civil asset forfeiture and equitable sharing", "Tenaha, T
   "The agency that decides what to seize keeps the money. In this town, police stopped drivers passing through, most of them Black or Latino, and had them sign over cash under threat of charges. The town settled a class action in 2012. The Institute for Justice counts at least 68.8 billion dollars forfeited since 2000. Four states have abolished the practice.",
   "D", wp="Civil forfeiture in the United States", big=1, ch="state",
   ppl=[("Ronald Reagan", "President; signed the Comprehensive Crime Control Act on 12 October 1984")])
-I("cr", 1, "R", 1996, "Bennis v. Michigan", "Detroit, Michigan", "United States", "Detroit",
-  "Upheld the forfeiture of a car that a woman owned jointly with her husband, after he used it without her knowledge to commit an offence.",
-  "The court said a long line of cases allows property to be forfeited for the use made of it, whoever owns it, and that this gives owners a reason to take care.",
-  "An owner cannot take care against something she does not know about. Four years later Congress wrote a defence for innocent owners into the federal forfeiture law.",
-  "A", wp="Bennis v. Michigan", ch="state", sc=True)
-I("cr", 0, "R", 2019, "Timbs v. Indiana", "Marion, Indiana", "United States", "Marion, Indiana",
-  "Held that the constitution's ban on excessive fines applies to state governments, in a case where a state seized a vehicle worth four times the maximum fine for the offence.",
-  "The court said protection against excessive fines has been part of English and American law since Magna Carta.",
-  wp="Timbs v. Indiana")
-I("cr", 1, "S", 2009, "The immigration detention bed quota", "Stewart Detention Center, Lumpkin, Georgia", "United States", "Stewart Detention Center",
-  "A line in the yearly spending law that required the immigration agency to maintain a set number of detention beds every day: 33,400 from the 2010 budget year and 34,000 from 2012.",
-  "Members of Congress said it ensured the agency used the enforcement capacity it was given.",
-  "No other law enforcement agency has been told by statute how many people to hold. About seven in ten people in immigration detention are held in privately run centres, whose owners are paid by the bed. Congress dropped the wording in 2017.",
-  "A", wp="Immigration detention in the United States",
-  ppl=[("Robert Byrd", "Senator for West Virginia, chairman of the Appropriations Committee; put the quota into the 2010 spending law")])
 
 # ============================================================ POLITICS AND SPEECH
 I("po", 0, "C", 1791, "First Amendment (speech, press and petition)", "Federal Hall, New York", "United States", "Federal Hall",
@@ -199,14 +179,6 @@ I("po", 0, "S", 1995, "Lobbying Disclosure Act", "Washington, DC", "United State
   "Requires paid lobbyists to register and report whom they work for, what they lobby on and how much they are paid.",
   "Congress said the public has a right to know who is paid to influence its laws.",
   wp="Lobbying Disclosure Act of 1995")
-I("po", 0, "S", 2006, "Federal Accountability Act (Canada)", "Ottawa", "Canada", "Parliament Hill",
-  "Bans political donations by corporations and unions in federal politics and caps those by individuals.",
-  "Parliament acted after a scandal over government advertising contracts, saying money from organisations should have no place in elections.",
-  wp="Federal Accountability Act")
-I("po", 0, "R", 2015, "Ban on corporate campaign donations (Supreme Federal Court of Brazil)", "Brasília", "Brazil", "Supreme Federal Court",
-  "Held that donations by companies to election campaigns violate the constitution.",
-  "The court said companies do not vote, and that their money gave economic power an unequal weight in elections.",
-  wp="", url="https://portal.stf.jus.br/processos/detalhe.asp?incidente=4136819")
 I("po", 0, "R", 1976, "Virginia State Pharmacy Board v. Virginia Citizens Consumer Council", "Richmond, Virginia", "United States", "Richmond, Virginia",
   "Held that advertising is protected speech, striking down a ban on pharmacies advertising drug prices.",
   "The court said consumers have a right to price information, and the poor and the sick need it most.",
@@ -220,9 +192,3 @@ I("po", 1, "S", 1959, "The social welfare rule for political non-profits (Treasu
   "The tax agency said in 1959 that an organisation meets the test if it is primarily engaged in promoting the common good.",
   "The statute says such an organisation must be operated exclusively for the promotion of social welfare. The regulation reads exclusively as primarily. The gap between the two words is the legal basis of dark money, groups that spend on elections and are not required to say who paid.",
   "C", wp="501(c)(4)", ch="money")
-I("po", 1, "S", 2018, "Electoral bonds (India)", "New Delhi", "India", "Parliament House, New Delhi",
-  "Let any person or company buy bearer bonds from the state bank and give them to a political party without the public learning who gave. The same reform removed the cap on company donations.",
-  "The government said anonymous bonds bought through a bank would replace cash and keep undeclared money out of politics.",
-  "The Supreme Court of India struck the scheme down unanimously in February 2024, holding that it violated voters' right to know who funds parties. The records then published showed bonds worth about 165 billion rupees had been sold, and that the governing party had received about half of the money.",
-  "A", wp="Electoral bonds", ch="money",
-  ppl=[("Arun Jaitley", "Finance Minister; announced the scheme in the 2017 budget"), ("D. Y. Chandrachud", "Chief Justice of India; led the bench that struck it down")])

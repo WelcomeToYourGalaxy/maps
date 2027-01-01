@@ -72,21 +72,11 @@ I("pr", 1, "S", 1967, "Basic Forestry Law and the state forest (Indonesia)", "Ja
   "The government said the forests belonged to the nation and that central management would turn them into development.",
   "In 2013 the Constitutional Court ruled that customary forests are not state forests and struck the word 'state' from the definition in the 1999 Forestry Law. Indigenous groups have mapped tens of millions of hectares of customary land. The government had formally recognised only a small fraction of it a decade later.",
   "A", wp="Deforestation in Indonesia", ppl=[("Suharto", "President of Indonesia; signed the Basic Forestry Law of 1967")])
-I("pr", 1, "S", 1996, "Special Agricultural and Business Leases (Papua New Guinea)", "Port Moresby", "Papua New Guinea", "Port Moresby",
-  "Let the state lease customary land from its owners and lease it on to a company for up to 99 years, suspending customary rights for that time.",
-  "The government said the leases would let landowners turn their land into farming businesses with outside partners.",
-  "More than five million hectares, about 12 per cent of the country, were leased in under a decade, mostly to logging companies. A Commission of Inquiry reported in 2013 that of the 42 leases it had examined, only four had the owners' real consent. The prime minister promised to cancel the unlawful leases. Many were still in place years later.",
-  "B", wp="Deforestation in Papua New Guinea", ppl=[("Peter O'Neill", "Prime Minister; tabled the Commission of Inquiry's report in 2013 and promised to cancel the leases")])
 I("pr", 1, "S", 1998, "Land Administration Law, the compensation cap (China)", "Beijing", "China", "Great Hall of the People",
   "Allowed farmland owned by a village collective to be built on only after the state had taken it, and capped compensation at 30 times the land's average yearly farm output. Local governments then sold the building rights at market price.",
   "The National People's Congress said state control of conversion would protect farmland and keep urban growth orderly.",
   "The gap between the capped price paid to villagers and the market price paid by developers became a main source of income for local governments. Surveys by Chinese and foreign researchers estimated that tens of millions of farmers lost land this way. The 2019 revision of the law removed the cap and let collectives lease some land for building directly.",
   "A", wp="Land use in China", big=1)
-I("pr", 1, "S", 2012, "Vacant, Fallow and Virgin Lands Management Law (Myanmar)", "Naypyidaw", "Myanmar", "Naypyidaw",
-  "Lets the government class land with no registered title as vacant and grant it to investors. A 2018 amendment gave people already on such land six months to apply for a permit or face up to two years in prison for trespass.",
-  "The government said idle land should be put to productive use to attract investment in agriculture.",
-  "About a third of the country's land falls into the vacant category, most of it in the ethnic minority states, where villages farm by custom without papers and where many people had fled fighting when the deadline ran. The law counts the gain to the investor and not the villagers who were already there.",
-  "D", wp="Land grabbing")
 I("pr", 1, "S", 1996, "Free entry mineral claims (British Columbia)", "Banks Island", "Canada", "Banks Island (British Columbia)",
   "Lets anyone with a free miner certificate register a mineral claim over Crown land through an online map, for a small fee, without telling the First Nation whose territory it is.",
   "The province says free entry, a rule from the gold rush of the 1850s, gives prospectors the certainty they need to explore.",
@@ -102,11 +92,6 @@ I("pr", 1, "S", 1998, "Digital Millennium Copyright Act, section 1201", "Moline"
   "Congress said the ban was needed to stop the copying of films and music as they moved to digital formats.",
   "Manufacturers applied it to machines. John Deere, based here, told the Copyright Office in 2015 that farmers hold only a licence to run the software in tractors they have bought. The Copyright Office has since granted exemptions for repairing vehicles, phones and medical equipment, which have to be applied for again every three years.",
   "C", wp="Anti-circumvention laws", ppl=[("Howard Coble", "Representative for North Carolina; sponsor of the Act"), ("Bill Clinton", "President; signed the Act on 28 October 1998")])
-I("pr", 1, "S", 1993, "Coal block allocation by committee (India)", "New Delhi", "India", "Supreme Court of India",
-  "From 1993 to 2010 a committee of officials gave coal mining rights to private and state companies without an auction, for no payment beyond the ordinary royalty.",
-  "The government said steel, cement and power companies needed their own coal quickly, and that an auction would raise the price of electricity.",
-  "In 2014 the Supreme Court held that the allocations were arbitrary and unlawful and cancelled 214 of the 218 blocks. The national auditor had estimated the gain handed to the companies at 1.86 trillion rupees. A former coal secretary and several company heads were later convicted.",
-  "A", wp="Indian coal allocation scam", ppl=[("R. M. Lodha", "Chief Justice of India; wrote the judgment that cancelled the allocations")])
 I("pr", 0, "S", 1801, "The Inclosure Acts (England)", "London", "United Kingdom", "Palace of Westminster",
   "By about 4,000 Acts of Parliament, turned open fields and common land that villagers had shared into fenced private farms. The 1801 Act standardised the procedure.",
   "Landowners and agricultural writers said enclosed farms grew more food than open fields.",
@@ -119,10 +104,6 @@ I("pr", 0, "R", 2007, "Saramaka People v. Suriname", "Brokopondo", "Suriname", "
   "The Inter-American Court of Human Rights held that a state must obtain the free, prior and informed consent of a tribal people before granting large logging or mining concessions on their land, and must share the benefits.",
   "The court said a people's survival depends on its land, so the right to property in the American Convention covers land held by custom.",
   wp="Saramaka", g="P")
-I("pr", 0, "R", 2018, "Baleni v Minister of Mineral Resources (South Africa)", "Xolobeni", "South Africa", "Xolobeni",
-  "The High Court held that the government may not grant a right to mine titanium on the Xolobeni community's land without the community's full and informed consent.",
-  "The court said a statute passed to protect people who hold land by custom requires their consent, not just consultation, before they are deprived of it.",
-  wp="Xolobeni mine", g="P")
 
 # ============================================================ CONTRACTS, CREDIT AND MARKETS
 I("ma", 1, "S", 1980, "Decree Law 3,500, the private pension system (Chile)", "Santiago", "Chile", "La Moneda Palace",
@@ -214,11 +195,6 @@ I("en", 1, "S", 1979, "Associated Gas Re-injection Act and the minister's permit
   "The government said some fields had no practical use for the gas, and that the fee would push companies to end flaring.",
   "The exception became the practice. The fee stayed at a token level for decades and deadlines to end flaring were set and missed in 1984, 2008 and later years. In 2005 the Federal High Court ruled, in a case brought from a community near here, that flaring violated the constitutional rights to life and dignity. The order was not carried out. Nigeria remains among the ten countries that flare the most gas.",
   "C", wp="Environmental issues in the Niger Delta")
-I("en", 1, "S", 1995, "Deep Water Royalty Relief Act", "Port Fourchon", "United States", "Port Fourchon, Louisiana",
-  "Let companies that leased deep-water tracts in the Gulf of Mexico from 1996 to 2000 produce set volumes of oil and gas without paying the government its royalty.",
-  "Congress said that with oil at about 18 dollars a barrel, companies would not drill in deep water without the incentive.",
-  "The relief was meant to stop if prices rose. The leases signed in 1998 and 1999 left out the price limit, and a court later held that the limit could not be applied to any of the leases. Oil passed 100 dollars a barrel. The Government Accountability Office estimated in 2008 that the public would forgo between 21 and 53 billion dollars.",
-  "B", wp="Offshore oil and gas in the Gulf of Mexico (United States)", ppl=[("J. Bennett Johnston", "Senator for Louisiana; sponsor of the Act"), ("Bill Clinton", "President; signed the Act on 28 November 1995")])
 I("en", 1, "S", 2009, "Renewable Energy Directive, the biofuel target (European Union)", "Brussels", "Belgium", "Espace Léopold",
   "Required every member state to supply 10 per cent of its transport energy from renewable sources by 2020, which in practice meant fuel made from food crops.",
   "The European Union said biofuels would cut greenhouse gases from transport.",
@@ -244,11 +220,6 @@ I("en", 1, "S", 2015, "Petroleum Act 1998, the duty to maximise economic recover
   "A government review in 2014 said that without a duty of this kind, companies would abandon fields early and the country would lose tax revenue and energy security.",
   "Parliament wrote the duty into law in 2015. In 2019 the same Parliament made it a legal duty to cut the country's greenhouse gas emissions to net zero by 2050. The regulator's strategy was revised in 2021 to tell companies to assist with that as well. The duty to maximise recovery remains in the Act.",
   "A", wp="North Sea Transition Authority", ppl=[("Ian Wood", "Oil services businessman; wrote the 2014 government review that proposed the duty")])
-I("en", 1, "S", 2008, "Legislative Decrees 1090 and 1064 (Peru)", "Bagua", "Peru", "Bagua, Peru",
-  "Two of about a hundred decrees issued by the president to carry out a trade agreement with the United States. They removed forest protection from large areas of the Amazon and made it easier to sell communal land.",
-  "The president said the Amazon's resources lay idle and that the decrees were needed to bring in investment and meet the terms of the trade agreement.",
-  "Indigenous organisations had not been consulted, as a convention Peru had ratified requires. After two months of road blockades, police moved on protesters near Bagua on 5 June 2009 and 33 people died, 23 of them police. Congress repealed both decrees two weeks later.",
-  "A", wp="2009 Peruvian political crisis", ppl=[("Alan García", "President of Peru; issued the decrees under powers delegated by Congress")])
 I("en", 0, "R", 2017, "Te Awa Tupua Act (the Whanganui River, New Zealand)", "Whanganui", "New Zealand", "Whanganui River",
   "Declares the Whanganui River a legal person with its own rights, represented by two guardians, one named by the Crown and one by the river's tribes.",
   "Parliament said the Act settled the tribes' claim, pursued since the 1870s, and recognised their view of the river as an indivisible living whole.",
@@ -277,16 +248,6 @@ I("cr", 1, "R", 2008, "R (Corner House Research) v Director of the Serious Fraud
   "The Director said, and the House of Lords accepted, that the threat put British lives at risk and that it was lawful to weigh that.",
   "The United Kingdom is a party to the OECD Anti-Bribery Convention, which says a decision to prosecute foreign bribery shall not be influenced by national economic interest or by relations with another state. The OECD's working group said the decision raised serious concerns about compliance. A new contract for 72 Typhoon aircraft was signed with Saudi Arabia the following year.",
   "A", wp="R (Corner House Research) v Director of the Serious Fraud Office", ppl=[("Tony Blair", "Prime Minister; advised that the inquiry be stopped and took responsibility for the decision"), ("Robert Wardle", "Director of the Serious Fraud Office; made the decision"), ("Lord Bingham of Cornhill", "Senior law lord; gave the leading opinion upholding it")])
-I("cr", 1, "D", 2008, "Presidential pardons for convicted business leaders (South Korea)", "Seoul", "Korea, Rep.", "Cheong Wa Dae",
-  "The president's constitutional power of special pardon, used to clear the records of the heads of the largest family-controlled business groups after convictions for bribery, embezzlement or tax evasion.",
-  "Presidents have said each time that the pardon was in the national interest because the economy needed the business leader back at work.",
-  "The chairman of Hyundai Motor was pardoned in 2008. The chairman of Samsung, Lee Kun-hee, was pardoned alone in December 2009, four months after his sentence was confirmed, to help the country's bid for the Winter Olympics. The chairman of SK was pardoned in 2008 and again in 2015. Lee Jae-yong of Samsung, convicted of bribing a president, was pardoned in 2022. Courts had often already suspended the prison sentences.",
-  "D", wp="Chaebol", ppl=[("Lee Myung-bak", "President of South Korea; granted the pardons of 2008 and 2009"), ("Yoon Suk-yeol", "President of South Korea; granted the pardon of 2022"), ("Park Geun-hye", "President of South Korea; granted the pardon of 2015")])
-I("cr", 1, "S", 2016, "Ensuring Patient Access and Effective Drug Enforcement Act", "Washington", "United States", "United States Capitol",
-  "Raised the standard the Drug Enforcement Administration must meet before it can freeze suspicious shipments of prescription narcotics from a drug distributor.",
-  "Its sponsors said the agency's freeze orders were cutting off medicine to patients in pain and that distributors needed clearer rules.",
-  "The agency's chief administrative law judge wrote in 2017 that the new standard made it all but impossible to use the power. Freeze orders against distributors had already dropped sharply. The Act passed both houses without a recorded vote, at the height of an epidemic in which opioid overdoses were killing more than 40,000 Americans a year. Its first sponsor withdrew from nomination as the nation's drug policy chief after the Washington Post and CBS reported on the law.",
-  "D", wp="Ensuring Patient Access and Effective Drug Enforcement Act", ppl=[("Tom Marino", "Representative for Pennsylvania; first sponsor of the bill"), ("Orrin Hatch", "Senator for Utah; negotiated the final text in the Senate"), ("Barack Obama", "President; signed the Act on 19 April 2016")])
 I("cr", 0, "S", 1968, "Administrative fines for companies (Germany, Regulatory Offences Act, section 30)", "Bonn", "Germany", "Bundeshaus (Bonn)",
   "Under German law a company cannot commit a crime. It can be fined under administrative law when one of its managers commits an offence, and the profit can be taken away.",
   "German legal doctrine holds that guilt is personal and that only a human being can be blamed and punished.",
@@ -317,11 +278,6 @@ I("st", 1, "S", 1965, "British Indian Ocean Territory Order 1965 (the Chagos Isl
   "The British government said the base was needed for the defence of the West, and told the United Nations that the islands had no permanent population.",
   "The islanders' families had lived there for generations. Britain received a discount of 14 million dollars on Polaris nuclear missiles from the United States. In 2019 the International Court of Justice advised that the detachment had been unlawful and that Britain should end its administration. Britain signed a treaty in 2025 recognising Mauritius's sovereignty while leasing back the base.",
   "AB", wp="Expulsion of the Chagossians", ppl=[("Harold Wilson", "Prime Minister; his government detached the islands and agreed the lease")])
-I("st", 1, "T", 1986, "Compact of Free Association, section 177 (Marshall Islands)", "Bikini Atoll", "Marshall Islands", "Bikini Atoll",
-  "Settled all claims, past, present and future, arising from the 67 nuclear weapons the United States tested in the Marshall Islands from 1946 to 1958, for a fund of 150 million dollars, and closed American courts to those claims.",
-  "The United States said the fund was a full and final settlement, based on what was then known about the damage.",
-  "The tribunal the agreement set up went on to award more than 2 billion dollars for injury and for land that cannot be lived on. The fund ran out after paying a small part. The Marshall Islands petitioned Congress in 2000 on the ground that the damage was greater than had been disclosed in 1986. The petition was not granted.",
-  "B", wp="Nuclear testing at Bikini Atoll", ppl=[("Ronald Reagan", "President; signed the Compact of Free Association Act on 14 January 1986")])
 I("st", 1, "S", 2020, "Citizenship by investment (Malta)", "Valletta", "Malta", "Auberge de Castille",
   "Granted Maltese nationality, and with it citizenship of the European Union, in return for set payments and investments of about a million euros.",
   "The Maltese government said that granting nationality is a matter for each member state, and that the scheme brought in investment.",

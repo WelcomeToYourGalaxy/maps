@@ -4,7 +4,7 @@ Run:  python3 prep.py <repo dir>/ ; python3 verify.py ; python3 build.py <repo d
 import json, re, sys, os, base64, collections, html as H
 HERE = os.path.dirname(os.path.abspath(__file__)) + "/"
 sys.path.insert(0, HERE)
-import menu as MN, inst_a, inst_b, inst_c, inst_d, inst_e, grey as GY, story as S, orgs as OG, records as RC, pages as PG, engine as EN
+import menu as MN, inst_a, inst_b, inst_c, inst_d, inst_e, inst_f, grey as GY, story as S, orgs as OG, records as RC, pages as PG, engine as EN
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else HERE + "../"
 OUT = sys.argv[2] if len(sys.argv) > 2 else REPO + "required_by_law.html"
@@ -55,7 +55,7 @@ for m in M:
     assert m["ch"] == "" or m["ch"] in CHT, m["ch"]
 # the account of each instrument, written as prose: a line "@ name", then its paragraphs
 WR = {}
-for fn in ("writeups_1.txt", "writeups_2.txt"):
+for fn in ("writeups_1.txt", "writeups_2.txt", "writeups_3.txt"):
     for part in ("\n" + open(HERE + fn, encoding="utf-8").read()).split("\n@ ")[1:]:
         head, body = part.split("\n", 1); head = head.strip()
         hit = [m["n"] for m in M if m["n"] == head] or [m["n"] for m in M if m["n"].startswith(head) and m["n"] not in WR]

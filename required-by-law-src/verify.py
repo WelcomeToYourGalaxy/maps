@@ -4,7 +4,7 @@ coordinates in Wikidata, and for United States Supreme Court rulings the year, c
 from the article's information box. Writes data/wiki.json."""
 import json, re, sys, os, urllib.parse
 HERE = os.path.dirname(os.path.abspath(__file__)) + "/"; sys.path.insert(0, HERE)
-import wp, menu, inst_a, inst_b, inst_c, inst_d, inst_e
+import wp, menu, inst_a, inst_b, inst_c, inst_d, inst_e, inst_f
 M = menu.M
 arts = sorted({m["wp"] for m in M if m["wp"]}); import places as PLC
 places = sorted({m["wpp"] for m in M if m["wpp"]} | {p[0] for p in PLC.P if isinstance(p[0], str)})
@@ -34,7 +34,7 @@ out = {"art": {}, "place": {}, "sc": {}}
 for a in arts: out["art"][a] = {"title": a, "d": found[a]["d"]} if a in found else None
 for p in places: out["place"][p] = found.get(p, {}).get("c")
 # United States Supreme Court rulings since 1955: the vote of each justice, from the Oyez API (term/docket)
-OYEZ = {"Harlow v. Fitzgerald (qualified immunity)": "1981/80-945", "Bennis v. Michigan": "1995/94-8729", "Circuit City Stores v. Adams": "2000/99-1379", "J.E.M. Ag Supply v. Pioneer Hi-Bred": "2001/99-1996",
+OYEZ = {"Harlow v. Fitzgerald (qualified immunity)": "1981/80-945", "Circuit City Stores v. Adams": "2000/99-1379", "J.E.M. Ag Supply v. Pioneer Hi-Bred": "2001/99-1996",
         "Hoffman Plastic Compounds v. NLRB": "2001/00-1595", "Kelo v. City of New London": "2004/04-108", "City of Sherrill v. Oneida Indian Nation": "2004/03-855", "Riegel v. Medtronic": "2007/06-179",
         "Exxon Shipping Co. v. Baker": "2007/07-219", "Citizens United v. FEC": "2008/08-205", "AT&T Mobility v. Concepcion": "2010/09-893", "PLIVA v. Mensing": "2010/09-993", "Bowman v. Monsanto Co.": "2012/11-796",
         "Epic Systems Corp. v. Lewis": "2017/16-285", "Nestlé USA v. Doe": "2020/19-416", "Snyder v. United States": "2023/23-108"}

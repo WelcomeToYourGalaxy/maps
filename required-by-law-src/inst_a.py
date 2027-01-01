@@ -58,10 +58,6 @@ I("co", 0, "S", 2019, "PACTE Law (France)", "Paris", "France", "Palais Bourbon",
   "Rewrote the Civil Code to say a company is managed in its own corporate interest, taking into consideration the social and environmental effects of its activity.",
   "The government said the purpose of a company could no longer be reduced to the interest of its partners.",
   wp="", url="https://www.legifrance.gouv.fr/loda/id/JORFTEXT000038496102/")
-I("co", 0, "S", 1976, "Corporations Law, article 154 (Brazil)", "Brasília", "Brazil", "National Congress Palace",
-  "Says a company officer must pursue the company's interests while meeting the requirements of the public good and the social function of the company.",
-  "Brazil's law treats property, including a company, as carrying a social function.",
-  wp="", url="https://www.planalto.gov.br/ccivil_03/leis/l6404consol.htm")
 I("co", 0, "S", 2023, "Company Law, article 20 (China)", "Beijing", "China", "Great Hall of the People",
   "Says a company shall take into account the interests of its employees, consumers and other parties, and of environmental protection.",
   "The legislature said companies should bear social responsibility as well as earn profit.",
