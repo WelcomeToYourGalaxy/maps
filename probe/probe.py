@@ -1,4 +1,4 @@
-import os,subprocess,sys
-os.makedirs('probe/raw',exist_ok=True)
-subprocess.run([sys.executable,'-u','probe/t/tools/house_officers.py','probe/raw'])
-print(os.path.getsize('probe/raw/house_officers.json') if os.path.exists('probe/raw/house_officers.json') else 'none')
+import sys
+sys.path.insert(0,'probe/t/tools'); import house_officers as O, re
+for f in (O.bundestag,O.dutch_senate): print(f())
+h=O.F.get('https://www.bundestag.de/parlament/fraktionen').decode('utf8','replace'); print(sorted(set(re.findall(r'[\w:/.]*parlament/fraktionen/[^"]*',h))))

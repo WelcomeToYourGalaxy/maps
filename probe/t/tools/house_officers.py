@@ -94,13 +94,13 @@ def bundestag():
         except Exception as e: print('  Bundestag', s, str(e)[:60]); continue
         on = False
         for x in L:
-            if x.endswith(':'): on = bool(re.match(r'(?i)(fraktions)?vorsitzende[rn]?:$', x))
-            elif on and not x.startswith(('(', '[')): out.append([LEAD, who(x), p])
+            if x.endswith(':') or re.search(r'(?i)vorsitzende|geschäftsführer|vorstand|beisitzer|justi[tz]iar', x): on = bool(re.match(r'(?i)(fraktions)?vorsitzende[rn]?\s*:?$', x)); seen = 0
+            elif on and not x.startswith(('(', '[')) and seen < 2: seen += 1; out.append([LEAD, who(x), p])      # never more than two lead a group
     return out
 def dutch_senate():
     L = lines('https://www.eerstekamer.nl/fractievoorzitters'); out = []
     for i, x in enumerate(L):
-        if x.startswith('Anciënniteit') and i > 1: out.append([LEAD, re.sub(r'^(?:(?:[a-z]+\.|Bgen|\(b\.d\.\)|ing|ir|MSc|LLM)\s*)+(?=[A-Z])', '', re.sub(r' [A-Z]{2,4}$', '', L[i - 2])), L[i - 1].replace('Fractie-', '')])
+        if x.startswith('Anciënniteit') and i > 1: out.append([LEAD, re.sub(r'^(?:(?:[a-z]+\.|Bgen|\(b\.d\.\)|ing|ir|MSc|LLM)\s*)+(?=[A-Z])', '', re.sub(r'( (MSc|MDR|MBA|MPA|MA|LL\.?M\.?|BSc|Bc\.?))+$', '', L[i - 2])), L[i - 1].replace('Fractie-', '')])
     return out
 CYR = dict(zip('абвгдеёзийклмнопрстуфхцыэъь', 'a b v g d e yo z i y k l m n o p r s t u f kh ts y e'.split() + ['', ''])); CYR.update({'ж': 'zh', 'ч': 'ch', 'ш': 'sh', 'щ': 'shch', 'ю': 'yu', 'я': 'ya'})
 def latin(s):
@@ -225,7 +225,7 @@ def main(raw):
     for h, label, url, fn in OPEN + PAGES:
         try: o = [[a, re.sub(r'\s+', ' ', n).strip(), re.sub(r'\s+', ' ', p).strip()[:70]] for a, n, p in fn()]
         except Exception as e: o = []; print('not read:', h, type(e).__name__, str(e)[:90], flush=True)
-        seen = set(); o = [r for r in o if 4 < len(r[1]) < 60 and re.search(r'\w\s+\w', r[1]) and not re.search(r'\d|https?:', r[1]) and not (tuple(r[:2]) in seen or seen.add(tuple(r[:2])))]
+        seen = set(); o = [r for r in o if 4 < len(r[1]) < 60 and re.search(r'\w\.?\s+\w', r[1]) and not re.search(r'\d|https?:', r[1]) and not (tuple(r[:2]) in seen or seen.add(tuple(r[:2])))]
         if o: S[h] = {'read': TODAY, 's': label, 'u': url, 'o': o}
         print('%-40s %d' % (h, len(o)), '; '.join('%s: %s (%s)' % tuple(r) for r in o[:3]), flush=True)
     other(W)
