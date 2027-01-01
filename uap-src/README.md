@@ -9,5 +9,6 @@ Rebuild: `python3 build.py`, which writes `../uap.html`.
 - `page.html`, `app.js`: layout and behaviour
 - `build.py`: checks the entries and joins the parts. The basemap code is copied from `../intellectual_property.html`
 - `prep.py`, `data/ufosint_counts.json`: counts for the sightings layer; the circles are the UFOSINT tiles in the culprits-tiles-more repo
+- `rates.py`, `data/rates.json`: the two weighted sightings layers, reports against people and against connected people on land, and against ship traffic at sea. Sources are listed at the top of the script
 - `data/pre1900.json`: the accounts from before 1900, from `../site/site_ufo_pre1900.html`
 - `make_plate.py`, `plate.webp`, `cinzel.ttf`: the title plate for the Atlas basemap

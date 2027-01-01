@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Builds ../uap.html, the raw map. Run: python3 build.py [out.html]
 The basemap and pmtiles code is copied from ../intellectual_property.html, which carries the shared version."""
-import json, os, re, sys, base64
+import gzip, json, os, re, sys, base64
 HERE = os.path.dirname(os.path.abspath(__file__)) + "/"; sys.path.insert(0, HERE)
 import entries as X
 rd = lambda p: open(p, encoding="utf-8").read()
@@ -21,13 +21,15 @@ for q in X.E:
     for l in q["files"] + q["src"]: assert l[1].startswith("http"), (q["k"], l)
 assert len({q["k"] for q in X.E}) == len(X.E)
 old = sum(v for y, v in U["entries_by_year"].items() if int(y) < 1900)
-data = {"start": 1946, "kinds": X.KINDS, "roles": X.ROLES, "e": X.E, "pre": PRE, "money": X.MONEY, "people": X.PEOPLE,
-        "stats": {"entries": U["entries"], "mapped": U["mapped"], "open": len({q["c"] for q in X.E if q["t"] == "gov"})}}
+RT = json.load(open(HERE + "data/rates.json"))
+# hidden programmes that studied reports. The rest hid something else, such as a spy balloon.
+STUDY = ["aawsap", "robertson", "inst22", "condign", "fswp", "prato"]; assert set(STUDY) <= {q["k"] for q in X.E}
+data = {"start": 1946, "study": STUDY, "kinds": X.KINDS, "roles": X.ROLES, "e": X.E, "pre": PRE, "money": X.MONEY, "people": X.PEOPLE,
+        "stats": {"area": RT["area"], "entries": U["entries"], "mapped": U["mapped"], "open": len({q["c"] for q in X.E if q["t"] == "gov"})}}
 n = lambda v: format(v, ",")
 method = rd(HERE + "method.html")
-for a, b in {"BUILT": "31 December 2026", "ENTRIES": n(U["entries"]), "MAPPED": n(U["mapped"]), "NOPOS": n(U["entries"] - U["mapped"]), "OLD": n(old), "PRE": n(len(PRE))}.items(): method = method.replace("@@" + a + "@@", b)
-h = rd(HERE + "page.html")
-for a, b in {"TITLE": TITLE, "LEDE": LEDE, "METHOD": method, "APP": rd(HERE + "app.js"), "DATA": json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"), "LIBS": plate + "\n" + "\n".join(libs)}.items():
+for a, b in {"BUILT": "1 January 2027", "ENTRIES": n(U["entries"]), "MAPPED": n(U["mapped"]), "NOPOS": n(U["entries"] - U["mapped"]), "OLD": n(old), "PRE": n(len(PRE)), "AREA": n(RT["area"]), "USED": n(RT["reports"]), "SEA": n(RT["sea"]), "DROP": n(RT["dropped"]), "RATE": str(round(RT["perM"][0])), "CONN": str(round(RT["connected"] * 100))}.items(): method = method.replace("@@" + a + "@@", b)
+h = rd(HERE + "page.html"); assert "@@" not in method
+for a, b in {"TITLE": TITLE, "LEDE": LEDE, "METHOD": method, "APP": rd(HERE + "app.js"), "DATA": json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"), "RATES": base64.b64encode(gzip.compress(json.dumps(RT, separators=(",", ":")).encode(), 9, mtime=0)).decode(), "LIBS": plate + "\n" + "\n".join(libs)}.items():
     h = h.replace("@@" + a + "@@", b)
-assert "@@" not in h.replace(plate, "")[:0] + method
 open(OUT, "w", encoding="utf-8").write(h); print("wrote", OUT, round(len(h) / 1e6, 2), "MB,", len(X.E), "entries")
