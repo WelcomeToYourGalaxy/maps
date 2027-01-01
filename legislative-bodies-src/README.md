@@ -104,6 +104,7 @@ months is not used; a person the page's own list shows as gone is replaced by th
 In `leader_pages.json`, `text` allows a sentence or list where there is no box, `not` names people known to have left whom a page still
 shows, and `hand` is the successor with the report that says so, used until a source names somebody else. Look at `not` rows first when
 adding names: on 1 Jan 2027 about one page in ten was behind. Not readable: OLACEFS (403), PASAI (401), EUROSAI (certificate), ASOSAI (404).
+CAROSAI answered on 1 Jan 2027 and refused (403) the same day; its last reading stays, with its date on the card, until it answers again.
 Full-text search on Wikipedia is throttled hard; ask for exact titles in batches.
 
 ## State and provincial assemblies from the law

@@ -586,7 +586,7 @@ if os.path.exists(RAW + '/leaders.json'):
         if not e: LED['no office'] += 1; continue
         if e['head'] and e.get('so'): LED['already named'] += 1; continue
         t = ('Acting ' + r['t'][:1].lower() + r['t'][1:] if r['t'] else 'Acting head') if r['acting'] else r['t']
-        e['head'] = (t + ': ' if t else '') + r['head']; e['hs'] = r['src']; e['hu'] = r['srcu']; LED[r['k']] += 1
+        e['head'] = (t + ': ' if t else '') + r['head']; e['hs'] = r['src'] + ('' if r['n'] else ', read ' + r['read']); e['hu'] = r['srcu']; LED[r['k']] += 1
 print('leaders named:', dict(LED))
 
 # Wikidata's record of who chairs or heads a body carries no end date in most cases, so a person who left years ago still

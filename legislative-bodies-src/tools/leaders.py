@@ -186,10 +186,13 @@ def main(path):
                 u = to.get(t, t); u = to.get(u, u)
                 if u in P: text[lang + '|' + t] = (u, P[u]['slots']['main']['content'], P[u]['timestamp'][:10])
     posts, own = {}, {}; wd_ok = True
-    try:
-        posts = sitting(sorted({r['wd'] for r in rows if r.get('wd')}), '?h p:P39 ?s . ?s ps:P39 ?x .')
-        own = sitting(sorted({r['own'] for r in rows if r.get('own')}), '{ ?x p:P488 ?s . ?s ps:P488 ?h } UNION { ?x p:P1037 ?s . ?s ps:P1037 ?h }')
-    except Exception as e: print('Wikidata not read:', str(e)[:100], flush=True); wd_ok = False
+    for turn in range(3):      # the query service asks for a pause after the local councils have been read
+        try:
+            posts = posts or sitting(sorted({r['wd'] for r in rows if r.get('wd')}), '?h p:P39 ?s . ?s ps:P39 ?x .')
+            own = sitting(sorted({r['own'] for r in rows if r.get('own')}), '{ ?x p:P488 ?s . ?s ps:P488 ?h } UNION { ?x p:P1037 ?s . ?s ps:P1037 ?h }'); wd_ok = True; break
+        except Exception as e:
+            print('Wikidata not read:', str(e)[:100], flush=True); wd_ok = False; w = (getattr(e, 'headers', None) or {}).get('Retry-After') or ''
+            if turn < 2: time.sleep(min(900, int(w) + 10 if w.isdigit() else 300))
     out = {}
     for r in rows:
         k = (r['k'], r['iso'], r.get('q') or r['n']); off, post = r.get('off'), r.get('post') and 'en|' + r['post']
