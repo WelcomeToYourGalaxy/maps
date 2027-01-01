@@ -22,23 +22,20 @@ for q in X.E:
 assert len({q["k"] for q in X.E}) == len(X.E)
 assert len({q["c"] for q in X.E} - {"International"}) == int(re.search(r"of (\d+) countries", LEDE).group(1))
 assert {c[0] for c in json.load(open(HERE + "data/official.json"))} == {q["c"] for q in X.E if q["t"] == "gov"}, "run official.py"
-TOWN = json.load(open(HERE + "data/towns.json")); NT = sum(len(t[2]) for t in TOWN)
 LATE = json.load(open(HERE + "data/recent.json"))             # April 2023 on, from recent.py
-LOST = len(json.load(open(HERE + "data/misplaced.json"))["lost"]); MAPPED = U["mapped"] - LOST   # the tiles leave these out
-# the numbers of the reports, each as the step from the one before, which packs smaller
-TOWNS = [[a, b, [v[0]] + [y - x for x, y in zip(v, v[1:])]] for a, b, v in TOWN]
+PL = json.load(open(HERE + "data/places.json")); MAPPED = PL["drawn"]; BD = json.load(open(HERE + "data/border.json"))
 pack = lambda o: base64.b64encode(gzip.compress(json.dumps(o, separators=(",", ":")).encode(), 9, mtime=0)).decode()
 old = sum(v for y, v in U["entries_by_year"].items() if int(y) < 1900)
 RT = json.load(open(HERE + "data/rates.json"))
 # hidden programmes that studied reports. The rest hid something else, such as a spy balloon.
 STUDY = ["aawsap", "robertson", "inst22", "condign", "fswp", "prato"]; assert set(STUDY) <= {q["k"] for q in X.E}
-import parents; parents.add(X.E)
+import parents, prose; parents.add(X.E); prose.add(X.E)
 data = {"official": json.load(open(HERE + "data/official.json")), "start": 1933, "study": STUDY, "kinds": X.KINDS, "roles": X.ROLES, "e": X.E, "pre": PRE, "money": X.MONEY, "people": X.PEOPLE,
-        "stats": {"area": RT["area"], "entries": U["entries"] + LATE["nuforc"] + LATE["geipan"], "mapped": MAPPED + NT + LATE["n"], "open": len({q["c"] for q in X.E if q["t"] == "gov"})}}
+        "stats": {"area": RT["area"], "entries": U["entries"] + LATE["nuforc"] + LATE["geipan"], "mapped": MAPPED + LATE["n"], "open": len({q["c"] for q in X.E if q["t"] == "gov"})}}
 n = lambda v: format(v, ",")
 method = rd(HERE + "method.html")
-for a, b in {"BUILT": "1 January 2027", "ENTRIES": n(U["entries"]), "MAPPED": n(MAPPED), "NOPOS": n(U["entries"] - MAPPED - NT), "LOST": n(LOST), "NUF": n(LATE["nuforc"]), "GEI": n(LATE["geipan"]), "LATE": n(LATE["n"]), "TOWN": n(NT), "COUNTRIES": str(len({q["c"] for q in X.E} - {"International"})), "OLD": n(old), "PRE": n(len(PRE)), "AREA": n(RT["area"]), "USED": n(RT["reports"]), "SEA": n(RT["sea"]), "DROP": n(RT["dropped"]), "WRONG": n(RT["wrong"] + RT["moved"]), "MOVED": n(RT["moved"]), "VAGUE": n(RT["vague"]), "RATE": str(round(RT["perM"][0])), "CONN": str(round(RT["connected"] * 100))}.items(): method = method.replace("@@" + a + "@@", b)
+for a, b in {"BUILT": "1 January 2027", "ENTRIES": n(U["entries"]), "MAPPED": n(MAPPED), "NOPOS": n(U["entries"] - MAPPED), **{k.upper(): n(v) for k, v in PL.items() if k != "drawn"}, **{"B" + str(i): n(BD[k][2]) for i, k in enumerate(["MEX USA border", "MEX MEX border", "MEX USA all", "MEX MEX all", "CAN USA border", "CAN CAN border", "CAN USA all", "CAN CAN all"])}, "JUDGED": str(RT["judged"]), "SHARED": n(RT["shared"]), "NUF": n(LATE["nuforc"]), "GEI": n(LATE["geipan"]), "LATE": n(LATE["n"]), "COUNTRIES": str(len({q["c"] for q in X.E} - {"International"})), "OLD": n(old), "PRE": n(len(PRE)), "AREA": n(RT["area"]), "USED": n(RT["reports"]), "SEA": n(RT["sea"]), "DROP": n(RT["dropped"]), "RATE": str(round(RT["perM"][0])), "CONN": str(round(RT["connected"] * 100))}.items(): method = method.replace("@@" + a + "@@", b)
 h = rd(HERE + "page.html"); assert "@@" not in method
-for a, b in {"TITLE": TITLE, "LEDE": LEDE, "METHOD": method, "APP": rd(HERE + "app.js"), "DATA": json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"), "RATES": pack(RT), "TOWNS": pack(TOWNS), "LATE": pack(LATE["at"]), "LIBS": plate + "\n" + "\n".join(libs)}.items():
+for a, b in {"TITLE": TITLE, "LEDE": LEDE, "METHOD": method, "APP": rd(HERE + "app.js"), "DATA": json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"), "RATES": pack(RT), "LATE": pack(LATE["at"]), "LIBS": plate + "\n" + "\n".join(libs)}.items():
     h = h.replace("@@" + a + "@@", b)
 open(OUT, "w", encoding="utf-8").write(h); print("wrote", OUT, round(len(h) / 1e6, 2), "MB,", len(X.E), "entries")
