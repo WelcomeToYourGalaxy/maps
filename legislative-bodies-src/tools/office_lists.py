@@ -399,5 +399,6 @@ def main(path):
         except Exception as e: got = []; print(key, 'not read:', str(e)[:120], flush=True)
         if len(got) < .7 * len(was): got = []
         print(key, len(got) or 'kept %d' % len(was), flush=True); rows += got or was
+    rows = [r for r in rows if not (r['k'] == 'election' and r['iso'] in ('CIV', 'BEN') and not r.get('q'))]      # see GONE; lists read before that day still hold them
     json.dump({'rows': rows}, open(path, 'w'), ensure_ascii=False, separators=(',', ':'))
 if __name__ == '__main__': main(sys.argv[1])
