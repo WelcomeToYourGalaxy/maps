@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Makes data/rates.json, the two weighted sightings layers. The world is cut into H3 hexagons (resolution 3, about 12,400 km2 each).
+"""Run after towns.py. Makes data/rates.json, the two weighted sightings layers. The world is cut into H3 hexagons (resolution 3, about 12,400 km2 each).
 Reports: UFOSINT records with a full date and a position, one for each day and 0.1 degree place, so that copies in several catalogues count once.
 Land is compared with people, and with people who are connected. Sea is compared with ship traffic.
 Run: python3 rates.py <ufosint/pieces> <countries-10m.geojson> <pop_2020.npy> <factbook.json folder> <cells.csv>   (needs numpy shapely h3 pycountry)
@@ -23,7 +23,7 @@ def country(lat, lng, near=3):
     if not r: i = tree.nearest(p); r = iso[i] if geo[i].distance(p) < near else ""
     return r
 # connected share: the mean of internet users (% of people) and mobile subscriptions per 100 people, each capped at 100
-num = lambda t: float(re.match(r"[<>~\s]*([\d.]+)", t).group(1)); con = {}
+num = lambda t: float(re.match(r"[<>~\s]*([\d.]+)", t).group(1)); con = {}; people = {}
 for f in glob.glob(A[4] + "/*/*.json"):
     c = json.load(open(f)).get("Communications") or {}
     a = c.get("Internet users", {}).get("percent of population", {}).get("text"); b = c.get("Telephones - mobile cellular", {}).get("subscriptions per 100 inhabitants", {}).get("text"); t = (c.get("Internet country code") or {}).get("text", "")
@@ -32,10 +32,17 @@ for f in glob.glob(A[4] + "/*/*.json"):
     k = pycountry.countries.get(alpha_2={"uk": "GB"}.get(m.group(1), m.group(1).upper()))
     v = [min(100, num(x)) for x in (a, b) if x]
     if k and v: con[k.alpha_3] = sum(v) / len(v) / 100
+    q = (json.load(open(f)).get("People and Society") or {}).get("Population", {}); q = re.match(r"([\d,.]+)( million| billion)?", (q.get("total") or q).get("text", ""))
+    if k and q: people[k.alpha_3] = float(q.group(1).replace(",", "")) * {" million": 1e6, " billion": 1e9}.get(q.group(2), 1)
 # people
 pop = C.Counter(); by = C.defaultdict(C.Counter); g = np.nan_to_num(np.load(A[3])); miss = C.Counter()
-for r, c in zip(*np.nonzero(g > 0)):
-    lat, lng, v = 83.75 - r * .5, -179.75 + c * .5, g[r, c] * 1e6; k = country(lat, lng)
+at = {(r, c): country(83.75 - r * .5, -179.75 + c * .5) for r, c in zip(*np.nonzero(g > 0))}; inside = C.Counter()
+for q, k in at.items(): inside[k] += g[q] * 1e6
+# The grid is a projection, so each country is scaled to its population in the World Factbook. That also mends Taiwan, South Sudan and the two Congos, which the grid has badly wrong. Very small countries the grid misses stay as they are.
+scale = {k: people[k] / v for k, v in inside.items() if k in people and (.6 < people[k] / v < 1.6 or v > 5e5 and people[k] > 5e5)}
+print("people in the grid", sum(inside.values()) / 1e9, "scaled", len(scale), "left alone", {k: (round(v / 1e6, 2), round(people.get(k, 0) / 1e6, 2)) for k, v in inside.items() if k not in scale and max(v, people.get(k, 0)) > 1e6})
+for (r, c), k in at.items():
+    lat, lng, v = 83.75 - r * .5, -179.75 + c * .5, g[r, c] * 1e6 * scale.get(k, 1)
     if k not in con: miss[k] += v
     # each half-degree cell is split in 25 so that it spreads over the hexagons it covers
     for i in range(5):
@@ -55,11 +62,16 @@ for q in csv.DictReader(open(A[5])):
 # The rest are towns whose coordinates are wrong, such as Alice Springs with its longitude reversed.
 OCEAN = {"P", "A", "GM", "PG", "M", "I", "CS", "SJ"}
 AT = re.compile(r"OCEAN|\bSEA\b|GULF|GOLFE|STRAIT|CHANNEL|\bBAY OF\b|COAST|OFFSHORE|\bOFF\b|ATLANTIC|PACIFIC|\b(USS|SS|HMS|HMAS|USCG|USAT|USNS|MV|M\.V\.|NAV|SHIP)\b|\b(N|S|E|W|NE|NW|SE|SW|[NSEW]{3})\s?\d+\.?\d*\s?(M|NM|KM|MI)?\b|ISLANDS? (N|S|E|W|NE|NW|SE|SW)$")
+fix = json.load(open(HERE + "data/misplaced.json")); lost = set(fix["lost"]); unsure = set(fix["unsure"]); vague = 0; town = {i: (a, b) for a, b, v in json.load(open(HERE + "data/towns.json")) for i in v}; town.update({int(i): tuple(v) for i, v in fix["moved"].items()}); wrong = 0
 seen = set(); seasee = set(); bad = 0; near = {}
 for f in sorted(glob.glob(A[1] + "/*.json.gz")):
     for o in json.load(gzip.open(f)).values():
         r = o["properties"]; d = str(r.get("date_event") or "")[:10]; lat, lng = r.get("lat", r.get("location_latitude")), r.get("lng", r.get("location_longitude"))
-        if lat is None or lng is None or len(d) != 10: continue
+        if len(d) != 10: continue
+        if r["id"] in lost: wrong += 1; continue
+        if r["id"] in unsure: vague += 1; continue
+        if r["id"] in town: lat, lng = town[r["id"]]
+        if lat is None or lng is None: continue
         k = (round(lat, 1), round(lng, 1))
         if (lat, lng) not in near: near[lat, lng] = off(lat, lng)
         if near[lat, lng] < .12: seen.add((d,) + k)
@@ -87,7 +99,7 @@ for q in out:
 b64 = lambda a, t: base64.b64encode(np.array(a, dtype=t).tobytes()).decode()
 area = float(np.mean([h3.cell_area(q[0], "km^2") for q in out]))
 json.dump({"n": len(out), "xy": b64(xy, "<i2"), "k": b64([q[1] for q in out], "u1"), "o": b64([q[2] for q in out], "<i4"), "p": b64([float("%.3g" % q[3]) for q in out], "<i4"), "c": b64([float("%.3g" % q[4]) for q in out], "<i4"), "s": b64([float("%.3g" % q[5]) for q in out], "<f4"),
-  "area": round(area), "reports": len(seen) + len(seasee - seen), "land": RL, "sea": RS, "dropped": bad, "perM": [round(w[0] * 1e6, 2), round(w[1] * 1e6, 2)], "connected": round(tot(conn, land) / tot(pop, land), 3)},
+  "area": round(area), "reports": len(seen) + len(seasee - seen), "land": RL, "sea": RS, "dropped": bad, "wrong": wrong, "vague": vague, "moved": len(fix["moved"]), "perM": [round(w[0] * 1e6, 2), round(w[1] * 1e6, 2)], "connected": round(tot(conn, land) / tot(pop, land), 3)},
   open(HERE + "data/rates.json", "w"), separators=(",", ":"))
 for i, kk in ((6, 0), (7, 0), (6, 1)):
     v = sorted((q for q in out if q[1] == kk), key=lambda q: -q[i]); a = np.array([q[i] for q in v]); print(len(v), np.percentile(a, [1, 10, 25, 50, 75, 90, 99]).round(2))
