@@ -235,6 +235,7 @@ def main(path):
             if there is False and k in was and was[k]['srcu'] == m['u'] and (datetime.date.today() - datetime.date.fromisoformat(was[k]['read'])).days <= 90: out[k] = was[k]; continue      # a news item scrolls off a front page; the card keeps the day it was last seen
             if there is False: print('no longer on its page:', r['iso'], m['n'], m['u'], flush=True)
         m = r.get('hand')
+        if m and m.get('end', '9') < today: print('term over, look again:', r['iso'], m['n'], m['end'], flush=True); m = None
         if m and not x and (datetime.date.today() - datetime.date.fromisoformat((m['d'] + '-01-01')[:10] if len(m['d']) == 4 else (m['d'] + '-01')[:10])).days > 730: print('report too old, look again:', r['iso'], m['n'], m['d'], flush=True); m = None
         if m and not x: out[k] = {'k': r['k'], 'iso': r['iso'], 'n': r['n'], 'q': r.get('q', ''), 'head': m['n'], 't': m.get('t', ''), 'acting': bool(m.get('acting')), 'src': 'a report of %s, checked by hand' % m['d'], 'srcu': m['u'], 'read': m['d']}; continue
         if not x and ({off, post} & bad or not wd_ok and (r.get('wd') or r.get('own'))):

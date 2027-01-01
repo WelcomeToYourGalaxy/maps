@@ -77,6 +77,12 @@ jobs:
           cp legislative-bodies-src/data/house_boxes.json "$RUNNER_TEMP/raw/" || true
           python3 legislative-bodies-src/tools/house_boxes.py "$RUNNER_TEMP/raw"
           cp "$RUNNER_TEMP/raw/house_boxes.json" legislative-bodies-src/data/
+      # A source that cannot be read keeps its last good reading (data/house_officers.json).
+      - name: deputy speakers and group leaders from parliaments' open data, their pages and other Wikipedias
+        run: |
+          cp legislative-bodies-src/data/house_officers.json "$RUNNER_TEMP/raw/" || true
+          python3 legislative-bodies-src/tools/house_officers.py "$RUNNER_TEMP/raw" || echo "deputy speakers kept from the last good run"
+          cp "$RUNNER_TEMP/raw/house_officers.json" legislative-bodies-src/data/ || true
       - name: audit offices, ombudsmen and election bodies from the lists that name one for each country
         run: |
           python3 legislative-bodies-src/tools/office_lists.py legislative-bodies-src/data/office_lists.json

@@ -5,7 +5,7 @@ RAW_DIR        what tools/fetch_parline.py, tools/fetch_wikidata.py and tools/fe
 OFFICIALS_DIR  the officials/ folder beside this script (sitting members and their parties)
 Writes data/world.json (read by build.py), ../legislative-bodies/<ISO3>.json (one file per country, read by the
 page when a country is opened), ../legislative-bodies/councils.json and ../legislative-bodies/people.json."""
-import json, os, sys, re, glob, math, collections, unicodedata
+import datetime, json, os, sys, re, glob, math, collections, unicodedata, urllib.parse as up
 HERE = os.path.dirname(os.path.abspath(__file__))
 RAW, OFFDIR = sys.argv[1], sys.argv[2]
 OUTDIR = os.path.join(HERE, '..', 'legislative-bodies')
@@ -711,6 +711,57 @@ if os.path.exists(RAW + '/house_boxes.json'):
         for post, n, party in o:
             if frozenset(norm(n).split()) not in known: people.append([n, e['iso'], post + ', ' + e['n']]); hcount['officers_new'] += 1
     print('from the fact boxes:', dict(hcount))
+# deputy speakers and group leaders the English article leaves out (tools/house_officers.py): the parliament's own list first,
+# then the same house's article in another language, and that one only when it names the speaker the map names
+if os.path.exists(RAW + '/house_officers.json'):
+    import difflib
+    OX = J(RAW + '/house_officers.json'); OT = J(os.path.join(HERE, 'data', 'house_officer_titles.json')); HAND = J(os.path.join(HERE, 'data', 'house_officers_hand.json')); toks = lambda n: set(norm(n.replace('-', ' ')).split())
+    year_ago = (datetime.date.today() - datetime.timedelta(days=365)).isoformat(); seats = collections.defaultdict(dict)
+    for n, iso, role in people: seats[iso].setdefault(n, toks(n))
+    DEPUTY = re.compile(r"(?i)deputy|vice|pro temp|provisional president|leas-|chairman of ways")
+    LEADS = re.compile(r"(?i)whip|(group|floor|majority|minority|opposition|caucus|fraction|faction) leader|leader of")
+    def spelled(n, iso):
+        """one word spelled a little differently from the only member it fits takes the member list's spelling"""
+        t = toks(n); cut = .7 if len(t) > 2 else .8
+        if len(t) < 2 or any(t <= k for k in seats[iso].values()): return n
+        fit = [(m, k) for m, k in seats[iso].items() if len(k & t) == len(t) - 1 and difflib.get_close_matches(next(iter(t - k)), k - t, 1, cut)]
+        if len(fit) != 1: return n
+        m, k = fit[0]; bad = next(iter(t - k)); good = difflib.get_close_matches(bad, k - t, 1, cut)[0]; w = next((x for x in m.replace('-', ' ').split() if norm(x) == good), '')
+        return ' '.join(w if w and norm(x) == bad else x for x in n.split())
+    for e in E:
+        if e['k'] != 'chamber' or (e['iso'], e['n']) in SUSP: continue
+        h = e['iso'] + '|' + e['n']; rec = HOUSES.get(h) or {'a': '', 'e': '', 'g': [], 'o': []}; add = []
+        chief = [p['n'] for ch in CH.get(e['iso'], []) if ch['n'] == e['n'] for p in ch['speakers'] if p['n']]
+        has = lambda rx: any(rx.search(r[0]) for r in rec['o'])
+        own = OX.get('sites', {}).get(h)
+        if own:
+            new_dep = any(DEPUTY.search(r[0]) for r in own['o']); keep = [r for r in own['o'] if DEPUTY.search(r[0]) or not has(LEADS)]
+            if new_dep: rec['o'] = [r for r in rec['o'] if not DEPUTY.search(r[0]) or LEADS.search(r[0])]
+            if keep: add.append({'s': own['s'], 'u': own['u'], 'e': own['read'], 'o': [[a, n, p] for a, n, p in keep]})
+        x = HAND.get(h)        # names confirmed by hand where nothing can be re-read: they lapse at the end of the term
+        if x and x['end'] >= datetime.date.today().isoformat() and not has(DEPUTY) and not any(DEPUTY.search(r[0]) for y in add for r in y['o']):
+            add.append({'s': x['s'], 'u': x['u'], 'e': x['e'], 'h': 1, 'o': [[a, spelled(n, e['iso']), p] for a, n, p in x['o']]}); hcount['added_hand'] += 1
+        elif x and x['end'] < datetime.date.today().isoformat(): print('  deputy speakers to look up again:', h)
+        if not has(DEPUTY) and not any(DEPUTY.search(r[0]) for x in add for r in x['o']):
+            heads = [toks(n) for n in chief + ([r[1] for r in rec['o'][:1]])]
+            for t in OT.get(h, []):
+                x = OX.get('wiki', {}).get(t)
+                if not x or not x['o'] or x['edited'] < year_ago: continue
+                hs = toks(' '.join(x['heads']))
+                if heads and not any(len(k & hs) >= min(2, len(k)) for k in heads if k): continue
+                o = [[a, spelled(n, e['iso']), p] for a, n, p in x['o'] if not any(toks(n) == k for k in heads)]
+                if o: add.append({'s': 'Wikipedia', 'l': t.split('|')[0], 'u': 'https://%s.wikipedia.org/wiki/%s' % (t.split('|')[0], up.quote(t.split('|', 1)[1].replace(' ', '_'))), 'e': x['edited'], 'o': o}); break
+        if not add: continue
+        rec['x'] = add; HOUSES[h] = rec
+        if e.get('q'): HOUSES[e['q']] = rec
+        hcount['added_houses'] += 1
+        for x in add:
+            for post, n, party in x['o']:
+                hcount['added_deputies' if DEPUTY.search(post) else 'added_leaders'] += 1; hcount['officers_nat'] += 1
+                if not any(toks(n) == toks(c) for c in chief): people.append([n, e['iso'], post + ', ' + e['n']])
+    nat = [HOUSES.get(e['iso'] + '|' + e['n']) for e in E if e['k'] == 'chamber']; every = lambda r: [y for y in r['o'] + [z for x in r.get('x', []) for z in x['o']]] if r else []
+    hcount['deputy_houses'] = sum(any(DEPUTY.search(y[0]) for y in every(r)) for r in nat); hcount['leader_houses'] = sum(any(LEADS.search(y[0]) for y in every(r)) for r in nat)
+    print('deputy speakers and group leaders:', {k: v for k, v in hcount.items() if k.startswith(('added', 'deputy', 'leader'))}, 'of', len(nat))
 world = {'C': {iso: {'n': c['n'], 'cap': c.get('cap', ''), 'll': c.get('ll'), 'par': c.get('par'), 'sum': c['sum'], 'pop': c.get('pop', 0), 'ch': [{k: ch.get(k) for k in ('n', 'kind', 'seats', 'sitting', 'committees', 'groups', 'staff', 'suspended')} for ch in CH.get(iso, [])]} for iso, c in C.items() if c.get('sum')},
          'E': E, 'counts': dict(kc), 'placed': len(placed), 'unplaced': len(unplaced), 'local': len(LOCAL) + sum(LAWBY.values()), 'local_law': sum(LAWBY.values()), 'local_iso': len(LAWBY), 'members': allmembers, 'weekly': weekly, 'people': len(people),
          'off_holders': sum(offc.values()), 'off_top': max(offc.items(), key=lambda kv: kv[1]),

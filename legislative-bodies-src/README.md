@@ -144,6 +144,14 @@ side, speakers, deputies, floor leaders, whips. `data/house_titles.json` says wh
 for a house that is missing. The result is `legislative-bodies/houses.json`, loaded when a card opens. Where a list adds up to
 more than the house, an alliance becomes the heading of its own parties, and a second way of counting the same members goes.
 
+`tools/house_officers.py` fills in deputy speakers and group leaders the English article leaves out: parliaments' open data
+(`OPEN`), their own pages (`PAGES`, one small reader each) and the same article in other languages
+(`data/house_officer_titles.json`). `assemble.py` shows the parliament's own names first, then the English article's, then
+`data/house_officers_hand.json` (confirmed by hand, each with a source and the day the term ends; the log says which to look up
+again), then another language, which counts only when it names the same speaker and was edited within a year. Refuse or block
+automated reading: Australia, Denmark, Iceland, Finland, Portugal, Moldova, Georgia, North Macedonia, Morocco's lower house,
+France's lower house, Switzerland, the Philippines. Wikidata hardly records these posts.
+
 ## Rebuild
     python3 -I tools/fetch_parline.py RAW            # IPU Parline: chambers, specialised bodies, parliaments
     python3 tools/fetch_wikidata.py RAW              # Wikidata: one file per kind of body
@@ -180,7 +188,7 @@ so `fetch_wikidata.py` asks for one class at a time and then reads properties 25
 | Sitting members | 42,402 (41,014 of 46,012 seats named) | seats in sitting parliaments; houses Parline marks suspended or replaced are not counted | read the lists still missing; reread the lists not from OpenSanctions |
 | Committees | about 3,600 | 4,124 standing committees reported to Parline by sitting houses; counting no country above what it reports, 2,739 (66%) are on the map | more rows in `committee_pages.py`; Mexico's Senate, Austria, Eswatini, Liberia and Bangladesh are the largest gaps |
 | Party groups | about 6,000 with seats in about 947 legislatures, in the card of each house; 854 more with a point | Parline's per-house counts (1,478 groups in 198 national houses) | houses whose fact box has no list |
-| Officers below the speaker | about 2,500 from the fact boxes, about 2,180 committee chairs, 752 others (668 of them Spain) | every committee chair, whip and deputy | chairs for the lists named above as not written; deputy chairs |
+| Officers below the speaker | about 2,500 from the fact boxes, about 2,180 committee chairs, 752 others (668 of them Spain); a deputy speaker named in 207 of 286 national houses, a group leader, floor leader or whip in 91 | every committee chair, whip and deputy | group leaders in about 195 national houses, mostly where parliaments print no list; deputy speakers in 79; chairs for the lists named above as not written; deputy chairs |
 | Staff offices | 107 | unknown | Wikidata only |
 | State and provincial legislatures | about 2,270 | every unit in the 64 countries of `first_level.py` (1,385), and Wikidata's own list for the federations | the countries listed as left out above; seats and websites |
 | Local councils | about 137,800 in 84 countries by law, plus Wikidata's own | 191,524 municipalities on Wikidata | laws not read yet: China, Iraq, Vietnam, Switzerland, much of Africa and Asia; United States cities and towns; Thailand (1,868 of 7,850), Senegal, Malta and Mozambique are part-read; Turkey's 388 small towns; Philippine barangays (4,670 of 42,000); Russia's rural settlements |

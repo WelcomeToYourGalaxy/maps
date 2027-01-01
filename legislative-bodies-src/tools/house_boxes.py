@@ -104,7 +104,7 @@ def groups(raw, house=''):
 POST = re.compile(r"(?i)(speaker|president|chair|presid|whip|leader|clerk|secretary|marshal|deputy|quaestor|sergeant|convener|ceann|cathaoirleach|landsting|talman|marszałek|marshal|pro tem|father of the house|dean|provost|lord)")
 NOTPOST = re.compile(r"(?i)(^(vice[- ]?|deputy )?(president|prime minister|premier|chief minister|governor|lieutenant governor|governor[- ]general|chancellor|king|queen|monarch|emperor|sultan|emir|amir)( of (?!the (senate|house|assembly|parliament|congress|council|chamber|national assembly|legislat))[^,]*)?$|prime minister|chief minister|\bminister\b|\bgovernor\b|\bmonarch\b|\bking\b|\bqueen\b|taoiseach|t[aá]naiste|chancellor|premier\b)")
 PRESIDES = re.compile(r"(?i)^(vice[- ]?|deputy |first (vice[- ]|deputy )|second (vice[- ]|deputy )|third (vice[- ]|deputy ))?(vice[- ])?presidents?$")
-NONAME = re.compile(r"(?i)^(vacant|vacancy|tbd|tba|none|n/?a|unknown|to be|office |suspended|dissolved|see |list|various|not |—|-)|\d")
+NONAME = re.compile(r"(?i)^(vacant\b|vacancy|tbd\b|tba\b|none\b|n/?a\b|unknown|to be\b|office |suspended|dissolved|see |list\b|various\b|not |—|-)|\d")
 def officers(f):
     out, post = [], ''; name = lambda s: plain(text(s))
     first = name(f.get('leader1_type', ''))
