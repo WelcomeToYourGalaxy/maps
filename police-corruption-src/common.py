@@ -122,3 +122,11 @@ BJS_CSLLEA = "https://bjs.ojp.gov/library/publications/census-state-and-local-la
 PULITZER_SEC = "https://pulitzercenter.org/stories/industry-inequality-why-world-obsessed-private-security"; SECTODAY = "https://securitytoday.com/Articles/2017/09/07/Private-Security.aspx"
 BRENNAN_PTS = "https://www.brennancenter.org/our-work/analysis-opinion/americas-dystopian-incarceration-system-pay-stay-behind-bars"; AXIOS_PTS = "https://www.axios.com/2025/07/12/exclusive-states-inmates-pay-own-incarceration"; NPR_PTS = "https://www.npr.org/transcripts/1084452251"
 PLN_STINSON = "https://prisonlegalnews.org/news/publications/police-integrity-lost-study-law-enforcement-officers-arrested-stinson-et-al-2016"; FBI_ARR18 = "https://ucr.fbi.gov/crime-in-the-u.s/2018/crime-in-the-u.s.-2018/topic-pages/persons-arrested.pdf/at_download/file"
+
+# 1 January 2027
+GOV_STATES = "https://governing.com/gov-data/other/local-governments-high-fine-revenues-by-state.html"
+FLOYD_OP = "https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2008cv01034/320470/373"
+ABA_STOP = "https://abajournal.com/magazine/article/has_stop_and_frisk_been_stopped"
+VDEM_DS = "https://www.v-dem.net/data/the-v-dem-dataset/"
+FNLINK = [("Dirty Tricks Cops Use", [ROMMEL, "Library record"]), ("Unwarranted", [BK_FRIEDMAN, "Library record"]), ("Dark Money", [BK_LIPPERT, "Library record"]), ("Rogue Sheriffs", [BK_ASWELL, "Library record"]),
+          ("Forces of Deviance", [BK_KAPPELER, "Library record"]), ("Discipline et Dictature", [BK_DENMOU, "Library record"]), ("Floyd v. City", [FLOYD_OP, "Opinion"]), ("ABA Journal", [ABA_STOP, "Article"])]
