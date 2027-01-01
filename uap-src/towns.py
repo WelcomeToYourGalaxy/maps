@@ -11,45 +11,8 @@ import pycountry
 from shapely.geometry import shape, Point
 from shapely.strtree import STRtree
 HERE = os.path.dirname(os.path.abspath(__file__)) + "/"; A = sys.argv
-def key(s):
-    s = unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode().lower()
-    s = re.sub(r"\(.*?\)", " ", s); s = re.sub(r"[^a-z0-9]+", " ", s).strip(); s = re.sub(r"^(st|saint) ", "st ", s); s = re.sub(r"^mt ", "mount ", s); return re.sub(r"^ft ", "fort ", s)
-CAP = {"01": "AB", "02": "BC", "03": "MB", "04": "NB", "05": "NL", "07": "NS", "08": "ON", "09": "PE", "10": "QC", "11": "SK", "12": "YT", "13": "NT", "14": "NU"}
-G = C.defaultdict(list)          # (country, name) -> [(state, lat, lng)]
-def put(c, n, s, la, lo):
-    k = key(n)
-    if len(k) > 2 and not any(s == t[0] and math.hypot(la - t[1], (lo - t[2]) * math.cos(math.radians(la))) < .27 for t in G[c, k]): G[c, k].append((s, la, lo))
-for n, alt, c, s, p, la, lo in sorted(json.load(open(A[2])), key=lambda q: -q[4]):
-    s = CAP.get(s, s) if c == "CA" else s; put(c, n, s, la, lo)
-    if alt and key(alt) != key(n): put(c, alt, s, la, lo)
-for n, s, c, la, lo in json.load(open(A[3])):
-    if la and lo: put("US" if c == "US" else "CA", n, s, float(la), float(lo))
-SIZE = {}; LONG = C.defaultdict(dict)   # (country, first word) -> longer names and their population, so that Frankfurt is not taken for Frankfurt an der Oder
-for n, alt, c, s, p, la, lo in json.load(open(A[2])):
-    k = key(n)
-    if " " in k: LONG[c, k.split()[0]][k] = max(p, LONG[c, k.split()[0]].get(k, 0))
-    SIZE[c, k] = max(p, SIZE.get((c, k), 0))
-def one(c, n, s=""):
-    if c not in ("US", "CA"):
-        k = key(n)
-        if k and any(l.startswith(k + " ") and p > 5 * SIZE.get((c, k), 0) for l, p in LONG.get((c, k.split()[0]), {}).items()): return None
-    a = G.get((c, key(n)), [])
-    if s and c in ("US", "CA"): a = [t for t in a if t[0] == s]
-    if not a: return None
-    if all(math.hypot(t[1] - a[0][1], (t[2] - a[0][2]) * math.cos(math.radians(a[0][1]))) < .27 for t in a): return a[0]
-US = {s.name.lower(): s.code[3:] for s in pycountry.subdivisions.get(country_code="US")}; CA = {key(s.name): s.code[3:] for s in pycountry.subdivisions.get(country_code="CA")}
-CC = {key(c.name): c.alpha_2 for c in pycountry.countries}; CC.update({"uk": "GB", "england": "GB", "scotland": "GB", "wales": "GB", "usa": "US", "russia": "RU", "south korea": "KR", "iran": "IR", "venezuela": "VE", "bolivia": "BO", "czech republic": "CZ", "turkey": "TR", "vietnam": "VN", "taiwan": "TW"})
-A3 = {c.alpha_3: c.alpha_2 for c in pycountry.countries}; A3.update({"GER": "DE", "POR": "PT", "NET": "NL", "SWI": "CH", "DEN": "DK", "CHI": "CL", "URU": "UY", "RSA": "ZA", "IRE": "IE", "GRE": "GR", "PAR": "PY"})
-def region(s):
-    """state or country words in a record -> (country, state)"""
-    s = str(s or "").strip(); k = key(s)
-    if not k: return None
-    if s in US.values(): return "US", s
-    if s in CA.values(): return "CA", s
-    if k in US: return "US", US[k]
-    if k in CA: return "CA", CA[k]
-    if k in CC: return CC[k], ""
-    if s in A3: return A3[s], ""
+from places import *
+load(A[2], A[3])
 def place(r):
     city, st, c = r.get("location_city"), r.get("location_state"), r.get("location_country") or r.get("location_country_iso2") or ""
     raw = str(r.get("location_raw_text") or ""); g = region(st)
@@ -88,14 +51,7 @@ def stated(r):
     if g: c.add(norm(g[0]))
     return c, g[1] if g else ""
 km = lambda a, b, c, d: 111.2 * math.hypot(a - c, ((b - d + 180) % 360 - 180) * math.cos(math.radians(a)))
-# "FARMINGTON, US" has no state and there are many Farmingtons, so its coordinates are a guess unless one of them holds most of the people.
-PPL = C.defaultdict(list)
-for q in json.load(open(A[2])):
-    if q[2] in ("US", "CA"): PPL[q[2], key(q[0])].append(max(q[4], 500))
-def guess(c, name):
-    k = (c, key(name)); v = PPL.get(k, []); v = v + [500] * (len(G.get(k, [])) - len(v))
-    return len(v) > 1 and max(v) < .8 * sum(v)
-unsure = []
+unsure = []; code = 0
 T = C.defaultdict(list); n = 0; why = C.Counter(); moved = {}; lost = []; pairs = C.Counter()
 for f in sorted(glob.glob(A[1] + "/*.json.gz")):
     for o in json.load(gzip.open(f)).values():
@@ -104,6 +60,9 @@ for f in sorted(glob.glob(A[1] + "/*.json.gz")):
             c, st = stated(r)
             if not c: continue
             out = bool(around(la, lo)) and not (c & around(la, lo)); t = None
+            if out:                                     # "KUNMING, CH": the country code is the mistake when only the other country has such a town
+                k = key(r["location_raw_text"].split(",")[0])
+                if re.search(r", ?(?!US$|GB$|UK$)[A-Z]{2}$", r["location_raw_text"].strip()) and any((x, k) in G for x in around(la, lo)) and not any((x, k) in G for x in c): code += 1; continue
             if out or st:
                 q = dict(r); q["location_country"] = next(iter(c)) if len(c) == 1 else ""; q["location_state"] = st; q["location_city"] = ""
                 p = [x.strip() for x in r["location_raw_text"].split(",")]
@@ -122,5 +81,6 @@ for f in sorted(glob.glob(A[1] + "/*.json.gz")):
 m = sum(map(len, T.values())); print("without position", n, "placed", m, "at", len(T), "towns", dict(why))
 json.dump([[a, b, sorted(v)] for (a, b), v in sorted(T.items())], open(HERE + "data/towns.json", "w"), separators=(",", ":"))
 print("coordinates contradict the text:", len(moved), "moved", len(lost), "left out", pairs.most_common(25))
+print("country code wrong, place right", code)
 print("one of several towns of that name", len(unsure))
 json.dump({"moved": moved, "lost": sorted(lost), "unsure": sorted(unsure)}, open(HERE + "data/misplaced.json", "w"), separators=(",", ":"))

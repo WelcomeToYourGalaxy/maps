@@ -6,6 +6,8 @@ Rebuild: `python3 build.py`, which writes `../uap.html`.
 
 - `entries.py`, `entries_more.py`: every organisation, programme, company and person, and the money and headcount comparisons, each with its sources. `entries_base.py` describes the form of an entry
 - `towns.py`, `data/towns.json`: reports without coordinates, placed by the town they name
+- `places.py`: the town finder that `towns.py` and `recent.py` share
+- `recent.py`, `data/recent.json`: reports from April 2023 on, from a public copy of NUFORC's index and GEIPAN's export. Run it before `rates.py`
 - `method.html`: the Method text
 - `page.html`, `app.js`: layout and behaviour
 - `build.py`: checks the entries and joins the parts. The basemap code is copied from `../intellectual_property.html`
