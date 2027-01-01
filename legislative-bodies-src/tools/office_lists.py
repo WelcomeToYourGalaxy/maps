@@ -110,9 +110,12 @@ DROP2 = re.compile(r"(?i)^(court of asgardia|anticorruption angency$|bianco$|hig
                    r"(intelligence|political work|civil air defense|militia and reserve|mobilization and recruitment) bureau$|service sig de la|bureau relations avec|bureau parlement national|chauffeur service|court of justice of the european|nauru court of appeal)")
 KEEP = {('GBR', 'Financial Ombudsman Service')}
 ABOVE = re.compile(r"(?i)^(european (ombudsman|court of auditors|court of justice)$|inter-american commission on human|asean intergovernmental|united nations commission on the status)")
+# electoral commissions dissolved or suspended in 2026 with no successor yet: Ivory Coast (6 May, closed from 7 September), Benin (July)
+GONE = {'Q283004', 'Q63352251'}
 def tidy(E):
     out = []; n = [0, 0, 0]
     for e in E:
+        if e.get('q') in GONE: n[0] += 1; continue
         if e['k'] in ('audit', 'ombudsman', 'election') and e.get('q'):
             if (DROP.search(e['n']) and (e['iso'], e['n']) not in KEEP) or (e['iso'] == 'USA' and e['n'] == 'Electoral Commission'): n[0] += 1; continue
             if ABOVE.search(e['n']): e['k'] = 'intl'; e['iso'] = ''; e.pop('lvl', 0)
@@ -189,8 +192,8 @@ def idea_row(cid, name, names):
     iso = country(name); out = []
     for n in names:
         m = re.match(r'^(.{6,}?) ?\(([^()]{6,})\)(?: ?\([A-Z]+\))?$', n); en, loc = (m[1], m[2]) if m else (n, '')
-        # Afghanistan closed its commission in December 2021; returning officers and local authorities are not one office
-        if not iso or iso == 'AFG' or len(en) < 6 or re.search(r'(?i)returning officer|local authorit|not applicable|no data', en): continue
+        # Afghanistan closed its commission in December 2021; for Ivory Coast and Benin see GONE; returning officers and local authorities are not one office
+        if not iso or iso in ('AFG', 'CIV', 'BEN') or len(en) < 6 or re.search(r'(?i)returning officer|local authorit|not applicable|no data', en): continue
         out.append({'k': 'election', 'iso': iso, 'n': en.strip(' .;'), 'local': loc, 'head': '', 'web': '', 'adr': [], 'lvl': 'n', 'gov': bool(MINISTRY.search(en)), 'src': 'International IDEA, Electoral Management Design Database', 'srcu': IDEA % cid})
     return out
 def textof(h): return re.sub(r'\s*\n\s*', '\n', re.sub(r'<[^>]+>', '\n', re.sub(r'(?s)<(script|style|header|nav|footer).*?</\1>', '', h)))

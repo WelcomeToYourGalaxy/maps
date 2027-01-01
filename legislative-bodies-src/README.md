@@ -99,11 +99,19 @@ Wikidata has in these classes and corrects national/regional.
 `tools/leaders.py` reads, each week, into `data/leaders.json`: the African (AFROSAI-E) and Caribbean (CAROSAI) audit associations' member
 pages; the fact boxes of the articles named in `tools/leader_pages.json`, on the office (`off`) and on the post (`post`); and Wikidata's
 dated holders of the post (`wd`) or head of the office (`own`) through QLever. `choose()` settles between them: the post's article, then the
-office's, then a dated Wikidata holder of the last five years; a newer start date on Wikidata beats an older page; a page not edited for 18
+office's, then a dated Wikidata holder of the last six years; a newer start date on Wikidata beats an older page; a page not edited for 18
 months is not used; a person the page's own list shows as gone is replaced by the one it shows sitting.
 In `leader_pages.json`, `text` allows a sentence or list where there is no box, `not` names people known to have left whom a page still
 shows, and `hand` is the successor with the report that says so, used until a source names somebody else. Look at `not` rows first when
 adding names: on 1 Jan 2027 about one page in ten was behind. Not readable: OLACEFS (403), PASAI (401), EUROSAI (certificate), ASOSAI (404).
+`loc` and `field` are an article in another language and the field of its box that names the leader (`as`: how the name is
+spelled there and in Latin letters, without which a name in another script is not used; `t` the title in English). `site` is a page
+of the office's own website and the name confirmed there: the job looks for that name again each week (`see` is its spelling on the
+page), keeps it up to 90 days after it scrolls off a news page, and logs `no longer on its page` after that. Official pages can be
+stale too, so check the term dates before adding one. `hand` rows end two years after their report (`report too old` in the log).
+Names from memory are not good enough: of about 55 checked on 1 Jan 2027, about 15 had been replaced during 2026.
+Ivory Coast's electoral commission (dissolved 6 May 2026) and Benin's (suspended July 2026) are off the map (`GONE` in
+`tools/office_lists.py`); add the successors when they exist. Bangladesh's human rights commission had no members on that day.
 CAROSAI answered on 1 Jan 2027 and refused (403) the same day; its last reading stays, with its date on the card, until it answers again.
 Full-text search on Wikipedia is throttled hard; ask for exact titles in batches.
 
@@ -176,9 +184,9 @@ so `fetch_wikidata.py` asks for one class at a time and then reads properties 25
 | Staff offices | 107 | unknown | Wikidata only |
 | State and provincial legislatures | about 2,270 | every unit in the 64 countries of `first_level.py` (1,385), and Wikidata's own list for the federations | the countries listed as left out above; seats and websites |
 | Local councils | about 137,800 in 84 countries by law, plus Wikidata's own | 191,524 municipalities on Wikidata | laws not read yet: China, Iraq, Vietnam, Switzerland, much of Africa and Asia; United States cities and towns; Thailand (1,868 of 7,850), Senegal, Malta and Mozambique are part-read; Turkey's 388 small towns; Philippine barangays (4,670 of 42,000); Russia's rural settlements |
-| Audit offices, ombudsmen, election bodies | a national audit office in 196 countries and territories, an election body in 202, an ombudsman or rights commission in 163 | about 195 countries each | leaders named: audit 88 of 201, election 45 of 212, ombudsman 163 of 252 |
-| Highest courts | 206 countries and territories, every one of the 193 with a parliament | 193 | leaders named for 184 of 342 courts |
-| Anti-corruption agencies | 133 countries | not every country has one; in some the ombudsman, the police or a prosecutor does the work | the 66 with a parliament and none on the map, to check one by one; leaders named for 30 of 146 |
+| Audit offices, ombudsmen, election bodies | a national audit office in 196 countries and territories, an election body in 201, an ombudsman or rights commission in 163 | about 195 countries each | leaders named: audit 129 of 201, election 94 of 210, ombudsman 197 of 252 |
+| Highest courts | 206 countries and territories, every one of the 193 with a parliament | 193 | leaders named for 223 of 342 courts |
+| Anti-corruption agencies | 133 countries | not every country has one; in some the ombudsman, the police or a prosecutor does the work | the 66 with a parliament and none on the map, to check one by one; leaders named for 74 of 146 |
 | Libraries, research and budget offices | 85 countries | nearly every parliament has a library | 110 parliaments; 83 front pages refused the reader, timed out or failed on their certificate |
 | Assemblies above the country | 57 bodies | no full list exists | seats of those without a fixed one; check against the IPU list of parliamentary assemblies |
 

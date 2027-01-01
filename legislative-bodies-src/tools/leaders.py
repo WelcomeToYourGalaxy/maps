@@ -101,7 +101,7 @@ def choose(office, post, holders, text=False, gone=()):
     top = got[0] if got else None
     if len(got) > 1 and not same(got[0]['n'], got[1]['n']) and (got[1]['d'] > got[0]['d']) and old(got[0]['d'], 150): top = got[1]
     if top and post and not top['since'] and top['a'] != post[0]: top['t'] = re.sub(r'\s*\(.*', '', post[0])
-    today = datetime.date.today().isoformat(); H_ = [h for h in holders if not any(key(h[1]) == key(g) for g in gone) and THIS - 5 <= int(h[0][:4] or 0) and h[0] <= today]
+    today = datetime.date.today().isoformat(); H_ = [h for h in holders if not any(key(h[1]) == key(g) for g in gone) and THIS - 6 <= int(h[0][:4] or 0) and h[0] <= today]
     if H_ and (not top or not same(top['n'], H_[0][1]) and not old(H_[0][0], 400) and H_[0][0] > (datetime.date.fromisoformat(top['d']) - datetime.timedelta(days=45)).isoformat()):
         top = {'n': H_[0][1], 't': (top or {}).get('t') or (re.sub(r'\s*\(.*', '', post[0]) if post else ''), 'acting': False, 'a': '', 'd': H_[0][0], 'since': H_[0][0][:4]}
     return top
@@ -151,6 +151,27 @@ def post_title(t, kind=''):
     if kind == 'court' and re.match(r'(?i)(director|leader|head|titular)$', t): t = 'President'
     return t[:1].upper() + t[1:]
 
+def fields(s):
+    """the fact box of an article in any language: {field: wikitext}"""
+    _, f = box(s); m = re.search(r'\{\{[^{}|]{3,60}\n?\s*\|', s[:3000]); g = {}
+    if m: g = {re.sub(r'\s+', '_', a.strip().lower()): b.strip() for a, b in re.findall(r'(?m)^\s*\|\s*([^=|\n]{2,40}?)\s*=\s*([^\n]{3,200})$', s[m.start():m.start() + 6000])}
+    return {**g, **f}
+def from_field(src, field, names):
+    """the sitting leader in one named field of an article in another language; names: {spelling there: Latin spelling}"""
+    if not src or old(src[2], 540): return None
+    v = H.clean(fields(src[1]).get(field, '')); n = next((b for a, b in (names or {}).items() if a in v), '')
+    if not n and not names:
+        n = name(v)[0]
+        if re.search(r'[^\x00-\u024f\u1e00-\u1eff’ʻ]', n): n = ''      # a name in another script is shown only once somebody has spelled it
+    return n
+def on_site(u, who):
+    """is this person still on the page of the office's own website that names its leader, and not as a former one?"""
+    import office_lists as O
+    if not O.allowed(u): return None
+    t = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'(?is)<(script|style).*?</\1>', '', O.raw(u).decode('utf8', 'replace')))))
+    w = r'\W+(?:[\w.]+\W+){0,2}?'.join(re.escape(x) for x in who.split()); back = re.escape(who.split()[-1]) + r'\W+' + re.escape(' '.join(who.split()[:-1]))
+    return any(not re.search(r'(?i)\b(former|late|ancien\w*|ex|past)\b[^.]{0,40}$', t[max(0, m.start() - 60):m.start()]) for m in re.finditer('(?i)' + w + ('|' + back if ' ' in who else ''), t))
+
 PAGES = {'https://afrosai-e.org.za/members/': 'AFROSAI-E, African audit offices', 'https://carosai.org/members': 'CAROSAI, Caribbean audit offices'}
 SPARQL = '''PREFIX wd: <http://www.wikidata.org/entity/> PREFIX p: <http://www.wikidata.org/prop/> PREFIX ps: <http://www.wikidata.org/prop/statement/> PREFIX pq: <http://www.wikidata.org/prop/qualifier/> PREFIX wdt: <http://www.wikidata.org/prop/direct/> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT ?x ?h ?l ?a ?b ?d WHERE { VALUES ?x { %s } %s OPTIONAL { ?s pq:P580 ?a } OPTIONAL { ?s pq:P582 ?b } OPTIONAL { ?h wdt:P570 ?d } OPTIONAL { ?h rdfs:label ?l . FILTER(LANG(?l) IN ("en", "mul")) } }'''
@@ -168,14 +189,16 @@ def sitting(ids, shape):
 def main(path):
     """path: leaders.json. leader_pages.json says which articles and Wikidata items answer for which office.
     "not" there names people known to have left whom a page still shows; "hand" is who followed, with the report that says so,
-    used until the page names somebody else."""
+    used until the page names somebody else, and for two years at most. "loc" and "field" are an article in another language and the field of its box that
+    names the leader ("as": how the name is spelled there and in Latin letters); "site" is a page of the office's own website and the
+    name confirmed there, which is dropped once the page no longer shows it."""
     import office_lists as O, fetch_members as F
     here = os.path.dirname(os.path.abspath(__file__)); rows = json.load(open(here + '/leader_pages.json')); today = datetime.date.today().isoformat()
     was = {(r['k'], r['iso'], r.get('q') or r['n']): r for r in (json.load(open(path))['rows'] if os.path.exists(path) else [])}
     text, bad = {}, set(); want = collections.defaultdict(set)
     for r in rows:
-        for t in (r.get('off'), r.get('post') and 'en|' + r['post']):
-            if t: want[t[:2]].add(t[3:])
+        for t in (r.get('off'), r.get('post') and 'en|' + r['post'], r.get('loc')):
+            if t: want[t.split('|')[0]].add(t.split('|', 1)[1])
     for lang, T in want.items():
         T = sorted(T)
         for i in range(0, len(T), 25):
@@ -197,8 +220,23 @@ def main(path):
     for r in rows:
         k = (r['k'], r['iso'], r.get('q') or r['n']); off, post = r.get('off'), r.get('post') and 'en|' + r['post']
         x = choose(text.get(off), text.get(post), posts.get(r.get('wd'), []) + own.get(r.get('own'), []), r.get('text'), r.get('not', ()))
+        if r.get('loc') and not x:
+            n = from_field(text.get(r['loc']), r['field'], r.get('as'))
+            if n and not any(key(n) == key(g) for g in r.get('not', ())):
+                a = text[r['loc']]; lang = r['loc'].split('|')[0]
+                out[k] = {'k': r['k'], 'iso': r['iso'], 'n': r['n'], 'q': r.get('q', ''), 'head': n, 't': r.get('t', ''), 'acting': bool(r.get('acting')), 'src': 'Wikipedia (%s), page last edited %s' % (lang, a[2]), 'srcu': 'https://%s.wikipedia.org/wiki/%s' % (lang, up.quote(a[0].replace(' ', '_'))), 'read': today}; continue
+            if r['loc'] in bad and k in was: out[k] = was[k]; continue
+        m = r.get('site')
+        if m and not x:      # a name confirmed by a person, looked for again each week on the office's own page
+            try: there = on_site(m['u'], m.get('see') or m['n'])
+            except Exception as e: print('not read:', m['u'], str(e)[:80], flush=True); there = None
+            if there: out[k] = {'k': r['k'], 'iso': r['iso'], 'n': r['n'], 'q': r.get('q', ''), 'head': m['n'], 't': m.get('t', ''), 'acting': bool(m.get('acting')), 'src': 'the office\'s own website, read ' + today, 'srcu': m['u'], 'read': today}; continue
+            if there is None and k in was: out[k] = was[k]; continue
+            if there is False and k in was and was[k]['srcu'] == m['u'] and (datetime.date.today() - datetime.date.fromisoformat(was[k]['read'])).days <= 90: out[k] = was[k]; continue      # a news item scrolls off a front page; the card keeps the day it was last seen
+            if there is False: print('no longer on its page:', r['iso'], m['n'], m['u'], flush=True)
         m = r.get('hand')
-        if m and not x: out[k] = {'k': r['k'], 'iso': r['iso'], 'n': r['n'], 'q': r.get('q', ''), 'head': m['n'], 't': m.get('t', ''), 'acting': bool(m.get('acting')), 'src': 'a report checked by hand on ' + m['d'], 'srcu': m['u'], 'read': m['d']}; continue
+        if m and not x and (datetime.date.today() - datetime.date.fromisoformat((m['d'] + '-01-01')[:10] if len(m['d']) == 4 else (m['d'] + '-01')[:10])).days > 730: print('report too old, look again:', r['iso'], m['n'], m['d'], flush=True); m = None
+        if m and not x: out[k] = {'k': r['k'], 'iso': r['iso'], 'n': r['n'], 'q': r.get('q', ''), 'head': m['n'], 't': m.get('t', ''), 'acting': bool(m.get('acting')), 'src': 'a report of %s, checked by hand' % m['d'], 'srcu': m['u'], 'read': m['d']}; continue
         if not x and ({off, post} & bad or not wd_ok and (r.get('wd') or r.get('own'))):
             if k in was: out[k] = was[k]
             continue
