@@ -14,6 +14,8 @@ def one(mark):
 libs = [one("var pmtiles="), one("window.CulpritsBasemaps = {")]
 plate = '<script>window.PLATE_IMG = "data:image/webp;base64,' + base64.b64encode(open(HERE + "plate.webp", "rb").read()).decode() + '";</script>'
 U = json.load(open(HERE + "data/ufosint_counts.json")); PRE = json.load(open(HERE + "data/pre1900.json"))
+WAR = json.load(open(HERE + "data/wargov.json"))               # cases in the files published at war.gov, from wargov.py
+for c in WAR["at"]: assert -90 < c[0] < 90 and c[0] and c[3] and c[4] and c[7] and all(d[1].startswith("https://") for d in c[7]), c[3]
 kinds = {k[0] for k in X.KINDS}; roles = {r[0] for r in X.ROLES}
 for q in X.E:
     assert q["t"] in kinds and set(q["role"]) <= roles and q["src"], q["k"]
@@ -30,11 +32,11 @@ RT = json.load(open(HERE + "data/rates.json"))
 # hidden programmes that studied reports. The rest hid something else, such as a spy balloon.
 STUDY = ["aawsap", "robertson", "inst22", "condign", "fswp", "prato"]; assert set(STUDY) <= {q["k"] for q in X.E}
 import parents, prose, where; where.add(X.E, json.load(open(HERE + "data/centres.json"))); parents.add(X.E); prose.add(X.E)
-data = {"official": json.load(open(HERE + "data/official.json")), "start": 1933, "study": STUDY, "kinds": X.KINDS, "roles": X.ROLES, "e": X.E, "pre": PRE, "money": X.MONEY, "people": X.PEOPLE,
+data = {"official": json.load(open(HERE + "data/official.json")), "start": 1933, "study": STUDY, "kinds": X.KINDS, "roles": X.ROLES, "e": X.E, "pre": PRE, "war": WAR, "money": X.MONEY, "people": X.PEOPLE,
         "stats": {"area": RT["area"], "entries": U["entries"] + LATE["nuforc"] + LATE["geipan"], "mapped": MAPPED + LATE["n"], "open": len({q["c"] for q in X.E if q["t"] == "gov"})}}
 n = lambda v: format(v, ",")
 method = rd(HERE + "method.html")
-for a, b in {"BUILT": "1 January 2027", "ENTRIES": n(U["entries"]), "MAPPED": n(MAPPED), "NOPOS": n(U["entries"] - MAPPED), **{k.upper(): n(v) for k, v in PL.items() if k != "drawn"}, **{"B" + str(i): n(BD[k][2]) for i, k in enumerate(["MEX USA border", "MEX MEX border", "MEX USA all", "MEX MEX all", "CAN USA border", "CAN CAN border", "CAN USA all", "CAN CAN all"])}, **{"AT" + c.upper(): str(sum(q["at"] == c for q in X.E)) for c in "bhvcn"}, "JUDGED": str(RT["judged"]), "SHARED": n(RT["shared"]), "NUF": n(LATE["nuforc"]), "GEI": n(LATE["geipan"]), "LATE": n(LATE["n"]), "COUNTRIES": str(len({q["c"] for q in X.E} - {"International"})), "OLD": n(old), "PRE": n(len(PRE)), "AREA": n(RT["area"]), "USED": n(RT["reports"]), "SEA": n(RT["sea"]), "DROP": n(RT["dropped"]), "RATE": str(round(RT["perM"][0])), "CONN": str(round(RT["connected"] * 100))}.items(): method = method.replace("@@" + a + "@@", b)
+for a, b in {"BUILT": "1 January 2027", "ENTRIES": n(U["entries"]), "MAPPED": n(MAPPED), "NOPOS": n(U["entries"] - MAPPED), **{k.upper(): n(v) for k, v in PL.items() if k != "drawn"}, **{"B" + str(i): n(BD[k][2]) for i, k in enumerate(["MEX USA border", "MEX MEX border", "MEX USA all", "MEX MEX all", "CAN USA border", "CAN CAN border", "CAN USA all", "CAN CAN all"])}, **{"AT" + c.upper(): str(sum(q["at"] == c for q in X.E)) for c in "bhvcn"}, "WARN": str(WAR["n"]), "WARF": str(WAR["files"]), "WARD": str(WAR["near"]), "JUDGED": str(RT["judged"]), "SHARED": n(RT["shared"]), "NUF": n(LATE["nuforc"]), "GEI": n(LATE["geipan"]), "LATE": n(LATE["n"]), "COUNTRIES": str(len({q["c"] for q in X.E} - {"International"})), "OLD": n(old), "PRE": n(len(PRE)), "AREA": n(RT["area"]), "USED": n(RT["reports"]), "SEA": n(RT["sea"]), "DROP": n(RT["dropped"]), "RATE": str(round(RT["perM"][0])), "CONN": str(round(RT["connected"] * 100))}.items(): method = method.replace("@@" + a + "@@", b)
 h = rd(HERE + "page.html"); assert "@@" not in method
 for a, b in {"TITLE": TITLE, "LEDE": LEDE, "METHOD": method, "APP": rd(HERE + "app.js"), "DATA": json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"), "RATES": pack(RT), "LATE": pack(LATE["at"]), "LIBS": plate + "\n" + "\n".join(libs)}.items():
     h = h.replace("@@" + a + "@@", b)
