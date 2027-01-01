@@ -17,19 +17,23 @@ U = json.load(open(HERE + "data/ufosint_counts.json")); PRE = json.load(open(HER
 kinds = {k[0] for k in X.KINDS}; roles = {r[0] for r in X.ROLES}
 for q in X.E:
     assert q["t"] in kinds and set(q["role"]) <= roles and q["src"], q["k"]
-    assert -90 < q["lat"] < 90 and -180 < q["lng"] < 180 and (q["z"] is None or q["z"] >= q["a"]), q["k"]
+    assert -90 < q["lat"] < 90 and -180 < q["lng"] < 180 and (q["z"] is None or q["a"] is None or q["z"] >= q["a"]), q["k"]
     for l in q["files"] + q["src"]: assert l[1].startswith("http"), (q["k"], l)
 assert len({q["k"] for q in X.E}) == len(X.E)
+TOWN = json.load(open(HERE + "data/towns.json")); NT = sum(len(t[2]) for t in TOWN)
+# the numbers of the reports, each as the step from the one before, which packs smaller
+TOWNS = [[a, b, [v[0]] + [y - x for x, y in zip(v, v[1:])]] for a, b, v in TOWN]
+pack = lambda o: base64.b64encode(gzip.compress(json.dumps(o, separators=(",", ":")).encode(), 9, mtime=0)).decode()
 old = sum(v for y, v in U["entries_by_year"].items() if int(y) < 1900)
 RT = json.load(open(HERE + "data/rates.json"))
 # hidden programmes that studied reports. The rest hid something else, such as a spy balloon.
 STUDY = ["aawsap", "robertson", "inst22", "condign", "fswp", "prato"]; assert set(STUDY) <= {q["k"] for q in X.E}
-data = {"start": 1946, "study": STUDY, "kinds": X.KINDS, "roles": X.ROLES, "e": X.E, "pre": PRE, "money": X.MONEY, "people": X.PEOPLE,
-        "stats": {"area": RT["area"], "entries": U["entries"], "mapped": U["mapped"], "open": len({q["c"] for q in X.E if q["t"] == "gov"})}}
+data = {"start": 1933, "study": STUDY, "kinds": X.KINDS, "roles": X.ROLES, "e": X.E, "pre": PRE, "money": X.MONEY, "people": X.PEOPLE,
+        "stats": {"area": RT["area"], "entries": U["entries"], "mapped": U["mapped"] + NT, "open": len({q["c"] for q in X.E if q["t"] == "gov"})}}
 n = lambda v: format(v, ",")
 method = rd(HERE + "method.html")
-for a, b in {"BUILT": "1 January 2027", "ENTRIES": n(U["entries"]), "MAPPED": n(U["mapped"]), "NOPOS": n(U["entries"] - U["mapped"]), "OLD": n(old), "PRE": n(len(PRE)), "AREA": n(RT["area"]), "USED": n(RT["reports"]), "SEA": n(RT["sea"]), "DROP": n(RT["dropped"]), "RATE": str(round(RT["perM"][0])), "CONN": str(round(RT["connected"] * 100))}.items(): method = method.replace("@@" + a + "@@", b)
+for a, b in {"BUILT": "1 January 2027", "ENTRIES": n(U["entries"]), "MAPPED": n(U["mapped"]), "NOPOS": n(U["entries"] - U["mapped"] - NT), "TOWN": n(NT), "COUNTRIES": str(len({q["c"] for q in X.E} - {"International"})), "OLD": n(old), "PRE": n(len(PRE)), "AREA": n(RT["area"]), "USED": n(RT["reports"]), "SEA": n(RT["sea"]), "DROP": n(RT["dropped"]), "RATE": str(round(RT["perM"][0])), "CONN": str(round(RT["connected"] * 100))}.items(): method = method.replace("@@" + a + "@@", b)
 h = rd(HERE + "page.html"); assert "@@" not in method
-for a, b in {"TITLE": TITLE, "LEDE": LEDE, "METHOD": method, "APP": rd(HERE + "app.js"), "DATA": json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"), "RATES": base64.b64encode(gzip.compress(json.dumps(RT, separators=(",", ":")).encode(), 9, mtime=0)).decode(), "LIBS": plate + "\n" + "\n".join(libs)}.items():
+for a, b in {"TITLE": TITLE, "LEDE": LEDE, "METHOD": method, "APP": rd(HERE + "app.js"), "DATA": json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"), "RATES": pack(RT), "TOWNS": pack(TOWNS), "LIBS": plate + "\n" + "\n".join(libs)}.items():
     h = h.replace("@@" + a + "@@", b)
 open(OUT, "w", encoding="utf-8").write(h); print("wrote", OUT, round(len(h) / 1e6, 2), "MB,", len(X.E), "entries")

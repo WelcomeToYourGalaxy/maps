@@ -6,10 +6,10 @@ const FAM = { gov: "gov", old: "gov", sec: "gov", mil: "gov", vol: "civ", sci: "
 const COL = { gov: "#4a8fd0", civ: "#c9861f", biz: "#b0578d" };
 const KN = Object.fromEntries(D.kinds.map((k) => [k[0], k[1]])), RN = Object.fromEntries(D.roles.map((r) => [r[0], r[1]]));
 const E = D.e, BY = Object.fromEntries(E.map((x) => [x.k, x]));
-const shape = (x) => x.t === "sec" ? "hidden" : x.t === "old" || x.z ? "closed" : "open";
-const age = (x) => x.a == null ? null : (x.z == null ? NOW : x.z) - x.a;
+const shape = (x) => x.t === "sec" ? "hidden" : x.t === "old" || x.z || x.u ? "closed" : "open";
+const age = (x) => x.a == null || x.u ? null : (x.z == null ? NOW : x.z) - x.a;
 const yrs = (n) => n < 1 ? "under 1 year" : n + (n === 1 ? " year" : " years");
-const span = (x) => x.a == null ? "Dates not found" : x.a + (x.z == null ? " to now" : x.z === x.a ? "" : " to " + x.z);
+const span = (x) => x.a == null ? (x.z ? "Ended " + x.z : "Dates not found") : x.u ? "From " + x.a + ", end not found" : x.a + (x.z == null ? " to now" : x.z === x.a ? "" : " to " + x.z);
 const S = { off: {}, role: null, ufo: "all", pre: true, size: false, sel: null };
 const sw = (t) => '<span class="sw ' + shape({ t: t }) + '" style="--c:' + COL[FAM[t]] + '"></span>';
 
@@ -35,6 +35,7 @@ function init() {
     UFO.forEach(([id, f, z0, z1]) => { map.addSource(id, { type: "vector", url: "pmtiles://" + UFO_AT + "tiles/" + f + ".pmtiles", attribution: 'Sightings: <a href="https://ufosint.com/" target="_blank" rel="noopener">UFOSINT</a>' });
       const l = ["log10", UFN]; map.addLayer({ id: id, type: "circle", source: id, "source-layer": "ufo_sightings", ...(z0 ? { minzoom: z0 } : {}), maxzoom: z1, paint: { "circle-radius": Z(["+", .9, ["*", .55, l]], ["+", 1.1, ["*", .8, l]], ["+", 1.6, ["*", 1.2, l]], ["+", 2.8, ["*", 1.8, l]]), "circle-color": P[0], "circle-opacity": Z(.75, .62, .68, .8), "circle-pitch-alignment": "map" } }); });
   } catch (e) { console.warn("sightings unavailable", e); }
+  towns().catch((e) => console.warn("town reports unavailable", e));
   map.addSource("pre", { type: "geojson", data: FC(D.pre.map((p, i) => pt(p[0], p[1], { i: i }))) });
   map.addLayer({ id: "pre", type: "circle", source: "pre", paint: { "circle-radius": Z(1.7, 2.4, 3.6, 5), "circle-color": P[1], "circle-stroke-color": P[2], "circle-stroke-width": 1 } });
   map.addSource("e", { type: "geojson", data: feats() });
@@ -48,7 +49,12 @@ function init() {
   map.addLayer({ id: "e-lab", type: "symbol", source: "e", minzoom: 5, layout: { "text-field": ["get", "n"], "text-font": ["Jost-Regular"], "text-size": 11.5, "text-offset": [0, 1.1], "text-anchor": "top", "text-max-width": 11, "text-optional": true }, paint: { "text-color": "#fff", "text-halo-color": "#0c1012", "text-halo-width": 1.5 } });
   ready = true; paint();
 }
+// Reports without coordinates, placed by the town they name. Packed by build.py from data/towns.json.
+async function towns() { const j = JSON.parse(await new Response(new Blob([Uint8Array.from(atob(window.TOWNS), (c) => c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+  map.addSource("town", { type: "geojson", data: FC(j.map((t) => { let p = 0; return pt(t[1], t[0], { n: t[2].length, ids: t[2].map((d) => p += d).join() }); })) });
+  const l = ["log10", UFN]; map.addLayer({ id: "town", type: "circle", source: "town", paint: { "circle-radius": Z(["+", .7, ["*", .5, l]], ["+", .9, ["*", .8, l]], ["+", 1.6, ["*", 1.2, l]], ["+", 2.8, ["*", 1.8, l]]), "circle-color": P[0], "circle-opacity": Z(.6, .55, .68, .8), "circle-pitch-alignment": "map" } }); if (ready) paint(); }
 function paint() {
+  if (map.getLayer("town")) { map.setPaintProperty("town", "circle-color", P[0]); map.setLayoutProperty("town", "visibility", S.ufo === "all" ? "visible" : "none"); map.moveLayer("town"); }
   UFO.forEach((u) => { if (map.getLayer(u[0])) { map.setPaintProperty(u[0], "circle-color", P[0]); map.setLayoutProperty(u[0], "visibility", S.ufo === "all" ? "visible" : "none"); map.moveLayer(u[0]); } });
   map.setPaintProperty("pre", "circle-color", P[1]); map.setPaintProperty("pre", "circle-stroke-color", P[2]); map.setLayoutProperty("pre", "visibility", S.pre ? "visible" : "none");
   rates();
@@ -70,13 +76,13 @@ const draw = () => { if (ready) map.getSource("e").setData(feats()); };
 const tip = $("#tip");
 function showTip(h, x, y) { tip.innerHTML = h; tip.style.display = "block"; const r = tip.getBoundingClientRect(); tip.style.left = Math.min(x + 14, innerWidth - r.width - 8) + "px"; tip.style.top = Math.min(y + 14, innerHeight - r.height - 8) + "px"; }
 const hideTip = () => { tip.style.display = "none"; };
-const LAY = () => ["e-hit", "pre", "rate", ...UFO.map((u) => u[0])].filter((l) => map.getLayer(l));
+const LAY = () => ["e-hit", "pre", "rate", "town", ...UFO.map((u) => u[0])].filter((l) => map.getLayer(l));
 const pick = (p) => map.queryRenderedFeatures([[p.x - 3, p.y - 3], [p.x + 3, p.y + 3]], { layers: LAY() });
 const yearOf = (y) => y < 0 ? "about " + nf(-y) + " BCE" : "year " + y;
 const big = (n) => n >= 1e6 ? (n / 1e6).toFixed(1) + " million" : nf(Number(Number(n).toPrecision(2)));
 function rateTip(i) { const t = S.ufo === "tech", v = rate(i, t), sea = Q.k[i], x = v >= 10 ? Math.round(v) : v >= 1 ? v.toFixed(1) : v.toFixed(2);
   return "<b>" + x + " times</b> the " + (sea ? "rate for all seas" : "world rate") + '<br><span class="mute">' + nf(Q.o[i]) + (Q.o[i] === 1 ? " report" : " reports") + " here and in the areas touching it, " + (sea ? (Q.s[i] < .05 ? "where almost no ship traffic was measured" : "where ship traffic would predict " + (Q.s[i] < 10 ? Q.s[i].toFixed(1) : Math.round(Q.s[i]))) : "where " + big(t ? Q.c[i] : Q.p[i]) + (t ? " connected" : "") + " people live") + "</span>"; }
-const isU = (f) => UFO.some((u) => u[0] === f.layer.id);
+const isU = (f) => f.layer.id === "town" || UFO.some((u) => u[0] === f.layer.id);
 const uniq = (a) => [...new Set(a)];
 function sum(fs) { let n = 0; const ids = [], seen = new Set(); fs.filter(isU).forEach((f) => { const p = f.properties, k = p.y + "|" + (p.ids || f.geometry.coordinates.map((c) => c.toFixed(2)).join()); if (seen.has(k)) return; seen.add(k); n += +p.n || 1; if (p.ids) ids.push(...String(p.ids).split(",").filter(Boolean)); }); return { n: n, ids: uniq(ids) }; }
 map.on("mousemove", (e) => { if (!ready) return; const f = pick(e.point); map.getCanvas().style.cursor = f.length ? "pointer" : ""; if (!f.length) return hideTip();
@@ -102,14 +108,14 @@ function bind(r) { r.querySelectorAll("[data-k]").forEach((b) => b.onclick = () 
 const rows = (a) => a.map((x) => '<button class="fc" type="button" data-k="' + x.k + '">' + swx(x) + "<span>" + esc(x.n) + '</span><span class="n">' + (x.a || "") + "</span></button>").join("");
 const swx = (x) => '<span class="sw ' + shape(x) + '" style="--c:' + COL[FAM[x.t]] + '"></span>';
 const links = (a) => '<div class="links">' + a.map((l) => '<a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + "</a>").join("") + "</div>";
-// A strip with one cell for each year from 1945, filled for the years something was running.
-const T0 = 1945, TN = NOW - T0 + 1;
+// A strip with one cell for each year from 1930, filled for the years something was running.
+const T0 = 1930, TN = NOW - T0 + 1;
 const strip = (on, c) => '<div class="yrs" style="--c:' + c + '">' + Array.from({ length: TN }, (_, i) => on(T0 + i) ? '<i class="on"></i>' : "<i></i>").join("") + "</div>";
-const axis = () => '<div class="ax">' + [1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020].map((y) => '<span style="left:' + (y - T0) / TN * 100 + '%">' + y + "</span>").join("") + "</div>";
-const ran = (x) => (y) => x.a != null && y >= x.a && y <= (x.z == null ? NOW : x.z);
-const line = (x) => x.a == null || x.t === "per" ? "" : '<div class="tl"><div class="h"><span>' + span(x) + "</span><span>" + yrs(age(x)) + "</span></div>" + strip(ran(x), COL[FAM[x.t]]) + axis() + "</div>";
+const axis = () => '<div class="ax">' + [1940, 1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020].map((y) => '<span style="left:' + (y - T0) / TN * 100 + '%">' + y + "</span>").join("") + "</div>";
+const ran = (x) => (y) => x.a != null && y >= x.a && y <= (x.u ? x.a : x.z == null ? NOW : x.z);
+const line = (x) => x.a == null || x.t === "per" ? "" : '<div class="tl"><div class="h"><span>' + span(x) + "</span><span>" + (x.u ? "" : yrs(age(x))) + "</span></div>" + strip(ran(x), COL[FAM[x.t]]) + axis() + "</div>";
 function open(k, fly) { const x = BY[k]; S.sel = k; if (!shown(x)) { S.role = null; S.off[x.t] = false; panel(); } draw(); const per = x.t === "per";
-  det('<div class="kick">' + swx(x) + esc(KN[x.t]) + "</div><h2>" + esc(x.n) + '</h2><div class="sub">' + esc(x.city === x.c ? x.c : x.city + ", " + x.c) + (!per && x.a == null ? " · dates not found" : "") + "</div><p>" + esc(x.d) + "</p>" + line(x) +
+  det('<div class="kick">' + swx(x) + esc(KN[x.t]) + "</div><h2>" + esc(x.n) + '</h2><div class="sub">' + esc(x.city === x.c ? x.c : x.city + ", " + x.c) + (!per && x.a == null ? " · " + (x.z ? "ended " + x.z + ", start not found" : "dates not found") : "") + "</div><p>" + esc(x.d) + "</p>" + line(x) +
     '<div class="spec">' + x.role.map((r) => "<p><b>" + esc(RN[r]) + ".</b> " + esc(x.why[r]) + "</p>").join("") +
     (per ? "" : "<p><b>People.</b> " + esc(x.pt) + "</p>") + (x.cases ? "<p><b>Scale.</b> " + esc(x.cases) + "</p>" : "") + "<p><b>Money.</b> " + esc(x.money) + "</p></div>" +
     (per ? "" : '<div class="sec">Released files</div>' + (x.files.length ? links(x.files) : '<div class="note">No page of released files was found.</div>')) +
@@ -131,7 +137,7 @@ function openUfo(ids, from) { const t = ++UT, end = Math.min(ids.length, from + 
 /* ---------- left panel ---------- */
 function panel() { const c = {}; E.forEach((x) => c[x.t] = (c[x.t] || 0) + 1); const s = D.stats;
   const ra = (v, l, n) => '<label class="chk"><input type="radio" name="uf" value="' + v + '"' + (S.ufo === v ? " checked" : "") + ">" + l + (n ? '<span class="n">' + n + "</span>" : "") + "</label>", on = S.ufo === "pop" || S.ufo === "tech";
-  $("#body").innerHTML = '<div class="led"><div>Sighting reports on record<b>' + nf(s.entries) + "</b></div><div>Age of government research<b>" + (NOW - START) + " years</b></div><div>Countries with official work now<b>" + s.open + "</b></div><div>People doing it in those " + s.open + ' countries<b>100+</b></div></div><div class="note">Five of the nine publish a figure, between 2015 and 2025: the United States 40, France 23, Uruguay 23, Peru 12, and a small team in Argentina. Volunteers and advisers are counted. Chile, China, Italy and Japan publish none.</div>' +
+  $("#body").innerHTML = '<div class="led"><div>Sighting reports on record<b>' + nf(s.entries) + "</b></div><div>Age of government research<b>" + (NOW - START) + " years</b></div><div>Countries with official work now<b>" + s.open + "</b></div><div>People doing it in those " + s.open + ' countries<b>100+</b></div></div><div class="note">Five of the ten publish a figure, between 2015 and 2025: the United States 40, France 23, Uruguay 23, Peru 12, and a small team in Argentina. Volunteers and advisers are counted. Brazil, Chile, China, Italy and Japan publish none.</div>' +
     '<input id="q" type="search" placeholder="Find a name, country or city" aria-label="Find an entry"><div id="hits"></div>' +
     '<div class="sec">Sightings</div>' + ra("all", '<span class="sw dot" style="--c:' + P[0] + '"></span>Every report with a position', nf(s.mapped)) + ra("pop", "Rate per person") + ra("tech", "Rate per connected person") + ra("none", "Off") +
     (on ? '<div class="ramp">' + RC.map((c) => '<i style="background:' + c + '"></i>').join("") + '</div><div class="rl">' + ["&lt; 0.1", "", "average", "", "", "&gt; 15"].map((t) => "<span>" + t + "</span>").join("") + '</div><div class="note">Reports in each area of about ' + nf(s.area) + " km², as a multiple of the world rate. Land is measured against " + (S.ufo === "tech" ? "people weighted by internet use and mobile phone subscriptions" : "the people living there") + ". The seas are measured against ship traffic.</div>" : "") +
@@ -159,14 +165,14 @@ const VIEW = {
     const h = (k, l) => '<th><button type="button" data-s="' + k + '">' + l + (SORT[0] === k ? (SORT[1] > 0 ? " ↑" : " ↓") : "") + "</button></th>";
     return '<h2>Every organisation and programme</h2><p class="note">Click a heading to sort. For closed bodies, age is how long they ran.</p><div class="tw"><table><tr>' + h("n", "Name") + h("t", "Kind") + h("c", "Country") + h("a", "Years") + h("age", "Age") + h("ppl", "People") + "<th>Money</th><th>Released files</th></tr>" +
       a.map((x) => '<tr><td><button type="button" data-k="' + x.k + '">' + esc(x.n) + "</button></td><td>" + esc(KN[x.t]) + "</td><td>" + esc(x.c) + '</td><td class="num">' + span(x) + '</td><td class="num">' + (age(x) == null ? "" : age(x) < 1 ? "under 1" : age(x)) + "</td><td>" + esc(x.pt) + "</td><td>" + esc(x.money) + "</td><td>" + x.files.map((f) => '<a href="' + esc(f[1]) + '" target="_blank" rel="noopener">' + esc(f[0]) + "</a>").join("<br>") + "</td></tr>").join("") + "</table></div>"; },
-  ages() { const row = (x) => '<div class="r" data-tip="' + esc(x.n + ": " + span(x) + ", " + yrs(age(x))) + '"><button type="button" data-k="' + x.k + '">' + esc(x.n) + "</button>" + strip(ran(x), COL[FAM[x.t]]) + "</div>", ax = '<div class="r"><span></span>' + axis() + "</div>";
+  ages() { const row = (x) => '<div class="r" data-tip="' + esc(x.n + ": " + span(x) + (x.u ? "" : ", " + yrs(age(x)))) + '"><button type="button" data-k="' + x.k + '">' + esc(x.n) + "</button>" + strip(ran(x), COL[FAM[x.t]]) + "</div>", ax = '<div class="r"><span></span>' + axis() + "</div>";
     const g = (t, ks) => "<h3>" + t + '</h3><div class="plot">' + ax + E.filter((x) => ks.includes(x.t) && x.a != null).sort((p, q) => p.a - q.a).map(row).join("") + "</div>";
-    const R = E.filter((x) => (x.t === "gov" || x.t === "old" || D.study.includes(x.k)) && x.a != null), cs = uniq(R.map((x) => x.c)).map((c) => { const a = R.filter((x) => x.c === c).sort((p, q) => p.a - q.a), on = (y) => a.some((x) => ran(x)(y)); let n = 0; for (let y = T0; y <= NOW; y++) n += on(y); return { c: c, a: a, on: on, n: n, f: a[0].a, now: a.some((x) => x.z == null) }; }).sort((p, q) => p.f - q.f);
-    return "<h2>Timeline</h2><p>Each cell is one year, and a filled cell is a year of work.</p><h3>Government research, country by country</h3><p>The earliest found began in Sweden in " + START + ", and the United States followed in 1947. " + cs.filter((c) => c.now).length + " of these " + cs.length + ' countries still have official work with a known starting year. China also has official work, but no dates were found for it.</p><div class="plot">' + ax + cs.map((c) => '<div class="r" data-tip="' + esc(c.c + ": " + c.n + (c.n === 1 ? " year" : " years") + " with a known programme. " + c.a.map((x) => x.n + " (" + span(x) + ")").join(", ")) + '"><span>' + esc(c.c) + ' <span class="mute">from ' + c.f + "</span></span>" + strip(c.on, COL.gov) + "</div>").join("") + "</div>" + g("Government offices and programmes", ["gov", "old", "sec"]) + g("Volunteer and science groups", ["vol", "sci"]); },
+    const R = E.filter((x) => (x.t === "gov" || x.t === "old" || D.study.includes(x.k)) && x.a != null), cs = uniq(R.map((x) => x.c)).map((c) => { const a = R.filter((x) => x.c === c).sort((p, q) => p.a - q.a), on = (y) => a.some((x) => ran(x)(y)); let n = 0; for (let y = T0; y <= NOW; y++) n += on(y); return { c: c, a: a, on: on, n: n, f: a[0].a, now: a.some((x) => x.t === "gov" && x.z == null) }; }).sort((p, q) => p.f - q.f);
+    return "<h2>Timeline</h2><p>Each cell is one year, and a filled cell is a year of work. Where only released files were found, the filled years are those of the records.</p><h3>Government research, country by country</h3><p>The earliest found began in Finland in " + START + ". Sweden followed in 1934, and the United States in 1947. " + cs.filter((c) => c.now).length + " of these " + cs.length + ' countries still have official work with a known starting year. China also has official work, but no dates were found for it.</p><div class="plot">' + ax + cs.map((c) => '<div class="r" data-tip="' + esc(c.c + ": " + c.n + (c.n === 1 ? " year" : " years") + " with a known programme. " + c.a.map((x) => x.n + " (" + span(x) + ")").join(", ")) + '"><span>' + esc(c.c) + ' <span class="mute">from ' + c.f + "</span></span>" + strip(c.on, COL.gov) + "</div>").join("") + "</div>" + g("Government offices and programmes", ["gov", "old", "sec"]) + g("Volunteer and science groups", ["vol", "sci"]); },
   money() { const m = D.money.map((x) => ({ l: x[0], v: x[1], d: x[2], u: x[3], k: x[4] })), pp = D.people.map((x) => ({ l: x[0], v: x[1], u: x[2], k: x[3] }));
     return '<h2>Money and size</h2><p>Only one modern government UFO programme has a published price: 22 million dollars, spread over five years. The budget of the Pentagon\'s present office is classified, and no other government\'s UFO budget was found.</p><p class="run"><b>14 minutes</b> of the 2026 United States defence bill would pay for that whole five-year programme.</p><p class="run"><b>18 days</b> of spending on US military bands would pay for it.</p><p class="run"><b>One quarter</b> of an F-35A fighter is what it cost in all.</p><p class="run"><b>166 to 1</b> is the ratio of military band personnel in 2016 to the 40 staff the Pentagon\'s UFO office reported in 2023.</p>' +
       '<h3>Budgets compared</h3><div class="leg"><span><span class="sw" style="--c:' + KC.uap + '"></span>UFO work</span><span><span class="sw" style="--c:' + KC.biz + '"></span>Companies</span><span><span class="sw" style="--c:' + KC.cmp + '"></span>Rest of government</span></div><p class="note">Each gridline is ten times the one before it. The scale starts at 10,000 dollars. Years differ, and nothing is adjusted for inflation. Hover for what each figure covers.</p>' + dots(m, 4, 12, money) +
-      '<h3>People compared</h3><p class="note">Each gridline is ten times the one before it, starting at one person.</p>' + dots(pp, 0, 4, nf) +
+      '<h3>People compared</h3><p class="note">Each gridline is ten times the one before it, starting at one person.</p>' + dots(pp, 0, 5, nf) +
       '<h3>Defence money and the 2023 Disclosure Act</h3><p>The two House chairs named in reporting as opponents of the act both received defence industry donations. The reports do not show that donations affected what they did.</p><div class="tw"><table><tr><th>Who</th><th>Years</th><th>Donations</th></tr><tr><td>Mike Rogers</td><td class="num">2021 to 2022</td><td>$282,350 from miscellaneous defence donors. Lockheed Martin was the largest contributor, at $60,750.</td></tr><tr><td>Mike Rogers</td><td class="num">2023 to 2024</td><td>$121,200 from miscellaneous defence donors</td></tr><tr><td>Mike Turner</td><td class="num">2023 to 2024</td><td>$62,350 from miscellaneous defence donors and $46,300 from defence aerospace</td></tr></table></div><p class="note">OpenSecrets figures, as reported by <a href="' + BY.p_rogers.src[0][1] + '" target="_blank" rel="noopener">The Debrief</a>.</p>'; },
   method() { return $("#methodT").innerHTML; },
 };
