@@ -215,9 +215,24 @@ assert not unused_ex and not (set(SER) - used_ser)
 for e in ES.ESSAYS:
     for fid in e["flows"]: assert fid in {f["id"] for f in FLOWS}, fid
 
+# ---------------------------------------------------------------- space law
+import laws as LA2
+LPT, LPI = [], {}
+for i2, x in enumerate(LA2.L):
+    g = LA2.G[x["place"]]; kk = (round(g[0], 4), round(g[1], 4))
+    if kk not in LPI: LPI[kk] = len(LPT); LPT.append([g[0], g[1], g[2], []])
+    x["pt"] = LPI[kk]; LPT[x["pt"]][3].append(i2)
+LFI = {f[0]: i2 for i2, f in enumerate(LA2.FAM)}
+for k, b in LA2.BOD.items(): assert b[2] is None or b[2] in PK, (k, b[2])
+LAW = {"fams": [[f[1], f[2], f[0]] for f in LA2.FAM], "st": LA2.ST, "pts": LPT, "bod": {k: {"n": b[0], "d": b[1], "k": b[2] or ""} for k, b in LA2.BOD.items()},
+       "laws": [{"id": x["id"], "fam": LFI[x["fam"]], "red": x["red"], "kind": x["kind"], "st": x["st"], "y": x["y"], "n": x["n"], "pl": LPT[x["pt"]][2], "pt": x["pt"], "t": x["t"], "u": x["u"], "by": x["by"], "rel": x["rel"], "big": x["big"]} for x in LA2.L]}
+NLAW = len(LA2.L); NRED = sum(x["red"] for x in LA2.L); NTIE = sum(len(x["rel"]) for x in LA2.L); LST = collections.Counter(x["st"] for x in LA2.L)
+NCITY = len({x["place"] for x in LA2.L if len(LA2.G[x["place"]]) > 3})
+print("laws", NLAW, "red", NRED, "places", len(LPT), "ties", NTIE, "bodies", len(LA2.BOD), dict(LST))
+
 # words that must not appear
 ALLTEXT = " ".join([f["sum"] + " " + f["bridge"] + " " + f["rec"] + " " + f["kick"] + " " + f["title"] + " " + " ".join(s["t"] + " " + s["cap"] for s in f["steps"]) for f in FLOWS] + [e["html"] + " " + e["kick"] + " " + e["title"] for e in ES.ESSAYS]
-                   + [e["d"] + " " + e["inside"] + " " + e["n"] for e in EX] + [p["d"] + " " + p.get("role", "") for p in PLAYERS] + [how for l in OG.LINKS.values() for _, how in l] + list(RC.GLOSS.values()) + [x[1] for x in HL.H] + [x[5] for x in HL.X] + [o.get("note", "") for o in SP])
+                   + [e["d"] + " " + e["inside"] + " " + e["n"] for e in EX] + [p["d"] + " " + p.get("role", "") for p in PLAYERS] + [how for l in OG.LINKS.values() for _, how in l] + list(RC.GLOSS.values()) + [x[1] for x in HL.H] + [x[5] for x in HL.X] + [o.get("note", "") for o in SP] + [x["n"] + " " + x["t"] + " " + " ".join(z[1] for z in x["rel"]) for x in LA2.L] + [b[0] + " " + b[1] for b in LA2.BOD.values()] + [f[1] + " " + f[2] for f in LA2.FAM])
 PLAIN = re.sub(r"<[^>]+>", " ", ALLTEXT)
 for bad in ["middlem", " dearer", " dear ", "spiral", " I ", " my ", " our ", " we ", " We ", " Our ", "\u2014", "Welcome to Your Galaxy", "genuinely", "straightforward", "delve", "tapestry", "landscape", "crucial", "testament", "It's worth noting",
             "not just", "Not just", "isn't just", "more than just", " realm", "navigate", "underscore", "pivotal", "investigat" + "ive", " his own ", "mankind's", "manned"]:
@@ -261,7 +276,16 @@ ABOUT = """
 
 <p><b>The small dots</b> are %(nwd)d space organisations taken from Wikidata rather than chosen for this map, shaded in two colours for companies and government bodies. Hovering gives what each one is.</p>
 
-<p>The <i>On the map</i> box switches each kind on and off. <i>Show only the largest of each kind</i> hides %(nsm)d smaller bodies. <i>Show only the bodies with the most weight</i> leaves %(ntop)d bodies and people. Place names are switched on and off beside the Flat map button in the basemap box. The search box at the top left finds an organisation, person, country, spaceport, launch or chapter.</p>
+<p>The <i>On the map</i> box switches each kind on and off. <i>Show only the largest of each kind</i> hides %(nsm)d smaller bodies. <i>Show only the bodies with the most weight</i> leaves %(ntop)d bodies and people. Place names are switched on and off beside the Flat map button in the basemap box. The search box at the top left finds an organisation, person, country, spaceport, launch, law or chapter.</p>
+
+
+<h3>Space Law</h3>
+
+<p>The <i>Space law</i> button opens a box in the middle of the map with the whole field: %(nlaw)d treaties, laws, rules, orders and court rulings in %(nfam)d families. Click a family to open it and a title to read its page, which says what the text does, how it came about and how it has worked out. The find box takes a name, a country or a year. The arrows at the top go back and forward, and each page has a button that shows where the law was made.</p>
+
+<p>The <i>Law network</i> button, or the tab inside the box, draws how they connect. Each diamond is a law or ruling, and the circles are %(nbod)d bodies that made them or work under them. Hovering over one lights up everything it is tied to. Scroll to zoom in and more names appear. Clicking a mark opens its page, and the back arrow returns to the network where you left it.</p>
+
+<p>A hollow diamond is a text that does not bind anyone, is still a draft, is waiting to take effect or has ended. The %(nred)d in red are those whose stated reason does not hold up, and the page says what went wrong with it. To see the laws on the map itself, tick <i>Space laws</i> in the <i>On the map</i> box.</p>
 
 
 <h3>The Two Launch Site Layers</h3>
@@ -292,7 +316,7 @@ ABOUT = """
 <p>The Reference Library of %(ness)d guides sits under the title box. They are longer reading, written to the reader: how to read the launch calendar, how a Moon lander gets paid for, how land becomes a launch site, and how to pick a spot on the Moon. Each ends with where to look things up.</p>
 
 <p class="mute">The Method section explains how slides are sourced, where the data comes from and what is not covered.</p>
-""" % {"nsl": nslides, "parts": " ".join(PARTDESC), "norg": NORG, "nppl": NPPL, "nrings": len(RINGS), "nex": len(EX), "nsm": nsm, "ntop": ntop, "ness": len(ES.ESSAYS), "nwd": len(PTS), "nsp": len(SP), "nlau": len(LA["rows"]), "nhl": NHL, "nby": len(BYR)}
+""" % {"nsl": nslides, "parts": " ".join(PARTDESC), "norg": NORG, "nppl": NPPL, "nrings": len(RINGS), "nex": len(EX), "nsm": nsm, "ntop": ntop, "ness": len(ES.ESSAYS), "nwd": len(PTS), "nsp": len(SP), "nlau": len(LA["rows"]), "nhl": NHL, "nby": len(BYR), "nlaw": NLAW, "nfam": len(LA2.FAM), "nbod": len(LA2.BOD), "nred": NRED}
 
 rows_type = "".join("<tr><td>%s</td><td>%d</td><td>%d</td></tr>" % (H.escape(t[1]), bytype[t[0]], toptype[t[0]]) for t in TYPES)
 rows_reg = "".join("<tr><td>%s</td><td>%d (%s)</td></tr>" % (REGNAME[k], v, pct(v, len(PLAYERS))) for k, v in byreg.most_common())
@@ -301,7 +325,7 @@ li_ser = "".join("<li><b>%s</b> (%s): %d countries%s.</li>" % (H.escape(SER[k]["
 METHOD = """
 <h2>What the Map Shows</h2>
 
-<p>The map covers the infrastructure of space exploration. It has a calendar of upcoming launches, a directory of organisations and people, a layer of space organisations from Wikidata, the rings marking the sites that have reached orbit, every spaceport in the world, and a story map. The map was built on %(built)s.</p>
+<p>The map covers the infrastructure of space exploration. It has a calendar of upcoming launches, a directory of organisations and people, a layer of space organisations from Wikidata, the rings marking the sites that have reached orbit, every spaceport in the world, a guide to space law with its network, and a story map. The map was built on %(built)s.</p>
 
 
 <h2>How Slides Are Sourced</h2>
@@ -346,6 +370,21 @@ METHOD = """
 <tr><th>Region</th><th>Bodies and people in the directory</th></tr>
 %(rows_reg)s
 </table>
+
+
+<h2>Space Law</h2>
+
+<p>The %(nlaw)d entries were chosen to cover every part of the field, from the five United Nations treaties to the state law that closes a beach in Texas. %(nin)d are in force, %(nrul)d are rulings, votes or settlements, %(nsoft)d were agreed without being binding, %(ndr)d are drafts, %(nend)d have ended and one is signed but waiting for enough countries to ratify it. Each page links one source: the text itself or an official page where one could be reached, and otherwise an encyclopedia entry, a law firm's or news report, or the research guide of the Space Court Foundation, which lists national space laws by country.</p>
+
+<p>The texts from 2025 and 2026 were looked up in December 2026. For older ones, background such as who was in office, what prompted a law and what followed is stated as a matter of public record and does not have a link of its own. None of this is legal advice.</p>
+
+<p><b>What is in red.</b> The %(nred)d entries in red are those where the reason given for the rule does not hold up on the evidence. Either its own makers dropped it, it turned out to be mistaken, it is being applied well beyond what it covered, or it leaves out a larger cost to people who had no say. This is a judgement made for this map, and each page gives the grounds for it. An entry that is not in red is not being endorsed.</p>
+
+<p><b>The network.</b> Each of the %(ntie)d lines between two laws is a tie described on the law's page, such as carrying out a treaty or cutting against it. The lines from a law to a body say that the body made it, decided it, or is one of those it chiefly applies to. The position of a mark has no meaning beyond its family.</p>
+
+<p><b>On the map.</b> A law is placed where it was made: the parliament, ministry, court or agency. Texts of the United Nations are at its headquarters in New York or its offices in Vienna and Geneva. %(ncity)d of the %(nlpt)d places are set at the town because the exact building was not confirmed.</p>
+
+<p><b>What is left out.</b> The list does not have every space law there is. National laws on broadcasting and telephones, acts that only approve a treaty, yearly budgets, most two-country cooperation agreements and most state laws that subsidise spaceports are not here. Belarus, Chile, Iran, Iraq, Kuwait, Lithuania and Qatar are listed by the research guide as having space decrees or laws that could not be checked well enough to describe.</p>
 
 
 <h2>The Rings and the Spaceports</h2>
@@ -402,7 +441,7 @@ METHOD = """
 </table>
 
 <p>Most of the named examples are from the United States. That reflects where most of the money is spent and where auditors and reporters have published the most.</p>
-""" % {"built": BUILT, "asof": ASOF, "ndata": ndata, "li_ser": li_ser, "nrings": len(RINGS), "rows_type": rows_type, "rows_reg": rows_reg, "rows_mv": rows_mv,
+""" % {"nlaw": NLAW, "nred": NRED, "ntie": NTIE, "ncity": NCITY, "nlpt": len(LPT), "nin": LST["f"], "nrul": LST["r"], "nsoft": LST["n"], "ndr": LST["d"], "nend": LST["e"], "built": BUILT, "asof": ASOF, "ndata": ndata, "li_ser": li_ser, "nrings": len(RINGS), "rows_type": rows_type, "rows_reg": rows_reg, "rows_mv": rows_mv,
        "nwd": len(PTS), "wdasof": WD["asof"], "norg": NORG, "nppl": NPPL, "wdus": WDC["United States"], "wdnolabel": WDNONAME,
        "wdkinds": "; ".join("%s %d" % (H.escape(WDKIND[k].lower()), WDN[k]) for k in ["agency", "launch", "spaceco", "industry", "maker", "aero"] if WDN[k]),
        "nsp": len(SP), "s0": SPN[0], "s1": SPN[1], "s2": SPN[2], "s3": SPN[3], "nlib": len(LIB), "nx": len(LA["rows"]) - len(LIB), "nhl": NHL, "nby": len(BYR), "nlau": len(LA["rows"]), "nmil": LTY["Government/Top Secret"], "nsec": NSEC, "narm": LTY["Government/Top Secret"] - NSEC}
@@ -443,7 +482,7 @@ h = h[:pa] + base64.b64encode(buf.getvalue()).decode() + h[pb:]
 
 # ---------------------------------------------------------------- assemble
 DATA_OUT = {"meta": {"built": BUILT_ISO, "title": TITLE}, "types": TYPES, "regions": REG, "parts": PARTS, "flows": FLOWS, "players": PLAYERS, "ex": EX, "cty": CTY, "gloss": RC.GLOSS, "cen": CEN,
-            "series": SER, "storyser": sorted(used_ser), "pts": PTS, "ptk": PTK, "pow": POW, "ptg": GROUPNAME, "ports": PORTS, "lau": LAU, "ba": {"pts": RINGS, "total": len(RINGS)}, "essays": ES.ESSAYS, "dg": []}
+            "series": SER, "storyser": sorted(used_ser), "pts": PTS, "ptk": PTK, "pow": POW, "ptg": GROUPNAME, "ports": PORTS, "lau": LAU, "ba": {"pts": RINGS, "total": len(RINGS)}, "essays": ES.ESSAYS, "dg": [], "law": LAW}
 a = h.index(TV); b = h.index("</script>", a)
 h = h[:a] + "window.SPACE_DATA = " + json.dumps(DATA_OUT, ensure_ascii=False, separators=(",", ":")) + ";\n" + h[b:]
 
@@ -575,7 +614,7 @@ resub(r"function lede\(\) \{.*?\n\}",
   const ns = FLOWS.reduce((a, f) => a + f.steps.length, 0), np = PLAY.filter((p) => p.t === "ppl").length;
   $("#lede2").innerHTML = esc(D.lau.rows.length + " upcoming launches, " + D.lau.rows.filter((r) => new RegExp(D.lau.by).test(r.n)).length + " of them beyond Earth orbit \u00b7 " + PORTS.length + " spaceports") + '<br>' +
     esc((PLAY.length - np) + " organisations and " + np + " people with cards" + (GIGA ? " \u00b7 " + GIGA.total.toLocaleString("en") + " more organisations from the public record" : "")) + '<br>' +
-    esc("Story map of " + ns + " slides \u00b7 " + ESSAYS.length + " guides");
+    esc(LAWS.length + " space laws and rulings \u00b7 story map of " + ns + " slides \u00b7 " + ESSAYS.length + " guides");
 }""")
 # index: organisations and people apart
 rep("""const ixP = PLAY.map((p) => [p.n, "p", p.k, TYPES[TYPE_I[p.t]][1] + " \u00b7 " + p.city]).sort(az);""",
@@ -620,6 +659,34 @@ resub(r"  h \+= '<label class=\"chk\"><input type=\"checkbox\" data-lay=\"ex\"'.
 rep("Organisations, records and sources for this chapter", "Organisations and sources for this chapter")
 # the template shifted mid-sized areas twice to clear the side panels (once in cameraForBounds, once as padding); the box's own midpoint is the right centre
 rep("const cc = cam.center; moveCam({ center: [cc.lng != null ? cc.lng : cc[0], cc.lat != null ? cc.lat : cc[1]],", "moveCam({ center: [(x0 + x1) / 2, (y0 + y1) / 2],")
+# ---- space law: the box, its network and the map layer (laws.py, lawbox.js, lawbox.css)
+rep("/* Who Runs Space: the launch box and its tabs */", open(HERE + "lawbox.css", encoding="utf-8").read() + "/* Who Runs Space: the launch box and its tabs */")
+rep("/* ---------- tooltip and glossary ---------- */", open(HERE + "lawbox.js", encoding="utf-8").read() + "\n/* ---------- tooltip and glossary ---------- */")
+rep('<div id="rcol">', """<div id="bevShade" class="min"></div>
+<div id="bev" class="card min" role="dialog" aria-label="Space law"><div class="bvh"><button id="bevBack" type="button" title="Back" aria-label="Back">&#8592;</button><button id="bevFwd" type="button" title="Forward" aria-label="Forward">&#8594;</button>
+<button id="bevTabM" class="tab" type="button">The whole picture</button><button id="bevTabW" class="tab" type="button">The network</button><span class="sp"></span><button id="bevMin" type="button" title="Close" aria-label="Close">&times;</button></div>
+<div id="bevBody" class="scroll"></div></div>
+<div id="rcol">""")
+rep('<div class="btnrow"><div id="storyBtn"', '<div class="btnrow"><div id="bevBtn" class="card" role="button" tabindex="0" title="Every space law on the map, by family">Space law</div><div id="webBtn" class="card" role="button" tabindex="0" title="How the laws connect to each other and to the bodies behind them">Law network</div><div id="storyBtn"')
+rep("ports: false, portOnly: false, ba: true", "ports: false, portOnly: false, laws: false, ba: true")
+rep("KEEP = { flows: S.flows,", "KEEP = { laws: S.laws, flows: S.flows,")
+rep("  addPorts();\n", "  addPorts(); addLaws();\n")
+rep('["ports", "ports-lab", "ba", "arcs-all-case"', '["laws", "lawhi", "ports", "ports-lab", "ba", "arcs-all-case"')
+rep("  restylePorts(); setPlayers(); paintOverview();\n}", "  restylePorts(); restyleLaws(); setPlayers(); paintOverview();\n}")
+rep('vis("schools", S.schools); visPorts();', 'vis("schools", S.schools); visPorts(); visLaws();', count=2)
+rep('"arcs-now", "dots", "ports", "ba", "schools"];', '"arcs-now", "dots", "laws", "ports", "ba", "schools"];')
+rep('const near1 = (f) => f.layer.id === "players" || f.layer.id === "ports",', 'const near1 = (f) => f.layer.id === "players" || f.layer.id === "ports" || f.layer.id === "laws",')
+rep('    else if (f.layer.id === "ports") tip(portHtml(p)', '    else if (f.layer.id === "laws") tip(lawTip(p.i), oe.clientX, oe.clientY);\n    else if (f.layer.id === "ports") tip(portHtml(p)')
+rep('{ layers: ["players", "ex-story", "ex", "ports", "arcs-hit"].filter(', '{ layers: ["players", "ex-story", "ex", "laws", "ports", "arcs-hit"].filter(')
+rep('      if (f.layer.id === "ports") return openPort(p.i, false);', '      if (f.layer.id === "laws") return PIC.place(p.i);\n      if (f.layer.id === "ports") return openPort(p.i, false);')
+rep('  LZ.rows.forEach((r) => { if ((r.n + " " + r.r).toLowerCase()', '  LAWS.forEach((x) => { if ((x.n + " " + x.pl).toLowerCase().includes(q)) out.push(["l", x.i, x.n, "space law \u00b7 " + x.y]); });\n  LZ.rows.forEach((r) => { if ((r.n + " " + r.r).toLowerCase()')
+rep('else if (k === "s") openPort(+v, true);', 'else if (k === "s") openPort(+v, true); else if (k === "l") PIC.law(+v);')
+rep('placeholder="Find an organisation, person, spaceport, launch or country"', 'placeholder="Find anything on the map"')
+rep('Hides every other point and line.</div>\' + h; }', """Hides every other point and line.</div>' + h; }
+  h += '<label class="chk"><input type="checkbox" data-lay="laws"' + (S.laws ? " checked" : "") + '><span class="sw dmd" style="background:' + lawCol() + '"></span>Space laws <span class="n" style="margin-left:auto">' + LAWS.length + '</span></label>' +
+    '<div class="desc">A diamond at each place where a space law was made or a case decided, bigger where there were more. Click one to read. The <i>Space law</i> button lists them all.</div>';""")
+rep("wireRD(); wireLau();", "wireRD(); wireLau(); PIC.start();")
+rep("openExample, openPort, lzGo,", "openExample, openPort, PIC, WEB, lzGo,")
 left = collections.Counter(re.findall(r"[Oo]ffshore|leaked|Legally|Elsewhere|ICIJ|OFFSHORE|tax haven", h[:h.index("window.SPACE_DATA")] + h[h.index("</script>", h.index("window.SPACE_DATA")):].split('window.PLATE_IMG')[0]))
 print("left-over template words outside the data:", left)
 open(OUT, "w", encoding="utf-8").write(h)

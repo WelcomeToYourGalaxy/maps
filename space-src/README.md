@@ -32,3 +32,12 @@ The map covers the infrastructure of space exploration beyond Earth orbit: money
 
 Layout changes made in `build.py`, `add.js` and `add.css`: the title box and the library box are one width with a 6-pixel gap between them (`libSize`); the place-names switch sits beside the Flat map button; the launch box has a pull-up button, and a pulled-up box and the bar of buttons above it shrink to the same narrow width; every launch tab carries a day (`lzTab`), marked "no day set" where the calendar knows only a month, quarter or year; the rings ("Where rockets leave from") are on when the map opens and the spaceport layer is off.
 Clicking a launch flies the map to zoom 6.8. Hovering over a category button in the launch box shows what it covers (`LZTIP` in `add.js`).
+
+## Space law (the box, the network and the map layer)
+
+- `laws.py` holds the 12 families, 151 entries, 25 bodies and the place of each. Every entry has one written page (`t`), one source link, the bodies behind it (`by`) and its ties to other entries (`rel`: id and the words that complete "this law ... that law").
+- `lawbox.js` and `lawbox.css` draw the box: the whole picture (families with a find box), the network, and a page for each law, body and place, with back and forward arrows. The network is an SVG laid out when the page opens; labels give way to each other and more appear on zooming in.
+- The map layer `laws` is off until ticked. Show on the map turns it on.
+- `red=1` is kept for rules whose stated reason was dropped by their own makers, turned out mistaken, is stretched well beyond what it covered, or leaves out a larger cost to people who had no say. The page must say which, in words.
+- Status letters: f in force, n agreed but not binding, d draft, w waiting for ratification, e ended, r decided.
+- Check before reuse: the EU Space Act, Germany's and Switzerland's drafts, the FAA waiver rule, the UN draft principles on space resources, the learning period (to 1 January 2028) and launch indemnity (to 30 September 2028) will all move.
