@@ -82,7 +82,13 @@ def api(h,**q):
     try: return json.loads(raw('https://%s/w/api.php'%h,up.urlencode(q).encode()))
     except Exception as e: print('api',h,str(e)[:90],flush=True); return {}
 PRE='PREFIX wd: <http://www.wikidata.org/entity/> PREFIX p: <http://www.wikidata.org/prop/> PREFIX ps: <http://www.wikidata.org/prop/statement/> PREFIX pq: <http://www.wikidata.org/prop/qualifier/> PREFIX wdt: <http://www.wikidata.org/prop/direct/> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> '
-ids=[o['q'] for o in N if o['q']]
+t2q={}; TT=sorted({o['t'] for o in N if o['t']})
+for i in range(0,len(TT),50):
+    d=api('en.wikipedia.org',action='query',prop='pageprops',ppprop='wikibase_item',titles='|'.join(TT[i:i+50]),redirects=1).get('query',{}); m={r['from']:r['to'] for r in d.get('normalized',[])+d.get('redirects',[])}; pq={x['title']:x.get('pageprops',{}).get('wikibase_item','') for x in d.get('pages',[])}
+    for t in TT[i:i+50]: u=m.get(t,t); u=m.get(u,u); t2q[t]=pq.get(u,'')
+for o in N: o['q']=t2q.get(o['t']) or o['q']
+D['q']={o['id']:o['q'] for o in N}; print('q',sum(bool(o['q']) for o in N),flush=True)
+ids=sorted({o['q'] for o in N if o['q']})
 for i in range(0,len(ids),60):
     v=' '.join('wd:'+x for x in ids[i:i+60])
     for q in('SELECT DISTINCT ?o ?pos ?pl ?h ?l ?a ?b WHERE { VALUES ?o { %s } ?pos wdt:P361|wdt:P2389|wdt:P1001|wdt:P642 ?o . ?h p:P39 ?s . ?s ps:P39 ?pos . ?s pq:P580 ?a . FILTER(YEAR(?a) >= 2021) OPTIONAL { ?s pq:P582 ?b } OPTIONAL { ?h rdfs:label ?l . FILTER(LANG(?l)="en") } OPTIONAL { ?pos rdfs:label ?pl . FILTER(LANG(?pl)="en") } }'%v,
