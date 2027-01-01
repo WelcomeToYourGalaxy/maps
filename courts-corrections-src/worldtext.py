@@ -670,5 +670,140 @@ def disenfranch(i, W, X):
 def wrongful(i, W, X):
     return ('ok?', '') if X['IND'].get(i, {}).get('dp') == 'A' else None   # nobody can be wrongly sentenced to death where the penalty is gone
 
-GENS = dict(fines_jail=fines_jail, mand_min=mand_min, plea=plea, adult_court=adult_court, stacking=stacking, oldlaw=oldlaw, vanish=vanish, inspect=inspect, investig=investig, rehab=rehab, unequal=unequal, costs=costs, jury=jury, witnesses=witnesses, extradition=extradition, money_bail=release, wrongful=wrongful, solitary=solitary, conv_rate=conv_rate, life_nopar=life_nopar, who_picks=who_picks, jud_immunity=jud_immunity, torture=torture, lawyer=lawyer, hold=hold, promises=promises, comp=comp, special_courts=special_courts, prison_labour=prison_labour,
-            disenfranch=disenfranch, children=children, corporal=corporal, gay=gay, blasph=blasph, abort=abort, drugs=drugs, migrants=migrants, race=race, deaths=deaths, women=women, status_crimes=status_crimes)
+# ---------------------------------------------------------------- round 5: inside prisons and police stations (inside.py)
+import inside as IN, json as _j, os as _o
+US_ID = _j.load(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), 'data', 'usdos.json')))
+def USD(i, X): return ['United States Department of State, human rights report for 2023: %s (copy kept by ecoi.net)' % X['pname'](i), 'https://www.ecoi.net/en/document/%d.html' % US_ID[i]]
+SALC = ['Southern Africa Litigation Centre, Vagrancy-related provisions in criminal laws in Africa (January 2018)', 'https://icj-kenya.org/wp-content/uploads/2018/01/Vagrancy-laws-in-Africa-by-Southern-Africa-Litigation-Center-SALC.pdf']
+COEA = ['Council of Europe, replies of governments on judgments in absentia, PC-OC (2013) 01 Rev.3', 'https://rm.coe.int/168008a6ab']
+SP25 = ['Council of Europe, SPACE I 2025, table 14, people held on 31 January 2025', 'https://wp.unil.ch/space/files/2026/06/260626_rapport-space-i-2025.pdf']
+AM25 = ['Amnesty International, Death Sentences and Executions 2025', 'https://www.amnesty.org/en/wp-content/uploads/2026/05/ACT5007782026ENGLISH.pdf']
+def y23(t): return t if '2023' in t or '2024' in t or '2022' in t else t + ' That was the position in 2023.'
+
+def health(i, W, X):
+    if i in IN.HEALTH_OK: return ('ok', 'a report by the United States government for 2023 found no serious problem with conditions in its prisons')
+    if i not in IN.HEALTH: return None
+    k, a = IN.HEALTH[i]
+    if k == 'M': b = pick(i, 'hm', 'Inside, you cannot go to a doctor on your own. You tell an officer, the officer decides whether to pass it on, and then somebody has to find a car and two guards to take you. A chest infection or a bad tooth that would be a nuisance at home can turn dangerous in that time. If somebody you know is ill in prison, get the name of the illness and of the medicine in writing, give a copy to the prison, and keep one with the date on it.',
+        'Almost everybody in prison goes home one day, so tuberculosis or scabies that nobody treats in a cell goes home with them. Three questions tell you most of what you need to know about a prison: is there a doctor on the staff, how long do people wait for a hospital appointment, and who pays for the medicine? If the answer to the last one is the family, people without a family go without.',
+        'The person who is ill has no other doctor to go to and no chemist to walk to. That is why the rules say that the state has to provide the care, free, and of the same standard as outside. When a prison says that it asked for an ambulance, ask for the time of the request and the time the ambulance came. Those two numbers are in a logbook somewhere.')
+    elif k == 'F': b = pick(i, 'hf', 'When a prison does not feed people properly, what you eat depends on who visits you. Somebody whose family lives near and has a little money gets by. A person from the other end of the country, or a foreigner, or somebody whose family has given up on them, goes hungry. The family is punished as well, in bus fares and food and days off work, for something only one of them was sentenced for. If you send food, ask the other families at the gate what gets through and on which day.',
+        'A judge can take away your freedom. No judge sentences anybody to be hungry. People who are weak from hunger catch whatever is going round, and in a crowded cell something usually is. Some also end up owing favours to the prisoners who do have food, and pay for it in other ways. Local churches and charities often know which prison is short, and what the guards will let in.')
+    else: b = pick(i, 'hw', 'Picture one tap and one toilet for fifty people in hot weather. Stomach illness and skin disease go through a cell like that in days, and nobody can move away from it. A working toilet and a water pipe cost very little next to what a prison costs to run. If you visit somebody, write down what they tell you about the water and the toilets, with the date. An inspector can use that, and cannot do much with a general complaint.',
+        'People locked in a room cannot fetch their own water or step outside when the toilet overflows. So dirty water that would make one family ill makes a whole block ill. Ask who tests the water, how many people share each toilet, and how many hours a day the tap runs. A prison that is run properly can answer all three.')
+    return ('bad', [y23(a), b], [USD(i, X), X['MANDELA']])
+
+def incom(i, W, X):
+    if i in IN.INCOM_OK: return ('ok', 'people who are arrested can usually see a lawyer without delay, going by a report for 2023')
+    if i not in IN.INCOM: return None
+    b = pick(i, 'ic', 'The first days matter most to the case. Somebody who is tired, frightened and alone will sign a great deal, and many courts give a signed statement more weight than anything the person says later. A lawyer in the room changes how the questions are asked. If somebody you know is taken, write down the time, the place and any names or numbers on the uniforms, and go to the police station, a lawyer and a human rights group on the same day.',
+        'From the outside it looks like this: somebody does not come home, the police station says that it has nobody of that name, and the family goes from office to office with a photograph. Meanwhile nobody can bring the medicine that the person takes, and there is no witness if they are hurt. Keep asking, and ask in writing. An officer who has to sign for a letter with a name on it has a reason to be careful with that person.',
+        'If you do not know where somebody is, you cannot send a lawyer there. So the questioning goes on with nobody checking it, and by the time the family finds the person there may already be a confession. Most countries have a court order, often called habeas corpus, that makes the police bring a person before a judge and explain why they are being held. A relative can usually ask for it without waiting for the person to sign anything.')
+    return ('bad', [y23(IN.INCOM[i][1]), b], [USD(i, X)])
+
+def admin(i, W, X):
+    if i not in IN.ADMIN: return None
+    b = pick(i, 'ad', 'A charge is what lets you defend yourself. Once you know what you are supposed to have done, you can find the person who saw you somewhere else that day, or show that the signature is not yours. Without one there is nothing to answer and no trial to wait for. Governments say that they need this for terrorism or spying, where the evidence is secret. The trouble is that nobody outside can check whether there is any.',
+        'You may be told only that you are a danger. You cannot prove that you are not going to do something. Ask three things about a power like this: who signs the order, how soon a judge looks at it, and how many times it can be renewed. If the answers are an official, never, and no limit, it can be used on somebody who has organised a strike as easily as on somebody who has built a bomb.')
+    return ('bad', [y23(IN.ADMIN[i][1]), b], [USD(i, X)])
+
+def sexual(i, W, X):
+    if i not in IN.SEX: return None
+    b = pick(i, 'sx', 'Somebody in a cell cannot leave, cannot lock the door from the inside, and may have to report it to the colleague of the person who did it. So most of it is never reported, and a small official number says little about how much there is. A complaint to a body outside the prison, such as an ombudsperson or a women\'s group, is safer than one to the officer on duty. A medical examination in the first three days is the strongest evidence, if a doctor can be reached.',
+        'The United Nations rules say that women prisoners should be guarded by women, and that prisoners must be able to complain without the staff reading it. Both are there because of cases like these. If somebody tells you that this happened to them, believe them, write down their words with the date, and ask them what they want to do before you tell anyone else.')
+    return ('bad', [y23(IN.SEX[i][1]), b], [USD(i, X)])
+
+def solitary2(i, W, X):
+    r = solitary(i, W, X)
+    if i not in IN.SOLI or (r and r[0] == 'bad'): return r
+    b = pick(i, 's2', 'The United Nations rules for prisons say that nobody should be kept alone for more than 15 days in a row. After about that long, 22 hours a day with no one to talk to begins to do lasting harm to the mind. People talk to themselves, cannot sleep, and hurt themselves. It is usually ordered by the prison and not by a judge, and the offence can be as small as talking back.',
+        'Being alone for a day may sound like a rest in a crowded prison. After two weeks it stops being one. People lose track of the time, hear things, and find it hard to be around others when they come out, which may be the day they go home. The United Nations rules for prisons set the limit at 15 days in a row for that reason. Ask the prison for its register: every stay should be in it, with the date it began, the date it ended and the reason.')
+    return ('bad', [y23(IN.SOLI[i][1]), b], [USD(i, X), X['MANDELA']])
+
+def deaths2(i, W, X):
+    r = deaths(i, W, X)
+    if r or i not in IN.DEAD: return r
+    b = pick(i, 'd2', 'When you lock somebody up you take over their safety completely. They cannot go to a doctor, leave a room with a violent person in it, or open a window. So every death inside needs an explanation from the state, and this country does not give the United Nations a yearly count that could be compared with others. Ask for the investigation report on each death, and if there is none, ask why.',
+        'This country does not give the United Nations a yearly count of deaths in prison, so what is known comes from families, charities and the occasional official. That means that the real number is probably higher. A family has the right to ask for the medical file and for an examination by a doctor who does not work for the prison. It has to be asked for quickly, before the burial.')
+    return ('bad', [y23(IN.DEAD[i][1]), b], [USD(i, X)])
+
+def prison_labour2(i, W, X):
+    r = prison_labour(i, W, X)
+    if r or i not in IN.LABOUR: return r
+    b = 'Work can be a good thing in prison, where the days are long. It is different when the work is the punishment. The United Nations rules for prisons say that it must not be meant to hurt, that it should be useful, and that it should be paid and safe. Questions to put to the prison service: what is the hourly rate, who buys what is made, and what happens to somebody who says no?'
+    return ('bad', [y23(IN.LABOUR[i][1]), b], [USD(i, X), X['MANDELA']])
+
+def special_courts2(i, W, X):
+    r = special_courts(i, W, X)
+    if i not in IN.CIVMIL: return r
+    b = 'The judge in a military court is an officer, and an officer has a commander. That is a poor position from which to decide a case that the army cares about. The hearings are often closed, the lawyer may have to be approved, and the appeal can go to another military court. If you are ever told that your case is going there, ask in writing for it to be moved to an ordinary court before you answer anything else, because it is much harder to move later.'
+    return ('bad', [y23(IN.CIVMIL[i][1]), b], [USD(i, X)] + (r[2] if r else []))
+
+def absentia(i, W, X):
+    if i in IN.ABSENT_OK:
+        return ('ok', 'nobody is tried for a serious crime without being there, or only in rare cases' if IN.ABSENT_OK[i] == 'C' else 'the law gives people the right to be at their own trial')
+    if i not in IN.ABSENT: return None
+    k, a = IN.ABSENT[i]
+    a = a + ' That is how the government described its law to the Council of Europe in 2013.' if k == 'C' else y23(a)
+    b = pick(i, 'ab', 'You might find out years later, at an airport or when you renew a passport. The court never heard that you were in hospital that week, or that the witness owed you money, because nobody there knew. Somebody who runs away should not be able to stop a trial for ever, and few people would disagree with that. What matters is whether you were told about it, and whether you get a new trial if you were not. If you move house while a case is open, give the court the new address in writing and keep the receipt.',
+        'A trial without the accused is quick, and it nearly always ends in a conviction, since the person who could explain is missing. Sometimes they are hiding. Sometimes the letter went to an old address. Ask two things about any judgment like this: how was the person told, and can they have the whole trial again? If the answer to the second is no, one lost letter can cost somebody years.')
+    return ('bad', [a, b], [COEA if k == 'C' else USD(i, X)])
+
+def vagrancy(i, W, X):
+    if i in IN.VAGR_OK: return ('ok', 'being homeless is not a crime in the penal code, going by a 2018 survey of African laws')
+    if i not in IN.VAGR: return None
+    a = IN.VAGR[i][1] + ' The law was read for a survey published in January 2018 and may have been changed since.'
+    if i in ('LBY', 'TUN'): b = 'People beg because they need to eat that day. A fine they cannot pay or a night in a cell leaves them poorer, and the next day they are back. The money spent on the arrest, the cell and the hearing would pay for a good many meals.'
+    else: b = pick(i, 'vg', 'Nothing has to have been stolen and nobody has to have been hurt. It is enough to be poor in a place where a police officer can see you. Laws like this came from Europe, where they were used to force people to take work, and the colonial powers brought them along. Today they are used on street sellers, sex workers, people with a mental illness, and anyone who cannot pay the officer to look away. Someone stopped under one of them can ask which section of the law it is and what they are supposed to have done.',
+        'So you can be arrested for what you are and not for anything you did. It is hard to defend yourself against that, because there is no act to deny. A few nights in a cell can also cost somebody the small job they had. These laws came with the colonial powers, and several countries in Africa have already dropped them without any harm.')
+    return ('bad', [a, b], [SALC])
+
+def aftersent(i, W, X):
+    if i not in IN.AFTER: return None
+    n, p = IN.AFTER[i]; nm = X['pname'](i)
+    a = 'In %s %s people were being held as "dangerous offenders" on 31 January 2025, %s. This is not the same as a sentence. A court has decided that they may do something in the future, and they can be kept in for that reason, in some cases after they have served the time for what they did.' % (nm, X['num'](n), 'about one prisoner in six' if p > 15 else '%s in every thousand prisoners' % X['num'](p * 10) if p >= .2 else 'a very small part of all prisoners')
+    b = 'Some of these people have done terrible things and might do them again. Nobody can measure that exactly, and an official who lets somebody out will be blamed if it goes wrong, so it is easier to say no. Since there is no end date, everything depends on the reviews. Ask how often the review takes place, whether the person gets a lawyer and an independent doctor for it, and how many people were released last year.'
+    return ('bad', [a, b], [SP25])
+
+def deathrow(i, W, X):
+    dp = X['IND'].get(i, {}).get('dp'); nm = X['pname'](i)
+    if i == 'USA':
+        a = 'In the United States fewer than 2,000 people were under sentence of death at the end of 2025. Amnesty International said that its count had never been that low before. Some sentences had been reduced, and some of the people had died in prison of natural causes.'
+    elif i in IN.ROW:
+        n, mn = IN.ROW[i]
+        a = 'In %s %s waiting to be executed at the end of 2025, by Amnesty International\'s count.%s' % (nm, ('at least ' if mn else '') + 'one person was' if n == 1 else '%s%s people were' % ('at least ' if mn else 'about ' if i == 'IDN' else '', X['num'](n)), IN.ROWX.get(i, ''))
+    elif i in IN.ROWPLUS:
+        a = 'People were waiting to be executed in %s at the end of 2025. Amnesty International could not find out how many%s.' % (nm, ', because the figure is a state secret' if i == 'CHN' else '')
+    elif i in IN.ROW0: return ('ok', 'nobody was waiting to be executed at the end of 2025')
+    elif dp == 'A': return ('ok', '')
+    else: return None
+    b = pick(i, 'dr', 'After the sentence there are appeals, and then a request for mercy, and it can all take ten or twenty years. Through that time the person does not know whether this is the year. Some stop sleeping or become seriously ill in the mind, and some give up their appeals to get it over with. A child who was small at the time of the trial can be an adult by the time it ends.',
+        'People on death row are often kept apart from other prisoners, with little to do and few visits. Some of them did not commit the crime. It can take many years for a mistake to come out, so the waiting that wears people down is also what gives an innocent person a chance. Ending the death penalty would take away the one without taking away the other.')
+    b += ' If you want to help, letters get through to death row in many countries, and abolition groups can tell you who has asked for one.'
+    return ('bad', [a, b], [AM25])
+
+def nobail(i, W, X):
+    if i not in IN.NOBAIL: return None
+    b = pick(i, 'nb', 'So the police officer who writes down the charge has also decided where you will spend the next year or two. The judge may see that the evidence is thin, that you have small children and have never been in trouble, and still has no choice. If the charge can be changed to something less serious, bail may become possible, and that is the first thing for a lawyer to look at.',
+        'The reason given is that serious crimes need a firm answer. But nobody has been convicted yet. A judge who could look at each case could still keep a dangerous person in, and could let out the one who was arrested by mistake. Anyone in this position should ask the lawyer whether the charge fits the facts, because everything else depends on it.')
+    return ('bad', [y23(IN.NOBAIL[i][1]), b], [USD(i, X)])
+
+def needs(i, W, X):
+    if i not in IN.NEEDS: return None
+    b = pick(i, 'nd', 'A prison is built for somebody who can climb to a top bunk, hear an order and stand in a queue. Somebody who cannot do those things is late, or falls, or is punished for not obeying. They also need help to wash and eat, and the help comes from other prisoners, who can ask for something in return. A family can send the prison a letter from a doctor that says exactly what the person needs: a lower bed, a cell on the ground floor, a hearing aid with batteries.',
+        'Some people are in more danger from the prisoners around them than others are, and the staff usually know who. Moving them somewhere safe is part of the job. Locking them up alone "for their own protection" is a punishment for something they did not do. Anyone at risk can ask in writing, on the first day, where they will be held and with whom.')
+    return ('bad', [y23(IN.NEEDS[i][1]), b], [USD(i, X), X['MANDELA']])
+
+def visits(i, W, X):
+    if i not in IN.VISITS: return None
+    b = 'A visit is how a family finds out that somebody has a broken tooth, has lost ten kilos or has been moved. It is also what people go back to when they get out, and those who have kept in touch are less likely to return to prison. When visits stop, both of those go. If a visit is refused, ask for the reason in writing and keep a list of the dates, because a lawyer or an ombudsperson can do something with a list.'
+    return ('bad', [y23(IN.VISITS[i][1]), b], [USD(i, X), X['MANDELA']])
+
+def private(i, W, X):
+    if i not in IN.PRIVATE: return None
+    a, s = IN.PRIVATE[i]
+    b = 'A company that runs a prison has to make money from it, and most of the cost is staff. So there is always a reason to have one officer fewer on the landing, or to pay a little less than the public service does. The other trouble is the length of the contract. A government that wants to send fewer people to prison may find that it has promised to pay for the places for another fifteen years. Ask to see the contract, and look for the number of prisoners that is guaranteed and the penalty for each thing that goes wrong.'
+    return ('bad', [a, b], [s, ['The Captive Market, the map of companies that make money from prisons', 'https://welcometoyourgalaxy.github.io/maps/prison_industry_world.html']])
+
+GENS = dict(auto_remand=nobail, needs=needs, visits=visits, private_prisons=private, health=health, incommunicado=incom, admin_det=admin, sexual=sexual, absentia=absentia, vagrancy=vagrancy, aftersent=aftersent, deathrow=deathrow, fines_jail=fines_jail, mand_min=mand_min, plea=plea, adult_court=adult_court, stacking=stacking, oldlaw=oldlaw, vanish=vanish, inspect=inspect, investig=investig, rehab=rehab, unequal=unequal, costs=costs, jury=jury, witnesses=witnesses, extradition=extradition, money_bail=release, wrongful=wrongful, solitary=solitary2, conv_rate=conv_rate, life_nopar=life_nopar, who_picks=who_picks, jud_immunity=jud_immunity, torture=torture, lawyer=lawyer, hold=hold, promises=promises, comp=comp, special_courts=special_courts2, prison_labour=prison_labour2,
+            disenfranch=disenfranch, children=children, corporal=corporal, gay=gay, blasph=blasph, abort=abort, drugs=drugs, migrants=migrants, race=race, deaths=deaths2, women=women, status_crimes=status_crimes)

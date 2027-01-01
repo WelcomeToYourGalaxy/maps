@@ -94,16 +94,18 @@ MECHS = [
  ["torture", "Confessions beaten out of people"],
  ["deaths", "Dying in custody"],
  ["death", "Killing people as a punishment"],
- ["incommunicado", "Questioned for weeks without a lawyer"],
+ ["deathrow", "Years of waiting to be executed"],
+ ["incommunicado", "Cut off from a lawyer and family after an arrest"],
  ["admin_det", "Locked up without a charge"],
  ["vanish", "People who vanish after they are taken"],
  ["hold", "No time limit for holding you"],
  ["pretrial", "Jailed before any verdict"],
- ["auto_remand", "Jailed automatically by the charge"],
+ ["auto_remand", "No release before trial, whatever the evidence"],
  ["money_bail", "Freedom before trial, if you can pay for it"],
  ["lawyer", "No lawyer and no fair hearing"],
  ["plea", "Guilty by agreement, without a trial"],
  ["conv_rate", "Courts that almost never acquit"],
+ ["absentia", "Tried without being there"],
  ["witnesses", "No promise that you can question your accusers"],
  ["investig", "Crimes that nobody solves"],
  ["unequal", "Treated worse for who you are"],
@@ -121,8 +123,10 @@ MECHS = [
  ["stacking", "Sentences added up for a single act"],
  ["oldlaw", "Old, harsher sentences that are never shortened"],
  ["life_nopar", "Prison with no release date"],
+ ["aftersent", "Kept in after the sentence is over"],
  ["drugs", "Cells filled with drug cases"],
  ["status_crimes", "Prison for something you said"],
+ ["vagrancy", "Jailed for being poor or homeless"],
  ["gay", "Prison for being gay"],
  ["blasph", "Punished for insulting religion"],
  ["abort", "Prosecuted over a pregnancy"],
@@ -136,10 +140,13 @@ MECHS = [
  ["overcrowd", "More prisoners than places"],
  ["inspect", "Nobody independent checks the cells"],
  ["rehab", "Prisons that people keep coming back to"],
+ ["health", "Going without a doctor, food or clean water"],
+ ["needs", "Prison while disabled, old or transgender"],
+ ["visits", "Families kept away"],
  ["solitary", "Alone in a cell for months"],
  ["sexual", "Sexual violence in custody"],
  ["prison_labour", "Made to work in prison"],
- ["private_prisons", "Private prisons and the promise to keep them full"],
+ ["private_prisons", "Prisons run for profit"],
  ["pay_stay", "Billed for your own cell"],
  ["fines_jail", "Jailed for an unpaid fine"],
  ["disenfranch", "Losing the vote"],
@@ -507,9 +514,9 @@ OVER = {
 }
 
 # practices that belong on this map and are not covered yet (listed in "how complete")
-GAPS = ["unreliable forensic evidence", "parole and probation being revoked", "what phone calls and food cost in prison", "medical care inside",
- "trials held without the accused", "vagrancy and begging laws", "property seized without a conviction", "detention in psychiatric hospitals", "people kept in after their sentence ends",
- "punishment boards inside prisons", "conditions on death row", "strip searches", "prisoners held far from their families", "disabled, elderly and transgender prisoners"]
+GAPS = ["unreliable forensic evidence", "parole and probation being revoked", "what phone calls and food cost in prison", 
+ "property seized without a conviction", "detention in psychiatric hospitals", 
+ "punishment boards inside prisons", "strip searches"]
 
 # ------------------------------------------------------------------ the two essays. {..} values are filled by build.py
 WORLD = dict(title="Courts and prisons, worldwide", p=[
