@@ -34,14 +34,31 @@ function restylePorts() {
   map.setPaintProperty("ports", "icon-color", portCol()); map.setPaintProperty("ports", "icon-halo-color", P.halo);
   map.setPaintProperty("ports-lab", "text-color", P.ink); map.setPaintProperty("ports-lab", "text-halo-color", P.halo);
 }
-function visPorts() { const s = STORY.f && TL.seg >= 0 ? STORY.steps[TL.seg] : null, on = STORY.f ? !!(s && s.ports) || (S.ports && S.portOnly) : S.ports; vis("ports", on); vis("ports-lab", on); if (s && s.ports) vis("schools", false); }
+/* One rule for every layer. On the main map a layer follows its tick. Inside the story a slide draws only what it is about, until the reader ticks or unticks a layer: from then on the reader's choice holds to the end of the story. The ticks always show what is on the map. */
+let LAY_USER = {};
+function layOn(k) {
+  if (!STORY.f) return !!S[k];
+  if (S.portOnly) return k === "ports";
+  if (k in LAY_USER) return LAY_USER[k];
+  const s = TL.seg >= 0 && TL.phase !== "intro" ? STORY.steps[TL.seg] : null;
+  if (k === "ports") return !!(s && s.ports);
+  if (k === "ba") return !!(s && s.rings);
+  if (k === "schools") return !!S.schools && !(s && s.ports);
+  if (k === "players") return !!S.players && !(s && (s.data || s.net));
+  return !!S[k];
+}
+function visLay() {
+  const g = { ports: ["ports", "ports-lab"], ba: ["ba"], schools: ["schools", "school-lab"], players: ["players", "players-fp", "players-lab"], laws: ["laws"] };
+  Object.keys(g).forEach((k) => { const on = layOn(k); g[k].forEach((id) => vis(id, on)); const c = $('#legBody [data-lay="' + k + '"]'); if (c) c.checked = on; });
+}
+function layTick(k, on) { if (STORY.f) { LAY_USER[k] = on; if (S.portOnly && !(k === "ports" && on)) setPortOnly(false); } else S[k] = on; if (STORY.f) visLay(); else { setPlayers(); paintOverview(); } }
 let KEEP = null;
 function setPortOnly(on) {
   if (on === !!S.portOnly) return;
   if (on) { KEEP = { flows: S.flows, players: S.players, schools: S.schools, ba: S.ba, ex: S.ex }; Object.keys(KEEP).forEach((k) => { S[k] = false; }); S.ports = true; }
   else if (KEEP) { Object.assign(S, KEEP); KEEP = null; }
   if (!STORY.f) { map.getSource("pins").setData(FC([])); map.getSource("pulse").setData(FC([])); }
-  S.portOnly = on; setPlayers(); paintOverview(); buildLeg();
+  S.portOnly = on; if (on) LAY_USER = {}; setPlayers(); paintOverview(); buildLeg();
 }
 const portLine = (p) => (p.tot > 0 ? p.tot.toLocaleString("en") + (p.tot === 1 ? " launch" : " launches") + " to orbit since 1957, " + p.s20.toLocaleString("en") + " of them since 2020" : (p.dates ? "Years of use: " + p.dates.replace(/-/g, "\u2013").replace(/\u2013$/, "\u2013 today") : ""));
 const portNext = (p) => LZ.rows.filter((r) => r.lo != null && PORT_OF[r.lo] === p.i);
@@ -62,7 +79,6 @@ function openPort(i, fly) {
 
 /* the calendar: a copy is stored in this file, and a newer one is read from Launch Library 2 when the page opens */
 const LZ = { rows: [], at: "", live: false, f: "all", q: "" };
-let BA_SET = false;   // true once the reader has ticked or unticked the rings themselves
 const LZB = new RegExp((D.lau && D.lau.by) || "$^");   // launches that leave Earth orbit for the Moon, a planet, an asteroid or a comet
 const LZH = ((D.lau && D.lau.hl) || []).map((x) => [new RegExp(x[0]), x[1], x[2]]);
 const LZMON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -163,7 +179,6 @@ function wireLau() {
   $("#lauCtl").addEventListener("mouseout", () => tip("")); $("#lauCtl").addEventListener("focusout", () => tip(""));
   $("#lauCtl").addEventListener("keydown", (e) => { const c = e.target.closest(".fc"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); LZ.f = c.dataset.f; lzList(); } });
   $("#toggleLau").addEventListener("click", () => { const k = $("#lauBox"); k.classList.toggle("min"); $("#toggleLau").textContent = k.classList.contains("min") ? "+" : "\u2212"; });
-  document.addEventListener("change", (e) => { if (e.target && e.target.dataset && e.target.dataset.lay === "ba") BA_SET = true; }, true);
   $("#lauQ").addEventListener("input", (e) => { LZ.q = e.target.value.trim(); lzList(); });
   document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-lz]"); if (!b) return; if (b.tagName === "A") e.preventDefault(); if (b.closest("#det")) closeDet(); lzGo(b.dataset.lz); });
   setInterval(lzNext, 60000); lzLive();

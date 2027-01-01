@@ -71,3 +71,6 @@ body:not(.story-on) #rd{display:none}
 /* hollow swatches for people */
 details.chap{margin-top:2px}
 .fc[data-t="ppl"] .sw.dot{background:transparent!important;box-shadow:inset 0 0 0 2px var(--rc)}
+#slEnd{display:block;width:100%;margin:0 0 10px;box-sizing:border-box}
+@media (min-width:1190px){#rd{left:330px!important;right:auto!important;transform:none!important}}
+@media (min-width:821px) and (max-width:1189px){#rd{top:52px!important}}

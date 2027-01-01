@@ -1,32 +1,31 @@
 # -*- coding: utf-8 -*-
-"""Who Runs Space: the story. The infrastructure of the industry from the top down, in five levels: groups of countries, space agencies,
-builders, the ground (training centres, transport, launch sites, control rooms, antennas, landing grounds) and the people beside the pads.
-Each slide is one paragraph about a standing part: what it is, where it is, who owns it, what it connects to. No deals, budgets or plans.
-The first chapter's introduction is the map owner's own text and is kept word for word.
+"""Who Runs Space: the story. The industry from the top down, in four levels: international bodies, space agencies, builders and the ground
+(training, transport, launch sites, control rooms, antennas, landing grounds). Three chapters then follow what runs through every level:
+the money, the contracts and the law. Satellites are the one subject left out. Each slide is one paragraph written for a reader new to it.
 The sixth argument of F is the chapter's own one-line recap; the page shows it at the top of the chapter that follows."""
 from common import *
 
 FLOWS = []
 
 # =====================================================================================  CHAPTER 1: level 1
-FLOWS.append(F("top", 0, "Groups of Countries",
+FLOWS.append(F("top", 0, "The International Bodies",
  "The few bodies through which countries share space work.",
  """
-The space industry is stacked in five levels. At the top are groups of countries that agree to go to the Moon together. Under them are the national space agencies, which hold the public money and decide what flies. Under the agencies are the companies and state corporations that build the rockets, capsules and landers. Under the builders is the ground: launch pads, control rooms, antennas and the centres where crews train. At the bottom are the towns and people living beside the pads. This story goes down one level at a time and names who sits on each.
+The space industry is stacked in four levels. At the top are the international bodies: the groups where space agencies and governments coordinate, the one space agency that Europe shares, and the two groups of countries that plan to go to the Moon together. Under them are the national space agencies, which hold the public money and decide what flies. Under the agencies are the companies and state corporations that build the rockets, capsules and landers. Under the builders is the ground: launch pads, control rooms, antennas and the centres where crews train. This story goes down one level at a time and names who sits on each. It then follows three things that run through all four levels: the money, the contracts and the law.
 """,
  "",
- "Countries share the work through two Moon groups, one European agency and a few coordinating bodies.",
+ "Countries share the work through a few coordinating bodies, one European agency and two Moon groups.",
  [
-  S("The Two Moon Groups", """
-Countries that want a part in going to the Moon have joined one of two groups. The United States leads Artemis, and 79 countries have signed up. NASA supplies the rocket and the crew capsule, and partners supply parts. The European Space Agency pays for the module that powers the capsule, which Airbus builds in Bremen. Japan is developing a Moon rover with Toyota. Canada's MDA Space builds robot arms. China and Russia lead the other group, the International Lunar Research Station, which has 13 countries. Kazakhstan, Serbia, Thailand and Senegal are in both.
-""", y="2026", data="teams", cam=(40, 35), src=KAZ, pl=["nasa", "esa", "airbus", "jaxa", "toyota", "csa", "mda", "cnsa", "roscosmos"]),
+  S("The Coordinating Bodies", """
+Space agencies meet through a few standing bodies. In the International Space Exploration Coordination Group, 27 agencies show each other their plans. In the Consultative Committee for Space Data Systems, formed in 1982, 11 agencies agree on common formats for radio signals and data, so that one country's antennas can talk to another country's spacecraft. The International Astronautical Federation in Paris brings agencies, companies and universities together, and the United Nations Office for Outer Space Affairs in Vienna serves the committee where governments meet. None of them owns a rocket, a launch pad or an antenna.
+""", w=1, cam=(10, 45), pins=[("Paris", "International Astronautical Federation, Paris"), ("Vienna", "United Nations space office, Vienna")], src=ISECG, pl=["iaf", "unoosa"]),
   S("Europe's Shared Agency", """
 Europe is the one place where countries run a single agency together. The European Space Agency has 23 member countries, which pay into it and decide on its programmes. Its head office is in Paris, its engineering centre in Noordwijk in the Netherlands, its control room in Darmstadt and its astronaut centre in Cologne, both in Germany. It has no rocket factories. It pays companies such as Airbus, Thales Alenia Space and ArianeGroup to build for it, and its rockets leave from Kourou in French Guiana.
 """, y="Today", p="Europe", at=(7, 50), z=3.9, pins=[("Paris", "Head office, Paris"), ("Noordwijk", "Engineering centre, Noordwijk"), ("Darmstadt", "Control room, Darmstadt"), ("Cologne", "Astronaut centre, Cologne")], add=["France", "Germany", "Netherlands"], src=ESABUD,
     pl=["esa", "estec", "esoc", "eac", "airbus", "thales", "arianegroup"]),
-  S("The Coordinating Bodies", """
-Space agencies meet through a few standing bodies. In the International Space Exploration Coordination Group, 27 agencies show each other their plans. In the Consultative Committee for Space Data Systems, formed in 1982, 11 agencies agree on common formats for radio signals and data, so that one country's antennas can talk to another country's spacecraft. The International Astronautical Federation in Paris brings agencies, companies and universities together, and the United Nations Office for Outer Space Affairs in Vienna serves the committee where governments meet. None of them owns a rocket, a launch pad or an antenna.
-""", w=1, cam=(10, 45), pins=[("Paris", "International Astronautical Federation, Paris"), ("Vienna", "United Nations space office, Vienna")], src=ISECG, pl=["iaf", "unoosa"]),
+  S("The Two Moon Groups", """
+Countries that want a part in going to the Moon have joined one of two groups. The United States leads Artemis, and 79 countries have signed up. NASA supplies the rocket and the crew capsule, and partners supply parts. The European Space Agency pays for the module that powers the capsule, which Airbus builds in Bremen. Japan is developing a Moon rover with Toyota. Canada's MDA Space builds robot arms. China and Russia lead the other group, the International Lunar Research Station, which has 13 countries. Kazakhstan, Serbia, Thailand and Senegal are in both.
+""", y="2026", data="teams", cam=(40, 35), src=KAZ, pl=["nasa", "esa", "airbus", "jaxa", "toyota", "csa", "mda", "cnsa", "roscosmos"]),
  ],
  src=[{"t": "NASA, International Space Exploration Coordination Group", "u": ISECG},
       {"t": "Consultative Committee for Space Data Systems, About", "u": CCSDS},
@@ -38,7 +37,7 @@ Space agencies meet through a few standing bodies. In the International Space Ex
 FLOWS.append(F("agencies", 1, "The Space Agencies",
  "Six agencies pay for most of it. Each is a network of centres with its own jobs.",
  """
-A space agency is the part of a government that is given the space budget. It chooses what gets built and who builds it, and it runs the public centres where spacecraft are designed, tested, launched and controlled.
+This is the national level. A space agency is the part of a government that is given the space budget. It chooses what gets built and who builds it, and it runs the public centres where spacecraft are designed, tested, launched and controlled.
 """,
  "",
  "Six agencies pay for most of the industry, and each runs its own set of centres.",
@@ -49,7 +48,7 @@ The paymasters are the space agencies of the United States, China, Russia, Europ
     add=["United States", "China", "Russia", "India", "Japan"], src=ISAAC,
     pl=["nasa", "cnsa", "roscosmos", "esa", "isro", "jaxa", "p_isaacman", "p_shan", "p_bakanov", "p_aschbacher", "p_narayanan", "p_yamakawa"]),
   S("NASA's Ten Centres", """
-NASA is a head office in Washington and ten field centres, each with its own job. Johnson, in Houston, is home to the astronauts and the crew control room. Kennedy, in Florida, launches. Marshall, in Huntsville, Alabama, manages the big rockets. Stennis, in Mississippi, tests engines. The Jet Propulsion Laboratory, in Pasadena, California, builds robot craft and steers them by radio after they have been launched from Florida or from Vandenberg. Nothing is launched from the laboratory itself, which the California Institute of Technology manages for NASA. Goddard, in Maryland, builds science craft and telescopes. Glenn, in Ohio, works on engines and power, and Ames, Langley and Armstrong, in California and Virginia, do research, much of it on aircraft.
+NASA is a head office in Washington and ten field centres, each with its own job. Johnson, in Houston, is home to the astronauts and the crew control room. Kennedy, in Florida, launches. Marshall, in Huntsville, Alabama, manages the big rockets. Stennis, in Mississippi, tests engines. The Jet Propulsion Laboratory, in Pasadena, California, builds robot craft and steers them by radio after they have been launched from Florida or from Vandenberg. The California Institute of Technology manages the laboratory for NASA. Goddard, in Maryland, builds science craft and telescopes. Glenn, in Ohio, works on engines and power, and Ames, Langley and Armstrong, in California and Virginia, do research, much of it on aircraft.
 """, y="Today", p="United States", at=(-98, 37), z=2.9, pins=[("JSC", "Johnson"), ("KSC", "Kennedy"), ("Huntsville", "Marshall"), ("Stennis", "Stennis"), ("Pasadena", "Jet Propulsion Laboratory"), ("Greenbelt", "Goddard"), ("Cleveland", "Glenn"), ("Moffett Field", "Ames"), ("Hampton", "Langley"), ("Edwards", "Armstrong")],
     add=["United States"], src=NASAFAC, pl=["nasa", "jsc", "ksc", "msfc", "stennis", "jpl", "goddard", "glenn", "ames", "langley", "armstrong"]),
   S("How the Other Agencies Are Laid Out", """
@@ -69,9 +68,9 @@ Many more countries have a space agency, and most of them take part by supplying
 
 # =====================================================================================  CHAPTER 3: level 3
 FLOWS.append(F("builders", 2, "The Builders",
- "The companies and state corporations that make the hardware, where they make and test it, and who owns it afterwards.",
+ "The companies and state corporations that make the hardware, where they make it, and who owns it afterwards.",
  """
-Agencies build little of the hardware themselves. In the United States, Europe and Japan they pay companies. In China and Russia the main builders belong to the state, and India's agency builds its own rockets. This chapter goes through the builders by what they make, and ends in the factories and on the test stands.
+Agencies build little of the hardware themselves. In the United States, Europe and Japan they pay companies. In China and Russia the main builders belong to the state, and India's agency builds its own rockets. This chapter goes through the builders by what they make, from large rockets to the companies that hope to mine asteroids, and ends in the factories.
 """,
  "",
  "State corporations do most of the building in China and Russia, and companies do it nearly everywhere else. Two American companies own the crewed Moon landers.",
@@ -103,9 +102,13 @@ A capsule is the part of a spacecraft that carries people up and brings them hom
 Capsules and crew landers carry people, and so far no further than the Moon. The craft sent to Mars, Jupiter and beyond carry nobody. They are robots, steered from the Earth by radio, and mostly come from different builders. In the United States, NASA's Jet Propulsion Laboratory built the Mars rovers Curiosity and Perseverance, Lockheed Martin built the Mars Reconnaissance Orbiter and the Juno craft at Jupiter, and the Johns Hopkins Applied Physics Laboratory built New Horizons, which flew past Pluto. In Russia, the Lavochkin Association built the later Luna and Venera probes. In Japan, NEC built the asteroid craft Hayabusa2 for the Institute of Space and Astronautical Science. In China, the China Academy of Space Technology built the Chang'e Moon landers. In Europe, Airbus built Mars Express and the Juice craft for Jupiter, and Thales Alenia Space built the Trace Gas Orbiter at Mars.
 """, w=1, cam=(20, 45), src=MAKERS, pl=["jpl", "lockheed", "apl", "lavochkin", "nec", "isas", "cast", "airbus", "thales"]),
   S("The Smaller Moon Firms", """
-A layer of smaller firms works on the Moon alone, each supplying one piece. Three American companies build landers that carry cargo to the Moon: Astrobotic in Pittsburgh, Intuitive Machines in Houston and Firefly Aerospace near Austin. Axiom Space in Houston makes the Moon suits. Astrolab in Hawthorne, California, and Lunar Outpost in Golden, Colorado, build the cars astronauts will drive. As with the crew landers, NASA buys the service and the companies own the machines. Other firms sell to private customers: Interlune in Seattle plans to dig helium-3, a gas used in very cold refrigeration, and its buyer is the Finnish refrigerator maker Bluefors. AstroForge, in southern California, hopes to mine asteroids for metal. Celestis in Houston buys room on other firms' landers and sells it for human ashes.
-""", y="Today", p="United States", at=(-98, 38), z=2.9, pins=[("Pittsburgh", "Astrobotic: cargo lander"), ("JSC", "Intuitive Machines: cargo lander; Axiom Space: suits"), ("Cedar Park", "Firefly Aerospace: cargo lander"), ("Hawthorne", "Astrolab: Moon car"), ("Golden", "Lunar Outpost: Moon car"), ("Seattle", "Interlune: helium-3")], add=["United States"], src=LTVNASA,
-    pl=["astrobotic", "intuitive", "firefly", "axiom", "astrolab", "lunaroutpost", "interlune", "astroforge", "celestis"]),
+A layer of smaller firms works mainly on the Moon, each supplying one piece. Three American companies build landers that carry cargo to the Moon: Astrobotic in Pittsburgh, Intuitive Machines in Houston and Firefly Aerospace near Austin. Axiom Space in Houston makes the Moon suits. Astrolab in Hawthorne, California, and Lunar Outpost in Golden, Colorado, build the cars astronauts will drive. As with the crew landers, NASA buys the service and the companies own the machines. In Tokyo, ispace builds cargo landers too. Both of the landers it has sent, in 2023 and 2025, crashed.
+""", y="Today", p="United States", at=(-98, 38), z=2.9, pins=[("Pittsburgh", "Astrobotic: cargo lander"), ("JSC", "Intuitive Machines: cargo lander; Axiom Space: suits"), ("Cedar Park", "Firefly Aerospace: cargo lander"), ("Hawthorne", "Astrolab: Moon car"), ("Golden", "Lunar Outpost: Moon car")], add=["United States"], src=LTVNASA,
+    pl=["astrobotic", "intuitive", "firefly", "axiom", "astrolab", "lunaroutpost", "ispace"]),
+  S("The Space Mining Companies", """
+A small group of companies hopes to dig up material in space and sell it. So far none has brought back anything to sell. Interlune, in Seattle, plans to collect helium-3 from the Moon, a gas used in very cold refrigeration, and its customers include the Finnish refrigerator maker Bluefors. The others are aiming at asteroids. AstroForge, near Los Angeles, is after platinum and similar metals. It lost contact with its first asteroid probe in 2025 and has built a second. TransAstra, also in Los Angeles, tests large bags made to close around a small asteroid. Karman+, in Denver, wants to collect water and split it into rocket fuel. The Asteroid Mining Corporation, in London, is building a six-legged robot that can climb on rock, and Origin Space, in Shenzhen, put a small test craft in orbit in 2021. Two earlier companies, Planetary Resources and Deep Space Industries, were sold by 2019 without having mined anything.
+""", y="2026", w=1, cam=(-70, 42), pins=[("Seattle", "Interlune: helium-3 from the Moon"), ("Seal Beach", "AstroForge: metal from asteroids"), ("Los Angeles", "TransAstra: asteroid capture"), ("Denver", "Karman+: water from asteroids"), ("London", "Asteroid Mining Corporation: climbing robots"), ("Shenzhen", "Origin Space: test craft")], src=MINING,
+    pl=["interlune", "astroforge", "transastra", "karman", "amc", "originspace"]),
   S("The Passenger Firms", """
 Three American companies sell seats. Axiom Space books stays on the International Space Station, and its customers ride up in SpaceX's Dragon. The other two go up for a few minutes and come straight down without circling the Earth. Blue Origin's New Shepard is a small rocket and capsule that leaves from the company's own ranch near Van Horn, Texas. Virgin Galactic's ship is a plane with a rocket engine, put together in Mesa, Arizona. A larger aircraft carries it up from Spaceport America, a launch site in the New Mexico desert that belongs to the state. In December 2026 both of these services were on pause, Blue Origin's while it works on its Moon lander and Virgin Galactic's while it finishes a new ship.
 """, y="December 2026", p="United States", at=(-103, 32), z=3.6, pins=[("JSC", "Axiom Space, Houston"), ("Van Horn", "Blue Origin: New Shepard"), ("Upham", "Virgin Galactic: Spaceport America"), ("Mesa", "Virgin Galactic: assembly, Mesa")], add=["United States"], src=TOURISM, pl=["axiom", "spacex", "blue", "vanhorn", "virgin"]),
@@ -117,10 +120,6 @@ The companies named so far buy many of their parts from other firms. Large engin
 NASA's rocket factory is the Michoud Assembly Facility in New Orleans, which the government owns and Boeing and Lockheed Martin work in. SpaceX builds its Falcon rockets at Hawthorne, California, and Starship at Starbase, Texas. Blue Origin's factory is on Merritt Island, Florida, and United Launch Alliance's is at Decatur, Alabama. Europe's Ariane 6 comes from Les Mureaux, near Paris, for the lower stage, Bremen for the upper stage and Italy for the boosters. China builds the Long March 5 in Tianjin, Russia the Soyuz in Samara, Japan the H3 at Tobishima, near Nagoya, and India designs and builds in Thiruvananthapuram.
 """, w=1, cam=(-20, 42), pins=[("Michoud", "Space Launch System: New Orleans"), ("Hawthorne", "Falcon: Hawthorne"), ("Starbase", "Starship: Starbase"), ("Rocket Park", "New Glenn: Merritt Island"), ("Decatur", "Vulcan: Decatur"), ("Les Mureaux", "Ariane 6 lower stage: Les Mureaux"), ("Bremen", "Ariane 6 upper stage: Bremen"), ("Colleferro", "Ariane 6 boosters: Colleferro"), ("Tianjin", "Long March 5: Tianjin"), ("Samara", "Soyuz: Samara"), ("Tobishima", "H3: Tobishima"), ("Thiruvananthapuram", "India: Thiruvananthapuram")], src=MICHOUD,
     pl=["michoud", "hawthorne", "spacex", "bluepark", "decatur", "mureaux", "bremen", "avio", "tianjin", "progress", "tobishima", "vssc"]),
-  S("The Test Stands", """
-Before an engine flies it is bolted to a concrete stand and fired on the ground. NASA's stands are at the Stennis Space Center in Mississippi, where the engines of its Moon rocket are tested. SpaceX tests at McGregor, Texas, and Blue Origin in the desert near Van Horn, Texas. Europe uses Vernon in Normandy, where ArianeGroup builds its engines, and Lampoldshausen in Germany, run by the German Aerospace Center. India tests at Mahendragiri, near its southern tip.
-""", w=1, cam=(-30, 38), pins=[("Stennis", "NASA: Stennis"), ("McGregor", "SpaceX: McGregor"), ("Van Horn", "Blue Origin: Van Horn"), ("Vernon", "ArianeGroup: Vernon"), ("Lampoldshausen", "Germany: Lampoldshausen"), ("Mahendragiri", "India: Mahendragiri")], src=ARGSITES,
-    pl=["stennis", "mcgregor", "vanhorn", "vernon", "lampoldshausen", "iprc"]),
  ],
  src=[{"t": "NASA, Orion management roles and facilities", "u": ORIONFAC},
       {"t": "Blue Origin, Florida investment matches ambitious growth plans", "u": BLUEFAC},
@@ -137,29 +136,41 @@ Before an engine flies it is bolted to a concrete stand and fired on the ground.
       {"t": "NASA, Michoud Assembly Facility", "u": MICHOUD},
       {"t": "CoStar, the real estate behind SpaceX (2026)", "u": SPXFAC},
       {"t": "French space agency, the Ariane 6 factories", "u": A6PARTS},
-      {"t": "ArianeGroup, its sites", "u": ARGSITES},
       {"t": "European Space Agency, Ariane 6 rocket ship docked (February 2024)", "u": A6SHIP}, {"t": "Spaceflight Now, on the Long March 5 factory and ships", "u": LM5SHIP}, {"t": "Mitsubishi Heavy Industries, launch services and plants", "u": H3PLANT},
-      {"t": "NASA, Moon rocket core stage leaves the Stennis test stand", "u": STENNIS},
+      {"t": "Orbital Intelligence, asteroid mining companies (September 2026)", "u": MINING},
+      {"t": "Shanghai Daily, on Origin Space (April 2021)", "u": ORIGIN},
       {"t": "Who are the top rocket launch startups after Rocket Lab? (New Market Pitch, 2026)", "u": NEWROCK},
       {"t": "French Institute of International Relations, on China's launch companies (September 2026, in French)", "u": IFRI},
       {"t": "NASASpaceflight, on Vast, Axiom Space and the private stations (February 2026)", "u": STATIONS},
       {"t": "Space Daily, on the pause in passenger flights (2026)", "u": TOURISM},
       {"t": "Wikipedia, Multi-mission radioisotope thermoelectric generator", "u": RTG}]))
 
-# =====================================================================================  CHAPTER 4: level 4, before launch
-FLOWS.append(F("road", 3, "Getting to the Launch Site",
- "Where crews train, and how the pieces of a rocket travel from the factory to the pad.",
+# =====================================================================================  CHAPTER 4: level 4, the crews
+FLOWS.append(F("training", 3, "Crew Training",
+ "The centres where astronauts spend the years before a flight.",
  """
-The fourth level is the ground. Before anything is launched, a crew has to be trained and the rocket has to be moved, often across a continent or an ocean, from the factories in the last chapter to the pad.
+The fourth level is the ground: everything on Earth that a flight depends on. It starts with the people who will fly. Each large programme has its own centre where crews learn to live and work in the craft.
 """,
  "",
- "Crews train at one main centre in each programme, and the largest rocket stages reach the pad by sea.",
+ "Each large programme trains its crews at one main centre: Houston, Star City, Cologne, Beijing or Tsukuba.",
  [
   S("Where the Crews Train", """
 Crews train for years before they go near a rocket, and each of the large programmes has one main place for it. NASA's astronauts train at the Johnson Space Center in Houston, which has full-size models of the craft and, close by, a pool deep enough to hold parts of a space station, where they practise working in spacesuits. Russia's train at Star City outside Moscow, as do partners who fly on the Soyuz. European astronauts are based in Cologne, China's train in Beijing and Japan's in Tsukuba. The crew moves to the launch site only for the last days before the flight.
 """, w=1, cam=(40, 48), pins=[("JSC", "NASA: Houston"), ("Star City", "Russia: Star City"), ("Cologne", "Europe: Cologne"), ("Beijing", "China: Beijing"), ("Tsukuba", "Japan: Tsukuba")], src=NBL, pl=["jsc", "starcity", "eac", "acc", "tsukuba"]),
+ ],
+ src=[{"t": "Wikipedia, Neutral Buoyancy Laboratory (the training pool in Houston)", "u": NBL}]))
+
+# =====================================================================================  CHAPTER 5: level 4, the rocket's journey
+FLOWS.append(F("road", 3, "Getting the Rocket to the Pad",
+ "How the pieces of a rocket travel from the factory to the launch site.",
+ """
+Most rockets are built in pieces, a long way from where they are launched. The stages have to be moved across a continent or an ocean before they can be joined together and sent up.
+""",
+ "",
+ "Narrow rocket stages go by rail or truck, and the widest ones reach the pad by sea.",
+ [
   S("Getting the Pieces to the Pad", """
-Rocket stages that are narrow enough go by land. Russia sends its rockets by rail, and SpaceX sends the Falcon from California by truck, through its Texas test site and on to the pad. The largest stages are too wide for either, so they go by water. NASA's barge Pegasus carries the core of its Moon rocket from New Orleans to Florida, while the boosters come from Utah by rail. Europe's Ariane 6 crosses the Atlantic from Bremen and Le Havre to Kourou on the Canopée, a cargo ship with sails built for the job. China has two ships, Yuanwang 21 and 22, that take the Long March 5 from Tianjin to Hainan island. Japan ships the H3 from Tobishima to Tanegashima. Starship and the New Glenn skip most of this, because their factories stand next to or a few miles from their pads.
+Rocket stages narrow enough to fit on a railway wagon or a truck are sent by land. Russia sends its rockets by rail, and SpaceX sends the Falcon from California by truck, through its Texas test site and on to the pad. The largest stages are too wide for either, so they go by water. NASA's barge Pegasus carries the core of its Moon rocket from New Orleans to Florida, while the boosters come from Utah by rail. Europe's Ariane 6 crosses the Atlantic from Bremen and Le Havre to Kourou on the Canopée, a cargo ship with sails built for the job. China has two ships, Yuanwang 21 and 22, that take the Long March 5 from Tianjin to Hainan island. Japan ships the H3 from Tobishima to Tanegashima. Starship and the New Glenn skip most of this, because their factories stand next to or a few miles from their pads.
 """, w=1, cam=(-45, 32), pins=[("Michoud", "New Orleans"), ("Promontory", "Utah"), ("KSC", "Kennedy Space Center"), ("Bremen", "Bremen"), ("Le Havre", "Le Havre"), ("Kourou", "Kourou"), ("Tianjin", "Tianjin"), ("Wenchang", "Wenchang, Hainan"), ("Tobishima", "Tobishima"), ("Tanegashima", "Tanegashima")],
     arcs=[("Michoud", "KSC"), ("Promontory", "KSC"), ("Bremen", "Kourou"), ("Le Havre", "Kourou"), ("Tianjin", "Wenchang"), ("Tobishima", "Tanegashima")], src=A6SHIP, pl=["michoud", "ksc", "mureaux", "bremen", "cnes", "tianjin", "tobishima"]),
  ],
@@ -167,16 +178,16 @@ Rocket stages that are narrow enough go by land. Russia sends its rockets by rai
       {"t": "Spaceflight Now, on the Long March 5 factory and ships", "u": LM5SHIP},
       {"t": "NASA, booster segments arrive from Utah by train", "u": UTAHRAIL},
       {"t": "Florida Today, on Blue Origin's Rocket Park", "u": BLUETRUCK},
-      {"t": "Wikipedia, Neutral Buoyancy Laboratory (the training pool in Houston)", "u": NBL}]))
+      ]))
 
-# =====================================================================================  CHAPTER 5: levels 4 and 5
-FLOWS.append(F("sites", 4, "The Launch Sites and the People Beside Them",
- "What a launch site is made of, who owns the main ones, every site in the world, and who was moved to make room.",
+# =====================================================================================  CHAPTER 6: level 4, the launch sites
+FLOWS.append(F("sites", 4, "The Launch Sites",
+ "What a launch site is made of, who owns the main ones, and every site in the world.",
  """
-A launch site is where the pieces are joined and sent up. It is the part of the industry most often owned by a government, even when a private company does the launching. The fifth level sits right beside it: the towns and people who live by the pads, or used to.
+A launch site is where the pieces are joined and sent up. It is the part of the industry most often owned by a government, even when a private company does the launching.
 """,
  "",
- "Most launch sites belong to governments or armed forces, companies use many of them as tenants, and more than a third of the main ones stand on land that people were moved from.",
+ "Most launch sites belong to governments or armed forces, and companies use many of them as tenants.",
  [
   S("Inside a Launch Site, and Who Owns It", """
 A launch site has a hall where the rocket is assembled, a pad with a tower, tanks for the fuel, a control room, tracking antennas, and empty sea or land under the rocket's path. The rings mark the 38 sites that have put something into orbit. Kennedy Space Center in Florida is NASA's, and SpaceX rents one of its pads. Cape Canaveral next door and Vandenberg in California are bases of the United States Space Force, where companies are tenants. Starbase in Texas belongs to SpaceX, and Mahia in New Zealand to Rocket Lab. Roscosmos runs Vostochny and rents Baikonur from Kazakhstan, and Plesetsk belongs to the Russian military. France's space agency runs Kourou. China's four main sites, Jiuquan, Xichang, Taiyuan and Wenchang, are run by its armed forces. Sriharikota belongs to India's space agency and Tanegashima to Japan's.
@@ -185,21 +196,14 @@ A launch site has a hall where the rocket is assembled, a pad with a tower, tank
   S("Every Spaceport in the World", """
 The map now shows every launch site on the public record: 229 in 58 countries and territories. Of these, 31 are in use for reaching orbit. Another 45 are open and are used for other flights or are waiting for a customer, 23 are planned or unfinished, and 130 are closed or have nothing on record today. Hover over a marker for what the site is and who it belongs to, where a source says.
 """, y="As listed in December 2026", ports=1, cam=(75, 32), src=SITESWP, pl=["ussf"]),
-  S("Land Cleared for the Pads", """
-A launch site needs a wide empty zone around it, because pieces of the rocket fall off on the way up. Often people lived there first. Of the 29 sites on land that have put something into orbit, at least 11, or <b>38 per cent</b>, are on record as having had people moved or bought out. Together those 11 have sent up more than half of all the launches that ever reached orbit. <b>Jiuquan, China</b>: about 1,400 Mongol herders, from 1958. <b>Plesetsk, Russia</b>: about 4,000 people, in 1958. <b>Cape Canaveral and Kennedy, Florida</b>: several small towns, in the 1950s and 1960s. <b>Kourou, French Guiana</b>: Creole and Indigenous farmers and the village of Malmanoury, from 1964. <b>Woomera, Australia</b>: Martu women and children taken from the desert under the rockets' path, in 1964. <b>Sriharikota, India</b>: the Yanadi people, around 1970. <b>Wenchang, China</b>: more than 3,000 farmers, from 2009. The other four are Kapustin Yar, Kwajalein, Sohae and Starbase. Counting all 229 sites ever built or planned, the figure is at least 21, or 9 per cent, and for most of the small ones no one seems to have written down who was there before.
-""", y="1946 to today", w=1, cam=(60, 20), pins=[("Jiuquan", "Jiuquan, 1958"), ("Plesetsk", "Plesetsk, 1958"), ("KSC", "Cape Canaveral and Kennedy, 1950s and 1960s"), ("Kourou", "Kourou, 1964"), ("Woomera", "Woomera, 1964"), ("Sriharikota", "Sriharikota, about 1970"), ("Wenchang", "Wenchang, 2009"), ("Kapustin Yar", "Kapustin Yar, 1940s"), ("Kwajalein", "Kwajalein, 1960s"), ("Sohae", "Sohae, 2000s"), ("Starbase", "Starbase, from 2019")],
-    src=CNESEXP, pl=["cnes", "isro", "spacex"], m="Each labelled point is one of the 11 sites. The list of all 21, with what happened and the source for each, is in the Method section. The true number is probably higher, because a site is counted only where a source says that people were moved or bought out. Sites at sea and launches from aircraft are left out of the 29."),
  ],
  src=[{"t": "Wikipedia, List of rocket launch sites", "u": SITESWP},
       {"t": "CelesTrak, satellite catalogue (the 38 sites)", "u": CELES},
       {"t": "China Daily, on the state and commercial launch sites at Wenchang", "u": HAINAN},
       {"t": "Federal Aviation Administration, spaceports by state", "u": FAASPT},
-      {"t": "Exovera, on China's launch sites (August 2025)", "u": EXOV},
-      {"t": "Inter-American Court of Human Rights, press release on the communities of Alcântara (13 March 2025)", "u": ALCANCT},
-      {"t": "French space agency, on the land taken at Kourou", "u": CNESEXP},
-      {"t": "Central News Agency, on the herders moved for Jiuquan (in Chinese)", "u": JIUQ}]))
+      {"t": "Exovera, on China's launch sites (August 2025)", "u": EXOV}]))
 
-# =====================================================================================  CHAPTER 6: level 4, after launch
+# =====================================================================================  CHAPTER 7: level 4, after launch
 FLOWS.append(F("ground", 5, "Control Rooms, Antennas and Landing Grounds",
  "The rooms craft are controlled from, the dishes that hear them, and the places they come back to.",
  """
@@ -231,14 +235,108 @@ The last stop is a laboratory or an archive. Most of the rock that the Apollo cr
       {"t": "Wikipedia, Siziwang Banner", "u": SIZI},
       {"t": "NASA, Artemis II crew returns to Earth", "u": ART2}]))
 
-# =====================================================================================  ALL FIVE
-FLOWS.append(F("whole", 6, "The Whole Chain",
- "All five levels together, and the bodies that carry the most weight.",
+# =====================================================================================  CHAPTER 8: across every level, the money
+FLOWS.append(F("money", 6, "The Money",
+ "Who pays for the industry, what the companies earn, and who owns them.",
  """
-The five levels fit together like this. <b>1. Groups of countries</b> share the work: two Moon groups, the European Space Agency and a few coordinating bodies. <b>2. Agencies</b> hold the money: NASA, China's, Russia's, Europe's, India's and Japan's. <b>3. Builders</b> make the hardware: Boeing, Northrop Grumman, Lockheed Martin and Aerojet Rocketdyne for NASA's rocket and capsule, SpaceX and Blue Origin for the landers they own, state corporations for China and Russia. Their factories are in places such as New Orleans, Starbase, Les Mureaux, Tianjin and Samara. <b>4. The ground</b> does the rest: crews train in Houston, Star City and Beijing, launch sites send them up, most from government or military land, and control rooms and antennas steer and hear them, from Houston, Pasadena, Darmstadt, Korolyov and Beijing. <b>5. The people beside the pads</b> live with all of it, and in several places they were moved to make room.
+The four levels are held together by three things. The first is money. Leaving satellites aside, most of it starts as taxes, goes to an agency or an armed force, and is passed on to the companies that build and launch.
 """,
  "",
- "Five levels: groups of countries, agencies, builders, the ground, and the people beside the pads.",
+ "Governments spent 137 billion dollars on space in 2025, more than half of it American and more than half of it for defence, while most of the newer companies still lose money.",
+ [
+  S("What Governments Spend", """
+Governments spent about 137 billion dollars on space in 2025. A little over half, 54 per cent, was for defence. The United States spent 77 billion, more than all other governments together. China came next with an estimated 20 billion, then Japan with 6.8 billion, Russia with 6.3 billion and France with 3.6 billion. European countries also spend together: the European Space Agency and two smaller shared bodies had 6.8 billion, and the European Union had 3.3 billion. The map shades every country in the source. The figures cover everything a government does in space, including its satellites, because the source does not split them out.
+""", y="2025", data="budget", src=NOVACTY, pl=["nasa", "cnsa", "jaxa", "roscosmos", "cnes", "esa", "ussf"]),
+  S("What the Big Budgets Buy", """
+NASA has 24.4 billion dollars for 2026. Its two largest shares are 7.8 billion for sending people to the Moon and 7.3 billion for science, followed by 4.2 billion for the space station and other work in orbit. The White House has asked for 18.8 billion for 2027, which would cut science by 46 per cent and raise spending on the Moon programme. Congress turned down a cut of about the same size for 2026. The United States Space Force has more than NASA: 31.6 billion for 2026, and a request for 71.1 billion for 2027. The European Space Agency's members agreed in November 2025 to pay in 22.1 billion euros over three years, the most it has ever had.
+""", y="2026", w=1, cam=(-40, 42), pins=[("Washington", "NASA: 24.4 billion dollars in 2026"), ("Arlington", "Space Force: 31.6 billion dollars in 2026"), ("Paris", "European Space Agency: 22.1 billion euros over three years")], src=NASABUD, pl=["nasa", "ussf", "esa"]),
+  S("What the Companies Earn", """
+SpaceX is by far the largest of the space companies. It took in 18.7 billion dollars in 2025. Its rockets and crew flights brought in about 4 billion of that, and most of the rest came from its satellite internet service. Overall it lost 4.9 billion, mainly because of what it spends on its artificial intelligence business. The newer firms are small beside it, and they lose money too. In 2025 Rocket Lab took in 602 million dollars and lost 198 million, Firefly Aerospace took in 160 million and lost 298 million, and Intuitive Machines took in 210 million and lost 83 million. Blue Origin does not publish accounts. It was reported to have taken in about 800 million. These firms cover the gap with money from investors, who expect sales to grow.
+""", y="2025", p="United States", at=(-98, 33), z=2.9, pins=[("Starbase", "SpaceX: 18.7 billion dollars"), ("Long Beach", "Rocket Lab: 602 million"), ("Cedar Park", "Firefly Aerospace: 160 million"), ("JSC", "Intuitive Machines: 210 million"), ("Kent WA", "Blue Origin: about 800 million")], add=["United States"], src=SPXFIN, pl=["spacex", "rocketlab", "firefly", "intuitive", "blue"]),
+  S("Who Owns the Companies", """
+Anyone can buy shares in Boeing, Lockheed Martin, Northrop Grumman and Airbus, and no single person controls them. SpaceX joined the stock market on 12 June 2026 and raised 75 billion dollars, the most of any company on its first day. Elon Musk owns about 42 per cent of it. His shares carry extra votes, so he holds more than 80 per cent of the votes, and the other owners cannot overrule him. Blue Origin belongs to Jeff Bezos, who took money from outside investors for the first time in 2026. Two of the main rocket makers are shared: Boeing and Lockheed Martin own half each of United Launch Alliance, and Airbus and Safran own half each of ArianeGroup. In China and Russia the main builders belong to the state.
+""", y="2026", w=1, cam=(0, 45), pins=[("Starbase", "SpaceX: Elon Musk holds most votes"), ("Kent WA", "Blue Origin: Jeff Bezos"), ("Decatur", "United Launch Alliance: Boeing and Lockheed Martin"), ("Les Mureaux", "ArianeGroup: Airbus and Safran"), ("Beijing", "China's builders: the state"), ("Moscow", "Russia's builders: the state")], src=IPONPR,
+    pl=["spacex", "p_musk", "blue", "p_bezos", "ula", "boeing", "lockheed", "northrop", "airbus", "arianegroup", "casc", "roscosmos"]),
+ ],
+ src=[{"t": "Novaspace, government space spending in 2025", "u": NOVA25},
+      {"t": "New Space Economy, the same figures by country (January 2026)", "u": NOVACTY},
+      {"t": "Planetary Society, NASA's 2027 budget", "u": NASABUD},
+      {"t": "Government Executive, on the Space Force budget (April 2026)", "u": SFBUD},
+      {"t": "Space.com, on the European Space Agency's budget (November 2025)", "u": ESABUD},
+      {"t": "Via Satellite, on SpaceX's finances (May 2026)", "u": SPXFIN},
+      {"t": "CBS News, on the SpaceX share sale (June 2026)", "u": IPOCBS},
+      {"t": "Rocket Lab, results for 2025", "u": RKLB25},
+      {"t": "Firefly Aerospace, results for 2025", "u": FLY25},
+      {"t": "The Motley Fool, on Intuitive Machines and Rocket Lab (October 2026)", "u": LUNR25},
+      {"t": "Yahoo Finance, on Blue Origin's first outside investment (2026)", "u": BLUE10}]))
+
+# =====================================================================================  CHAPTER 9: the contracts
+FLOWS.append(F("contracts", 6, "The Contracts",
+ "How an agency buys a rocket, which contracts are the largest, and how other countries do it.",
+ """
+A contract is how public money turns into a rocket. It says what will be built, what will be paid, and who bears the cost if the work goes wrong. The <i>Money and contracts</i> button at the top of the map lists the largest ones, each with a link to its record.
+""",
+ "",
+ "Older contracts repay a company whatever the work costs, newer ones fix the price, and a dozen firms hold most of the large ones.",
+ [
+  S("Two Ways to Buy a Spacecraft", """
+NASA buys in two main ways. Under a cost-plus contract it repays the company for what the work costs and adds a fee. If the work runs late or over budget, NASA pays the difference. The Space Launch System, its Moon rocket, was built this way, and by 2023 auditors found it 6 billion dollars over budget and six years late. Under a fixed-price contract the two sides agree the price first, and the company bears any extra cost. Boeing took on its Starliner crew capsule at a fixed price and has lost more than 2 billion dollars on it. The cargo and crew trips to the space station and the new Moon landers are fixed-price too. The company usually keeps the machine and may sell its use to others.
+""", y="Today", p="United States", at=(-92, 33), z=3.1, pins=[("Michoud", "Moon rocket: cost-plus"), ("KSC", "Starliner capsule: fixed price"), ("Starbase", "SpaceX Moon lander: fixed price"), ("Rocket Park", "Blue Origin Moon lander: fixed price")], add=["United States"], src=OIGSLS, pl=["nasa", "boeing", "spacex", "blue"]),
+  S("NASA's Largest Contracts", """
+NASA spent about 16 billion dollars through contracts in the year to September 2026. These are its largest running contracts, by the amount committed since each one began. Boeing has had 22.7 billion to build and look after the American part of the space station, since 1993. Lockheed Martin has had 15.6 billion for the Orion capsule, and Boeing 10.5 billion for the main stage of the Moon rocket. Russia's agency has had 4.7 billion for joint flights and seats to the station. Northrop Grumman has had 4.4 billion for boosters, SpaceX 3.8 billion for carrying crews and Aerojet Rocketdyne 3.5 billion for engines. The two lander contracts stand at 3.2 billion for SpaceX and 2.6 billion for Blue Origin.
+""", y="December 2026", w=1, cam=(-85, 40), pins=[("JSC", "Boeing: space station, 22.7 billion"), ("Denver", "Lockheed Martin: Orion, 15.6 billion"), ("Michoud", "Boeing: Moon rocket, 10.5 billion"), ("Moscow", "Russia: joint flights, 4.7 billion"), ("Promontory", "Northrop Grumman: boosters, 4.4 billion"), ("Hawthorne", "SpaceX: crew flights, 3.8 billion"), ("Canoga Park", "Aerojet Rocketdyne: engines, 3.5 billion"), ("Starbase", "SpaceX: Moon lander, 3.2 billion"), ("Rocket Park", "Blue Origin: Moon lander, 2.6 billion")], src=USAS,
+    pl=["nasa", "boeing", "lockheed", "roscosmos", "northrop", "spacex", "aerojet", "blue"]),
+  S("Who Launches for the American Military", """
+The United States Space Force buys launches in large blocks, because its heaviest and most secret cargo has to be sure of a rocket. In April 2025 it shared out 54 launches, to be ordered by 2029, among three companies. SpaceX got 28 of them for 5.9 billion dollars, United Launch Alliance 19 for 5.4 billion, and Blue Origin 7 for 2.4 billion. The Space Force uses more than one company on purpose, so that a failure by one does not leave it without a rocket. Blue Origin and United Launch Alliance both depend on engines that Blue Origin makes.
+""", y="April 2025", p="United States", at=(-98, 32), z=2.9, pins=[("Starbase", "SpaceX: 28 launches"), ("Decatur", "United Launch Alliance: 19 launches"), ("Rocket Park", "Blue Origin: 7 launches"), ("Arlington", "United States Space Force: the buyer")], add=["United States"], src=NSSL3, pl=["ussf", "spacex", "ula", "blue"]),
+  S("How Other Countries Buy", """
+Europe pays to keep a rocket of its own. In 2023 France, Germany and Italy agreed to support the companies that build them, with up to 340 million euros a year for the Ariane 6 and 21 million for the smaller Vega C. Without the support each flight would cost more than customers will pay. The European Space Agency also promises each member country that its firms will get work in proportion to what the country pays in, so contracts are spread across Europe. In China and Russia the state gives the work to its own corporations and publishes little about the price. India's agency builds its rockets itself and buys parts from Indian firms. Japan's agency designed the H3 together with Mitsubishi Heavy Industries, which builds and sells it.
+""", y="Today", w=1, cam=(60, 40), pins=[("Les Mureaux", "ArianeGroup: up to 340 million euros a year"), ("Colleferro", "Avio: Vega C, 21 million euros a year"), ("Beijing", "China: state corporations"), ("Moscow", "Russia: Roscosmos"), ("Thiruvananthapuram", "India: built by the agency"), ("Tobishima", "Japan: Mitsubishi Heavy Industries")], src=ESF340, pl=["esa", "arianegroup", "avio", "casc", "roscosmos", "isro", "jaxa", "mhi"]),
+ ],
+ src=[{"t": "USAspending.gov, the public record of American federal contracts", "u": USAS},
+      {"t": "NASA Office of Inspector General, IG-23-015, on the Space Launch System", "u": OIGSLS},
+      {"t": "NBC News, on Boeing's losses on the Starliner (February 2025)", "u": STARLINER},
+      {"t": "United States Space Force, launch contracts of April 2025", "u": NSSL3},
+      {"t": "European Spaceflight, on the support for Ariane 6 and Vega C", "u": ESF340},
+      {"t": "NASA Office of Inspector General, commercial lander services (May 2026)", "u": CLPSOIG}]))
+
+# =====================================================================================  CHAPTER 10: the law
+FLOWS.append(F("law", 6, "The Law",
+ "The treaties countries have signed, who gives permission to launch, who pays for damage, and who may own what is found.",
+ """
+The law of space is a few short treaties between countries, and a much larger number of national laws that carry them out. The <i>Space law</i> button at the top of the map lists them all, with a page on each.
+""",
+ "",
+ "One treaty of 1967 makes each country answer for its own companies, and national laws decide who may launch, who pays for harm and who may keep what they mine.",
+ [
+  S("The Treaty Everything Rests On", """
+The Outer Space Treaty of 1967 is the base of all space law. It says that space is free for every country to explore, that no country may claim the Moon or a planet, and that nobody may put nuclear weapons in orbit. It also says that a country must answer for what its own companies do in space, which is why companies need a licence. The map shades the 118 countries that are bound by it, and another 20 that have signed and not finished joining. Three more treaties fill in the detail: one on rescuing astronauts, one on paying for damage, and one on registering what is launched. A fifth, on the Moon, has only 17 members, and none of them launches its own crews.
+""", y="1967 to today", data="ost", src=UNSTATUS, pl=["unoosa"]),
+  S("Who Gives Permission to Launch", """
+A company needs a licence from its own government before it can launch. In the United States the Federal Aviation Administration gives it, after checking the risk to the public, the insurance and the effect on the environment. France's space agency does the safety checks for launches from Kourou. Britain's Civil Aviation Authority licenses launches from the new sites in Scotland. In India a body called IN-SPACe has approved private launches since 2020. Japan's Cabinet Office, China's defence industry administration and New Zealand's space agency do the same job in their countries. New Zealand also has an agreement with the United States that controls who may see American rocket parts there.
+""", y="Today", w=1, cam=(40, 45), pins=[("Washington", "United States: Federal Aviation Administration"), ("Paris", "France: national space agency"), ("London", "Britain: Civil Aviation Authority"), ("Ahmedabad", "India: IN-SPACe"), ("Tokyo", "Japan: Cabinet Office"), ("Beijing", "China: defence industry administration"), ("Wellington", "New Zealand: space agency")], src=P450SRC, pl=["faa", "cnes", "inspace", "uksa"]),
+  S("Who Pays When Something Goes Wrong", """
+If a rocket or a spacecraft hurts people in another country, the government that launched it has to pay, whoever built it. That is the rule of a treaty of 1972. It has been used openly once: in 1978 a Soviet spacecraft with a nuclear reactor broke up over northern Canada, and the Soviet Union paid 3 million Canadian dollars. At home the rules differ. An American company must carry insurance, and above that the public would cover about the next 3 billion dollars. Passengers have much less protection. They sign a paper accepting the risk, and in Texas, Florida and several other states their families cannot sue for ordinary carelessness.
+""", y="1972 to today", p="North America", at=(-100, 45), z=2.5, pins=[("Great Slave Lake", "Where the Soviet spacecraft fell, 1978"), ("Washington", "American insurance law"), ("Van Horn", "Texas: passengers sign away the right to sue")], add=["United States", "Canada"], src=K954, pl=["faa", "unoosa"]),
+  S("Who May Own What Is Found", """
+No country may own the Moon. The treaties do not say plainly whether a company may own a rock it digs up there. In 2015 the United States passed a law saying that its companies may keep and sell what they extract. Luxembourg did the same in 2017, and the United Arab Emirates and Japan followed. The 79 countries in the American-led Artemis group have agreed that taking resources does not count as claiming territory. They also agreed that a country may set up a safety zone around its own equipment. Russia, China and some legal scholars object that a few countries are settling a question that belongs to all of them. A United Nations working group has been drafting shared principles since 2022.
+""", y="2015 to today", w=1, cam=(20, 40), pins=[("Washington", "United States, 2015"), ("Luxembourg", "Luxembourg, 2017"), ("Abu Dhabi", "United Arab Emirates, 2019"), ("Tokyo", "Japan, 2021"), ("Vienna", "United Nations working group")], add=["United States", "Luxembourg", "United Arab Emirates", "Japan"], src=RESLAW, pl=["unoosa", "nasa", "interlune", "astroforge"]),
+ ],
+ src=[{"t": "United Nations Office for Outer Space Affairs, status of the treaties", "u": UNSTATUS},
+      {"t": "United Nations, text of the Outer Space Treaty", "u": OSTTEXT},
+      {"t": "Federal Aviation Administration, commercial space licences", "u": P450SRC},
+      {"t": "Congressional Research Service, on launch insurance", "u": INDEM},
+      {"t": "Wikipedia, Kosmos 954", "u": K954},
+      {"t": "Chicago Journal of International Law, on property rights in space", "u": RESLAW}]))
+
+# =====================================================================================  ALL OF IT
+FLOWS.append(F("whole", 7, "The Whole Chain",
+ "All four levels together, what runs through them, and the bodies that carry the most weight.",
+ """
+The four levels fit together like this. <b>1. International bodies</b> share the work: a few coordinating groups, the European Space Agency and two Moon groups. <b>2. Agencies</b> hold the public money: NASA, China's, Russia's, Europe's, India's and Japan's. <b>3. Builders</b> make the hardware: Boeing, Northrop Grumman, Lockheed Martin and Aerojet Rocketdyne for NASA's rocket and capsule, SpaceX and Blue Origin for the landers they own, and state corporations for China and Russia. Their factories are in places such as New Orleans, Starbase, Les Mureaux, Tianjin and Samara. <b>4. The ground</b> does the rest: crews train in Houston, Star City and Beijing, launch sites send them up, most from government or military land, and control rooms and antennas steer and hear them, from Houston, Pasadena, Darmstadt, Korolyov and Beijing.<br><br>Three things run through all four. <b>The money</b> starts mostly as taxes, and more than half of it is for defence. <b>The contracts</b> pass it to a dozen large firms, and newer ones leave the machine in the company's hands. <b>The law</b> makes each country answer for its own companies and leaves the question of who may own the Moon's resources unsettled.
+""",
+ "",
+ "Four levels: international bodies, agencies, builders and the ground. Money, contracts and law run through all of them.",
  [
   S("The Bodies With the Most Weight", """
 The map now shows only the bodies and people that carry the most weight. <b>The paymasters</b> are the space agencies of the United States, China, Russia, Europe, India and Japan. <b>The builders and owners</b> are SpaceX and Blue Origin, China's state rocket corporation, and Boeing, Lockheed Martin and Northrop Grumman, the contractors behind the American Moon rocket.

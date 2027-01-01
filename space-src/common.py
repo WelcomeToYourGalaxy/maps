@@ -209,7 +209,7 @@ CNMERGE = "https://pandaily.com/change-7-moon-new-chapter-china-lunar-program-au
 ISROCEN = "https://www.nrsc.gov.in/nrscnew/isro_centers.php"
 CASCSTR = "https://eng.yidaiyilu.gov.cn/p/1915.html"
 ROSSTR = "https://newspaceeconomy.ca/2025/12/13/russia-space-governance/"
-MICHOUD = "https://www.nasa.gov/reference/michoud-assembly-facility"
+MICHOUD = "https://www.nasa.gov/michoud-assembly-facility/"
 A6PARTS = "https://cnes.fr/actualites/lanceurs-de-nouvelles-usines-ariane-6"
 A6SHIP = "https://esa.int/ESA_Multimedia/Images/2024/02/Ariane_6_rocket_ship_docked"
 ARGSITES = "https://ariane.group/?p=1023"
@@ -267,3 +267,20 @@ MOVED = [
  ("Gan Island", None, "The island's inhabitants, moved to neighbouring islands for the British base", "Wikipedia, Gan", "https://en.wikipedia.org/wiki/Gan_(Addu_Atoll)"),
  ("Rocket Propulsion Test Complex", None, "About 700 families and five small towns in Mississippi, cleared in the 1960s for what is now Stennis Space Center", "Wikipedia, Stennis Space Center", "https://en.wikipedia.org/wiki/Stennis_Space_Center"),
 ]
+
+# ---- added for the chapters on mining, money, contracts and law, and for the guides on the criticisms of the industry
+P.update({"Denver": (-104.99, 39.74), "London": (-0.12, 51.50), "Shenzhen": (114.06, 22.54), "Los Angeles": (-118.25, 34.05), "Seal Beach": (-118.07, 33.76), "Arlington": (-77.06, 38.87),
+          "Ahmedabad": (72.50, 23.03), "Wellington": (174.78, -41.29), "Great Slave Lake": (-110.50, 62.50), "Colleferro": P.get("Colleferro", (13.00, 41.73)), "Decatur": P.get("Decatur", (-87.08, 34.64))})
+PEW = "https://www.pewresearch.org/science/2023/07/20/americans-views-of-space-u-s-role-nasa-priorities-and-impact-of-private-companies/"
+MINING = "https://www.orbitalintel.org/technology/asteroid-mining-companies/"
+ORIGIN = "https://www.shine.cn/news/nation/2104288084/"
+SPXFIN = "https://www.satellitetoday.com/business/2026/05/20/spacexs-ipo-filing-gives-first-look-into-companys-financials/"
+RKLB25 = "https://investors.rocketlabcorp.com/node/12026/pdf"
+FLY25 = "https://investors.fireflyspace.com/news-releases/news-release-details/firefly-aerospace-announces-fourth-quarter-and-full-year-2025"
+LUNR25 = "https://www.fool.com/coverage/better-buy/2026/10/01/intuitive-machines-vs-rocket-lab-which-space-stock-can-send-your-returns-into-orbit-in-2026/"
+BLUE10 = "https://au.finance.yahoo.com/news/blue-origin-raises-10b-bezos-205612215.html"
+USAS = "https://www.usaspending.gov/"
+NSSL3 = "https://www.spaceforce.mil/News/Article-Display/Article/4146459/"
+ESF340 = "https://europeanspaceflight.com/arianegroup-to-receive-e340m-per-year-to-operate-ariane-6/"
+STARLINER = "https://www.nbcnews.com/business/business-news/boeings-starliner-losses-top-2-billion-spacecraft-program-reports-wors-rcna190673"
+P450SRC = "https://www.faa.gov/space/licenses"

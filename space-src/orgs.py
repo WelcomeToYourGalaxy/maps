@@ -12,11 +12,13 @@ TYPES = [
  ["fac", "Factories and test stands", "The halls where rockets are put together and the stands where engines are fired on the ground."],
  ["gnd", "Control rooms, antennas, training and archives", "Where craft are steered and heard from after launch, where crews train, and where samples and data are kept."],
  ["mil", "Military", "The armed service that owns the main American launch bases."],
- ["watch", "Auditors and analysts", "The public auditor of NASA and the firm that adds up government space budgets."],
+ ["watch", "Regulators, auditors and analysts", "The bodies that license launches, the public auditor of NASA and the firm that adds up government space budgets."],
  ["ppl", "People", "The heads of the agencies and companies, and the crews of Artemis II and Artemis III. Each is placed at the body they lead or work for."],
 ]
 
 CITY = {
+ "Denver": (-104.9900, 39.7400), "London": (-0.0200, 51.5050), "Shenzhen": (114.0600, 22.5400), "Los Angeles": (-118.2500, 34.0500), "Nihonbashi": (139.7800, 35.6900), "Ahmedabad": (72.5000, 23.0300),
+ "Chantilly": (-77.4300, 38.8900), "Reston": (-77.3500, 38.9600), "Windsor Locks": (-72.6800, 41.9300),
  "Vienna": (16.4168, 48.2348), "Washington": (-77.0260, 38.8840), "Paris": (2.3030, 48.8480), "Beijing": (116.3300, 39.9200), "Moscow": (37.6320, 55.7820),
  "Bengaluru": (77.5660, 13.0350), "Tokyo": (139.5600, 35.6790), "Arlington": (-77.0560, 38.8710), "Starbase": (-97.1570, 25.9970),
  "Centennial": (-104.8520, 39.5950), "Kent": (-122.2360, 47.4120), "Long Beach": (-118.1560, 33.8180), "Evry": (2.4330, 48.6240),
@@ -39,7 +41,7 @@ CITY = {
  "Los Alamos": (-106.3000, 35.8800), "Idaho Falls": (-112.6600, 43.5900), "Baltimore": (-76.6230, 39.3330), "Villanueva": (-3.9530, 40.4430),
  "Star City": (38.1080, 55.8780), "Cologne": (7.1200, 50.8530), "Tsukuba": (140.1270, 36.0650), "Saku": (138.3620, 36.1330), "Byalalu": (77.3690, 12.9020),
 }
-CITYNAME = {"Harwell": "Harwell, Oxfordshire", "Parsdorf": "Parsdorf, near Munich", "Louisville": "Louisville, Colorado", "Mesa": "Mesa, Arizona", "Seal Beach": "Seal Beach, California", "Manassas": "Manassas, Virginia", "Santa Ana": "Santa Ana, California", "Oak Ridge": "Oak Ridge, Tennessee", "Los Alamos": "Los Alamos, New Mexico", "Idaho Falls": "west of Idaho Falls, Idaho", "Baltimore": "Baltimore, Maryland", "Villanueva": "Villanueva de la Cañada, near Madrid", "Bay St. Louis": "near Bay St. Louis, Mississippi", "Exploration Park": "Merritt Island, Florida", "Promontory": "Promontory, Utah", "Decatur": "Decatur, Alabama", "McGregor": "McGregor, Texas", "Van Horn": "Van Horn, Texas", "Tobishima": "Tobishima, Aichi",
+CITYNAME = {"Nihonbashi": "Tokyo", "Denver": "Denver, Colorado", "Chantilly": "Chantilly, Virginia", "Reston": "Reston, Virginia", "Windsor Locks": "Windsor Locks, Connecticut", "Harwell": "Harwell, Oxfordshire", "Parsdorf": "Parsdorf, near Munich", "Louisville": "Louisville, Colorado", "Mesa": "Mesa, Arizona", "Seal Beach": "Seal Beach, California", "Manassas": "Manassas, Virginia", "Santa Ana": "Santa Ana, California", "Oak Ridge": "Oak Ridge, Tennessee", "Los Alamos": "Los Alamos, New Mexico", "Idaho Falls": "west of Idaho Falls, Idaho", "Baltimore": "Baltimore, Maryland", "Villanueva": "Villanueva de la Cañada, near Madrid", "Bay St. Louis": "near Bay St. Louis, Mississippi", "Exploration Park": "Merritt Island, Florida", "Promontory": "Promontory, Utah", "Decatur": "Decatur, Alabama", "McGregor": "McGregor, Texas", "Van Horn": "Van Horn, Texas", "Tobishima": "Tobishima, Aichi",
             "Greenbelt": "Greenbelt, Maryland", "Cleveland": "Cleveland, Ohio", "Moffett Field": "Moffett Field, California", "Hampton": "Hampton, Virginia", "Edwards": "Edwards, California", "Thiruvananthapuram": "Thiruvananthapuram, Kerala", "Mahendragiri": "Mahendragiri, Tamil Nadu", "Evry": "Évry-Courcouronnes", "Brasilia": "Brasília", "Clear Lake": "Houston", "Beijing north": "Beijing", "Malargue": "Malargüe", "Saku": "Saku, Nagano",
             "Bajada del Agrio": "Bajada del Agrio, Neuquén", "Robledo de Chavela": "Robledo de Chavela, near Madrid", "Tidbinbilla": "Tidbinbilla, near Canberra",
             "Goldstone": "Goldstone, California", "Merritt Island": "Merritt Island, Florida", "Canoga Park": "Canoga Park, Los Angeles", "Golden": "Golden, Colorado"}
@@ -128,7 +130,6 @@ O = [
  ('astrobotic', 'Astrobotic Technology', 'moon', 'United States', 'Pittsburgh', 'https://www.astrobotic.com/', "Builds the Peregrine and Griffin Moon landers, which carry cargo for NASA and private customers.", 0, 1),
  ('astrolab', 'Astrolab', 'moon', 'United States', 'Hawthorne', 'https://www.astrolab.space/', "Builds cars for astronauts on the Moon, one of two firms NASA hired for them.", 0, 1),
  ('lunaroutpost', 'Lunar Outpost', 'moon', 'United States', 'Golden', 'https://www.lunaroutpost.com/', "Builds cars for astronauts on the Moon, one of two firms NASA hired for them.", 0, 1),
- ('ispace', 'ispace', 'moon', 'Japan', 'Tokyo', 'https://ispace-inc.com/', "A Japanese company that builds Moon landers and small rovers.", 0, 1),
  ('interlune', 'Interlune', 'moon', 'United States', 'Seattle', 'https://www.interlune.space/', "A company set up to dig helium-3, a gas used in very cold refrigeration, from the Moon. Its first large buyer is the Finnish refrigerator maker Bluefors.", 0, 0),
  ('celestis', 'Celestis', 'moon', 'United States', 'Houston', 'https://www.celestis.com/', "A company that sells space on rockets and Moon landers for human ashes and DNA.", 0, 1),
  # ---- the ground
@@ -179,7 +180,21 @@ O = [
  ('starlab', 'Starlab Space', 'con', 'United States', 'Houston', 'https://starlab-space.com/', "A joint company of Voyager Technologies, Airbus and others that is building a private space station.", 0, 1),
  ('sierra', 'Sierra Space', 'con', 'United States', 'Louisville', 'https://www.sierraspace.com/', "A Colorado company that builds the Dream Chaser cargo plane and is Blue Origin's partner in the Orbital Reef station.", 0, 1),
  ('virgin', 'Virgin Galactic', 'moon', 'United States', 'Mesa', 'https://www.virgingalactic.com/', "Sells short passenger flights on a rocket-powered plane from Spaceport America in New Mexico. Placed at its assembly plant in Arizona.", 0, 1),
- ('astroforge', 'AstroForge', 'moon', 'United States', 'Seal Beach', 'https://www.astroforge.com/', "A start-up that hopes to mine asteroids for platinum and similar metals.", 0, 1),
+ ('astroforge', 'AstroForge', 'moon', 'United States', 'Seal Beach', 'https://www.astroforge.com/', "A start-up that hopes to mine asteroids for platinum and similar metals. It lost contact with its first asteroid probe in 2025 and has built a second.", 0, 1),
+ ('transastra', 'TransAstra', 'moon', 'United States', 'Los Angeles', 'https://www.transastra.com/', "A company founded in 2015 that tests large bags made to close around a small asteroid. It sent a one-metre test bag to the space station in 2025.", 0, 1),
+ ('karman', 'Karman+', 'moon', 'United States', 'Denver', 'https://www.karmanplus.com/', "A start-up that wants to collect water from asteroids and split it into rocket fuel. It raised 20 million dollars in 2025 and plans a first test flight in 2027.", 0, 1),
+ ('amc', 'Asteroid Mining Corporation', 'moon', 'United Kingdom', 'London', 'https://www.orbitalintel.org/technology/asteroid-mining-companies/', "A company founded in 2016 that is developing a six-legged climbing robot for asteroids and the Moon with Tohoku University in Japan. It has not flown anything yet.", 0, 1),
+ ('originspace', 'Origin Space', 'moon', 'China', 'Shenzhen', 'https://www.shine.cn/news/nation/2104288084/', "A Chinese company that hopes to mine asteroids. It put a small test craft in orbit in April 2021.", 0, 1),
+ ('ispace', 'ispace', 'moon', 'Japan', 'Nihonbashi', 'https://www.ispace-inc.com/', "A Tokyo company that builds cargo landers for the Moon. Both of the landers it has sent, in 2023 and 2025, crashed. It is not connected with the Chinese rocket company iSpace.", 0, 0),
+ # ---- large service contractors, added with the money and contracts box
+ ('kbr', 'KBR', 'con', 'United States', 'Houston', 'https://www.kbr.com/', "An engineering company that helps NASA run its control rooms and care for its astronauts.", 0, 1),
+ ('amentum', 'Amentum', 'con', 'United States', 'Chantilly', 'https://www.amentum.com/', "An engineering services company. It runs much of the day-to-day work at Kennedy Space Center and supplies engineers to NASA's Marshall centre.", 0, 1),
+ ('collins', 'Collins Aerospace (Hamilton Sundstrand)', 'con', 'United States', 'Windsor Locks', 'https://www.collinsaerospace.com/', "Looks after the spacesuits that astronauts use outside the space station.", 0, 1),
+ ('bechtel', 'Bechtel', 'con', 'United States', 'Reston', 'https://www.bechtel.com/', "A construction company. It is building NASA's second mobile launch tower for the Moon rocket.", 0, 1),
+ ('peraton', 'Peraton', 'con', 'United States', 'Reston', 'https://www.peraton.com/', "Runs a large part of NASA's communications with craft near the Earth.", 0, 1),
+ # ---- bodies that give permission to launch
+ ('faa', 'Federal Aviation Administration', 'watch', 'United States', 'Washington', 'https://www.faa.gov/space', "The American aviation regulator. It licenses every private American launch, landing and launch site.", 0, 0),
+ ('inspace', 'IN-SPACe', 'watch', 'India', 'Ahmedabad', 'https://www.inspace.gov.in/', "The Indian National Space Promotion and Authorisation Centre, which has approved private launches and spacecraft since 2020.", 0, 1),
  # ---- makers of the parts inside
  ('bae', 'BAE Systems, Manassas', 'con', 'United States', 'Manassas', 'https://en.wikipedia.org/wiki/RAD750', "The maker of the radiation-proof processors that run the Curiosity and Perseverance rovers.", 0, 1),
  ('airborne', 'Airborne Systems', 'con', 'United States', 'Santa Ana', 'https://airborne-sys.com/', "A parachute maker that supplies crew capsules.", 0, 1),
@@ -239,7 +254,7 @@ P = [
 
 # ---- who pays, owns or controls whom: payer or owner -> [(other body, how)]
 LINKS = {
- 'nasa': [('jpl', 'funds it; the California Institute of Technology manages it'), ('spacex', 'Moon lander, 2.89 billion dollars, April 2021'), ('blue', 'Moon lander, 3.4 billion dollars, May 2023'),
+ 'nasa': [('kbr', 'control room and crew support'), ('amentum', 'runs Kennedy Space Center day to day'), ('collins', 'space station spacesuits'), ('bechtel', 'second mobile launch tower'), ('peraton', 'communications with craft near the Earth'), ('jpl', 'funds it; the California Institute of Technology manages it'), ('spacex', 'Moon lander, 2.89 billion dollars, April 2021'), ('blue', 'Moon lander, 3.4 billion dollars, May 2023'),
           ('boeing', "core stage of the Moon rocket"), ('northrop', 'boosters of the Moon rocket'), ('aerojet', 'engines of the Moon rocket'), ('lockheed', 'Orion crew capsule'),
           ('axiom', 'Moon spacesuits'), ('astrolab', 'Moon car, 219 million dollars, May 2026'), ('lunaroutpost', 'Moon car, 220 million dollars, May 2026'),
           ('intuitive', 'Moon cargo delivery orders'), ('firefly', 'Moon cargo delivery orders'), ('astrobotic', 'Moon cargo delivery orders'), ('apl', 'builds planetary craft for it'),

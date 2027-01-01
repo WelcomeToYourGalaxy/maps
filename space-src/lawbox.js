@@ -1,9 +1,13 @@
 /* ---------- space law: one box for the whole picture, the network, and a page for each law and each body ---------- */
 const LW = D.law, LAWS = LW.laws, LBOD = LW.bod, LFAM = LW.fams, LPT = LW.pts;
+const MONEY = D.money || [], MONOF = {}; MONEY.forEach((s) => s[2].forEach((r) => { if (r[4]) (MONOF[r[4]] = MONOF[r[4]] || []).push([s[0], r]); }));
+function monCard(k) {   // the money and contracts lines on a body's card
+  const l = MONOF[k]; if (!l) return "";
+  return '<div class="hp-h">Money and Contracts</div>' + l.map(([s, r]) => '<div class="mon-c"><a href="' + esc(r[3]) + '" target="_blank" rel="noopener">' + esc(r[2]) + '</a> ' + esc(r[1] ? r[1] : s) + '</div>').join("");
+}
 const LID = {}; LAWS.forEach((x, i) => { LID[x.id] = i; x.i = i; x.in = []; });
 LAWS.forEach((x) => x.rel.forEach((r) => LAWS[LID[r[0]]].in.push([x.i, r[1]])));
 const LBK = Object.keys(LBOD); LBK.forEach((k) => { LBOD[k].laws = LAWS.filter((x) => x.by.includes(k)).map((x) => x.i); });
-const lawOpen = (x) => x.st !== "f" && x.st !== "r";   // drawn hollow: agreed but not binding, a draft, not yet in force, or ended
 const lawCol = () => (P.light ? "#6d4a3c" : "#dcc3ae");
 function dmdIcon() {
   const s = 48, c = 24, d = new Uint8Array(s * s * 4);
@@ -16,68 +20,85 @@ function addLaws() {
   addL({ id: "laws", type: "symbol", source: "laws", layout: { visibility: "none", "icon-image": "dmd", "icon-allow-overlap": true, "icon-ignore-placement": true, "symbol-sort-key": ["get", "c"], "icon-size": ["interpolate", ["linear"], ["zoom"], 0.5, ["*", 0.72, ["get", "k"]], 5, ["*", 1.05, ["get", "k"]]] },
     paint: { "icon-color": lawCol(), "icon-halo-color": P.halo, "icon-halo-width": 1.3 } });
   map.addSource("lawhi", { type: "geojson", data: FC([]) });
-  addL({ id: "lawhi", type: "circle", source: "lawhi", paint: { "circle-radius": 15, "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": P.ln, "circle-stroke-width": 2.2 } });
+  addL({ id: "lawhi", type: "circle", source: "lawhi", paint: { "circle-radius": 15, "circle-color": P.ln, "circle-opacity": 0.16, "circle-stroke-color": P.ln, "circle-stroke-width": 2.4 } });
+  addL({ id: "lawhi-lab", type: "symbol", source: "lawhi", layout: { "text-field": ["get", "n"], "text-font": ["Jost-Regular"], "text-size": 14, "text-offset": [0, -1.7], "text-anchor": "bottom", "text-max-width": 16, "text-allow-overlap": true, "text-ignore-placement": true }, paint: { "text-color": P.ink, "text-halo-color": P.halo, "text-halo-width": 1.8 } });
 }
-function restyleLaws() { if (!map.getLayer("laws")) return; map.setPaintProperty("laws", "icon-color", lawCol()); map.setPaintProperty("laws", "icon-halo-color", P.halo); map.setPaintProperty("lawhi", "circle-stroke-color", P.ln); }
-function visLaws() { vis("laws", !!S.laws); vis("lawhi", !!S.laws); }
+function restyleLaws() { if (!map.getLayer("laws")) return; map.setPaintProperty("laws", "icon-color", lawCol()); map.setPaintProperty("laws", "icon-halo-color", P.halo); map.setPaintProperty("lawhi", "circle-stroke-color", P.ln); map.setPaintProperty("lawhi", "circle-color", P.ln); map.setPaintProperty("lawhi-lab", "text-color", P.ink); map.setPaintProperty("lawhi-lab", "text-halo-color", P.halo); }
 function lawTip(i) { const p = LPT[i], n = p[3].length; return '<b>' + esc(p[2]) + '</b><br><span class="mute">' + p[3].slice(0, 5).map((k) => esc(LAWS[k].n) + ", " + LAWS[k].y).join("<br>") + (n > 5 ? '<br>and ' + (n - 5) + ' more' : '') + '<br>Click to read.</span>'; }
 const PIC = (function () {
-  let hist = [], at = -1, q = "";
+  let hist = [], at = -1, q = "", mq = ""; const mopen = new Set([0]);
   const isOpen = () => !$("#bev").classList.contains("min"), page = () => (at >= 0 ? hist[at].p : null), key = (p) => p.join(":");
-  function show(on) { $("#bev").classList.toggle("min", !on); $("#bevShade").classList.toggle("min", !on); sync(); }
+  // a page (law, body or place) sits low and short so the map above it stays in view, and the map moves to where the law was made; the list and the network take the middle of the screen
+  const isPage = (p) => !!p && (p[0] === "law" || p[0] === "body" || p[0] === "place");
+  function show(on) { $("#bev").classList.toggle("min", !on); $("#bevShade").classList.toggle("min", !on || isPage(page())); document.body.classList.toggle("law-page", on && isPage(page())); if (!on) mark(null); sync(); }
+  function mark(pt) { const t = pt || null, src = map.getSource("lawhi"); if (src) src.setData(FC(t ? [ptF([t[0], t[1]], { n: t[2] })] : [])); }
+  function goTo(pt) {   // centre the place in the part of the map left clear above the page
+    const t = pt; mark(pt); if (STORY.f) { TL.free = true; pauseTL(); }
+    const wide = window.innerWidth > 820, b = $("#bev").getBoundingClientRect(), pd = pad(), low = Math.max(0, window.innerHeight - b.top);
+    map.flyTo({ center: [t[0], t[1]], zoom: Math.max(5.2, Math.min(map.getZoom(), 9)), padding: { left: wide ? pd.left || 0 : 0, right: wide ? pd.right || 0 : 0, top: 20, bottom: Math.min(low, window.innerHeight * 0.7) }, duration: 1600 });
+  }
   function sync() {
     const p = isOpen() ? page() : null, m = p && p[0];
-    [["#bevBtn", "menu"], ["#webBtn", "web"], ["#bevTabM", "menu"], ["#bevTabW", "web"]].forEach(([id, k]) => $(id).classList.toggle("on", m === k));
+    [["#bevBtn", "menu"], ["#webBtn", "web"], ["#monBtn", "money"], ["#bevTabM", "menu"], ["#bevTabW", "web"], ["#bevTabC", "money"]].forEach(([id, k]) => $(id).classList.toggle("on", m === k));
     $("#bevBack").disabled = at <= 0; $("#bevFwd").disabled = at >= hist.length - 1;
   }
   const keep = () => { if (at >= 0 && isOpen()) hist[at].y = $("#bevBody").scrollTop; };
-  function go(p) { tip(""); keep(); if (at < 0 || key(hist[at].p) !== key(p)) { hist = hist.slice(0, at + 1); hist.push({ p, y: 0 }); at = hist.length - 1; } show(true); draw(); }
-  function step(d) { if (at + d < 0 || at + d >= hist.length) return; tip(""); keep(); at += d; draw(); }
-  const row = (i, pre, post) => { const x = LAWS[i]; return '<a href="#" class="mi' + (x.red ? " red" : "") + '" data-law="' + i + '"><i' + (lawOpen(x) ? ' class="o"' : '') + '></i><span>' + (pre ? '<em>' + esc(pre) + '</em> ' : '') + esc(x.n) + (post ? ' <em>' + esc(post) + '</em>' : '') + '</span><u>' + x.y + '</u></a>'; };
+  function go(p) { tip(""); keep(); if (at < 0 || key(hist[at].p) !== key(p)) { hist = hist.slice(0, at + 1); hist.push({ p, y: 0 }); at = hist.length - 1; } show(true); draw(); fly(); }
+  function step(d) { if (at + d < 0 || at + d >= hist.length) return; tip(""); keep(); at += d; show(true); draw(); fly(); }
+  function fly() { const p = page(); if (!isPage(p)) return mark(null); const t = p[0] === "law" ? LPT[LAWS[p[1]].pt] : p[0] === "place" ? LPT[p[1]] : LBOD[p[1]].ll; if (t) goTo(t); else mark(null); }
+  const row = (i, pre, post) => { const x = LAWS[i]; return '<a href="#" class="mi" data-law="' + i + '"><i></i><span>' + (pre ? '<em>' + esc(pre) + '</em> ' : '') + esc(x.n) + (post ? ' <em>' + esc(post) + '</em>' : '') + '</span><u>' + x.y + '</u></a>'; };
   const up = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   function list() {
     const t = q.trim().toLowerCase();
     return LFAM.map((f, fi) => {
-      const all = LAWS.filter((x) => x.fam === fi), it = all.filter((x) => !t || (x.n + " " + x.pl + " " + x.y).toLowerCase().includes(t)), nr = all.filter((x) => x.red).length;
+      const all = LAWS.filter((x) => x.fam === fi), it = all.filter((x) => !t || (x.n + " " + x.pl + " " + x.y).toLowerCase().includes(t));
       if (t && !it.length) return "";
-      return '<details' + (t ? " open" : "") + '><summary>' + esc(f[0]) + '<span>' + all.length + (nr ? ' \u00b7 <i>' + nr + ' red</i>' : '') + '</span></summary><div class="mfd">' + esc(f[1]) + '</div>' + it.map((x) => row(x.i)).join("") + '</details>';
+      return '<div class="lfam"><h4>' + esc(f[0]) + '<span>' + it.length + '</span></h4><div class="mfd">' + esc(f[1]) + '</div>' + it.map((x) => row(x.i)).join("") + '</div>';
     }).join("") || '<div class="bvd">No law matches.</div>';
   }
   function draw() {
     const p = page(), el = $("#bevBody"); if (!p) return; $("#bev").classList.toggle("wide", p[0] === "web");
     if (p[0] === "menu") {
-      el.innerHTML = '<div class="bvd">The law of space in ' + LFAM.length + ' families and <b>' + LAWS.length + '</b> texts and rulings, from the treaties between countries down to a closed beach. A hollow mark means the text is not binding, is still a draft or has ended. The <b style="color:#f0b8b4">' + LAWS.filter((x) => x.red).length + ' in red</b> are those whose stated reason does not hold up, and each page says why.</div><input id="bevFind" type="search" placeholder="Find a law, country or year" aria-label="Find a law" autocomplete="off"><div id="bevList"></div>';
+      el.innerHTML = '<div class="bvd">All <b>' + LAWS.length + '</b> treaties, laws, rules and rulings on this map, listed by subject. Click one to read it, and the map moves to where it was made.</div><input id="bevFind" type="search" placeholder="Find a law, country or year" aria-label="Find a law" autocomplete="off"><div id="bevList"></div>';
       const inp = $("#bevFind"), fill = () => { $("#bevList").innerHTML = list(); wire($("#bevList")); }; inp.value = q; inp.addEventListener("input", () => { q = inp.value; fill(); }); fill();
     } else if (p[0] === "web") { WEB.draw(el, p[1] || null); }
+    else if (p[0] === "money") drawMoney(el);
     else if (p[0] === "law") {
-      const x = LAWS[p[1]], oth = LPT[x.pt][3].filter((i) => i !== x.i);
-      let h = '<div class="pg' + (x.red ? " red" : "") + '"><h3>' + esc(x.n) + '</h3><div class="lsub">' + esc([x.kind, x.y, x.pl, LW.st[x.st]].join(" \u00b7 ")) + '</div><p>' + esc(x.t) + '</p><div class="lr"><a href="' + esc(x.u) + '" target="_blank" rel="noopener">Read more</a></div>' +
-        '<div class="act"><button type="button" data-lmap="' + x.pt + '">Show on the map</button><button type="button" data-lweb="l:' + x.i + '">Show in the network</button></div>';
+      const x = LAWS[p[1]];
+      let h = '<div class="pg"><h3>' + esc(x.n) + '</h3><div class="lsub">' + esc([x.kind, x.y, x.pl, LW.st[x.st]].join(" \u00b7 ")) + '</div><p>' + esc(x.t) + '</p><div class="lr"><a href="' + esc(x.u) + '" target="_blank" rel="noopener">Read more</a></div>';
       if (x.rel.length || x.in.length) h += '<div class="pgl">How it connects to other laws</div>' + x.rel.map((r) => row(LID[r[0]], up(r[1]))).join("");
       const inc = x.in.map((r) => row(r[0], "", r[1] + " this")).join(""); h += x.in.length > 8 ? '<details><summary>' + x.in.length + ' laws that refer back to it</summary>' + inc + '</details>' : inc;
       if (x.by.length) h += '<div class="pgl">Who made it or works under it</div>' + x.by.map((k) => '<a href="#" class="mi bd" data-lbod="' + k + '"><i></i><span>' + esc(LBOD[k].n) + '</span><u>' + LBOD[k].laws.length + '</u></a>').join("");
-      if (oth.length) h += '<details><summary>' + (oth.length === 1 ? "One more" : oth.length + " more") + ' made at ' + esc(LPT[x.pt][2]) + '</summary>' + oth.map((i) => row(i)).join("") + '</details>';
       el.innerHTML = h + '</div>'; $$(".pg p", el).forEach(glossify); wire(el);
     } else if (p[0] === "body") {
       const b = LBOD[p[1]];
-      el.innerHTML = '<div class="pg"><h3>' + esc(b.n) + '</h3><p>' + esc(b.d) + '</p><div class="act"><button type="button" data-lweb="b:' + p[1] + '">Show in the network</button>' + (b.k ? '<button type="button" data-lcard="' + b.k + '">Open its card on the map</button>' : '') + '</div><div class="pgl">' + (b.laws.length === 1 ? "The law it made or works under" : "The " + b.laws.length + " laws and rulings it made or works under") + '</div>' + b.laws.map((i) => row(i)).join("") + '</div>';
+      el.innerHTML = '<div class="pg"><h3>' + esc(b.n) + '</h3><p>' + esc(b.d) + '</p>' + (b.k ? '<div class="act"><button type="button" data-lcard="' + b.k + '">Open its card on the map</button></div>' : '') + '<div class="pgl">' + (b.laws.length === 1 ? "The law it made or works under" : "The " + b.laws.length + " laws and rulings it made or works under") + '</div>' + b.laws.map((i) => row(i)).join("") + '</div>';
       $$(".pg p", el).forEach(glossify); wire(el);
     } else if (p[0] === "place") {
       const t = LPT[p[1]]; el.innerHTML = '<div class="pg"><h3>' + esc(t[2]) + '</h3><div class="lsub">' + t[3].length + ' of the laws and rulings were made here.</div>' + t[3].map((i) => row(i)).join("") + '</div>'; wire(el);
     }
     el.scrollTop = hist[at].y || 0; sync();
   }
-  function onMap(pt) { show(false); S.laws = true; buildLeg(); visLaws(); const t = LPT[pt]; map.getSource("lawhi").setData(FC([ptF([t[0], t[1]])])); if (STORY.f) { TL.free = true; pauseTL(); } map.flyTo({ center: [t[0], t[1]], zoom: Math.max(map.getZoom(), 4.6), padding: pad(), duration: 1400 }); }
   function wire(root) {
     const on = (sel, f) => $$(sel, root).forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); f(a.dataset); }));
-    on("[data-law]", (d) => go(["law", +d.law])); on("[data-lbod]", (d) => go(["body", d.lbod])); on("[data-lmap]", (d) => onMap(+d.lmap)); on("[data-lweb]", (d) => go(["web", d.lweb]));
+    on("[data-law]", (d) => go(["law", +d.law])); on("[data-lbod]", (d) => go(["body", d.lbod]));
     on("[data-lcard]", (d) => { show(false); openPlayer(d.lcard, true); });
   }
+  function drawMoney(el) {
+    el.innerHTML = '<div class="bvd">Who pays for the space industry and what they pay for. Each amount opens its source. A name with a dotted line opens that body\u2019s card on the map.</div><input id="monFind" type="search" placeholder="Find a company, country or contract" aria-label="Find a company, country or contract" autocomplete="off"><div id="monList"></div>';
+    const inp = $("#monFind"), fill = () => {
+      const t = mq.trim().toLowerCase();
+      $("#monList").innerHTML = MONEY.map((s, i) => { const it = s[2].filter((r) => !t || (r[0] + " " + r[1]).toLowerCase().includes(t)); if (!it.length) return "";
+        return '<details class="mon"' + (t || mopen.has(i) ? " open" : "") + ' data-ms="' + i + '"><summary>' + esc(s[0]) + '<span>' + it.length + '</span></summary><div class="mfd">' + esc(s[1]) + '</div>' + it.map((r) => '<div class="mr"><span>' + (r[4] ? '<a href="#" class="mk" data-lcard="' + r[4] + '">' + esc(r[0]) + '</a>' : '<b>' + esc(r[0]) + '</b>') + (r[1] ? '<em>' + esc(r[1]) + '</em>' : '') + '</span><a class="ma" href="' + esc(r[3]) + '" target="_blank" rel="noopener" title="Open the source">' + esc(r[2]) + '</a></div>').join("") + '</details>'; }).join("") || '<div class="bvd">Nothing matches.</div>';
+      wire($("#monList")); $$("#monList details").forEach((d) => d.addEventListener("toggle", () => { if (d.open) mopen.add(+d.dataset.ms); else if (!mq) mopen.delete(+d.dataset.ms); }));
+    };
+    inp.value = mq; inp.addEventListener("input", () => { mq = inp.value; fill(); }); fill();
+  }
   const open = (m) => { const p = page(); if (isOpen() && p && p[0] === m) show(false); else go([m]); };
-  function place(i) { const t = LPT[i]; map.getSource("lawhi").setData(FC([ptF([t[0], t[1]])])); if (t[3].length === 1) go(["law", t[3][0]]); else go(["place", i]); }
+  function place(i) { const t = LPT[i]; if (t[3].length === 1) go(["law", t[3][0]]); else go(["place", i]); }
   function start() {
-    [["#bevBtn", "menu"], ["#webBtn", "web"]].forEach(([id, m]) => { const b = $(id); b.addEventListener("click", () => open(m)); b.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(m); } }); });
-    $("#bevTabM").addEventListener("click", () => go(["menu"])); $("#bevTabW").addEventListener("click", () => go(["web"]));
+    [["#bevBtn", "menu"], ["#webBtn", "web"], ["#monBtn", "money"]].forEach(([id, m]) => { const b = $(id); b.addEventListener("click", () => open(m)); b.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(m); } }); });
+    $("#bevTabM").addEventListener("click", () => go(["menu"])); $("#bevTabW").addEventListener("click", () => go(["web"])); $("#bevTabC").addEventListener("click", () => go(["money"]));
     $("#bevBack").addEventListener("click", () => step(-1)); $("#bevFwd").addEventListener("click", () => step(1));
     $("#bevMin").addEventListener("click", () => show(false)); $("#bevShade").addEventListener("click", () => show(false));
     window.addEventListener("keydown", (e) => { if (!isOpen()) return; if (e.key === "Escape") { show(false); tip(""); } if (/^(Escape|Arrow)/.test(e.key) || (e.key === " " && !/INPUT|BUTTON/.test(e.target.tagName))) e.stopPropagation(); }, true);
@@ -108,7 +129,7 @@ const WEB = (function () {
     const ln = E.map((e, i) => { const a = N[e[0]], b = N[e[1]], mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2; return '<path class="e' + (e[2] ? "" : " b") + '" data-e="' + i + '" d="M' + a.x.toFixed(1) + " " + a.y.toFixed(1) + "Q" + (mx + (W / 2 - mx) * 0.16 + (b.y - a.y) * 0.05).toFixed(1) + " " + (my + (H / 2 - my) * 0.16 - (b.x - a.x) * 0.05).toFixed(1) + " " + b.x.toFixed(1) + " " + b.y.toFixed(1) + '"/>'; }).join("");
     const nd = Object.values(N).filter((n) => !n.fam).map((n) => { const t = ' data-n="' + n.id + '" transform="translate(' + n.x.toFixed(1) + " " + n.y.toFixed(1) + ')"';
       if (n.body) return '<g class="n"' + t + '><circle r="' + n.w.toFixed(1) + '" fill="#54706f" stroke="#c4d8d6" stroke-width="1.2"/></g>';
-      const x = n.law, s = n.big ? 8.6 : 6.4, col = x.red ? "#c2453d" : "#d9c9b3"; return '<g class="n"' + t + '><path d="' + dia(s + 4) + '" fill="transparent"/><path d="' + dia(s) + '" fill="' + (lawOpen(x) ? "#10181a" : col) + '" stroke="' + (lawOpen(x) ? col : "#0b1011") + '" stroke-width="' + (lawOpen(x) ? 1.7 : 0.8) + '"/></g>'; }).join("");
+      const x = n.law, s = n.big ? 8.6 : 6.4; return '<g class="n"' + t + '><path d="' + dia(s + 4) + '" fill="transparent"/><path d="' + dia(s) + '" fill="#d9c9b3" stroke="#0b1011" stroke-width="0.8"/></g>'; }).join("");
     return '<svg xmlns="http://www.w3.org/2000/svg" aria-label="Network of space laws and the bodies behind them"><g id="wG"><g>' + ln + '</g><g>' + nd + '</g></g><g id="wL"></g></svg>';
   }
   const box = () => root.getBoundingClientRect();
@@ -127,7 +148,7 @@ const WEB = (function () {
       for (const clear of n.fam || act ? [false] : n.law && T.k < 1 ? [true, false] : [true]) { if (pos) break; for (const [dx, dy, an] of spots) {
         const x0 = an === "start" ? x + dx : an === "end" ? x + dx - w : x - w / 2, R = [x0, y + dy - fs, x0 + w, y + dy + 3]; if (!n.fam && (R[0] < 2 || R[2] > b.width - 2 || R[1] < 2)) continue; if (clear && pts.some((o) => o[4] !== n.id && R[0] < o[2] && R[2] > o[0] && R[1] + 3 < o[3] && R[3] - 3 > o[1])) continue;
         if (!done.some((o) => R[0] < o[2] && R[2] > o[0] && R[1] < o[3] && R[3] > o[1])) { pos = [x + dx, y + dy, an]; done.push(R); break; } } }
-      if (pos) out.push('<text class="lab' + (n.fam ? " fam" : n.body ? " bod" : n.law.red ? " red" : "") + '" x="' + pos[0].toFixed(1) + '" y="' + pos[1].toFixed(1) + '" text-anchor="' + pos[2] + '">' + esc(s) + '</text>');
+      if (pos) out.push('<text class="lab' + (n.fam ? " fam" : n.body ? " bod" : "") + '" x="' + pos[0].toFixed(1) + '" y="' + pos[1].toFixed(1) + '" text-anchor="' + pos[2] + '">' + esc(s) + '</text>');
     }
     $("#wL", root).innerHTML = out.join("");
   }
@@ -144,12 +165,14 @@ const WEB = (function () {
   function zoom(f, cx, cy) { const b = box(); cx = cx == null ? b.width / 2 : cx; cy = cy == null ? b.height / 2 : cy; const k = Math.max(0.3, Math.min(6, T.k * f)); T.x = cx - (cx - T.x) * k / T.k; T.y = cy - (cy - T.y) * k / T.k; T.k = k; paint(); }
   function draw(el, f) {
     const k = (b) => '<span class="k"><svg viewBox="-9 -9 18 18">' + b + '</svg>';
-    el.innerHTML = '<div id="webCtl"><input id="webFind" type="search" placeholder="Find a law or body" aria-label="Find a law or body" autocomplete="off">' + k('<path d="' + dia(7) + '" fill="#d9c9b3"/>') + 'Law or ruling</span>' + k('<path d="' + dia(7) + '" fill="none" stroke="#d9c9b3" stroke-width="2"/>') + 'Not binding, draft or ended</span>' + k('<path d="' + dia(7) + '" fill="#c2453d"/>') + 'Reason does not hold up</span>' + k('<circle r="6.5" fill="#54706f" stroke="#c4d8d6" stroke-width="1.5"/>') + 'Body that made it or works under it</span></div>' +
-      '<div id="web">' + svg() + '<div id="webZoom"><button type="button" data-z="1.4" title="Zoom in" aria-label="Zoom in">+</button><button type="button" data-z="0.714" title="Zoom out" aria-label="Zoom out">\u2212</button><button type="button" data-z="0" title="See all of it" aria-label="See all of it">\u2922</button></div></div><div class="webnote">Hover to trace what a law or body is tied to, and click to read about it. Scroll to zoom and drag to move; more names appear as you zoom in.</div>';
+    el.innerHTML = '<div id="webCtl"><input id="webFind" type="search" placeholder="Find a law or body" aria-label="Find a law or body" autocomplete="off">' + k('<path d="' + dia(7) + '" fill="#d9c9b3"/>') + 'Law or ruling</span>' + k('<circle r="6.5" fill="#54706f" stroke="#c4d8d6" stroke-width="1.5"/>') + 'Body that made it or works under it</span></div>' +
+      '<div id="web">' + svg() + '<div id="webZoom"><button type="button" data-z="1.4" title="Zoom in" aria-label="Zoom in">+</button><button type="button" data-z="0.714" title="Zoom out" aria-label="Zoom out">\u2212</button><button type="button" data-z="0" title="See all of it" aria-label="See all of it">\u2922</button></div></div><div class="webnote">Hover to trace what a law or body is tied to, and click to read about it. Scroll to zoom in and out, and drag to move. More names appear as you zoom in.</div>';
     root = $("#web"); hov = null; const first = !draw.t; if (first) fit(); else T = draw.t; if (f !== draw.f) { foc = f; draw.f = f; if (f) { seen = ""; fit(); } } if (!f) foc = null;
     const inp = $("#webFind"); inp.value = seen; inp.addEventListener("input", () => { seen = inp.value; foc = null; light(); });
     $$("#webZoom button").forEach((b) => b.addEventListener("click", () => { if (+b.dataset.z) zoom(+b.dataset.z); else { foc = null; seen = inp.value = ""; fit(); paint(); light(); } draw.t = T; }));
-    root.addEventListener("wheel", (e) => { e.preventDefault(); const b = box(); zoom(Math.exp(-e.deltaY * 0.0016), e.clientX - b.left, e.clientY - b.top); draw.t = T; }, { passive: false });
+    root.addEventListener("wheel", (e) => { e.preventDefault(); const b = box(); 
+      const px = e.deltaY * (e.deltaMode === 1 ? 28 : e.deltaMode === 2 ? 400 : 1), d = Math.max(-140, Math.min(140, px));   // a mouse wheel sends about 100 a notch, a trackpad many small steps, a pinch very small ones
+      zoom(Math.exp(-d * (e.ctrlKey ? 0.022 : 0.0052)), e.clientX - b.left, e.clientY - b.top); draw.t = T; }, { passive: false });
     const pt = new Map(); let moved = 0, d0 = 0;
     root.addEventListener("pointerdown", (e) => { if (e.target.closest("#webZoom")) return; pt.set(e.pointerId, [e.clientX, e.clientY]); if (pt.size === 1) moved = 0; d0 = 0; });
     root.addEventListener("pointermove", (e) => {

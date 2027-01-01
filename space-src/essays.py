@@ -1,83 +1,48 @@
 # -*- coding: utf-8 -*-
-"""Who Runs Space: the reference library. Four field guides, written to the reader in the manner of the map owner's own how-to guides:
-what the thing is, who decides, who carries the result, and where to look it up. A paragraph starting with "# " is a section heading."""
-from common import *
+"""Who Runs Space: the reference library.
+data/guides.md     the map owner's own four guides, kept word for word.
+data/critiques.md  four more on the main criticisms made of the industry, in the same form. {NAME} in a link is a source address from common.py.
+Form: '## ' title, '*...*' summary, '### ' section, '**...**' lead-in, '- ' list, '**Sources:** [name](address); ...' and '---' between guides."""
+import os, re, html
+import common as C
+HERE = os.path.dirname(os.path.abspath(__file__)) + "/data/"
+INFO = {  # title: (id, the story chapters it goes with)
+ "How to Read the Launch Calendar": ("narrow", ["sites", "ground"]),
+ "How a Moon Lander Gets Paid For": ("publicprivate", ["contracts", "builders"]),
+ "How Land Becomes a Launch Site": ("ground", ["sites"]),
+ "How to Pick a Spot on the Moon": ("southpole", ["top", "builders"]),
+ "What a Launch Does to Air, Land and Water": ("environment", ["sites", "law"]),
+ "Who Gets Hurt": ("harm", ["training", "law"]),
+ "Who Controls the Industry": ("control", ["money", "contracts"]),
+ "Who Space Is For": ("whose", ["money", "law"]),
+}
+LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]*(?:\([^)\s]*\)[^)\s]*)*)\)")
 
 
-def E(id, title, kick, paras, src, flows):
-    one = lambda p: " ".join(p.split())
-    return {"id": id, "title": title, "kick": kick, "html": "".join("<h4>" + one(p)[2:] + "</h4>" if p.strip().startswith("# ") else "<p>" + one(p) + "</p>" for p in paras), "src": [{"t": t, "u": u} for t, u in src], "flows": flows}
+def inline(t):
+    t = html.escape(t, quote=False)
+    t = LINK.sub(lambda m: '<a href="%s" target="_blank" rel="noopener">%s</a>' % (m.group(2), m.group(1)), t)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
+    return re.sub(r"(?<![\w*])\*([^*]+)\*(?![\w*])", r"<i>\1</i>", t)
 
 
-ESSAYS = [
- E("narrow", "How to Read the Launch Calendar",
-   "The calendar lists 501 flights and 41 of them leave Earth orbit. Here is how to find those, what they all depend on, and which dates to believe.",
-   ["""The public launch calendar is a list kept by volunteers. Anybody can open it. On 30 December 2026 it held 501 flights still to come, and most of them will go round and round the Earth. Take those out and 41 are left: 26 to the Moon, and 15 to Mars, Venus, Jupiter, asteroids, a comet and Saturn's moon Titan. That is every journey of the kind that anybody has announced, for years ahead. The button marked <i>Moon and planets</i> in the launch box shows you the list.""",
-    """# Which Dates to Believe""",
-    """A launch date is a statement of intent by the company that made it. Four of the 41 have a day. The other 37 have a month, a quarter or a year, and the calendar stores the last day of that period because it has to store something. This map prints <i>no day set</i> beside those. Read it as <i>not before</i>. A flight with a rocket that has never flown, or a craft that has not been delivered, will slip, and you can usually tell which those are by opening the launch and reading what it rides on.""",
-    """# Four Things the 41 Have in Common""",
-    """<b>One coast.</b> Twenty-two of them leave from the same stretch of Florida, out of Cape Canaveral and Kennedy Space Center. Four go from Wenchang in southern China, four from Tanegashima in Japan, three each from India and French Guiana, and two from Russia's far east. A bad hurricane season in one American county reaches more than half the list.""",
-    """<b>A few rockets.</b> Sixteen of the 41 ride on rockets from SpaceX or Blue Origin. When a rocket fails it is grounded until the cause is found, and everything booked on it waits. Look down the list for the rocket's name before you look at the mission's.""",
-    """<b>Three places that can hear them.</b> A signal from Mars arrives extremely faint, and picking it up takes a dish the size of a building. NASA has its big dishes at three sites, in the Californian desert, outside Madrid and outside Canberra, spaced so that as one turns away from a craft the next comes round. Nearly every American craft beyond the Moon reports through those three. Europe, China, Japan and India have a few of their own.""",
-    """<b>One kind of customer.</b> Governments spent 135 billion dollars on space in 2024, and 73 billion of it was for defence. Exploration, across every agency on Earth, got 27 billion. Some of the 41 carry private cargo as well, and a government is the main customer for most of them.""",
-    """# How Many People Have Actually Gone""",
-    """Twenty-eight. Twenty-four went on Apollo between 1968 and 1972, and four flew around the Moon on Artemis II in April 2026. Twelve have stood on the surface, the last of them in December 1972. Anyone telling you that going to the Moon is routine is describing a plan.""",
-    """# Where to Check for Yourself""",
-    """The calendar is Launch Library 2, and the launch box on this map reads it each time you open the page. For who carries whom, look at the rocket line on each flight. For what an agency has promised, go to the agency's own mission page and compare its date with the calendar's. When they disagree, the calendar is usually the one that has been updated."""],
-   [("Launch Library 2, upcoming launches", LL2), ("NASA, Artemis II crew returns to Earth", ART2), ("Novaspace, Prospects for Space Exploration", NOVAEXP), ("Novaspace on government space budgets, 2024", NOVA24), ("Wikipedia, NASA Deep Space Network", DSNWP)], ["ground", "whole"]),
+def read(name):
+    txt = re.sub(r"\{([A-Z0-9]+)\}", lambda m: getattr(C, m.group(1)), open(HERE + name, encoding="utf-8").read())
+    out = []
+    for g in re.split(r"\n---\n", txt):
+        bl = [b.strip() for b in re.split(r"\n\s*\n", g) if b.strip()]
+        assert bl[0].startswith("## ") and bl[1].startswith("*") and bl[-1].startswith("**Sources:**"), bl[0]
+        title = bl[0][3:].strip(); h = []
+        for b in bl[2:-1]:
+            if b.startswith("### "): h.append("<h4>" + inline(b[4:]) + "</h4>")
+            elif b.startswith("- "): h.append("<ul>" + "".join("<li>" + inline(x[2:].strip()) + "</li>" for x in b.split("\n")) + "</ul>")
+            else: h.append("<p>" + inline(" ".join(b.split())) + "</p>")
+        src = [{"t": m.group(1), "u": m.group(2)} for m in LINK.finditer(bl[-1])]
+        assert src and "**" not in "".join(h) and "](" not in "".join(h), title
+        out.append({"id": INFO[title][0], "title": title, "kick": bl[1].strip("*"), "html": "".join(h), "src": src, "flows": INFO[title][1]})
+    return out
 
- E("publicprivate", "How a Moon Lander Gets Paid For",
-   "The public pays for the design, the tests and the ride. The company keeps the machine. This is how that came about, what it has cost so far, and which reports to open first.",
-   ["""When American astronauts next climb down onto the Moon, the thing they climb down from will belong to SpaceX or to Blue Origin. NASA will be a passenger on it. It will have put billions of dollars into the design and the tests first, and the arrangement is written down in two contracts that anyone can read about in the reports of NASA's own auditor. Few people outside the trade do.""",
-    """# The Old Way: Cost Plus""",
-    """The rocket that lifts the crew, the Space Launch System, was bought the way large government machines usually are. NASA owns it. Boeing, Northrop Grumman and the others are paid whatever the work costs, with a fee on top. Under that kind of contract a company loses nothing by being slow. In 2021 the auditor worked out that each launch of the rocket and its capsule came to 4.1 billion dollars, and a later report found the rocket 6 billion over its plan and six years late.""",
-    """# The New Way: A Price Agreed in Advance""",
-    """For the landers NASA named a sum and let the companies carry the overrun: 2.89 billion dollars for SpaceX in April 2021, and 3.4 billion for Blue Origin in May 2023. On cost it has worked. By March 2026 SpaceX's contract had grown by 6 per cent and Blue Origin's by less than one. Both were behind schedule all the same, and with the later missions added NASA expected to have spent more than 18 billion by 2030.""",
-    """# Four Things a Fixed Price Does Not Settle""",
-    """<b>Who owns the lander.</b> The company does. What NASA has bought is a ride, and the right to buy another.""",
-    """<b>Who else may use it.</b> Anyone the company sells to. The design was paid for largely by the public, and the public has no share in what it earns afterwards.""",
-    """<b>What happens if it fails on the surface.</b> The auditor's report of March 2026 says it plainly: a crew stranded by a broken lander could not be rescued.""",
-    """<b>How much public money was already in the company.</b> The Washington Post added up the contracts, loans, subsidies and tax credits that have gone to Elon Musk's companies over about twenty years and counted at least 38 billion dollars. SpaceX was built up well before it bid.""",
-    """# Who Is on Each Side of the Table""",
-    """Jared Isaacman has run NASA since December 2025. Before that he went to orbit twice, on SpaceX craft, and paid SpaceX for it himself. Two months after he took over, the Moon landing was moved to 2028 and the mission before it was turned into a test of the two companies' landers in Earth orbit. In January 2026, while that went ahead, Congress ended the mission that was to fetch the rock a NASA rover has been drilling and sealing on Mars since 2021. The tubes are still there.""",
-    """# Which Reports to Open First""",
-    """NASA's Inspector General publishes at oig.nasa.gov, and each report has a number. IG-26-004 is the one on the landers. IG-22-003 is the one with the 4.1 billion. Both open with a summary of two or three pages written for members of Congress, and that is enough for most purposes. For the payments themselves, search the company's name at usaspending.gov, where every federal award is listed with its date, its amount and every change made to it since."""],
-   [("NASA Office of Inspector General, Human Landing System contracts (March 2026)", HLSOIG), ("The same report in full, IG-26-004", HLSREP), ("NASA Office of Inspector General, IG-22-003", OIG), ("NASA Office of Inspector General, IG-23-015, on the Space Launch System", OIGSLS), ("Washington Post, 26 February 2025", WAPO), ("CBS News, 17 December 2025", ISAAC), ("CBS News, on the changes to the Artemis programme", OVERHAUL), ("The Register, 16 January 2026", MSR)], ["agencies", "builders"]),
 
- E("ground", "How Land Becomes a Launch Site",
-   "Somebody draws a circle round a pad and the people inside it have to go. Here is why the circle is so big, whose homes it has covered, what they got for it, and what to do if one is planned near you.",
-   ["""A rocket drops its empty stages as it climbs, and sometimes it drops everything. So a launch site needs ground under its path with nobody on it. Engineers look for a coast facing east, close to the equator where the turning Earth gives an extra push, a long way from a city. Places like that are usually called empty in the documents. At 11 of the 29 land sites that have ever reached orbit, people were living there, or using the land, when the circle was drawn.""",
-    """# Whose Homes the Circle Covered""",
-    """<b>Jiuquan, China, 1958.</b> More than 300 households of Mongol herders, about 1,400 people, packed their tents and left. They were moved several times over the next eight years. China's crews are launched from there today.""",
-    """<b>Merritt Island, Florida, 1962.</b> NASA's Moon port is built over orange groves and small towns, Allenhurst and Shiloh among them. The government took people to court to get the last of the land, as it had a few miles away at Cape Canaveral a dozen years earlier.""",
-    """<b>Kourou, French Guiana, 1964.</b> France had lost its range in the Algerian desert and wanted one near the equator. It expropriated Creole and Indigenous farmers. The village of Malmanoury, 264 people at the census of 1962, had nobody in it two years later. France's space agency now calls this a painful chapter and has former residents' accounts at the entrance to its museum.""",
-    """<b>Woomera, Australia, 1964.</b> The rockets were due to come down in the Percival Lakes, which was marked as uninhabited. About twenty Martu women and children were living there. Patrol officers tracked them for weeks, caught up with them and took them to a mission.""",
-    """<b>Sriharikota, India, around 1970.</b> The island suited rockets for the reasons it suited the Yanadi, who fished and gathered there: it was quiet, it was cut off, and there was only sea to the east. They were moved off. India's Moon missions leave from it.""",
-    """<b>Alcântara, Brazil, 1980s.</b> The air force moved 312 families from villages founded by people who had escaped slavery. They went inland, away from the sea they lived by. No rocket has yet reached orbit from there.""",
-    """<b>Boca Chica, Texas, from 2019.</b> SpaceX bought most of a village of about thirty houses. Several owners said the offers came with the threat of losing the house anyway. The company says it refused to use that power.""",
-    """# What They Got for It""",
-    """Usually a smaller plot, somewhere else, and a long wait for the paper. At Thumba in southern India 183 fishing families gave up their village and their church in 1962 for the country's first rocket range. Deeds to the plots they were given came in stages, for most of them in 1996 and 2001, and the last were still being handed over nearly sixty years on. The families of Alcântara took Brazil to the Inter-American Court of Human Rights and won in March 2025, more than forty years after the first removals.""",
-    """# What Still Comes Down""",
-    """The circle does not always hold. In January 2025 a Starship from Boca Chica broke up over the Caribbean and burning metal fell across the Turks and Caicos Islands. In March it happened again, and about 240 airline flights were held, turned round or delayed. The number of launches the site is allowed each year went from 5 to 25.""",
-    """# If One Is Planned Near You""",
-    """<b>Ask for the map of the danger area.</b> Every site has one, drawn for each rocket and direction of flight. It shows whose house is inside and how often people will be told to leave.""",
-    """<b>Find out who signs.</b> In the United States the Federal Aviation Administration licenses the site, and has to publish an environmental review and take comments from the public before it does. Elsewhere it is usually the aviation or defence ministry. Write to them while the comment period is open and keep a copy.""",
-    """<b>Look at who owns the land now.</b> A site on private or county land needs a purchase, and a purchase with public money can often be put to a vote. In Camden County, Georgia, residents collected signatures, forced a referendum and voted in 2022 against buying the land for a spaceport. The county fought it up to the state's Supreme Court, which ruled for the residents in February 2023. No spaceport was built."""],
-   [("Central News Agency, on the herders moved for Jiuquan (in Chinese)", JIUQ), ("University of Maryland, Mosquito Beaters and Rockets", "https://drum.lib.umd.edu/items/87a34829-f1c8-4cb8-b027-f0deb5b83f2a"), ("French space agency, on the land taken at Kourou", CNESEXP), ("Wikipedia, Malmanoury", "https://en.wikipedia.org/wiki/Malmanoury"), ("Museum of Australian Democracy, Yuwali Nixon", "https://marnti-warajanga.moadoph.gov.au/yuwali_nixon.html"),
-    ("Room: The Space Journal, Space architecture on Earth", DISPLACE), ("Inter-American Court of Human Rights, press release of 13 March 2025", ALCANCT), ("NBC News, on Boca Chica Village", "https://www.nbcnews.com/tech/tech-news/disgruntled-neighbors-dwindling-shorebirds-jeopardize-spacex-expansion-rcna7792"), ("Business Today, on SpaceX's reply (December 2026)", "https://www.businesstoday.in/technology/story/spacex-boca-chica-buyouts-elon-musk-rejected-eminent-domain-571017-2026-12-03"), ("Onmanorama, on the families of Thumba", THUMBA), ("Scientific American, Starbase", STARBASE), ("Reuters, 7 March 2025, as carried by Radio New Zealand", STARSHIP), ("Georgia Public Broadcasting, on the Camden County ruling", CAMDEN)], ["sites"]),
-
- E("southpole", "How to Pick a Spot on the Moon",
-   "Two countries on opposite sides of the world went looking for the best place to build, and both chose the same small corner. This is what is there, who has said they are going, and what has already been sold.",
-   ["""Most of the Moon gets two weeks of sunlight and then two weeks of night cold enough to kill a machine. Nobody wants to build there. At the south pole the Sun never climbs far above the horizon and never drops far below it. It goes round. A few high crater rims are in sunlight almost all the time, and just below them are craters so deep that no sunlight has reached the floor for a very long time. Water has frozen there. Power on the rim, water at the bottom: that is the whole of the attraction, and it covers very little ground.""",
-    """# The Two Lists""",
-    """NASA published 13 possible landing regions in 2022. Planners in China had drawn up 10 of their own for a robot mission. Lay one over the other and several match, around craters named Shackleton, Haworth and Nobile. The United States says it will land a crew in 2028. China says before 2030, with a base to follow that it plans to build with Russia. Neither has said what it would do if it arrived to find the other already on the rim.""",
-    """# What Has Already Been Sold""",
-    """<b>Helium.</b> Helium-3 is rare on Earth, and the Sun has been blowing it into the Moon's soil for billions of years, so thinly that a great deal of ground would have to be dug to fill a bottle. Interlune, a company in Seattle, has agreed to deliver up to 10,000 litres a year to Bluefors, a Finnish maker of very cold refrigerators, from 2028 to 2037. The price was reported as more than 300 million dollars. Interlune has yet to dig any.""",
-    """<b>Room on the lander.</b> NASA has placed 11 orders with five companies to carry its instruments down. Whatever space is left over the companies may sell, and NASA has no say in what goes in it.""",
-    """<b>Graves.</b> On the first of those landers, in January 2024, two memorial firms had booked space for the ashes and DNA of about 70 people. The Moon is sacred to the Navajo Nation, which asked for the launch to be delayed. NASA replied that the private cargo was not its to control. The lander sprang a leak, missed the Moon and burned up over the Pacific ten days later.""",
-    """# How to Tell a Plan From a Claim""",
-    """Ask three things of any announcement about the Moon. Does the rocket it needs exist? Has the lander it needs ever landed? Has anyone paid? An agency's date usually passes the third and fails one of the first two. A company's usually fails at least one of them as well. Then look for the mission on the launch calendar. If it is there with a rocket's name beside it, somebody has booked. If it has only a year, treat the year as the earliest it could be.""",
-    """# Where to Look""",
-    """The list of landing regions is on NASA's site, and SpaceNews has laid the two countries' lists side by side. The contracts for the cargo landers were audited in May 2026, and the report is at oig.nasa.gov. On this map the flights are in the launch box under <i>Moon and planets</i>, and the cards of Interlune, Astrobotic, Intuitive Machines and Firefly show who pays them."""],
-   [("SpaceNews, NASA and China are eyeing the same landing sites near the lunar south pole", SOUTHPOLE), ("Bluefors, press release of 16 September 2025", HE3), ("National Public Radio, 7 January 2024", NAVAJO), ("NASA Office of Inspector General, commercial lander services (May 2026)", CLPSOIG), ("NASA, on the changes to the Artemis programme", ARTPLAN)], ["top", "builders"]),
-]
+OWNER, CRIT = read("guides.md"), read("critiques.md")
+ESSAYS = OWNER + CRIT
+assert len(OWNER) == 4 and len(CRIT) == 4
