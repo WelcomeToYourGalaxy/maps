@@ -86,13 +86,26 @@ const srcCol = (s, sw) => (P.light && !sw) ? SR_LIGHT[s] : SR_DARK[s];
 const tierCol = (i, sw) => (P.light && !sw) ? TC_LIGHT[i] : TC_DARK[i];
 const harmBand = (h) => h <= 0 ? -1 : h <= 7 ? 0 : h <= 9 ? 1 : h <= 10 ? 2 : h <= 12 ? 3 : h <= 13 ? 4 : 5;
 const harmCol = (h, sw) => { const b = harmBand(h); if (b < 0) return UNSC[(P.light && !sw) ? 0 : 1]; return ((P.light && !sw) ? HR_LIGHT : HR_DARK)[b]; };
+// size and influence scores, worked out for this map (see Method); both run from 3 to 15 like the harm score
+const ZC_DARK = ["#c9d4d3", "#a6c1c4", "#82abb4", "#5f93a3", "#46798e"], ZC_LIGHT = ["#8a9c9f", "#67858d", "#486e7a", "#2f5868", "#1a4052"];
+const UC_DARK = ["#c6c0da", "#ad9fce", "#9c87c6", "#8a72ba", "#7c62b0"], UC_LIGHT = ["#8d84a6", "#75679a", "#5f4c8a", "#4a3577", "#351f61"];
+const zOf = (r) => r.z ? r.z[0] : 0, uOf = (r) => r.u ? r.u[0] : 3;
+const zBand = (v) => v <= 0 ? -1 : v <= 3 ? 0 : v <= 6 ? 1 : v <= 9 ? 2 : v <= 12 ? 3 : 4;
+const uBand = (v) => v <= 3 ? -1 : v <= 5 ? 0 : v <= 7 ? 1 : v <= 9 ? 2 : v <= 12 ? 3 : 4;
+const ramp = (D1, L1, b, sw) => b < 0 ? UNSC[(P.light && !sw) ? 0 : 1] : ((P.light && !sw) ? L1 : D1)[b];
+const zCol = (v, sw) => ramp(ZC_DARK, ZC_LIGHT, zBand(v), sw), uCol = (v, sw) => ramp(UC_DARK, UC_LIGHT, uBand(v), sw);
+const ZB = [["Size not known", 0], ["3 · very small", 3], ["5–6 · small", 6], ["8–9 · mid-sized", 9], ["11–12 · large", 12], ["14–15 · giant", 15]];
+const UB = [["3 · nothing found", 3], ["4–5", 5], ["6–7", 7], ["8–9", 9], ["10–12", 12], ["13–15", 15]];
+const B6 = () => new Set([-1, 0, 1, 2, 3, 4]);
+const Z_TIP = "How big the whole company is, not only its prison business. Worked out for this map: 1 to 5 points for yearly revenue and 1 to 5 for number of staff, averaged and put on the same 3 to 15 scale as the harm score.";
+const U_TIP = "How much pull the company has in general. Worked out for this map: 1 to 5 points each for lobbying and political money, for ownership ties to other companies here, and for business with governments. Totals run from 3 to 15.";
 const HARM_BANDS = ["6–7", "8–9", "10", "11–12", "13", "14–15"];
 
 /* ---------- state ---------- */
 const allSec = () => new Set(SECT.map((_, i) => i));
 const S = { sec: allSec(), src: new Set(SRCK), cc: "", q: "", ops: false, grp: false, harm: new Set([-1, 0, 1, 2, 3, 4, 5]), tier: new Set([0, 1, 2, 3, 4, 5]), act: new Set([1, 0]),
   dv: false, lb: false, dt: false, ps: false, ro: false, sub: -1, sort: "nC", colour: "sector", size: "equal",
-  ess: "", precise: false, shade: true, buyLines: true, grpLines: true, facLines: true, showFac: true, hideSolid: false, hideRing: false, facHide: new Set(), own: true, allOwn: true, sel: null, selF: null, region: null, limit: 150 };
+  ess: "", precise: false, shade: true, buyLines: true, grpLines: true, facLines: true, showFac: true, hideSolid: false, hideRing: false, facHide: new Set(), zs: B6(), us: B6(), own: true, allOwn: true, sel: null, selF: null, region: null, limit: 150 };
 const SUBOP = [WSUBS.indexOf("Private Prison Operator"), WSUBS.indexOf("Immigration Detention Operator")].filter((i) => i >= 0);
 const WSI = (re) => WSUBS.map((s, i) => re.test(s) ? i : -1).filter((i) => i >= 0);
 const SUB_CALL = WSI(/^(Prison Communications|Tablets|Telecom Surveillance)/), SUB_MONEY = WSI(/^(Cash & Release Cards|Money Transfers|Agency Payment Processing|Commissary)$/), SUB_IMM = WSI(/^Immigration Detention Operator$/);
@@ -114,6 +127,8 @@ function pass(r) {
   if (S.ops && r.s.indexOf("OP") < 0 && !r.wsub.some((x) => SUBOP.indexOf(x) >= 0)) return false;
   if (S.grp && !r.g) return false;
   if (!S.harm.has(harmBand(r.h))) return false;
+  if (!S.zs.has(zBand(zOf(r)))) return false;
+  if (!S.us.has(uBand(uOf(r)))) return false;
   if (!S.tier.has(r.t)) return false;
   if (!S.act.has(r.ac ? 1 : 0)) return false;
   const w = r.w || {};
@@ -124,9 +139,9 @@ function pass(r) {
   return true;
 }
 let SHOWN = R.slice();
-const colOf = (r) => S.colour === "source" ? srcCol(mainSrc(r)) : S.colour === "harm" ? harmCol(r.h) : S.colour === "tier" ? tierCol(r.t) : secCol(r.sec[0]);
-const swatchOf = (r) => S.colour === "source" ? srcCol(mainSrc(r), 1) : S.colour === "harm" ? harmCol(r.h, 1) : S.colour === "tier" ? tierCol(r.t, 1) : secSw(r.sec[0]);
-const radOf = (r) => S.size === "contracts" ? (r.nC ? 2.1 + 1.45 * Math.log10(1 + r.nC) : 1.8) : S.size === "revenue" ? (r.w && r.w.rv ? 2.4 + 1.25 * Math.log10(1 + r.w.rv) : 1.8) : 3;
+const colOf = (r) => S.colour === "source" ? srcCol(mainSrc(r)) : S.colour === "harm" ? harmCol(r.h) : S.colour === "zs" ? zCol(zOf(r)) : S.colour === "us" ? uCol(uOf(r)) : S.colour === "tier" ? tierCol(r.t) : secCol(r.sec[0]);
+const swatchOf = (r) => S.colour === "source" ? srcCol(mainSrc(r), 1) : S.colour === "harm" ? harmCol(r.h, 1) : S.colour === "zs" ? zCol(zOf(r), 1) : S.colour === "us" ? uCol(uOf(r), 1) : S.colour === "tier" ? tierCol(r.t, 1) : secSw(r.sec[0]);
+const radOf = (r) => S.size === "contracts" ? (r.nC ? 2.1 + 1.45 * Math.log10(1 + r.nC) : 1.8) : S.size === "zs" ? (r.z ? 1.6 + 0.42 * r.z[0] : 1.8) : S.size === "us" ? 1.2 + 0.46 * uOf(r) : S.size === "revenue" ? (r.w && r.w.rv ? 2.4 + 1.25 * Math.log10(1 + r.w.rv) : 1.8) : 3;
 
 /* ---------- map ---------- */
 let map = null, ready = false, proj = "globe";
@@ -259,6 +274,7 @@ const cnt = (fn) => R.reduce((n, r) => n + (fn(r) ? 1 : 0), 0);
 const TOT = {
   sec: SECT.map((_, i) => cnt((r) => r.sec.indexOf(i) >= 0)), src: Object.fromEntries(SRCK.map((s) => [s, cnt((r) => r.s.indexOf(s) >= 0)])),
   harm: [-1, 0, 1, 2, 3, 4, 5].map((b) => cnt((r) => harmBand(r.h) === b)), tier: [0, 1, 2, 3, 4, 5].map((t) => cnt((r) => r.t === t)), act: [cnt((r) => !r.ac), cnt((r) => r.ac)],
+  zs: [-1, 0, 1, 2, 3, 4].map((b) => cnt((r) => zBand(zOf(r)) === b)), us: [-1, 0, 1, 2, 3, 4].map((b) => cnt((r) => uBand(uOf(r)) === b)),
   dv: cnt((r) => r.w && r.w.dv), lb: cnt((r) => r.w && r.w.lb), dt: cnt((r) => r.w && r.w.dt), ps: cnt((r) => r.w && r.w.ps), ro: cnt((r) => r.w && r.w.ro),
   ops: cnt((r) => r.s.indexOf("OP") >= 0 || r.wsub.some((x) => SUBOP.indexOf(x) >= 0)), grp: cnt((r) => !!r.g), sub: WSUBS.map((_, i) => cnt((r) => r.wsub.indexOf(i) >= 0)),
   rings: cnt((r) => r.ring), caRings: cnt((r) => r.ring && r.cc === "CA"), ca: cnt((r) => r.cc === "CA"), wr: cnt((r) => !!r.w), wrAd: cnt((r) => r.w && !r.ring), nonUS: cnt((r) => !r.w),
@@ -275,13 +291,15 @@ const VIEWS = [
   ["Prison and detention operators", () => { S.ops = true; }, "Companies that run, build or finance prisons or detention centres, including the private prison and detention operators in Worth Rises' database."],
   ["Multinational groups", () => { S.grp = true; }, "Companies that belong to a group with entities in more than one place on the map, such as Sodexo, Serco or G4S."],
   ["Highest harm scores (14–15)", () => { S.harm = new Set([5]); }, "Worth Rises' harm scores; U.S. database only."],
+  ["Biggest companies (14–15)", () => { S.zs = new Set([4]); S.sort = "zs"; }, Z_TIP],
+  ["Most influential (10–15)", () => { S.us = new Set([3, 4]); S.sort = "us"; }, U_TIP],
   ["Divestment targets", () => { S.dv = true; }], ["Prison labour", () => { S.lb = true; }], ["Immigration detention", () => { S.dt = true; }],
   ["Political spending", () => { S.ps = true; }], ["Investors", () => { S.sec = new Set([15]); }],
   ["Healthcare", () => { S.sec = new Set([1]); }], ["Food", () => { S.sec = new Set([0]); }], ["Technology & Telecom", () => { S.sec = new Set([4]); }],
 ];
-function resetF() { S.ess = ""; S.precise = false; S.hideSolid = false; S.hideRing = false; S.facHide = new Set(); S.sec = allSec(); S.src = new Set(SRCK); S.cc = ""; S.q = ""; S.ops = false; S.grp = false; S.harm = new Set([-1, 0, 1, 2, 3, 4, 5]); S.tier = new Set([0, 1, 2, 3, 4, 5]); S.act = new Set([1, 0]); S.dv = S.lb = S.dt = S.ps = S.ro = false; S.sub = -1; S.limit = 150; SUBSNAP = null; }
+function resetF() { S.ess = ""; S.precise = false; S.hideSolid = false; S.hideRing = false; S.facHide = new Set(); S.zs = B6(); S.us = B6(); S.sec = allSec(); S.src = new Set(SRCK); S.cc = ""; S.q = ""; S.ops = false; S.grp = false; S.harm = new Set([-1, 0, 1, 2, 3, 4, 5]); S.tier = new Set([0, 1, 2, 3, 4, 5]); S.act = new Set([1, 0]); S.dv = S.lb = S.dt = S.ps = S.ro = false; S.sub = -1; S.limit = 150; SUBSNAP = null; }
 let SUBSNAP = null;
-const snap = () => ({ ess: S.ess, precise: S.precise, sec: new Set(S.sec), src: new Set(S.src), cc: S.cc, q: S.q, ops: S.ops, grp: S.grp, harm: new Set(S.harm), tier: new Set(S.tier), act: new Set(S.act), dv: S.dv, lb: S.lb, dt: S.dt, ps: S.ps, ro: S.ro, sub: S.sub });
+const snap = () => ({ ess: S.ess, precise: S.precise, sec: new Set(S.sec), src: new Set(S.src), cc: S.cc, q: S.q, ops: S.ops, grp: S.grp, harm: new Set(S.harm), zs: new Set(S.zs), us: new Set(S.us), tier: new Set(S.tier), act: new Set(S.act), dv: S.dv, lb: S.lb, dt: S.dt, ps: S.ps, ro: S.ro, sub: S.sub });
 function buildKey() {
   const ccs = Object.keys(CCOUNT).sort((a, b) => (CN[a] || a).localeCompare(CN[b] || b));
   const subOpts = WSUBS.map((s, i) => [s, i]).sort((a, b) => a[0].localeCompare(b[0])).map(([s, i]) => '<option value="' + i + '"' + (S.sub === i ? " selected" : "") + ">" + esc(s) + " (" + TOT.sub[i] + ")</option>").join("");
@@ -294,6 +312,8 @@ function buildKey() {
     '<div class="psec">What they sell' + QM("Worked out from each contract's subject, or taken from Worth Rises' sectors for U.S. records. A company in several groups shows when any of them is on; its dot takes the colour of the first.") + '<span class="lnk" data-all="1">all</span><span class="lnk" data-none="1">none</span></div><div class="fchips" id="secChips"></div>' +
     '<div class="psec">Found in' + QM("Which record names the company. Some appear in more than one.") + '</div><div id="srcBox"></div>' +
     '<div class="psec">Only…</div><div id="flagBox"></div>' +
+    '<div class="psec">Size score' + QM(Z_TIP) + '</div><div class="fchips" id="zChips"></div>' +
+    '<div class="psec">Influence score' + QM(U_TIP) + '</div><div class="fchips" id="uChips"></div>' +
     '<div class="psec" style="margin-top:20px">Worth Rises fields' + QM("These fields exist only for the U.S. database. Companies found only in other records count as not scored, not in Worth Rises and still in business, and drop out when a box below is ticked.") + "</div>" +
     '<div class="mute" style="font-size:11.4px;margin:-2px 0 4px">What they sell (U.S. subsector)</div><select id="subSel" class="subsel"><option value="-1">Any of the ' + WSUBS.length + " subsectors</option>" + subOpts + "</select>" +
     '<div class="mute" style="font-size:11.4px;margin:6px 0 3px">Harm score' + " " + QM("Worth Rises scores companies 1 to 5 on three things: how serious the human-rights harm is, how responsible the company is for it, and how it has answered campaigners. Totals run from 3 to 15; above 10 means Worth Rises recommends selling off (divesting) shares.") + '</div><div class="fchips" id="harmChips"></div>' +
@@ -305,7 +325,7 @@ function buildKey() {
   $("#ccSel").addEventListener("change", (e) => { S.cc = e.target.value; S.limit = 150; apply(); });
   $("#subSel").addEventListener("change", (e) => { SUBSNAP = null; S.sub = +e.target.value; S.limit = 150; apply(); });
   $("#resetBtn").onclick = () => { resetF(); buildKey(); apply(); };
-  document.querySelectorAll("[data-view]").forEach((b) => b.onclick = () => { resetF(); VIEWS[+b.dataset.view][1](); buildKey(); apply(); });
+  document.querySelectorAll("[data-view]").forEach((b) => b.onclick = () => { resetF(); if (S.sort === "zs" || S.sort === "us") S.sort = "nC"; VIEWS[+b.dataset.view][1](); buildKey(); apply(); });
   document.querySelector("[data-all]").onclick = () => { S.sec = allSec(); apply(); };
   document.querySelector("[data-none]").onclick = () => { S.sec = new Set(); apply(); };
   buildCounts(); buildList();
@@ -320,6 +340,8 @@ function buildCounts() {
     '<label class="chk"><input type="checkbox" data-flag="grp"' + (S.grp ? " checked" : "") + '> Members of a multinational group <span class="n">' + fmt(TOT.grp) + "</span></label>" +
     '<label class="chk" data-tip="Hides the rings: companies with no address, spread across their U.S. state or country. Keeps only companies placed at a street address, ZIP code, postcode or town, and the facilities."><input type="checkbox" data-flag="precise"' + (S.precise ? " checked" : "") + '> Only companies placed at their address, postcode or town <span class="n">' + fmt(R.length - TOT.rings) + "</span></label>";
   $("#harmChips").innerHTML = chip(S.harm.has(-1), "Not scored", TOT.harm[0], harmCol(0, 1), 'data-harm="-1"') + HARM_BANDS.map((b, i) => chip(S.harm.has(i), b, TOT.harm[i + 1], harmCol([7, 9, 10, 12, 13, 15][i], 1), 'data-harm="' + i + '"')).join("");
+  $("#zChips").innerHTML = ZB.map((b, i) => chip(S.zs.has(i - 1), b[0], TOT.zs[i], zCol(b[1], 1), 'data-zs="' + (i - 1) + '"')).join("");
+  $("#uChips").innerHTML = UB.map((b, i) => chip(S.us.has(i - 1), b[0], TOT.us[i], uCol(b[1], 1), 'data-us="' + (i - 1) + '"')).join("");
   $("#tierChips").innerHTML = TIER.map((t, i) => chip(S.tier.has(i), t[0], TOT.tier[i], tierCol(i, 1), 'data-tier="' + i + '"', (t[1] ? t[1] + ": " : "") + t[2])).join("");
   const fl = [["dv", "Divestment target", "Harm score above 10: Worth Rises recommends investors sell their shares."], ["lb", "Using or selling prison labour", "The company uses the work of incarcerated people, or sells goods they made."],
     ["dt", "Immigration detention business", "The company holds contracts tied to U.S. immigration detention."], ["ps", "Political spending recorded", "Political spending since 2010 recorded by the National Institute on Money in Politics."],
@@ -330,6 +352,8 @@ function buildCounts() {
   document.querySelectorAll("[data-src]").forEach((e) => e.onchange = () => { tg(S.src, e.dataset.src); apply(); });
   document.querySelectorAll("[data-flag]").forEach((e) => e.onchange = () => { S[e.dataset.flag] = e.checked; apply(); });
   document.querySelectorAll("[data-harm]").forEach((e) => e.onclick = () => { tg(S.harm, +e.dataset.harm); apply(); });
+  document.querySelectorAll("[data-zs]").forEach((e) => e.onclick = () => { tg(S.zs, +e.dataset.zs); apply(); });
+  document.querySelectorAll("[data-us]").forEach((e) => e.onclick = () => { tg(S.us, +e.dataset.us); apply(); });
   document.querySelectorAll("[data-tier]").forEach((e) => e.onclick = () => { tg(S.tier, +e.dataset.tier); apply(); });
   document.querySelectorAll("[data-act]").forEach((e) => e.onclick = () => { tg(S.act, +e.dataset.act); apply(); });
   buildLeg();
@@ -340,6 +364,8 @@ const SORTS = {
   nC: ["Number of contracts", (a, b) => b.nC - a.nC || b.h - a.h || a.n.localeCompare(b.n)],
   mx: ["Largest contract (rough euros)", (a, b) => mxv(b) - mxv(a) || b.nC - a.nC],
   harm: ["Harm score", (a, b) => b.h - a.h || ((b.w || {}).rv || 0) - ((a.w || {}).rv || 0) || a.n.localeCompare(b.n)],
+  zs: ["Size score", (a, b) => zOf(b) - zOf(a) || ((b.w || {}).rv || 0) - ((a.w || {}).rv || 0) || a.n.localeCompare(b.n)],
+  us: ["Influence score", (a, b) => uOf(b) - uOf(a) || ((b.u && b.u[4].l) || 0) - ((a.u && a.u[4].l) || 0) || a.n.localeCompare(b.n)],
   rv: ["Revenue (U.S. records)", (a, b) => ((b.w || {}).rv || 0) - ((a.w || {}).rv || 0) || a.n.localeCompare(b.n)],
   ps: ["Political spending", (a, b) => ((b.w || {}).ps || 0) - ((a.w || {}).ps || 0) || b.h - a.h],
   az: ["Name", (a, b) => a.n.localeCompare(b.n)],
@@ -349,6 +375,8 @@ const rowVal = (r) => {
   const w = r.w || {};
   if (S.sort === "mx") return r.mx ? money(r.mx[0], r.mx[1]) : "";
   if (S.sort === "harm") return r.h ? "harm " + r.h : "";
+  if (S.sort === "zs") return r.z ? "size " + r.z[0] : "";
+  if (S.sort === "us") return "influence " + uOf(r);
   if (S.sort === "rv") return w.rv ? usd(w.rv) : "";
   if (S.sort === "ps") return w.ps ? "$" + fmt(w.ps) : "";
   if (S.sort === "cc" || S.sort === "az") return esc(r.st || CN[r.cc] || r.cc || "");
@@ -378,8 +406,8 @@ function fly(ll, z) { map.flyTo({ center: ll, zoom: Math.max(map.getZoom(), z ||
 function buildTr() {
   $("#trBody").innerHTML = '<div class="bases" style="margin-top:6px">' + CulpritsBasemaps.list.map((b) => '<label><input type="radio" name="bm" value="' + b[0] + '"' + (b[0] === BM.current() ? " checked" : "") + "> " + esc(b[1]) + "</label>").join("") + "</div>" +
     '<div class="psec">View</div><div class="seg"><button class="btn' + (proj === "globe" ? " on" : "") + '" data-proj="globe">Globe</button><button class="btn' + (proj === "mercator" ? " on" : "") + '" data-proj="mercator">Flat</button></div>' +
-    '<div class="psec">Colour the dots by</div><div class="seg">' + [["sector", "What they sell"], ["source", "Where they were found"], ["harm", "Harm score"], ["tier", "Who owns them"]].map(([k, l]) => '<button class="btn' + (S.colour === k ? " on" : "") + '" data-colour="' + k + '">' + l + "</button>").join("") + "</div>" +
-    '<div class="psec">Size the dots by</div><div class="seg">' + [["equal", "Same size"], ["contracts", "Contracts"], ["revenue", "Revenue"]].map(([k, l]) => '<button class="btn' + (S.size === k ? " on" : "") + '" data-size="' + k + '">' + l + "</button>").join("") + "</div>";
+    '<div class="psec">Colour the dots by</div><div class="seg">' + [["sector", "What they sell"], ["source", "Where they were found"], ["harm", "Harm score"], ["zs", "Size score"], ["us", "Influence score"], ["tier", "Who owns them"]].map(([k, l]) => '<button class="btn' + (S.colour === k ? " on" : "") + '" data-colour="' + k + '">' + l + "</button>").join("") + "</div>" +
+    '<div class="psec">Size the dots by</div><div class="seg">' + [["equal", "Same size"], ["contracts", "Contracts"], ["revenue", "Revenue"], ["zs", "Size score"], ["us", "Influence score"]].map(([k, l]) => '<button class="btn' + (S.size === k ? " on" : "") + '" data-size="' + k + '">' + l + "</button>").join("") + "</div>";
   document.querySelectorAll("input[name=bm]").forEach((i) => i.onchange = () => BM.set(i.value));
   document.querySelectorAll("[data-proj]").forEach((b) => b.onclick = () => { proj = b.dataset.proj; map.setProjection({ type: proj }); freeFlat(); buildTr(); });
   document.querySelectorAll("[data-colour]").forEach((b) => b.onclick = () => { S.colour = b.dataset.colour; buildTr(); paint(); buildLeg(); buildList(); });
@@ -395,11 +423,17 @@ function buildLeg() {
   if (S.colour === "sector") h += '<div class="mute" style="font-size:11.4px;margin:2px 0 3px">Dot colour: what the company sells. Click to hide or show.</div>' + SECT.map((s, i) => li(S.sec.has(i), 'data-lsec="' + i + '"', secSw(i), s, TOT.sec[i], SECT_TIP[s])).join("");
   else if (S.colour === "source") h += '<div class="mute" style="font-size:11.4px;margin:2px 0 3px">Dot colour: the record the company was found in.</div>' + SRCK.map((s) => li(S.src.has(s), 'data-lsrc="' + s + '"', srcCol(s, 1), SRC[s][0], TOT.src[s], SRC[s][1])).join("");
   else if (S.colour === "harm") h += '<div class="mute" style="font-size:11.4px;margin:2px 0 3px">Dot colour: Worth Rises\' harm score, 3 to 15 (U.S. database only).</div>' + li(S.harm.has(-1), 'data-lharm="-1"', harmCol(0, 1), "Not scored", TOT.harm[0]) + HARM_BANDS.map((b, i) => li(S.harm.has(i), 'data-lharm="' + i + '"', harmCol([7, 9, 10, 12, 13, 15][i], 1), b + (i >= 3 ? " · divestment target" : ""), TOT.harm[i + 1])).join("");
+  else if (S.colour === "zs") h += '<div class="mute" style="font-size:11.4px;margin:2px 0 3px">Dot colour: how big the company is, 3 to 15.' + QM(Z_TIP) + "</div>" + ZB.map((b, i) => li(S.zs.has(i - 1), 'data-lzs="' + (i - 1) + '"', zCol(b[1], 1), b[0], TOT.zs[i])).join("");
+  else if (S.colour === "us") h += '<div class="mute" style="font-size:11.4px;margin:2px 0 3px">Dot colour: how much pull the company has, 3 to 15.' + " " + QM(U_TIP) + "</div>" + UB.map((b, i) => li(S.us.has(i - 1), 'data-lus="' + (i - 1) + '"', uCol(b[1], 1), b[0], TOT.us[i])).join("");
   else h += '<div class="mute" style="font-size:11.4px;margin:2px 0 3px">Dot colour: who owns the company (U.S. database only).</div>' + TIER.map((t, i) => li(S.tier.has(i), 'data-ltier="' + i + '"', tierCol(i, 1), t[0], TOT.tier[i], (t[1] ? t[1] + ": " : "") + t[2])).join("");
   h += '<div class="psec" style="margin-top:10px">Diamonds: privately run facilities</div>' +
     '<div class="li' + (S.facHide.has("prison") ? " off" : "") + '" data-lfac="prison">' + DIA(facCol({ k: "prison" })) + 'Prison outside the U.S.<span class="n">' + FAC.filter((f) => f.k === "prison").length + "</span></div>" +
     '<div class="li' + (S.facHide.has("immigration") ? " off" : "") + '" data-lfac="immigration">' + DIA(facCol({ k: "immigration" })) + 'Immigration detention outside the U.S.<span class="n">' + FAC.filter((f) => f.k === "immigration").length + "</span></div>";
-  if (S.size !== "equal") {
+  if (S.size === "zs" || S.size === "us") {
+    const rz = (v) => S.size === "zs" ? 1.6 + 0.42 * v : 1.2 + 0.46 * v;
+    h += '<div class="psec" style="margin-top:10px">Dot size: ' + (S.size === "zs" ? "size score" : "influence score") + QM(S.size === "zs" ? Z_TIP + " Companies whose size is not known get the smallest dot." : U_TIP) + "</div>" +
+      '<div class="sizes">' + [3, 7, 11, 15].map((v) => { const d = 2 * rz(v) * 1.05; return "<span><i style='width:" + d + "px;height:" + d + "px'></i>" + v + "</span>"; }).join("") + "</div>";
+  } else if (S.size !== "equal") {
     const sz = S.size === "contracts" ? [[1, "1"], [10, "10"], [100, "100"], [1000, "1,000"]] : [[10, "$10M"], [1000, "$1B"], [100000, "$100B"]];
     const rr = (v) => S.size === "contracts" ? 2.1 + 1.45 * Math.log10(1 + v) : 2.4 + 1.25 * Math.log10(1 + v);
     h += '<div class="psec" style="margin-top:10px">Dot size: ' + (S.size === "contracts" ? "number of contracts" : "yearly revenue") + QM(S.size === "contracts" ? "Contracts or award notices that name the company. Companies with none get the smallest dot." : "All of the company's revenue as Worth Rises records it, not only its prison business. Only U.S. records have revenue; the rest get the smallest dot.") + "</div>" +
@@ -420,6 +454,8 @@ function buildLeg() {
   document.querySelectorAll("[data-lsec]").forEach((e) => e.onclick = () => { tg(S.sec, +e.dataset.lsec); apply(); });
   document.querySelectorAll("[data-lsrc]").forEach((e) => e.onclick = () => { tg(S.src, e.dataset.lsrc); apply(); });
   document.querySelectorAll("[data-lharm]").forEach((e) => e.onclick = () => { tg(S.harm, +e.dataset.lharm); apply(); });
+  document.querySelectorAll("[data-lzs]").forEach((e) => e.onclick = () => { tg(S.zs, +e.dataset.lzs); apply(); });
+  document.querySelectorAll("[data-lus]").forEach((e) => e.onclick = () => { tg(S.us, +e.dataset.lus); apply(); });
   document.querySelectorAll("[data-ltier]").forEach((e) => e.onclick = () => { tg(S.tier, +e.dataset.ltier); apply(); });
   $("#shadeChk").onchange = (e) => { S.shade = e.target.checked; paint(); };
   $("#allOwnChk").onchange = (e) => { S.allOwn = e.target.checked; drawLines(); };
@@ -505,6 +541,35 @@ const LOC = { street: "placed at its street address", zip: "placed at its ZIP co
   none: "headquarters not recorded; shown in the labelled block in the Atlantic" };
 const ADS = { website: "the company's own website", SEC: "its filings with the U.S. Securities and Exchange Commission", correction: "a correction added by hand" };
 function facRow(f, role) { return '<div class="fi" data-fac="' + f.id + '">' + DIA(facCol(f)) + '<span class="nm">' + esc(f.n) + (role ? '<br><span class="mute" style="font-size:11.5px">' + esc(role) + "</span>" : "") + '</span><span class="v">' + esc(CN[f.cc] || f.cc) + "</span></div>"; }
+const FLAGT = { micro: "a micro company (under 10 staff)", small: "a small company (under 50 staff)", medium: "a medium-sized company (50 to 249 staff)", sme: "a small or medium-sized company (under 250 staff), without saying which", large: "larger than medium-sized (250 staff or more)" };
+const bars = (rows, c) => '<div class="bars">' + rows.map(([l, v]) => '<span class="mute">' + l + '</span><span class="bar"><i style="width:' + (v / 5 * 100) + "%;background:" + c + '"></i></span><span>' + v + " / 5</span>").join("") + "</div>";
+function sizeBlock(r) {
+  const z = r.z, w = r.w || {}; let h = '<div class="hp-h">Size score' + " " + QM(Z_TIP) + "</div>";
+  if (!z) return h + '<p class="m">Not scored. No revenue, staff number or size label was found for this company.</p>';
+  const c = zCol(z[0], 1);
+  h += '<div class="score"><b style="color:' + c + '">' + z[0] + '</b><span class="mute">out of 15, ' + ZB[zBand(z[0]) + 1][0].split(" · ")[1] + "</span></div>";
+  const b = []; if (z[1]) b.push(["Yearly revenue", z[1]]); if (z[2]) b.push(["Number of staff", z[2]]);
+  if (b.length) h += bars(b, c);
+  if (z[3] === "WR") h += '<p class="m">' + (z[1] && z[2] ? "Revenue of " + usd(w.rv) + (w.ry ? " (" + esc(w.ry) + ")" : "") + " and " + fmt(w.em) + " staff, as Worth Rises records them." : z[1] ? "Revenue of " + usd(w.rv) + (w.ry ? " (" + esc(w.ry) + ")" : "") + ", as Worth Rises records it. No staff number is recorded, so the score rests on revenue alone." : fmt(w.em) + " staff, as Worth Rises records them. No revenue is recorded, so the score rests on staff alone.") + "</p>";
+  else if (z[3] === "WD") h += '<p class="m">' + fmt(z[4]) + ' staff, from <a href="https://www.wikidata.org/wiki/' + z[5] + '" target="_blank" rel="noopener">Wikidata</a>, matched by name and country. No revenue figure was looked up, so the score rests on staff alone.</p>';
+  else if (z[3] === "FL") h += '<p class="m">A rough score. No figures were found, but ' + (z[5] > 1 ? "its contract records describe" : "its contract record describes") + " it as " + FLAGT[z[4]] + ".</p>";
+  return h;
+}
+function inflBlock(r) {
+  const u = r.u || [3, 1, 1, 1, {}], d = u[4] || {}, c = uCol(u[0], 1), ev = [], eur = (v) => "\u20ac" + fmt(v);
+  let h = '<div class="hp-h">Influence score' + " " + QM(U_TIP) + "</div>" + '<div class="score"><b style="color:' + c + '">' + u[0] + '</b><span class="mute">out of 15' + (u[0] === 3 ? ", nothing found in the records searched" : "") + "</span></div>" +
+    bars([["Lobbying and political money", u[1]], ["Ownership ties", u[2]], ["Business with governments", u[3]]], c);
+  if (d.l != null) ev.push((d.l ? "$" + fmt(d.l) + " reported spent on" : "Registered for, with no spending reported,") + ' U.S. federal lobbying, October 2025 to September 2026 (<a href="https://lda.gov/filings/public/filing/search/?client=' + encodeURIComponent(d.c) + '" target="_blank" rel="noopener">look up the filings</a>, then press Search Reports).');
+  if (d.e) ev.push("On the EU's lobby register" + (d.e[1] ? ", reporting " + (d.e[0] ? eur(d.e[0]) + " to " + eur(d.e[1]) : "under " + eur(d.e[1])) + " a year" : "") + ' (<a href="https://transparency-register.europa.eu/search-register-or-update/organisation-detail_en?id=' + esc(d.e[2]) + '" target="_blank" rel="noopener">entry</a>).');
+  if (r.w && r.w.ps) ev.push("$" + fmt(r.w.ps) + " in political spending since 2010, as Worth Rises records it" + (r.n === "ABB Group" ? "; not counted, because the figure looks copied from GEO Group's" : "") + ".");
+  if (d.n) ev.push("Tied by ownership or shared group to " + d.n + " other " + (d.n === 1 ? "company" : "companies") + " on this map.");
+  if (d.f) ev.push("$" + fmt(d.f[0]) + ' in U.S. federal contracts and other awards over the latest 12 months (<a href="https://www.usaspending.gov/recipient/' + esc(d.f[1]) + '/latest" target="_blank" rel="noopener">USAspending.gov</a>).');
+  if (d.r) ev.push("Runs, built or financed a prison or detention centre.");
+  if (d.b) ev.push("Sells to " + (d.b >= 25 ? "at least 25" : d.b) + " different prison or detention services in the contract records.");
+  if (ev.length) h += '<ul class="evl">' + ev.map((x) => "<li>" + x + "</li>").join("") + "</ul>";
+  if (!r.w) h += '<p class="m">U.S. lobbying and federal contracts were checked only for companies in Worth Rises\' database, so this score can run low.</p>';
+  return h;
+}
 function openCo(k) {
   const r = R[k], w = r.w; S.region = null; setSel(k, null); hiRegion(null);
   const place = [r.ci, r.st, r.cc === "US" && r.st ? "" : CN[r.cc] || r.cc].filter(Boolean).join(", ") || "Headquarters not recorded";
@@ -530,6 +595,7 @@ function openCo(k) {
       if (parts.length) h += '<div class="bars">' + [["How serious the harm is", parts[0]], ["How responsible the company is", parts[1]], ["How it answers campaigners", parts[2]]].map(([l, v]) => '<span class="mute">' + l + '</span><span class="bar"><i style="width:' + (v / 5 * 100) + "%;background:" + c + '"></i></span><span>' + v + " / 5</span>").join("") + "</div>";
       h += '<p class="m">Each part runs from 1 to 5. Higher is worse on every part. Worth Rises adapted the scoring from the American Friends Service Committee\'s Investigate project and calls it subjective.</p>';
     } else h += '<p class="m">Worth Rises has not scored this company. Of the ' + fmt(TOT.wr) + " companies in its database, " + fmt(cnt((x) => x.w && !x.w.h)) + " have no score, mostly small private firms.</p>";
+    h += sizeBlock(r) + inflBlock(r);
     if (r.wsub.length) h += '<div class="hp-h">What it sells to U.S. prisons, jails or detention</div><div class="chips">' + r.wsub.map((i) => '<span data-subf="' + i + '"' + (S.sub === i ? ' class="on" data-tip="Click again to show every company"' : ' data-tip="Show only companies in this subsector"') + ">" + esc(WSUBS[i]) + "</span>").join("") + "</div>";
     const kv = [];
     if (w.rv) kv.push(["Yearly revenue", usd(w.rv) + (w.ry ? " (" + esc(w.ry) + ")" : "") + '<div class="mute" style="font-size:11.6px">All of the company\'s revenue, not only its prison business.</div>']);
@@ -543,6 +609,7 @@ function openCo(k) {
     if (w.pa && w.pa.length) h += '<p class="m" style="margin-bottom:2px">Parent ' + (w.pa.length > 1 ? "companies" : "company") + "</p>" + refChips(w.pa);
     if (w.ch && w.ch.length) h += '<p class="m" style="margin-bottom:2px">Related companies (' + w.ch.length + ")" + QM("Worth Rises' 'related companies': mostly subsidiaries and companies owned or bought by this one.") + "</p>" + refChips(w.ch);
   }
+  if (!w) h += sizeBlock(r) + inflBlock(r);
   if (r.op.length) h += '<div class="hp-h">Facilities it runs, built or financed</div><div class="rlist scroll" style="max-height:none">' + r.op.map(([fi, role]) => facRow(FAC[fi], role)).join("") + "</div>";
   if (r.nC) {
     const yrs = r.y0 ? (r.y0 === r.y1 ? r.y0 : r.y0 + "–" + r.y1) : "";
@@ -671,6 +738,11 @@ function pages() {
     "<h3>Harm scores and divestment</h3>" +
     "<p>Worth Rises scored " + fmt(W.filter((r) => r.w.h).length) + " of its companies on three questions, each from 1 to 5: how serious the human-rights harm tied to the company is, how responsible the company is for it, and how it has answered campaigners. A total above 10 puts the company on Worth Rises' divestment list, " + fmt(TOT.dv) + " companies in all. " + k15.length + " companies score the full 15: " + k15.map((r) => coLink(r.k)).join(", ") + ".</p>" +
     "<p>The database also marks " + fmt(TOT.lb) + " companies that use or sell prison labour and " + fmt(TOT.dt) + " with U.S. immigration-detention business. These scores and flags exist only for the U.S. records.</p>" +
+    "<h3>Size and influence scores</h3>" +
+    "<p>Two more scores were worked out for this map. Both run from 3 to 15, like the harm score, but they measure other things and are not Worth Rises' own. A high score is not a judgement: a company can be huge and have little to do with harm in prisons.</p>" +
+    "<p>" + B("Size") + " says how big the whole company is, from its yearly revenue and number of staff. " + fmt(R.length - TOT.zs[0]) + " of the " + fmt(R.length) + " companies could be scored; " + fmt(TOT.zs[5]) + " of them score 14 or 15.</p>" +
+    "<p>" + B("Influence") + " says how much pull the company has in general: what it spends on lobbying and politics, how many other companies here it is tied to by ownership, and how much business it does with governments. " + fmt(TOT.us[0]) + " companies score the lowest possible 3, meaning nothing was found in the records searched. The highest scores:</p>" +
+    "<table><tr><th>Company</th><th class='r'>Influence</th><th class='r'>Size</th><th class='r'>Harm</th></tr>" + R.slice().sort(SORTS.us[1]).slice(0, 12).map((r) => "<tr><td>" + coLink(r.k) + "</td><td class='r'>" + uOf(r) + "</td><td class='r'>" + (zOf(r) || "\u2013") + "</td><td class='r'>" + (r.h || "\u2013") + "</td></tr>").join("") + "</table>" +
     "<h3>Political spending</h3>" +
     "<p>For " + ps.length + " companies the database gives political spending since 2010, from the National Institute on Money in Politics, $" + fmt(psSum) + " in all. The largest figures:</p>" +
     "<table><tr><th>Company</th><th class='r'>Since 2010</th></tr>" + ps.slice(0, 8).map((r) => "<tr><td>" + coLink(r.k) + "</td><td class='r'>$" + fmt(r.w.ps) + "</td></tr>").join("") + "</table>" +
@@ -679,7 +751,7 @@ function pages() {
     "<p>Sorted by what they sell, the largest groups outside Worth Rises' database are " + SECT.map((s, i) => [s, cnt((r) => !r.w && r.sec[0] === i)]).filter((x) => x[0] !== "Other").sort((a, b) => b[1] - a[1]).slice(0, 4).map(([s, n]) => esc(s.toLowerCase()) + " (" + fmt(n) + ")").join(", ") + ". In Canada the single largest name is McKesson Canada, a drug distributor, with " + fmt((R.find((r) => r.n === "MCKESSON CANADA") || { nC: 0 }).nC) + " disclosed contracts. Among European suppliers the most frequent winners are " + mostEU.map((r) => coLink(r.k) + " (" + esc(CN[r.cc]) + ", " + r.nC + ")").join(", ") + ".</p>" +
     "<p>The companies that run whole prisons are few and mostly the same names in every country. Serco, Sodexo, G4S, GEO Group, Mitie and MTC between them run, or until recently ran, the privately operated prisons and removal centres of the United Kingdom, Australia, New Zealand and South Africa, and Sodexo holds prison concessions in Chile. The <i>Lines within multinational groups</i> layer joins the " + grpN.length + " groups that appear in more than one place.</p>" +
     "<h3>How to read the map</h3><ul>" +
-    "<li>Each dot is one company. Its colour shows what it sells; switch to <i>Where they were found</i>, <i>Harm score</i> or <i>Who owns them</i> in the Basemap box. The last two come from Worth Rises and apply only to U.S. records. Dots can also be sized by number of contracts or by revenue.</li>" +
+    "<li>Each dot is one company. Its colour shows what it sells; switch to <i>Where they were found</i>, <i>Harm score</i>, <i>Size score</i>, <i>Influence score</i> or <i>Who owns them</i> in the Basemap box. Harm score and ownership come from Worth Rises and apply only to U.S. records. Dots can also be sized by number of contracts, by revenue, or by either of the other two scores.</li>" +
     "<li>A solid dot sits at the company's address, postcode or town. A ring means no address was found: it is spread across the company's U.S. state or its country for counting and is not an address. Worth Rises records only the state of each U.S. headquarters, so the U.S. addresses were gathered for this map; most of the other rings are Canadian companies whose records give no postal code.</li>" +
     "<li>Diamonds are facilities that a company runs, built or financed; lines join them to those companies. When a company box is open, small pale dots mark the towns of the prison services that bought from it.</li>" +
     "<li>Faded dots are companies Worth Rises records as closed, merged or bought.</li>" +
@@ -691,6 +763,12 @@ function pages() {
     "<p>Elsewhere, roughly 5%. The United Nations estimates that 11.5 million people were held in prisons worldwide in 2022. The systems searched outside the United States hold roughly 600,000 of them: about 509,000 in the EU's members in 2024, and roughly another 100,000 in the United Kingdom, Canada's federal prisons and Queensland together. Even inside those systems only purchases above the publishing thresholds appear, and prisons that buy through a central ministry show up under that ministry. Large prison systems such as those of China, Brazil, India, Russia and Turkey publish nothing this map can gather in bulk: Brazil appears through one hand-checked facility, and the others not at all.</p>";
   $("#method").innerHTML = "<h2>Method and sources</h2>" +
     "<h3>United States: Worth Rises</h3><p>Worth Rises, <a href='https://worthrises.org/database' target='_blank' rel='noopener'>The Prison Industry Corporate Database</a>, read from the data file behind its public web app (" + fmt(TOT.wr) + " records, downloaded 18 December 2026). Licence: Creative Commons BY-NC-SA 4.0, as stated in the app; this map is a non-commercial adaptation under the same licence. Worth Rises' <a href='https://worthrises.org/corpdata-methodology' target='_blank' rel='noopener'>methodology page</a> defines the fields, and its book drawn from the same research is <a href='https://worthrises.org/theprisonindustry' target='_blank' rel='noopener'>The Prison Industry: How It Works and Who Profits</a> (The New Press, 2024). Every record and every field the app publishes is kept: status, founding year, year last acquired, headquarters, employees, lead executive, owners and investors, parent and related companies, ownership tier, ticker, sectors, subsectors, harm score and its parts, the divestment, prison-labour and immigration-detention flags, revenue, political spending since 2010, notes, website and the source of each finding. According to the methodology page the purchase records date from California 2018; Florida, New York and Ohio fiscal 2017; Texas fiscal 2016; immigration (ICE) spending July 2017 to June 2018; and trade associations as of April 2018.</p>" +
+    "<h3>Size score</h3><p>Worked out for this map. Yearly revenue earns 1 point under $10 million, 2 from $10 million, 3 from $100 million, 4 from $1 billion and 5 from $10 billion. Staff earn 1 point under 50 people, 2 from 50, 3 from 250, 4 from 5,000 and 5 from 50,000. The two are averaged and multiplied by three, rounding halves up; when only one is known it is used alone. Figures come from Worth Rises (" + fmt(cnt((r) => r.z && r.z[3] === "WR")) + " companies) and, where a company's name and country matched exactly one entry, from <a href='https://www.wikidata.org' target='_blank' rel='noopener'>Wikidata</a> (" + fmt(cnt((r) => r.z && r.z[3] === "WD")) + "). For another " + fmt(cnt((r) => r.z && r.z[3] === "FL")) + " the only clue is the size label a prison service wrote in its EU or UK award notices: micro or small scores 3, 'small or medium' 5, medium 6, and larger than medium 9, which is the least such a company can be. Where a company's labels disagreed it was left unscored." + " Figures for companies that have since closed or been bought are from before that.</p>" +
+    "<h3>Influence score</h3><p>Worked out for this map, as the sum of three parts from 1 to 5.</p>" +
+    "<p><i>Lobbying and political money.</i> One point if nothing was found, 2 for any registration or spending under $100,000 a year, 3 from $100,000, 4 from $1 million and 5 from $5 million. U.S. figures add up the quarterly reports for October 2025 to September 2026 in the <a href='https://disclosurespreview.house.gov' target='_blank' rel='noopener'>House of Representatives' lobbying disclosure files</a>; where a company files its own report, that figure is used alone because it already includes what it pays outside firms. EU figures are the yearly cost range in the <a href='https://data.europa.eu/data/datasets/transparency-register' target='_blank' rel='noopener'>EU Transparency Register</a>, June 2026, with euros counted like dollars. Political spending since 2010, where Worth Rises gives it, can raise this part: 2 points for any, 3 from $1 million, 4 from $5 million and 5 from $20 million. ABB Group's figure is left out because it looks copied.</p>" +
+    "<p><i>Ownership ties.</i> The number of other companies on this map that own it, are owned by it, invest in it or belong to the same multinational group: 1 point for none, 2 for one or two, 3 for three to five, 4 for six to ten and 5 for more.</p>" +
+    "<p><i>Business with governments.</i> U.S. federal contracts and other awards over the latest 12 months, from <a href='https://www.usaspending.gov' target='_blank' rel='noopener'>USAspending.gov</a>: 2 points for any, 3 from $1 million, 4 from $50 million and 5 from $500 million. Selling to two or more prison or detention services in the contract records earns at least 2, and to ten or more at least 3. Running, building or financing a whole prison or detention centre earns at least 4.</p>" +
+    "<p>Companies were matched by name, with the larger and doubtful ones checked by hand, so some filings under unfamiliar subsidiary names will have been missed. U.S. lobbying and federal awards were looked up only for companies in Worth Rises' database. Lobbying of state, county and national governments outside Washington and Brussels is not counted, nor is influence that leaves no public record, so a low score does not show that a company has no influence.</p>" +
     "<h3>U.S. addresses</h3><p>Worth Rises gives a website for most companies but no address. For each U.S. company the map read the company's own home, contact and about pages and kept the first U.S. street address whose state matched the state Worth Rises records (" + fmt(cnt((r) => r.w && r.w.ad && r.w.ad[4] === "website")) + " companies). For listed companies with no address on their site, it took the business address from their SEC filings when the state matched (" + fmt(cnt((r) => r.w && r.w.ad && r.w.ad[4] === "SEC")) + "). Corrections added by hand are kept in the file prison-industry-src/address_corrections.csv. Addresses were placed with the U.S. Census Bureau geocoder, or at the ZIP code's centre where the street could not be matched. An address on a website can be a sales office rather than the headquarters.</p>" +
     "<h3>EU tender awards</h3><p>Notices from 2016 to October 2022 come from the EU's <a href='https://data.europa.eu/data/datasets/ted-csv' target='_blank' rel='noopener'>yearly bulk files of contract award notices</a>, kept when the buyer's name or the contract title named a prison, probation or correctional service; one company winning several lots of one notice counts once. From November 2022 they come from the <a href='https://ted.europa.eu' target='_blank' rel='noopener'>Tenders Electronic Daily</a> search service: every result notice to 18 December 2026 whose buyer's name contains a prison, probation or correctional term in one of the EU's languages (for example Justizvollzugsanstalt, pénitentiaire, Służba Więzienna, Penitenciarul, Kriminalvården), kept when the buyer's name or title matched a strict list of those terms. Notices that named no winner were left out. A notice's value is shown as a notice total when several winners share it.</p>" +
     "<h3>UK contract awards</h3><p>From <a href='https://www.contractsfinder.service.gov.uk' target='_blank' rel='noopener'>Contracts Finder</a>: awarded contracts from 2015 to 2026 found by keywords such as prison, HMP, HMPPS, probation, young offender, immigration removal centre, electronic monitoring and prisoner escort, kept when the buyer was the Ministry of Justice, the prison and probation service, the Youth Custody Service or the Home Office and the subject concerned custody. Supplier addresses come from each notice.</p>" +
@@ -735,7 +813,7 @@ function init() {
     if (ff.length || (f && f.length)) {
       map.getCanvas().style.cursor = "pointer"; if (hovReg && hovReg !== S.region) hiRegion(S.region); hovReg = null;
       if (ff.length) { const x = FAC[ff[0].properties.k]; tip("<b style='font-weight:400;color:#f0ece4'>" + esc(x.n) + "</b><br><span class='mute'>" + esc(KIND[x.k]) + " · " + esc(x.co.join(", ")) + "</span>", e.originalEvent.clientX, e.originalEvent.clientY); }
-      else { const r = R[f[f.length - 1].properties.k]; tip("<b style='font-weight:400;color:#f0ece4'>" + esc(r.n) + "</b><br><span class='mute'>" + esc(r.st || CN[r.cc] || r.cc || "") + " · " + esc(SECT[r.sec[0]]) + (r.h ? " · harm " + r.h : "") + (r.nC ? " · " + fmt(r.nC) + (r.nC === 1 ? " contract" : " contracts") : "") + "</span>", e.originalEvent.clientX, e.originalEvent.clientY); }
+      else { const r = R[f[f.length - 1].properties.k]; tip("<b style='font-weight:400;color:#f0ece4'>" + esc(r.n) + "</b><br><span class='mute'>" + esc(r.st || CN[r.cc] || r.cc || "") + " · " + esc(SECT[r.sec[0]]) + (r.h ? " · harm " + r.h : "") + (r.z ? " · size " + r.z[0] : "") + (uOf(r) > 3 ? " · influence " + uOf(r) : "") + (r.nC ? " · " + fmt(r.nC) + (r.nC === 1 ? " contract" : " contracts") : "") + "</span>", e.originalEvent.clientX, e.originalEvent.clientY); }
       return;
     }
     const reg = regionAt(e.point);
