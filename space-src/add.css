@@ -42,7 +42,7 @@ body.story-on.lau-story #slide,body.story-on.lau-story #legBox{display:none!impo
 #lauFoot{font-size:10.8px;line-height:1.45;color:var(--mute);padding-top:7px;border-top:1px solid var(--line2)}
 .sw.pad{border-radius:0;clip-path:polygon(50% 0,100% 100%,50% 76%,0 100%);width:12px;height:12px}
 .sw.pad.o{clip-path:polygon(evenodd,50% 0,100% 100%,50% 76%,0 100%,50% 0,50% 30%,26% 76%,50% 62%,74% 76%,50% 30%)}
-@media (max-width:820px){#ovSw button{padding:2px 6px}#lauFoot{display:none}#rcol #legBox{position:relative;left:auto;right:auto;top:auto;max-height:none}#key{max-height:34%!important}#rcol{max-height:44%!important}body:not(.story-on) #rcol{bottom:150px!important}}
+@media (max-width:820px){#ovSw button{padding:2px 6px}#lauFoot{display:none}#rcol #legBox{position:relative;left:auto;right:auto;top:auto;max-height:none}#key{max-height:34%!important}#rcol{max-height:44%!important}body:not(.story-on) #rcol{bottom:170px!important}}
 
 /* a box that is pulled up shrinks to a small tab on the right, and the bar of buttons above it shrinks with it */
 #lauBox.min,#legBox.min{align-self:flex-end;width:236px;padding-top:7px;padding-bottom:7px}
@@ -59,7 +59,7 @@ body.story-on.lau-story #rcol:has(#lauBox.min) #viewSw button,body.story-on.leg-
   #key,#key.min{width:346px;max-width:none}
   #key{max-height:calc(100% - 26px - var(--libh,0px))!important}
   body.story-on #key.min,body.story-on #lib.min{width:clamp(190px,calc((100vw - 800px)/2),300px)}
-  #lib{bottom:auto;max-height:31vh}
+  #lib{bottom:auto;max-height:none}
 }
 #lauBox.min #lauUp{display:none}
 #lauBox.min .psec,#legBox.min .psec{white-space:nowrap}
@@ -72,5 +72,4 @@ body:not(.story-on) #rd{display:none}
 details.chap{margin-top:2px}
 .fc[data-t="ppl"] .sw.dot{background:transparent!important;box-shadow:inset 0 0 0 2px var(--rc)}
 #slEnd{display:block;width:100%;margin:0 0 10px;box-sizing:border-box}
-@media (min-width:1190px){#rd{left:330px!important;right:auto!important;transform:none!important}}
-@media (min-width:821px) and (max-width:1189px){#rd{top:52px!important}}
+

@@ -265,3 +265,31 @@ for x in L:
     for r in x["rel"]: assert r[0] in IDS, (x["id"], r)
     assert x["place"] in G, (x["id"], x["place"])
 for k, b in BOD.items(): assert any(k in x["by"] for x in L), k
+
+# =================================================================== the filters of the network: each law is sorted six ways
+FORM = [("tr", "Treaty"), ("un", "United Nations text"), ("la", "Law passed by a parliament"), ("rg", "Regulation or agency rule"), ("or", "Executive order, decree or policy"), ("ju", "Court ruling, vote or settlement"), ("ag", "Agreement or contract"), ("ex", "Experts' or countries' statement")]
+BRANCH = [("int", "Agreed between countries"), ("leg", "Legislature"), ("exe", "Executive and its agencies"), ("jud", "Courts"), ("exp", "Experts and companies")]
+TIER = [("int", "International"), ("nat", "National")]
+EFFECT = [("gov", "Governing", "Sets who may reach, own, use or arm space, and on what terms."),
+          ("two", "Two-sided", "Protects in one part and opens a door in another. Only the four main treaties on ownership, damage, registration and the Moon are marked this way."),
+          ("pro", "Protective", "Shields people, places, other countries or the shared use of space."),
+          ("adm", "Administrative", "Sets up an agency, a register, a partnership or a way of working.")]
+ROLE = [("int", "International body"), ("gov", "National government"), ("leg", "Lawmaker"), ("reg", "Regulator"), ("age", "Space agency"), ("cou", "Court"), ("com", "Company")]
+_KF = {"Treaty": "tr", "Draft treaty": "tr", "Treaty rules": "tr", "UN resolution": "un", "UN guidelines": "un", "National law": "la", "National laws": "la", "State laws": "la", "Regulation": "rg", "Draft regulation": "rg", "Local fine": "rg",
+       "Executive order": "or", "Decree": "or", "Policy": "or", "Court ruling": "ju", "Vote": "ju", "Settlement": "ju", "Agreement": "ag", "Contract term": "ag", "Contract practice": "ag", "Expert text": "ex", "Declaration": "ex"}
+_KB = {"tr": "int", "un": "int", "la": "leg", "rg": "exe", "or": "exe", "ju": "jud", "ag": "int", "ex": "exp"}
+_FX = {"es95": "or", "tr18": "or", "uy22": "or", "ar95": "or", "pt19": "or"}                                             # decrees kept under National law in the list
+_BX = {"veto": "int", "c954": "int", "bogota": "int", "saa": "exe", "marstos": "exp", "eusa": "leg", "eusp": "leg", "ar95": "exe"}   # where the kind alone would say the wrong branch
+_RN = {"saa", "marstos"}; _RI = {"eusa", "eusp", "alcj", "c954", "veto"}
+_TWO = set("ost liab reg moonag".split())
+_PRO = set("rescue ptbt r1721 decl63 dbs nps benefits warc88 five cospar onestep c954 abm enmod ppwt asat hcoc nepa camden alcj london charter".split())
+_ADM = set("debris07 lts natrec nprf ar95 es95 cn01 jp08 mx10 ng10 eg18 tr18 ph19 uy22 agencies ilrs esaconv iga code cacrime apsco afsa alce lunar skylab woomera07 nasact saa auth10 auth26 eusp".split())
+_ids = {x["id"] for x in L}
+for _s in (_TWO, _PRO, _ADM, set(_FX), set(_BX), _RN, _RI): assert _s <= _ids, _s - _ids
+assert not (_TWO & _PRO or _TWO & _ADM or _PRO & _ADM)
+for x in L:
+    f = _FX.get(x["id"], _KF[x["kind"]]); x["f"] = f; x["b"] = _BX.get(x["id"], _KB[f])
+    x["r"] = "nat" if x["id"] in _RN else "int" if (x["id"] in _RI or f in ("tr", "un", "ag", "ex")) else "nat"
+    x["e"] = "two" if x["id"] in _TWO else "pro" if x["id"] in _PRO else "adm" if x["id"] in _ADM else "gov"
+_ROLE = {"unga": "int", "copuos": "int", "itu": "int", "cospar": "int", "eu": "int", "uscong": "leg", "states": "leg", "faa": "reg", "fcc": "reg", "nasa": "age", "esa": "age", "uscourt": "cou", "iacourt": "cou", "spacex": "com", "blue": "com"}
+BROLE = {k: _ROLE.get(k, "gov") for k in BOD}

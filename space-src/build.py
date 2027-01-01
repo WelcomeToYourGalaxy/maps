@@ -73,18 +73,32 @@ WD = json.load(open(DATA + "entities.json"))
 WDKIND = dict(WD["kinds"])
 PTK = [WDKIND[k] for k in ["agency", "launch", "spaceco", "industry", "maker", "aero", "operator", "port"]]
 KI = {k: i for i, k in enumerate(["agency", "launch", "spaceco", "industry", "maker", "aero", "operator", "port"])}
-GROUP = {"agency": 1}          # 0 companies, 1 government bodies; the spaceports are in the layer of their own below
-GROUPNAME = ["Companies", "Government agencies and public bodies"]
+# the nine kinds the small dots are sorted into, each with the colour family it is drawn in
+GROUPS = [["co", "Companies", 0, "Firms that build, launch, fly or supply."], ["pu", "Space agencies and public bodies", 1, "Agencies, their centres and offices, and other public bodies."], ["mi", "Military", 1, "Commands, military laboratories and buying agencies."],
+          ["ra", "Launch bodies and test ranges", 1, "The bodies that own or run launch and test sites."], ["re", "Laboratories and observatories", 2, "Research institutes, test laboratories and telescopes."], ["un", "Universities", 2, "Universities known for teaching or research in spaceflight."],
+          ["as", "Associations and lobbies", 3, "Trade groups, learned societies and public campaigns."], ["fi", "Money, insurance and analysts", 3, "Funds, insurers, research councils and consultants."], ["mu", "Museums", 3, "Museums and visitor centres."]]
+GI = {g[0]: i for i, g in enumerate(GROUPS)}
+INDK = {"c": ("co", "Company that builds, launches or flies"), "p": ("co", "Supplier of parts, engines or services"), "g": ("pu", "Space agency or public body"), "m": ("mi", "Military"), "s": ("ra", "Launch body or test range"), "r": ("re", "Laboratory or observatory"),
+        "u": ("un", "University"), "o": ("as", "Association"), "f": ("fi", "Money, insurance or analysis"), "e": ("mu", "Museum")}
+INDKI = {k: 8 + i for i, k in enumerate(INDK)}
+PTK += [v[1] for v in INDK.values()]
 PTS = []
 WDORG = [o for o in WD["rows"] if o["k"] not in ("port", "operator")]   # spaceports have a layer of their own; bodies recorded only as satellite operators are outside this map's scope
 NOPER = sum(o["k"] == "operator" for o in WD["rows"])
 for o in WDORG:
-    PTS.append([round(o["lng"], 4), round(o["lat"], 4), o["n"], KI[o["k"]], o["d"], o["c"], GROUP.get(o["k"], 0), o["y"] or 0])
+    PTS.append([round(o["lng"], 4), round(o["lat"], 4), o["n"], KI[o["k"]], o["d"], o["c"], GI["pu" if o["k"] == "agency" else "co"], o["y"] or 0, o.get("hq") or "", "W", "https://www.wikidata.org/wiki/" + o["q"]])
 WDN = collections.Counter(o["k"] for o in WDORG)
 WDC = collections.Counter(o["c"] for o in WDORG if o["c"])
-WDG = collections.Counter(GROUP.get(o["k"], 0) for o in WDORG)
 assert len(PTS) == 310 and NOPER == 349
-print("entities", len(PTS), dict(WDN), "groups", dict(WDG))
+IND = json.load(open(DATA + "industry.json", encoding="utf-8"))["rows"]   # firms and bodies added by hand: s J = listed in Jane's 2010-2011, s A = added for this map
+WDNAMES = {o["n"].lower() for o in WDORG}
+for o in IND:
+    assert o["n"].lower() not in WDNAMES, o["n"]
+    PTS.append([o["lng"], o["lat"], o["n"], INDKI[o["k"]], o["d"], o["c"], GI[INDK[o["k"]][0]], 0, o["city"], o["s"], o["u"] or ("https://www.wikidata.org/wiki/" + o["q"] if o["q"] else "")])
+assert len({p[2] for p in PTS}) == len(PTS), [n for n, c in collections.Counter(p[2] for p in PTS).items() if c > 1]
+NWD, NIND = len(WDORG), len(IND); NJ = sum(o["s"] == "J" for o in IND); NADD = NIND - NJ
+GRN = collections.Counter(GROUPS[p[6]][0] for p in PTS); NPTC = len({p[5] for p in PTS if p[5]})
+print("entities", len(PTS), "wikidata", NWD, "janes", NJ, "added", NADD, dict(GRN), "countries", NPTC)
 WDNONAME = 16   # items that met a rule and have no English name
 assert WDNONAME + len(WD["rows"]) == 769
 POW = {"total": len(PTS)}
@@ -233,15 +247,39 @@ for i2, x in enumerate(LA2.L):
     x["pt"] = LPI[kk]; LPT[x["pt"]][3].append(i2)
 LFI = {f[0]: i2 for i2, f in enumerate(LA2.FAM)}
 for k, b in LA2.BOD.items(): assert b[2] is None or b[2] in PK, (k, b[2])
-LAW = {"fams": [[f[1], f[2], f[0]] for f in LA2.FAM], "st": LA2.ST, "pts": LPT, "bod": {k: {"n": b[0], "d": b[1], "k": b[2] or "", "ll": [LA2.G[b[3]][0], LA2.G[b[3]][1], LA2.G[b[3]][2]] if b[3] else None} for k, b in LA2.BOD.items()},
-       "laws": [{"id": x["id"], "fam": LFI[x["fam"]], "kind": x["kind"], "st": x["st"], "y": x["y"], "n": x["n"], "pl": LPT[x["pt"]][2], "pt": x["pt"], "t": x["t"], "u": x["u"], "by": x["by"], "rel": x["rel"], "big": x["big"]} for x in LA2.L]}
+LAW = {"fams": [[f[1], f[2], f[0]] for f in LA2.FAM], "st": LA2.ST, "pts": LPT, "bod": {k: {"n": b[0], "d": b[1], "k": b[2] or "", "r": LA2.BROLE[k], "ll": [LA2.G[b[3]][0], LA2.G[b[3]][1], LA2.G[b[3]][2]] if b[3] else None} for k, b in LA2.BOD.items()},
+       "laws": [{"id": x["id"], "fam": LFI[x["fam"]], "kind": x["kind"], "st": x["st"], "y": x["y"], "n": x["n"], "pl": LPT[x["pt"]][2], "pt": x["pt"], "t": x["t"], "u": x["u"], "by": x["by"], "rel": x["rel"], "big": x["big"], "f": x["f"], "b": x["b"], "r": x["r"], "e": x["e"]} for x in LA2.L],
+       "form": LA2.FORM, "branch": LA2.BRANCH, "tier": LA2.TIER, "effect": LA2.EFFECT, "role": LA2.ROLE}
 NLAW = len(LA2.L); NTIE = sum(len(x["rel"]) for x in LA2.L); LST = collections.Counter(x["st"] for x in LA2.L)
 NCITY = len({x["place"] for x in LA2.L if len(LA2.G[x["place"]]) > 3})
+# the scope text at the top of the law list: every figure in it is counted here
+LC = sorted({re.split(r":", x["n"])[0] for x in LA2.L if x["fam"] == "na" and ":" in x["n"] and not x["n"].startswith(("European", "Hong Kong"))})
+LEFF = collections.Counter(x["e"] for x in LA2.L); LFORM = collections.Counter(x["f"] for x in LA2.L); LPEND = LST["d"] + LST["w"]
+COV = {"United States", "China", "New Zealand", "Russia", "Kazakhstan", "India", "Japan", "Korea, Rep.", "French Guiana", "France", "Norway", "United Kingdom", "Australia", "Brazil"}
+print("launch countries", dict(L_)); NOTC = {k: v for k, v in L_.items() if k not in COV}; print("not covered", NOTC)
+PCOV = 100.0 * (sum(L_.values()) - sum(NOTC.values())) / sum(L_.values())
+SCOPE = """<p>Each entry is one legal instrument: a treaty, a law, a rule, an order, an agreement or a ruling. In the network, a mark with a solid outline is in force, was decided, was agreed without being binding, or has ended. A dashed outline means it is pending: proposed, or signed and waiting to take effect. There are %(pend)d of those.</p>
+<h5>What is included</h5>
+<p>The whole field as far as it could be checked: the five United Nations treaties on space; %(un)d resolutions and guidelines of the United Nations; the laws or draft laws of %(nc)d countries on who may launch; the laws that let companies own what they mine; the rules on radio and orbits, on crews, on damage and insurance, on weapons, on secrets and exports, on the land around launch sites, on public money and on pictures taken from orbit; and %(ju)d rulings, votes and settlements.</p>
+<p>That takes in texts a narrower list would drop: guidelines on safety and debris, treaties that protect people and ban weapons, the founding laws of space agencies, and national laws that repeat a licensing system already used elsewhere. To see only the texts that set who may reach, own, use or arm space, open the <i>Law network</i> and choose <i>Governing</i> or <i>Two-sided</i> under <i>What the law does</i>.</p>
+<h5>What is left out</h5>
+<p>National laws on broadcasting and telephones, acts that only approve a treaty, yearly budgets, most agreements between two countries, and most American state laws that subsidise spaceports. Belarus, Chile, Iran, Iraq, Kuwait, Lithuania and Qatar are reported to have space laws or decrees that could not be checked well enough to describe.</p>
+<h5>How much of the field is this?</h5>
+<p><b>By raw count: a sliver.</b> Nobody keeps a count of every law in the world, so no exact share can be given. Space law is far below one per cent of it.</p>
+<p><b>By reach: nearly all of orbit.</b> %(cov)d per cent of the launches that reached orbit since 2020 left from a country whose own space law is on this list. Every object and every country that launches also comes under the United Nations treaties or the radio rules.</p>
+<p><b>By kind: all but one.</b> The list has the treaty that bars countries from claiming territory in space, with its companions on damage and registration; the laws that turn what is mined into property; the national launch licence, copied from country to country; the sharing out of orbits and radio frequencies; the export rules that decide who may build; the rules on pictures from orbit; the law that made a Space Force and the end of a missile treaty; and the few real court cases. The kind it does not have is a binding ban on all weapons in space, because none exists. The 1967 treaty bans nuclear and other weapons of mass destruction in orbit. Beyond that there is a draft treaty, a pledge and a vetoed resolution.</p>
+<p><b>By direction: %(pgov)d per cent governing.</b> Of the %(n)d entries, %(gov)d mainly set who may reach, own, use or arm space, and on what terms. %(pro)d mainly protect people, places or the shared use of space. %(adm)d set up an agency, a register or a way of working together. Four do two things at once: the Outer Space Treaty and the agreements on liability, registration and the Moon protect in one part and open a door in another.</p>
+<p>The sorting by direction is a reading made for this map. It shifts with how the words are defined, and two careful people could place some entries differently. It does not say whether a law is good or bad.</p>
+<h5>Is the list representative?</h5>
+<p>It is strongest on the world treaties, the United Nations texts and the national launch laws, where it is close to the full set. It is weakest on court cases, agreements between two countries, state laws and contracts, where it holds a few examples of a larger group. Each of those was chosen because the same kind of text turns up elsewhere.</p>""" % {"pend": LPEND, "un": LFORM["un"], "nc": len(LC), "ju": LFORM["ju"], "cov": int(PCOV), "pgov": round(100.0 * LEFF["gov"] / NLAW), "n": NLAW, "gov": LEFF["gov"], "pro": LEFF["pro"], "adm": LEFF["adm"]}
+assert LEFF["two"] == 4 and LPEND == 7
+LAW["scope"] = SCOPE
+print("scope: countries", len(LC), "covered", round(PCOV, 2), dict(LEFF), dict(LFORM))
 print("laws", NLAW, "places", len(LPT), "ties", NTIE, "bodies", len(LA2.BOD), dict(LST))
 
 # words that must not appear
 ALLTEXT = " ".join([f["sum"] + " " + f["bridge"] + " " + f["rec"] + " " + f["kick"] + " " + f["title"] + " " + " ".join(s["t"] + " " + s["cap"] for s in f["steps"]) for f in FLOWS] + [e["html"] + " " + e["kick"] + " " + e["title"] for e in ES.CRIT] + [x for a, b, rows in MO.SECTIONS for x in [a, b] + [y for r0 in rows for y in r0[:3]]]
-                   + [e["d"] + " " + e["inside"] + " " + e["n"] for e in EX] + [p["d"] + " " + p.get("role", "") for p in PLAYERS] + [how for l in OG.LINKS.values() for _, how in l] + list(RC.GLOSS.values()) + [x[1] for x in HL.H] + [x[5] for x in HL.X] + [o.get("note", "") for o in SP] + [x["n"] + " " + x["t"] + " " + " ".join(z[1] for z in x["rel"]) for x in LA2.L] + [b[0] + " " + b[1] for b in LA2.BOD.values()] + [f[1] + " " + f[2] for f in LA2.FAM])
+                   + [e["d"] + " " + e["inside"] + " " + e["n"] for e in EX] + [p["d"] + " " + p.get("role", "") for p in PLAYERS] + [how for l in OG.LINKS.values() for _, how in l] + list(RC.GLOSS.values()) + [x[1] for x in HL.H] + [x[5] for x in HL.X] + [o.get("note", "") for o in SP] + [x["n"] + " " + x["t"] + " " + " ".join(z[1] for z in x["rel"]) for x in LA2.L] + [b[0] + " " + b[1] for b in LA2.BOD.values()] + [f[1] + " " + f[2] for f in LA2.FAM] + [SCOPE] + [" ".join(z[1:]) for z in LA2.FORM + LA2.BRANCH + LA2.EFFECT + LA2.ROLE] + [o["d"] for o in IND] + [g[1] + " " + g[3] for g in GROUPS])
 PLAIN = re.sub(r"<[^>]+>", " ", ALLTEXT)
 for bad in ["middlem", " dearer", " dear ", "spiral", " I ", " my ", " our ", " we ", " We ", " Our ", "\u2014", "Welcome to Your Galaxy", "genuinely", "straightforward", "delve", "tapestry", "landscape", "crucial", "testament", "It's worth noting",
             "not just", "Not just", "isn't just", "more than just", " realm", "navigate", "underscore", "pivotal", "investigat" + "ive", " his own ", "mankind's", "manned"]:
@@ -283,16 +321,22 @@ ABOUT = """
 
 <p><b>People.</b> The hollow rings are %(nppl)d people: the heads of the agencies and companies, and the crews of Artemis II and Artemis III. Each sits at the body they lead or work for. Every post was checked against a dated source in December 2026, and the card links to it.</p>
 
-<p><b>The small dots</b> are %(nwd)d space organisations taken from Wikidata rather than chosen for this map, shaded in two colours for companies and government bodies. Hovering gives what each one is.</p>
+<p><b>The rest of the industry.</b> The small dots are %(npt)d more companies and bodies: suppliers, laboratories, universities, military bodies, associations, funds, insurers and museums, and firms of every size. %(nj)d come from the industry directory Jane's Space Systems and Industry 2010-2011, %(nwd)d from Wikidata, and %(nadd)d were added for this map. Clicking one opens a short card that says what it does and where the entry comes from. In the <i>On the map</i> box they are sorted into nine kinds that can be switched on and off. Firms that only make or run satellites were not added.</p>
 
-<p>The <i>On the map</i> box switches each kind on and off. <i>Show only the largest of each kind</i> hides %(nsm)d smaller bodies. <i>Show only the bodies with the most weight</i> leaves %(ntop)d bodies and people. Place names are switched on and off beside the Flat map button in the basemap box. The search box at the top left finds an organisation, person, country, spaceport, launch, law or chapter.</p>
+<p>The <i>On the map</i> box switches each kind on and off. <i>Show only the largest of each kind</i> hides %(nsm)d smaller bodies. <i>Show only the bodies with the most weight</i> leaves %(ntop)d bodies and people. Place names are switched on and off beside the Flat map button in the basemap box. The search box at the top left finds an organisation, person, country, spaceport, launch, law or chapter. The library of guides fills the left side beneath it.</p>
 
 
 <h3>Space Law</h3>
 
-<p>The <i>Space law</i> button opens a list of %(nlaw)d treaties, laws, rules, orders and court rulings, grouped by subject. Nothing in the list is rated. Clicking a title opens its page at the bottom of the screen, and the map moves to the place where the law was made. The page says in plain words what the text does and why it was made, how it connects to other laws, and who made it or works under it. The find box takes a name, a country or a year. The arrows at the top go back and forward.</p>
+<p>The three buttons at the top of the map open the law list, the law network and the money list.</p>
 
-<p>The <i>Law network</i> button draws how the laws connect. Each diamond is a law or ruling, and the circles are %(nbod)d bodies that made them or work under them. Hovering over one lights up everything it is tied to. Scroll to zoom in and out, and more names appear as you zoom in. Clicking a mark opens its page, and the back arrow returns to the network where you left it. To see all the laws on the map at once, tick <i>Space laws</i> in the <i>On the map</i> box.</p>
+<p><b>Space law</b> is a list of %(nlaw)d treaties, laws, rules, orders and court rulings, grouped by subject. The <i>Scope</i> section at the top says what is on the list, what is left out and how much of the field it covers. Clicking a title opens its page at the bottom of the screen, and the map moves to the place where the law was made. The page says in plain words what the text does and why it was made, how it connects to other laws, and who made it or works under it. The find box takes a name, a country or a year. The arrows at the top go back and forward.</p>
+
+<p><b>Law network</b> draws how the laws connect. Three buttons choose what it shows. <i>Legal instruments</i> shows the laws and the ties between them. <i>Responsible bodies</i> shows the %(nbod)d bodies behind the laws, joined where they share one, with a thicker line for more. <i>Both</i> puts them together. Hovering over a mark lights up everything it is tied to, and clicking opens its page. Scroll to zoom in and out, and more names appear as you zoom in.</p>
+
+<p>The filters on the left of the network sort the laws by subject (the colour of the mark), type of instrument (its shape), branch of power (the colour of its outline), level, status (a dashed outline means pending), year, what the law does, and whether a body is tied to it. The bodies are sorted by role (the colour of the circle). Clicking a line hides or shows it, and double-clicking shows only that one. The numbers change as the filters do. No law is rated as good or bad.</p>
+
+<p>To see all the laws on the map at once, tick <i>Space laws</i> in the <i>On the map</i> box.</p>
 
 
 <h3>Money and Contracts</h3>
@@ -330,7 +374,7 @@ ABOUT = """
 <p>The Reference Library of %(ness)d guides sits under the title box. Four explain how something works: how to read the launch calendar, how a Moon lander gets paid for, how land becomes a launch site, and how to pick a spot on the Moon. Four set out the main criticisms of the industry and what is said in reply: what launches do to air, land and water; who gets hurt; who controls the industry; and who space is for. Each ends with its sources.</p>
 
 <p class="mute">The Method section explains how slides are sourced, where the data comes from and what is not covered.</p>
-""" % {"nsl": nslides, "parts": " ".join(PARTDESC), "norg": NORG, "nppl": NPPL, "nrings": len(RINGS), "nex": len(EX), "nsm": nsm, "ntop": ntop, "ness": len(ES.ESSAYS), "nwd": len(PTS), "nsp": len(SP), "nlau": len(LA["rows"]), "nhl": NHL, "nby": len(BYR), "nlaw": NLAW, "nfam": len(LA2.FAM), "nbod": len(LA2.BOD), "nmon": MO.NROWS, "nmsec": len(MO.SECTIONS)}
+""" % {"nsl": nslides, "parts": " ".join(PARTDESC), "norg": NORG, "nppl": NPPL, "nrings": len(RINGS), "nex": len(EX), "nsm": nsm, "ntop": ntop, "ness": len(ES.ESSAYS), "nwd": NWD, "npt": len(PTS), "nj": NJ, "nadd": NADD, "nsp": len(SP), "nlau": len(LA["rows"]), "nhl": NHL, "nby": len(BYR), "nlaw": NLAW, "nfam": len(LA2.FAM), "nbod": len(LA2.BOD), "nmon": MO.NROWS, "nmsec": len(MO.SECTIONS)}
 
 rows_type = "".join("<tr><td>%s</td><td>%d</td><td>%d</td></tr>" % (H.escape(t[1]), bytype[t[0]], toptype[t[0]]) for t in TYPES)
 rows_reg = "".join("<tr><td>%s</td><td>%d (%s)</td></tr>" % (REGNAME[k], v, pct(v, len(PLAYERS))) for k, v in byreg.most_common())
@@ -339,7 +383,7 @@ li_ser = "".join("<li><b>%s</b> (%s): %d countries%s.</li>" % (H.escape(SER[k]["
 METHOD = """
 <h2>What the Map Shows</h2>
 
-<p>The map covers the space industry, apart from satellites. It has a calendar of upcoming launches, a directory of organisations and people, a layer of space organisations from Wikidata, the rings marking the sites that have reached orbit, every spaceport in the world, a list of space law with its network, a list of money and contracts, a library of guides, and a story map. The map was built on %(built)s.</p>
+<p>The map covers the space industry, apart from satellites. It has a calendar of upcoming launches, a directory of organisations and people, a wider layer of companies and bodies, the rings marking the sites that have reached orbit, every spaceport in the world, a list of space law with its network, a list of money and contracts, a library of guides, and a story map. The map was built on %(built)s.</p>
 
 
 <h2>How Slides Are Sourced</h2>
@@ -362,13 +406,17 @@ METHOD = """
 <ul>%(li_ser)s</ul>
 
 
-<h2>Space Organisations From Wikidata</h2>
+<h2>The Rest of the Industry</h2>
 
-<p>The layer of small dots holds %(nwd)d organisations, read from Wikidata on %(wdasof)s through its public query service. Wikidata's data is released into the public domain under the Creative Commons CC0 dedication.</p>
+<p>The layer of small dots holds %(npt)d companies and bodies in %(nptc)d countries and territories, from three sources. Each card says which one it came from. By kind they are: %(grkinds)s.</p>
 
-<p>An entry is on the map if Wikidata records it as any of the following and gives a position: a space agency; a launch service provider; a space company; an organisation whose industry is the space industry; a maker whose products include a launch vehicle; or an aerospace manufacturer whose industry is the space industry. The counts by kind are: %(wdkinds)s. Bodies that Wikidata records only as the operator of a satellite do not meet any of these tests. %(wdnolabel)d items were left out because Wikidata holds no English name for them.</p>
+<p><b>Jane's directory.</b> %(nj)d entries are listed in Jane's Space Systems and Industry 2010-2011, a trade directory. Its pages were read by machine and the names, towns and countries picked out by hand. Plants and offices with their own listing have their own dot. Bodies listed only for making, running or selling satellites were not taken, and neither were entries already in this map's directory or in Wikidata. Some pages could not be read, mainly part of the American section from JAXA to L-3, and a part of the Japanese one, so some bodies will be missing. The one-line descriptions were written for this map. Where a firm is known to have closed, merged or changed its name, the line says so; other changes since 2011 may not be noted.</p>
 
-<p>This is a record made by volunteers, so it is uneven. It holds %(wdus)d entries for the United States and a handful for most countries. Its descriptions, countries and founding years are Wikidata's and are not checked here.</p>
+<p><b>Wikidata.</b> %(nwd)d entries were read from Wikidata on %(wdasof)s through its public query service. Its data is in the public domain under the Creative Commons CC0 dedication. An entry was taken if Wikidata gives it a position and records it as any of the following: a space agency; a launch service provider; a space company; an organisation whose industry is the space industry; a maker whose products include a launch vehicle; or an aerospace manufacturer whose industry is the space industry. Bodies that Wikidata records only as the operator of a satellite do not meet any of these tests. %(wdnolabel)d items were left out because Wikidata holds no English name for them. The record is made by volunteers and is uneven: %(wdus)d of the entries are in the United States, and most countries have a handful. The descriptions, countries and founding years are Wikidata's and are not checked here.</p>
+
+<p><b>Added for this map.</b> %(nadd)d entries are bodies the other two sources lack: newer rocket firms and suppliers, universities, space law and policy institutes, campaign groups, trade associations, investors, insurers, museums, laboratories and military commands. Each card links to the body's own website or, where that could not be reached, to an encyclopedia or Wikidata page. The list is a selection, and it is fuller for the United States and Europe than for the rest of the world.</p>
+
+<p><b>Positions.</b> These dots stand at the town named in the source, not at the building. Where several share a town they are set a short distance apart.</p>
 
 
 <h2>The Directory</h2>
@@ -403,9 +451,11 @@ METHOD = """
 
 <p>The texts from 2025 and 2026 were looked up in December 2026. For older ones, background such as who was in office, what prompted a law and what followed is stated as a matter of public record and does not have a link of its own. None of this is legal advice.</p>
 
-<p><b>No ratings.</b> The subject headings only group the list so that it can be read. They say nothing about whether a law is good or bad, and no law is marked. Where a page reports an objection to a law, it says who objects and on what ground.</p>
+<p><b>How the laws are sorted.</b> Nothing here says whether a law is good or bad. Where a page reports an objection to a law, it says who objects and on what ground. The subject headings group the list so that it can be read. For the filters in the network, each law was also sorted by type of instrument, by the branch of power it came from, by level and by status, all of which follow from the text itself. Agreements between two countries count as international. European Union laws count as international and as the work of a legislature.</p>
 
-<p><b>The network.</b> Each of the %(ntie)d lines between two laws is a tie described on the law's page, such as carrying out a treaty or cutting against it. The lines from a law to a body say that the body made it, decided it, or is one of those it chiefly applies to. The position of a mark has no meaning beyond its family.</p>
+<p>The filter <i>What the law does</i> is a judgement. <i>Governing</i> means the text mainly sets who may reach, own, use or arm space, and on what terms: %(egov)d entries. <i>Protective</i> means it mainly shields people, places, other countries or the shared use of space: %(epro)d. <i>Administrative</i> means it mainly sets up an agency, a register, a partnership or a way of working: %(eadm)d. <i>Two-sided</i> is kept for four treaties that protect in one part and open a door in another: the Outer Space Treaty and the agreements on liability, registration and the Moon. Two careful people could place some entries differently.</p>
+
+<p><b>The network.</b> Each of the %(ntie)d lines between two laws is a tie described on the law's page, such as carrying out a treaty or cutting against it. The lines from a law to a body say that the body made it, decided it, or is one of those it chiefly applies to. %(nfree)d laws are tied to no body shown. Most are the law of one country whose lawmakers made nothing else on the list; a few have many authors and no single one. In the view of responsible bodies, a line joins two bodies that are tied to at least one law in common. The position of a mark has no meaning beyond its subject.</p>
 
 <p><b>On the map.</b> A law is placed where it was made: the parliament, ministry, court or agency. Texts of the United Nations are at its headquarters in New York or its offices in Vienna and Geneva. %(ncity)d of the %(nlpt)d places are set at the town because the exact building was not confirmed.</p>
 
@@ -477,7 +527,7 @@ METHOD = """
 
 <p>Most of the named examples are from the United States. That reflects where most of the money is spent and where auditors and reporters have published the most.</p>
 """ % {"nskip": len(MO.SKIP), "nskip2": len(MO.SKIP) - 1, "nbud": NBUD, "nlaw": NLAW, "ntie": NTIE, "ncity": NCITY, "nlpt": len(LPT), "nin": LST["f"], "nrul": LST["r"], "nsoft": LST["n"], "ndr": LST["d"], "nend": LST["e"], "built": BUILT, "asof": ASOF, "ndata": ndata, "li_ser": li_ser, "nrings": len(RINGS), "rows_type": rows_type, "rows_reg": rows_reg, "rows_mv": rows_mv,
-       "nwd": len(PTS), "wdasof": WD["asof"], "norg": NORG, "nppl": NPPL, "wdus": WDC["United States"], "wdnolabel": WDNONAME,
+       "nwd": NWD, "npt": len(PTS), "nj": NJ, "nadd": NADD, "nptc": NPTC, "egov": LEFF["gov"], "epro": LEFF["pro"], "eadm": LEFF["adm"], "nfree": sum(not x["by"] for x in LA2.L), "grkinds": "; ".join("%s %d" % (g[1].lower(), GRN[g[0]]) for g in GROUPS), "wdasof": WD["asof"], "norg": NORG, "nppl": NPPL, "wdus": WDC["United States"], "wdnolabel": WDNONAME,
        "wdkinds": "; ".join("%s %d" % (H.escape(WDKIND[k].lower()), WDN[k]) for k in ["agency", "launch", "spaceco", "industry", "maker", "aero"] if WDN[k]),
        "nsp": len(SP), "s0": SPN[0], "s1": SPN[1], "s2": SPN[2], "s3": SPN[3], "nlib": len(LIB), "nx": len(LA["rows"]) - len(LIB), "nhl": NHL, "nby": len(BYR), "nlau": len(LA["rows"]), "nmil": LTY["Government/Top Secret"], "nsec": NSEC, "narm": LTY["Government/Top Secret"] - NSEC}
 
@@ -517,7 +567,7 @@ h = h[:pa] + base64.b64encode(buf.getvalue()).decode() + h[pb:]
 
 # ---------------------------------------------------------------- assemble
 DATA_OUT = {"meta": {"built": BUILT_ISO, "title": TITLE}, "types": TYPES, "regions": REG, "parts": PARTS, "flows": FLOWS, "players": PLAYERS, "ex": EX, "cty": CTY, "gloss": RC.GLOSS, "cen": CEN,
-            "series": SER, "storyser": sorted(used_ser), "pts": PTS, "ptk": PTK, "pow": POW, "ptg": GROUPNAME, "ports": PORTS, "lau": LAU, "ba": {"pts": RINGS, "total": len(RINGS)}, "essays": ES.ESSAYS, "dg": [], "law": LAW, "money": [[a, b, [list(r) for r in rows]] for a, b, rows in MO.SECTIONS]}
+            "series": SER, "storyser": sorted(used_ser), "pts": PTS, "ptk": PTK, "pow": POW, "ptg": GROUPS, "ports": PORTS, "lau": LAU, "ba": {"pts": RINGS, "total": len(RINGS)}, "essays": ES.ESSAYS, "dg": [], "law": LAW, "money": [[a, b, [list(r) for r in rows]] for a, b, rows in MO.SECTIONS]}
 a = h.index(TV); b = h.index("</script>", a)
 h = h[:a] + "window.SPACE_DATA = " + json.dumps(DATA_OUT, ensure_ascii=False, separators=(",", ":")) + ";\n" + h[b:]
 
@@ -549,28 +599,42 @@ rep('["get", "c"], 1, 3, 100, 5, 1000, 8, 10000, 13, 50000, 20, 210000, 30]', '[
 resub(r"  if \(GIGA && window\.pmtiles\) \{.*?console\.warn\(\"schools layer unavailable\", e\); \}\n  \}",
       """  if (GIGA) {
     try {
-      map.addSource("schools", { type: "geojson", data: FC(D.pts.map((p) => ptF([p[0], p[1]], { n: p[2], r: D.ptk[p[3]], d: p[4] || "", c: p[5] || "", g: p[6], y: p[7] || 0 }))) });
+      map.addSource("schools", { type: "geojson", data: FC(D.pts.map((p, i) => ptF([p[0], p[1]], { i, n: p[2], r: D.ptk[p[3]], d: p[4] || "", c: p[5] || "", g: p[6], y: p[7] || 0, h: p[8] || "" }))) });
       addL({ id: "schools", type: "circle", source: "schools",
-        paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 1.7, 4, 2.6, 7, 3.6, 9, 4.6, 13, 6.5],
+        paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 2.3, 4, 3.5, 7, 4.8, 9, 5.8, 13, 7.5],
                  "circle-color": schCol(), "circle-stroke-color": P.halo, "circle-stroke-width": 0.6,
-                 "circle-opacity": ["interpolate", ["linear"], ["zoom"], 0, 0.55, 4, 0.7, 7, 0.9, 10, 0.95], "circle-pitch-alignment": "map" } });
+                 "circle-opacity": ["interpolate", ["linear"], ["zoom"], 0, 0.8, 4, 0.88, 7, 0.95, 10, 0.97], "circle-pitch-alignment": "map" } });
       addL({ id: "school-lab", type: "symbol", source: "schools", minzoom: 5.4,
         layout: { "text-field": ["get", "n"], "text-font": ["Jost-Regular"], "text-size": 10, "text-offset": [0, 0.8], "text-anchor": "top", "text-max-width": 11, "text-optional": true },
         paint: { "text-color": P.ink, "text-halo-color": P.halo, "text-halo-width": 1.3 } });
+      ptgSet();
     } catch (e) { console.warn("entity layer unavailable", e); }
   }""")
-rep("function schoolHtml(p) {", "function schCol() { return [\"match\", [\"get\", \"g\"], 1, P.sch[2], P.sch[0]]; }\nfunction schoolHtml(p) {")
+rep("function schoolHtml(p) {", """const ptgCol = (i) => [P.sch[0], P.sch[2], P.role[1], P.sch[1]][D.ptg[i][2]];
+function schCol() { const m = ["match", ["get", "g"]]; D.ptg.forEach((g, i) => { if (i) m.push(i, ptgCol(i)); }); m.push(ptgCol(0)); return m; }
+function ptgSet() { const f = ["!", ["in", ["get", "g"], ["literal", D.ptg.map((g, i) => i).filter((i) => S.goff[D.ptg[i][0]])]]]; ["schools", "school-lab"].forEach((l) => { if (map.getLayer(l)) map.setFilter(l, f); }); }
+const PSRCN = { W: "Wikidata", J: "Jane\u2019s Space Systems and Industry 2010\u20132011", A: "added for this map" };
+function openOrg(i, fly) {   // the card of one of the small dots
+  const p = D.pts[i]; if (!p) return;
+  const end = /[.!?]$/.test(p[4] || "") ? "" : ".", ds = p[4] ? esc(p[4].charAt(0).toUpperCase() + p[4].slice(1)) + end : "";
+  show('<div class="hp"><div class="hp-k">' + esc(D.ptg[p[6]][1]) + '</div><h3>' + esc(p[2]) + '</h3><div class="hp-sub">' + esc([p[8], p[5]].filter(Boolean).join(", ")) + (p[7] ? " \u00b7 founded " + p[7] : "") + (D.ptg[p[6]][0] === "co" && p[9] !== "W" ? " \u00b7 " + esc(D.ptk[p[3]].charAt(0).toLowerCase() + D.ptk[p[3]].slice(1)) : "") + '</div>' + (ds ? '<div class="hp-desc">' + ds + '</div>' : '') +
+    '<div class="hp-src">' + (p[9] === "J" ? "Listed in Jane\u2019s Space Systems and Industry 2010\u20132011. Names and owners may have changed since." : p[9] === "W" ? "Listed by Wikidata, which also wrote the description." : "Added for this map.") + (p[10] ? ' <a href="' + esc(p[10]) + '" target="_blank" rel="noopener">' + (/wikidata/.test(p[10]) ? "Its Wikidata record" : /wikipedia/.test(p[10]) ? "Its Wikipedia page" : "Its website") + '</a>' : '') + '</div></div>', ["o", i]);
+  if (fly) { const pd = pad(); map.flyTo({ center: [p[0], p[1]], zoom: Math.max(map.getZoom(), 7), padding: { left: pd.left || 0, right: pd.right || 0, top: 20, bottom: window.innerHeight * 0.62 }, duration: 1200 }); }   // the dot sits above its card
+}
+function orgMark(sel) { const g = map.getSource("lawhi"), p = sel && sel[0] === "o" ? D.pts[sel[1]] : null; if (g) g.setData(FC(p ? [ptF([p[0], p[1]], { n: p[2] })] : [])); }
+function schoolHtml(p) {""")
 resub(r"  const cap = \(x\) => String\(x\)\.replace\(/_/g, \" \"\)\.replace\(/\^\./, \(c\) => c\.toUpperCase\(\)\);\n  const bits = \[p\.r \? cap\(p\.r\) : \"\", p\.d \? cap\(p\.d\) : \"\"\]\.filter\(Boolean\)\.join\(\" \· \"\);\n  return '<b>' \+ esc\(p\.n \|\| \"Unnamed\"\) \+ '</b><br><span class=\"mute\">' \+ \(bits \? esc\(bits\) \+ '<br>' : ''\) \+ '</span>';",
-      """  const head = [p.r || "", p.c || "", p.y ? "founded " + p.y : ""].filter(Boolean).join(" \u00b7 ");
-  return '<b>' + esc(p.n || "Unnamed") + '</b><br><span class="mute">' + (head ? esc(head) + '<br>' : '') + (p.d ? esc(p.d) + '<br>' : '') + 'Source: Wikidata</span>';""")
+      """  const head = [p.r || "", [p.h, p.c].filter(Boolean).join(", "), p.y ? "founded " + p.y : ""].filter(Boolean).join(" \u00b7 ");
+  return '<b>' + esc(p.n || "Unnamed") + '</b><br><span class="mute">' + (head ? esc(head) + '<br>' : '') + (p.d ? esc(p.d) + '<br>' : '') + 'Click for more.</span>';""")
 rep('if (map.getLayer("schools")) map.setPaintProperty("schools", "circle-color", P.sch[0]);',
     'if (map.getLayer("schools")) { map.setPaintProperty("schools", "circle-color", schCol()); map.setPaintProperty("schools", "circle-stroke-color", P.halo); }\n  if (map.getLayer("school-lab")) { map.setPaintProperty("school-lab", "text-color", P.ink); map.setPaintProperty("school-lab", "text-halo-color", P.halo); }')
 resub(r"  if \(GIGA\) h \+= '<label class=\"chk\"><input type=\"checkbox\" data-lay=\"schools\"' \+ \(S\.schools \? \" checked\" : \"\"\) \+ '><span class=\"sw dot\" style=\"background:' \+ P\.sch\[0\] \+ '\"></span>Points <span class=\"n\" style=\"margin-left:auto\">' \+ GIGA\.total\.toLocaleString\(\"en\"\) \+ '</span></label>' \+\n    '<div class=\"desc\"></div>';",
-      """  if (GIGA) h += '<label class="chk"><input type="checkbox" data-lay="schools"' + (S.schools ? " checked" : "") + '><span class="sw dot" style="background:' + P.sch[0] + '"></span>Space organisations on the public record <span class="n" style="margin-left:auto">' + GIGA.total.toLocaleString("en") + '</span></label>' +
-    '<div class="desc">' + (D.ptg || []).map((g, i) => '<span style="white-space:nowrap"><i class="sw dot" style="background:' + P.sch[i * 2] + '"></i>' + esc(g) + '</span>').join(" ") +
-    '<br>Every organisation Wikidata records as a space agency, a launch provider, a space company, a firm in the space industry or a maker of launch vehicles, wherever it gives a position. Hover a point for what it is. Source: Wikidata (CC0).</div>';""")
+      """  if (GIGA) { const gc = {}; D.pts.forEach((p) => { gc[p[6]] = (gc[p[6]] || 0) + 1; });
+    h += '<label class="chk"><input type="checkbox" data-lay="schools"' + (S.schools ? " checked" : "") + '><span class="sw dot" style="background:' + P.sch[0] + '"></span>The rest of the industry <span class="n" style="margin-left:auto">' + GIGA.total.toLocaleString("en") + '</span></label>' +
+    '<div class="fchips">' + D.ptg.map((g, i) => '<span class="fc' + (S.goff[g[0]] ? "" : " on") + '" data-g="' + g[0] + '" data-tip="' + esc(g[3]) + '"><span class="sw dot" style="background:' + ptgCol(i) + '"></span>' + esc(g[1]) + '<span class="n">' + (gc[i] || 0) + '</span></span>').join("") + '</div>' +
+    '<div class="desc">The small dots: suppliers, laboratories, universities, military bodies, associations, funds and museums, and firms of every size. Click a dot for its card, or a kind to hide or show it; double-click to show only that kind. They come from the industry directory <i>Jane\u2019s Space Systems and Industry 2010\u20132011</i>, from Wikidata, and from names checked for this map. Firms that only make or run satellites were not added.</div>'; }""")
 rep("""(GIGA ? '<br>' + esc(GIGA.total.toLocaleString("en") + " " + D.ba.total.toLocaleString("en") + "") : "")""",
-    """(GIGA ? '<br>' + esc(GIGA.total.toLocaleString("en") + " space organisations on the public record \u00b7 " + PORTS.length + " spaceports \u00b7 " + D.lau.rows.length + " upcoming launches, " + D.lau.rows.filter((r) => new RegExp(D.lau.by).test(r.n)).length + " of them beyond Earth orbit") : "")""")
+    """(GIGA ? '<br>' + esc(GIGA.total.toLocaleString("en") + " more companies and bodies \u00b7 " + PORTS.length + " spaceports \u00b7 " + D.lau.rows.length + " upcoming launches, " + D.lau.rows.filter((r) => new RegExp(D.lau.by).test(r.n)).length + " of them beyond Earth orbit") : "")""")
 rep("Where leaked offshore entities were registered <span", "Where rockets leave from <span")
 resub(r"Each ring is a country, territory or American state named as the place of registration in the public database of offshore leaks, sized by the number of companies, trusts and foundations registered there\. They appear on their own in Chapter 2\. Hover for the count\.",
       "Where spaceflight has happened: a ring at each of the 38 sites that have put something into orbit, bigger for more launches since 1957. Hover for the count. For every site, used or not, tick <i>Every spaceport in the world</i> above.")
@@ -636,8 +700,24 @@ rep("""data-proj="mercator">Flat map</button></div>' +""", """data-proj="mercato
 rep("""'>Place names</label>';""", """'>Place names</label></div>';""")
 rep('<div class="psec">View</div><div class="seg">', '<div class="psec">View</div><div class="seg vw">')
 rep('function libSize() { const el = $("#lib"); document.documentElement.style.setProperty("--libh", (el.getBoundingClientRect().height + 12) + "px"); }',
-    'function libSize() { const el = $("#lib"), k = $("#key"), wide = window.innerWidth > 820; document.documentElement.style.setProperty("--libh", (el.getBoundingClientRect().height + (wide ? 6 : 12)) + "px");\n  if (!wide) { el.style.top = ""; return; } const b = k.getBoundingClientRect(); el.style.top = (b.height ? Math.round(b.bottom) + 6 : 12) + "px"; }')
-rep('libSize(); window.addEventListener("resize", libSize);', 'libSize(); window.addEventListener("resize", libSize); if (window.ResizeObserver) { const ro = new ResizeObserver(() => libSize()); ro.observe($("#key")); ro.observe($("#lib")); }')
+    """function libSize() {   // open, the library takes all the room between the title box and the bottom of the screen; folded, it is only its heading
+  const el = $("#lib"), k = $("#key"), wide = window.innerWidth > 820, open = !el.classList.contains("min");
+  document.documentElement.style.setProperty("--libh", (wide && open ? 190 : el.getBoundingClientRect().height + (wide ? 6 : 12)) + "px");
+  if (!wide) { el.style.top = el.style.height = ""; return; }
+  const b = k.getBoundingClientRect(), t = b.height ? Math.round(b.bottom) + 6 : 12; el.style.top = t + "px"; el.style.height = open ? Math.max(150, window.innerHeight - t - 12) + "px" : "";
+}
+/* the three buttons for law and money sit at the top of the map, in the middle of the part left clear between the boxes on each side; on a phone they join the other buttons */
+function topRow() {
+  const r = $("#lawrow"), rd = $("#rd"), wide = window.innerWidth > 820; if (!r) return;
+  if (!wide) { const b = $(".btnrow"); if (r.parentNode !== b) b.prepend(r); r.style.left = r.style.top = r.style.maxWidth = rd.style.left = rd.style.top = ""; return; }
+  if (r.parentNode !== document.body) document.body.appendChild(r);
+  const k = $("#key").getBoundingClientRect(), c = $("#rcol").getBoundingClientRect(), x0 = k.width ? k.right : 0, x1 = c.width ? c.left : window.innerWidth, mid = Math.round((x0 + x1) / 2);
+  if (x1 - x0 < 130) {   // no room between the boxes on a narrow screen during the story: the row goes under the boxes on the left
+    const l = $("#lib").getBoundingClientRect(); r.style.maxWidth = k.width + "px"; r.style.left = k.left + k.width / 2 + "px"; r.style.top = Math.round(l.bottom) + 6 + "px"; rd.style.left = k.left + 126 + "px"; rd.style.top = Math.round(r.getBoundingClientRect().bottom) + 8 + "px"; return;
+  }
+  r.style.top = ""; r.style.left = mid + "px"; r.style.maxWidth = Math.max(110, x1 - x0 - 16) + "px"; rd.style.left = mid + "px"; rd.style.top = Math.round(r.getBoundingClientRect().bottom) + 8 + "px";
+}""")
+rep('libSize(); window.addEventListener("resize", libSize);', 'libSize(); window.addEventListener("resize", libSize); if (window.ResizeObserver) { const ro = new ResizeObserver(() => libSize()); ro.observe($("#key")); ro.observe($("#lib")); const r2 = new ResizeObserver(topRow); r2.observe($("#key")); r2.observe($("#rcol")); r2.observe($("#lib")); new MutationObserver(topRow).observe(document.body, { attributes: true, attributeFilter: ["class"] }); }\n  topRow(); window.addEventListener("resize", topRow);')
 # the rings are on from the start, so they are drawn lighter: a faint fill and a thin outline in the basemap's own line colour
 rep('"circle-color": P.ln, "circle-opacity": 0.3,\n             "circle-stroke-color": "#ffffff", "circle-stroke-width": 1.5, "circle-stroke-opacity": 0.95,', '"circle-color": P.ln, "circle-opacity": 0.13,\n             "circle-stroke-color": P.ln, "circle-stroke-width": 1.3, "circle-stroke-opacity": 0.95,')
 rep('setPaintProperty("ba", "circle-stroke-color", "#ffffff")', 'setPaintProperty("ba", "circle-stroke-color", P.ln)')
@@ -648,7 +728,7 @@ rep('<button id="playBig" type="button">&#9654;&nbsp; Play the story</button>', 
 resub(r"function lede\(\) \{.*?\n\}",
       """function lede() {
   const ns = FLOWS.reduce((a, f) => a + f.steps.length, 0), np = PLAY.filter((p) => p.t === "ppl").length;
-  $("#lede2").innerHTML = esc((PLAY.length - np) + " organisations and " + np + " people with cards" + (GIGA ? " \u00b7 " + GIGA.total.toLocaleString("en") + " more organisations from the public record" : "")) + '<br>' +
+  $("#lede2").innerHTML = esc((PLAY.length - np) + " organisations and " + np + " people with cards" + (GIGA ? " \u00b7 " + GIGA.total.toLocaleString("en") + " more companies and bodies" : "")) + '<br>' +
     esc(LAWS.length + " space laws and rulings \u00b7 story map of " + ns + " slides \u00b7 " + ESSAYS.length + " guides");
 }""")
 # index: organisations and people apart
@@ -703,7 +783,7 @@ rep('<div id="rcol">', """<div id="bevShade" class="min"></div>
 <button id="bevTabM" class="tab" type="button">Space law</button><button id="bevTabW" class="tab" type="button">Law network</button><button id="bevTabC" class="tab" type="button">Money and contracts</button><span class="sp"></span><button id="bevMin" type="button" title="Close" aria-label="Close">&times;</button></div>
 <div id="bevBody" class="scroll"></div></div>
 <div id="rcol">""")
-rep('<div class="btnrow"><div id="storyBtn"', '<div class="btnrow"><div id="bevBtn" class="card" role="button" tabindex="0" title="Every space law on the map, by subject">Space law</div><div id="webBtn" class="card" role="button" tabindex="0" title="How the laws connect to each other and to the bodies behind them">Law network</div><div id="monBtn" class="card" role="button" tabindex="0" title="Who pays, for what, and how much">Money and contracts</div><div id="storyBtn"')
+rep('<div id="rcol">', '<div id="lawrow"><div id="bevBtn" class="card" role="button" tabindex="0" title="Every space law on the map, by subject">Space law</div><div id="webBtn" class="card" role="button" tabindex="0" title="How the laws connect to each other and to the bodies behind them">Law network</div><div id="monBtn" class="card" role="button" tabindex="0" title="Who pays, for what, and how much">Money and contracts</div></div>\n<div id="rcol">')
 rep("ports: true, portOnly: false, ba: true", "ports: true, portOnly: false, laws: false, ba: true")
 rep("KEEP = { flows: S.flows,", "KEEP = { laws: S.laws, flows: S.flows,")
 rep("  addPorts();\n", "  addPorts(); addLaws();\n")
@@ -721,6 +801,26 @@ rep('Hides every other point and line.</div>\' + h; }', """Hides every other poi
   h += '<label class="chk"><input type="checkbox" data-lay="laws"' + (S.laws ? " checked" : "") + '><span class="sw dmd" style="background:' + lawCol() + '"></span>Space laws <span class="n" style="margin-left:auto">' + LAWS.length + '</span></label>' +
     '<div class="desc">A diamond at each place where a space law was made or a case decided, bigger where there were more. Click one to read. The <i>Space law</i> button lists them all.</div>';""")
 rep("wireRD(); wireLau();", "wireRD(); wireLau(); PIC.start();")
+# ---- the small dots can be clicked, searched, listed and filtered by kind
+rep("laws: false, ba: true, ex: false", "laws: false, goff: {}, ba: true, ex: false")
+rep('|| f.layer.id === "laws",', '|| f.layer.id === "laws" || f.layer.id === "schools",')
+rep('"ex-story", "ex", "laws", "ports", "arcs-hit"].filter(', '"ex-story", "ex", "laws", "ports", "schools", "arcs-hit"].filter(')
+rep('      if (f.layer.id === "laws") return PIC.place(p.i);', '      if (f.layer.id === "laws") return PIC.place(p.i);\n      if (f.layer.id === "schools") return openOrg(p.i, false);')
+rep("  navPush(sel); S.sel = sel;\n", "  navPush(sel); S.sel = sel; orgMark(sel);\n")
+resub(r"function closeDet\(\) \{", "function closeDet() { orgMark(null);")
+rep('else if (s[0] === "s") openPort(s[1], false);', 'else if (s[0] === "s") openPort(s[1], false); else if (s[0] === "o") openOrg(s[1], false);')
+rep('m: "essay", l: "list" };', 'm: "essay", l: "list", s: "spaceport", o: "organisation" };')
+rep('  Object.keys(CTY).forEach((n) => { if (n.toLowerCase().includes(q)) out.push(["c", n, n, "country"]); });',
+    '  D.pts.forEach((p, i) => { if ((p[2] + " " + p[8] + " " + p[5]).toLowerCase().includes(q)) out.push(["o", i, p[2], D.ptg[p[6]][1] + " \u00b7 " + (p[8] || p[5])]); });\n  Object.keys(CTY).forEach((n) => { if (n.toLowerCase().includes(q)) out.push(["c", n, n, "country"]); });')
+rep('else if (k === "l") PIC.law(+v);', 'else if (k === "l") PIC.law(+v); else if (k === "o") openOrg(+v, true);')
+rep("""'<details><summary>People (' + ixQ.length + ')</summary>'""", """'<details><summary>The rest of the industry (' + D.pts.length + ')</summary>' + D.pts.map((p, i) => [p[2], "o", i, D.ptg[p[6]][1] + " \u00b7 " + (p[8] || p[5])]).sort(az).map(ixRow).join("") + '</details>' +
+    '<details><summary>People (' + ixQ.length + ')</summary>'""")
+rep('if (k === "p") openPlayer(v, true); else if (k === "c") openCountry(v, true); else openExample(+v, true); }));\n', 'if (k === "p") openPlayer(v, true); else if (k === "c") openCountry(v, true); else if (k === "o") openOrg(+v, true); else openExample(+v, true); }));\n')
+rep('  $$("#legBody .fc").forEach((el) => {', """  $$("#legBody .fc[data-g]").forEach((el) => { let tmr = null; const k = el.dataset.g, set = () => { ptgSet(); buildLeg(); };
+    el.addEventListener("click", () => { clearTimeout(tmr); tmr = setTimeout(() => { S.goff[k] = !S.goff[k]; set(); }, 220); });
+    el.addEventListener("dblclick", () => { clearTimeout(tmr); const only = D.ptg.every((g) => g[0] === k ? !S.goff[g[0]] : S.goff[g[0]]); D.ptg.forEach((g) => { S.goff[g[0]] = only ? false : g[0] !== k; }); set(); });
+    el.addEventListener("mouseenter", (e) => tip('<span class="mute">' + esc(el.dataset.tip) + '</span>', e.clientX, e.clientY)); el.addEventListener("mouseleave", () => tip(null)); });
+  $$("#legBody .fc[data-t]").forEach((el) => {""")
 rep("openExample, openPort, lzGo,", "openExample, openPort, PIC, WEB, lzGo,")
 rep('  el.innerHTML = h; el.scrollTop = 0;\n  el.classList.add("on"); el._want = true;', '  el.innerHTML = h; el.scrollTop = 0;\n  el.classList.add("on"); midBox(); el._want = true;')
 rep("function hideChap() {", """// the chapter box sits in the middle of the map, moved up only if it would cover the story controls
