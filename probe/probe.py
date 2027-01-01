@@ -33,19 +33,18 @@ def wp(l,t):
         D['wp|%s|%s'%(l,t)]=x['revisions'][0]['slots']['main']['content']; print(t,len(D['wp|%s|%s'%(l,t)]),flush=True)
     except Exception as e: print(t,str(e)[:120],flush=True)
     time.sleep(2)
-for t in ['List of national supreme courts','List of constitutional courts','Constitutional court','List of anti-corruption agencies','Anti-corruption agency','List of anti-corruption agencies by country','International Association of Anti-Corruption Authorities','List of national legal systems','Parliamentary library','List of parliamentary libraries','Parliamentary Budget Office','Fiscal council','Independent fiscal institution','Independent Commission Against Corruption','Inter-Parliamentary Union','Interparliamentary institution','List of international parliamentary institutions','International parliament','Parliamentary assembly','Ethics commission','Supreme court']: wp('en',t)
-one('iaaca','https://iaaca.net/about-iaaca/membership')
-one('ncpa','https://www.coe.int/en/web/corruption/ncpa/members')
-one('ncpa_map','https://rm.coe.int/ncpa-analysis-report-global-mapping-acas/1680a16ab9',True)
-one('eda','https://www.eda.admin.ch/content/dam/eda/en/documents/aussenpolitik/finanzplatz-wirtschaft/List-National-Anti-Corruption-Authorities_EN.pdf',True)
-one('wccj','https://www.coe.int/web/venice-commission/members1')
-one('bcn_inst','https://www.bcn.cl/wdlrsp/group_institutions?lang=en_US')
-one('bcn_home','https://www.bcn.cl/wdlrsp/home?lang=en_US')
-m=list(dict.fromkeys(re.findall(r'href="([^"]*wdlrsp[^"]*)"',D.get('bcn_inst',''))))
-print(len(m),m[:60])
-for i,x in enumerate([x for x in m if re.search(r'\d',x)][:3]): one('bcn_%d'%i,up.urljoin('https://www.bcn.cl/wdlrsp/',html_u(x)) if 0 else up.urljoin('https://www.bcn.cl/wdlrsp/',x.replace('&amp;','&')))
-one('imf','https://www.imf.org/en/Data/Fiscal/fiscal-council-dataset')
-print([x for x in re.findall(r'href="([^"]*)"',D.get('imf','')) if re.search('xls|council',x)][:20])
-one('imf_man','https://www.imf.org/-/media/files/data/fiscal-council-docs/fiscal-council-database-technical-manual-2024.pdf',True)
-one('oecd','https://www.oecd.org/en/topics/parliamentary-budget-offices-and-independent-fiscal-institutions.html')
-gzip.open('probe/offices3.json.gz','wt').write(json.dumps(D,ensure_ascii=False))
+
+for n,u in (('ia1','https://www.iaaca.net/about-iaaca/membership'),('ia2','https://iaaca.net/index.php/about-iaaca/membership'),('ia3','https://iaaca.net/en/about-iaaca/membership'),('ia0','https://iaaca.net/')): one(n,u)
+print([x for x in re.findall(r'href="([^"]*)"',D.get('ia0','')+D.get('ia1','')) if 'member' in x][:10])
+base='https://api.data.ipu.org/v1/parliaments?page%5Bsize%5D=100&page%5Bnumber%5D='
+k={}
+for p in (1,2):
+    try:
+        for r in json.loads(raw(base+str(p)))['data']:
+            for a,v in r['attributes'].items():
+                if re.search('(?i)librar|research|budget|site|analysis|secretar|structure|body|unit',a): k.setdefault(a,[]).append([r['id'],v])
+            k.setdefault('_keys',sorted(r['attributes']))
+    except Exception as e: print(e)
+D['parl']=json.dumps(k); print({a:len(v) for a,v in k.items()})
+for c in ('Brazil','Uganda'): one('bcn_'+c,'https://www.bcn.cl/wdlrsp/list?country='+c)
+gzip.open('probe/offices4.json.gz','wt').write(json.dumps(D,ensure_ascii=False))
