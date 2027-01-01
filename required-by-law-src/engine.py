@@ -24,11 +24,12 @@ body.story-on #chapBox{--w:max(min(560px,100% - 390px),min(760px,100% - 656px));
 #topc .pb:hover{border-color:var(--accent-hi);color:#fff}
 #topc #rd{position:relative;top:auto;left:auto;bottom:auto;transform:none;padding:4px 6px;display:none}
 body.story-on #topc #rd:not(.none){display:flex}
-@media (min-width:821px) and (max-width:1090px){body.story-on #topc{max-width:330px}}
+@media (min-width:821px) and (max-width:1330px){#topc .pb{padding:7px 9px;font-size:12.2px}#topc #rd{padding:2px 4px}}
+@media (min-width:821px) and (max-width:1160px){body.story-on #topc{max-width:390px}#chapBox{margin-top:36px}}
 .btnrow{flex-wrap:nowrap;gap:5px}
 .btnrow .card{white-space:nowrap;padding:7px 10px;font-size:12.4px}
 @media (max-width:560px){.btnrow{flex-wrap:wrap;justify-content:flex-end}}
-#bevBtn.on,#pplBtn.on{border-color:var(--accent-hi);color:#f0ece4}
+#bevBtn.on,#pplBtn.on,#ctyBtn.on{border-color:var(--accent-hi);color:#f0ece4}
 #bevShade{position:fixed;inset:0;z-index:1190;background:rgba(6,10,12,.34)}
 #bevShade.min{display:none}
 #bev{position:fixed;z-index:1200;left:50%;top:50%;transform:translate(-50%,-50%);width:min(700px,calc(100vw - 20px));height:min(78vh,740px);max-height:calc(100vh - 20px);box-sizing:border-box;padding:10px 14px 12px;display:flex;flex-direction:column;box-shadow:0 14px 44px rgba(0,0,0,.5)}
@@ -59,7 +60,7 @@ body.story-on #topc #rd:not(.none){display:flex}
 #bevBody a.pp small{display:block;font-size:11.2px;color:var(--mute);margin-top:1px}
 #bevFind{width:100%;box-sizing:border-box;margin:0 0 8px;padding:6px 8px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:4px;color:#f0ece4;font:inherit;font-size:13px}
 #bevBody .pg{padding:2px 0 2px}
-#bev.pgv{width:min(620px,calc(100vw - 20px));height:auto;max-height:calc(100vh - 246px);top:auto;bottom:16px;transform:translateX(-50%)}
+#bev.pgv{width:min(620px,calc(100vw - 20px));height:auto;max-height:min(640px,calc(100vh - 250px))}
 #bev.pgv #bevBody{flex:0 1 auto}
 #bevShade.pgv{display:none}
 body:has(#bev.pgv:not(.min)) #chapBox{visibility:hidden}
@@ -79,12 +80,14 @@ body:has(#bev.pgv:not(.min)) #chapBox{visibility:hidden}
 #bevBody .pg .pgl{font-size:12.4px;color:var(--mute);margin:12px 0 3px}
 #bevBody .pg .lw{border:0;padding:0}
 #bevBody .pg .lw h4{font-size:21px;margin:2px 0 4px}
-#bevBody .pg .lw .lsub{font-size:12px;margin-bottom:8px}
+#bevBody .pg .lw .lsub a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:2px}
+.lw .lsub a:hover{color:#f0ece4}
+.lw .lsub{font-size:12px;margin-bottom:8px}
 #bevBody .pg .wr p{font-size:14.4px;line-height:1.62;color:#e6e1ea;margin:0 0 11px}
 #bevBody .pg .wr a{color:#f0ece4}
 #bevBody .pg .lw .lr{font-size:12px;margin-top:12px}
 #bevBody .pg a.mi{margin-left:0}
-@media (max-width:820px){#bev{width:calc(100vw - 12px);height:calc(100vh - 12px);max-height:none}#bev.pgv{width:calc(100vw - 12px);max-height:58vh;bottom:6px}#topc{top:auto;bottom:92px}.btnrow .pb{order:-1}}
+@media (max-width:820px){#bev{width:calc(100vw - 12px);height:calc(100vh - 12px);max-height:none}#bev.pgv{width:calc(100vw - 12px);max-height:62vh}#topc{top:auto;bottom:92px}.btnrow .pb{order:-1}}
 .lw{border-top:1px solid var(--line2);padding:9px 0 8px;scroll-margin-top:46px}
 .lw:first-of-type{border-top:0}
 .lw h4{margin:0 0 2px;font-size:15px;font-weight:400;color:#f0ece4;line-height:1.3}
@@ -101,15 +104,15 @@ body:has(#bev.pgv:not(.min)) #chapBox{visibility:hidden}
 #info table.srs td:last-child{text-align:right;white-space:nowrap}
 </style>'''
 
-HTML = '''<div id="topc"><div id="bevBtn" class="card pb" role="button" tabindex="0" title="Every legal instrument on the map, by family">The whole picture</div><div id="pplBtn" class="card pb" role="button" tabindex="0" title="The people tied to the rules in red">The people</div></div>
+HTML = '''<div id="topc"><div id="bevBtn" class="card pb" role="button" tabindex="0" title="Every legal instrument on the map, by family">The whole picture</div><div id="pplBtn" class="card pb" role="button" tabindex="0" title="The people tied to the rules in red">The people</div><div id="ctyBtn" class="card pb" role="button" tabindex="0" title="How this law works in each country">The countries</div></div>
 <div id="bevShade" class="min"></div>
-<div id="bev" class="card min" role="dialog" aria-label="The whole picture and the people"><div class="bvh"><button id="bevBack" type="button" title="Back" aria-label="Back">&#8592;</button><button id="bevFwd" type="button" title="Forward" aria-label="Forward">&#8594;</button>
-<button id="bevTabM" class="tab" type="button">The whole picture</button><button id="bevTabP" class="tab" type="button">The people</button><span class="sp"></span><button id="bevMin" type="button" title="Close" aria-label="Close">&times;</button></div>
+<div id="bev" class="card min" role="dialog" aria-label="The whole picture, the people and the countries"><div class="bvh"><button id="bevBack" type="button" title="Back" aria-label="Back">&#8592;</button><button id="bevFwd" type="button" title="Forward" aria-label="Forward">&#8594;</button>
+<button id="bevTabM" class="tab" type="button">The whole picture</button><button id="bevTabP" class="tab" type="button">The people</button><button id="bevTabC" class="tab" type="button">The countries</button><span class="sp"></span><button id="bevMin" type="button" title="Close" aria-label="Close">&times;</button></div>
 <div id="bevBody" class="scroll"></div></div>
 <div id="rcol">'''
 
 JS = r'''
-/* ---------- one box in the middle of the map: the menu of every instrument, the people, and a page for each rule and each person ---------- */
+/* ---------- one box in the middle of the map: the list of every instrument, the people, the countries, and a page for each of them ---------- */
 const MENU = D.menu;
 function ensureHi() {
   if (!map.getSource("lawhi")) {
@@ -174,13 +177,16 @@ window.PPL = (function () {
 })();
 window.PIC = (function () {
   let hist = [], at = -1, cur = null;
-  const find = { menu: "", people: "" };
+  const find = { menu: "", people: "", countries: "" }, LIST = { menu: 1, people: 1, countries: 1 };
+  const cname = (n) => (n === "Turkiye" ? "Türkiye" : n === "Cote d'Ivoire" ? "Côte d’Ivoire" : n), BYC = {}; MENU.inst.forEach((x, i) => { (BYC[x.cy] = BYC[x.cy] || []).push(i); });
+  const plain = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/’/g, "'").toLowerCase();
   const isOpen = () => !$("#bev").classList.contains("min");
   const key = (p) => p.join(":");
   const page = () => (at >= 0 ? hist[at].p : null);
-  function show(open) { $("#bev").classList.toggle("min", !open); $("#bevShade").classList.toggle("min", !open); sync(); }
+  function show(open) { $("#bev").classList.toggle("min", !open); $("#bevShade").classList.toggle("min", !open); if (!open) ctyHi(null); sync(); }
+  function ctyHi(n) { try { if (!map.getLayer("cty-pick")) { if (!n) return; map.addLayer({ id: "cty-pick", type: "line", source: "bounds", paint: { "line-color": P.halo, "line-width": 2.2, "line-opacity": 0.95 } }, map.getLayer("schools") ? "schools" : undefined); } map.setFilter("cty-pick", ["==", ["get", "iso3"], n ? CTY[n].iso : ""]); map.setPaintProperty("cty-pick", "line-color", P.halo); } catch (e) {} }
   function sync() { const p = isOpen() ? page() : null;
-    $("#bevBtn").classList.toggle("on", !!p && p[0] === "menu"); $("#pplBtn").classList.toggle("on", !!p && p[0] === "people");
+    $("#bevBtn").classList.toggle("on", !!p && p[0] === "menu"); $("#pplBtn").classList.toggle("on", !!p && p[0] === "people"); $("#ctyBtn").classList.toggle("on", !!p && p[0] === "countries"); $("#bevTabC").classList.toggle("on", !!p && p[0] === "countries");
     $("#bevTabM").classList.toggle("on", !!p && p[0] === "menu"); $("#bevTabP").classList.toggle("on", !!p && p[0] === "people");
     $("#bevBack").disabled = at <= 0; $("#bevFwd").disabled = at >= hist.length - 1; }
   function go(p) {
@@ -205,17 +211,23 @@ window.PIC = (function () {
     return MENU.porder.filter((i) => RCH.person(i)).filter((i) => !q || MENU.people[i].n.toLowerCase().indexOf(q) >= 0).map((i) => { const p = MENU.people[i];
       return '<a href="#" class="pp" data-person="' + i + '"><span>' + esc(p.n) + '<small>' + esc(p.s) + '</small></span><u>' + p.r.length + (p.r.length === 1 ? " rule" : " rules") + '</u></a>'; }).join("") || '<div class="bvd">No name matches.</div>';
   }
+  function countryList() {
+    const q = plain(find.countries.trim());
+    return D.regions.map((r) => { const ns = Object.keys(CTY).filter((n) => CTY[n].r === r.k && (!q || plain(cname(n)).indexOf(q) >= 0)).sort((a, b) => cname(a).localeCompare(cname(b))); if (!ns.length) return "";
+      return '<details' + (q ? " open" : "") + '><summary>' + esc(r.n) + '<span>' + ns.length + '</span></summary>' + ns.map((n) => { const k = (BYC[n] || []).filter(RCH.has).length; return '<a href="#" class="mi" data-country="' + esc(n) + '"><span>' + esc(cname(n)) + '</span><u>' + (k ? k + (k === 1 ? " rule" : " rules") : "") + '</u></a>'; }).join("") + '</details>'; }).join("") || '<div class="bvd">No country matches.</div>';
+  }
   function draw() {
     const p = page(), el = $("#bevBody"); fill = null; if (!p) return;
     let h = "";
-    if (p[0] === "menu" || p[0] === "people") {
+    if (LIST[p[0]]) {
       const m = p[0];
       h = '<div class="bvd">' + (m === "menu"
         ? 'Every legal instrument on the map, in ' + MENU.fams.length + ' families: <b>' + MENU.inst.length + '</b> in all, <b style="color:#f0b8b4">' + MENU.inst.filter((x) => x.f).length + ' in red</b>. Untick a box to hide those rules, here and on the map.'
+        : m === "countries" ? 'How this law works in each of <b>' + Object.keys(D.cw).length + '</b> countries, followed by the rules on the map that were made or decided there. A click on a country on the map opens the same page.'
         : '<b>' + MENU.people.length + '</b> people tied to the rules in red: the judges who wrote or joined a ruling, the legislators who sponsored a statute, the heads of government who signed it, and those who asked for it or acted against it. Click a name to read who they are.') +
         '</div>' + (m === "menu" ? RCH.boxes() : "") + '<input id="bevFind" type="search" placeholder="Find by name" aria-label="Find by name"><div id="bevList"></div>';
       el.innerHTML = h; const inp = $("#bevFind"); inp.value = find[m];
-      RCH.wire(el); fill = () => { $("#bevList").innerHTML = m === "menu" ? menuList() : peopleList(); wire($("#bevList")); };
+      RCH.wire(el); fill = () => { $("#bevList").innerHTML = m === "menu" ? menuList() : m === "people" ? peopleList() : countryList(); wire($("#bevList")); };
       inp.addEventListener("input", () => { find[m] = inp.value; fill(); }); fill();
     } else if (p[0] === "law") {
       const it = MENU.inst[p[1]], others = D.pts[it.s][5].filter((i) => i !== p[1]);
@@ -233,45 +245,55 @@ window.PIC = (function () {
       h = '<div class="pg"><h3>' + esc(pt[2]) + '</h3><div class="bvd">' + v.length + ' of the instruments ' + (RCH.all() ? '' : 'in the filter ') + 'were made or decided at this place.</div>' + v.map(row).join("") + '</div>';
       el.innerHTML = h; wire(el);
     }
+    else if (p[0] === "country") {
+      const n = p[1], all = (BYC[n] || []).slice().sort((a, b) => MENU.inst[b].f - MENU.inst[a].f || MENU.inst[a].y - MENU.inst[b].y), f0 = all.filter(RCH.has), v = f0.length ? f0 : all, own = CTY[n].players;
+      h = '<div class="pg"><h3>' + esc(cname(n)) + '</h3><div class="wr">' + D.cw[n].map((t) => '<p>' + esc(t) + '</p>').join("") + '</div>' +
+        (v.length ? '<div class="pgl">On the map, made or decided here</div>' + v.map(row).join("") : '<div class="pgl">None of the rules on the map was made or decided here.</div>') +
+        (own.length ? '<div class="pgl">Organisations here</div><div class="chips">' + own.map((k) => plChip(k)).join("") + '</div>' : "") + '</div>';
+      el.innerHTML = h; wire(el); $$("[data-pl]", el).forEach((a) => a.addEventListener("click", () => { show(false); openPlayer(a.dataset.pl, true); }));
+    }
     else if (p[0] === "group") {
       const ks = p[1].split("."); let n = 0; ks.forEach((k) => { n += D.ppts[+k][3].length; });
       h = '<div class="pg"><h3>' + n + ' people</h3>' + ks.map((k) => { const q = D.ppts[+k]; return '<div class="pgl">At ' + esc(q[2]) + '</div>' + q[3].map((i) => '<a href="#" class="pp" data-person="' + i + '"><span>' + esc(MENU.people[i].n) + '<small>' + esc(MENU.people[i].s) + '</small></span></a>').join(""); }).join("") + '</div>';
       el.innerHTML = h; wire(el);
     }
-    const pv = p[0] !== "menu" && p[0] !== "people"; $("#bev").classList.toggle("pgv", pv); $("#bevShade").classList.toggle("pgv", pv);
+    const pv = !LIST[p[0]]; ctyHi(p[0] === "country" ? p[1] : null); $("#bev").classList.toggle("pgv", pv); $("#bevShade").classList.toggle("pgv", pv);
     el.scrollTop = hist[at].y || 0; sync(); if (pv) focus(p);
   }
-  /* the map moves by itself to the place of the page that is open, and holds it in the strip above the box */
+  /* the box stands in the centre, and the map moves by itself so that the place of the open page shows just above it */
   function focus(p) {
     let ll, z = 4.2;
     if (p[0] === "law") { const q = D.pts[MENU.inst[p[1]].s]; ll = [q[0], q[1]]; }
     else if (p[0] === "place") { const q = D.pts[p[1]]; ll = [q[0], q[1]]; }
+    else if (p[0] === "country") { ll = CEN[CTY[p[1]].iso]; z = 3.2; }
     else { const q = p[0] === "person" ? D.ppts[MENU.people[p[1]].pp] : D.ppts[+p[1].split(".")[0]]; ll = [q[0], q[1]]; if (p[0] === "person") z = 7; }
-    hiAt([ll]);
+    hiAt(p[0] === "country" || !ll ? [] : [ll]);
     if (TL.playing) $("#tlPlay").click();   /* the story waits while a page is open */
     if (window.innerWidth <= 820) { $("#key").classList.add("min"); $("#toggleKey").textContent = "+"; }
-    const r = $("#bev").getBoundingClientRect(), W = window.innerWidth, cx = r.left + r.width / 2;
-    map.flyTo({ center: ll, zoom: p[0] === "person" ? z : Math.max(Math.min(map.getZoom(), 7), z), padding: { left: Math.max(0, 2 * cx - W), right: Math.max(0, W - 2 * cx), top: Math.min(56, r.top / 3), bottom: Math.max(0, window.innerHeight - r.top) }, duration: 1400, essential: true });
+    if (!ll) return;
+    const r = $("#bev").getBoundingClientRect(), W = window.innerWidth, H = window.innerHeight, cx = r.left + r.width / 2, y = Math.max(r.top - 26, r.top / 2 + 22);
+    map.flyTo({ center: ll, zoom: p[0] === "person" || p[0] === "country" ? z : Math.max(Math.min(map.getZoom(), 7), z), padding: { left: Math.max(0, 2 * cx - W), right: Math.max(0, W - 2 * cx), top: 0, bottom: Math.max(0, H - 2 * y) }, duration: 1400, essential: true });
   }
   function wire(root) {
     $$("[data-law]", root).forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); go(["law", +a.dataset.law]); }));
     $$("[data-person]", root).forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); go(["person", +a.dataset.person]); }));
+    $$("[data-country]", root).forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); go(["country", a.dataset.country]); }));
     $$("[data-flow]", root).forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); show(false); openFlow(a.dataset.flow, true, true); }));
   }
   function open(m) { const p = page(); if (isOpen() && p && p[0] === m) show(false); else go([m]); }
   function place(si) { const pt = D.pts[si]; if (!pt) return; if (pt[5].length === 1) go(["law", pt[5][0]]); else { const v = pt[5].filter(RCH.has); if (v.length === 1) go(["law", v[0]]); else go(["place", si]); } }
   function start() {
     /* on a phone the two buttons join the row of buttons, since the top of the screen holds the title */
-    if (window.innerWidth <= 820) { const r = $(".btnrow"); r.prepend($("#bevBtn"), $("#pplBtn")); }
-    [["#bevBtn", "menu"], ["#pplBtn", "people"]].forEach(([id, m]) => { const b = $(id); const f = () => open(m);
+    if (window.innerWidth <= 820) { const r = $(".btnrow"); r.prepend($("#bevBtn"), $("#pplBtn"), $("#ctyBtn")); }
+    [["#bevBtn", "menu"], ["#pplBtn", "people"], ["#ctyBtn", "countries"]].forEach(([id, m]) => { const b = $(id); const f = () => open(m);
       b.addEventListener("click", f); b.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f(); } }); });
-    $("#bevTabM").addEventListener("click", () => go(["menu"])); $("#bevTabP").addEventListener("click", () => go(["people"]));
+    $("#bevTabM").addEventListener("click", () => go(["menu"])); $("#bevTabP").addEventListener("click", () => go(["people"])); $("#bevTabC").addEventListener("click", () => go(["countries"]));
     $("#bevBack").addEventListener("click", () => step(-1)); $("#bevFwd").addEventListener("click", () => step(1));
     $("#bevMin").addEventListener("click", () => show(false)); $("#bevShade").addEventListener("click", () => show(false));
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && isOpen()) show(false); });
   }
   function light(id) { cur = id; }
-  return { refresh: () => { if (fill && isOpen()) fill(); }, start, light, open, go, place, show, isOpen, law: (i) => go(["law", i]), person: (i) => go(["person", i]) };
+  return { refresh: () => { if (fill && isOpen()) fill(); }, start, light, open, go, place, show, isOpen, law: (i) => go(["law", i]), person: (i) => go(["person", i]), country: (n) => go(["country", n]) };
 })();
 '''
 
@@ -287,7 +309,7 @@ def apply(h):
     # the read-aloud control sits beside the two buttons, and is shown only while the story is open
     m = re.search(r'<div id="rd" class="card">.*?</span></div>\n', h, flags=re.S); assert m
     rd = m.group(0).strip(); h = h[:m.start()] + h[m.end():]
-    sub('The people</div></div>\n<div id="bevShade"', 'The people</div>' + rd + '</div>\n<div id="bevShade"')
+    sub('The countries</div></div>\n<div id="bevShade"', 'The countries</div>' + rd + '</div>\n<div id="bevShade"')
     # 3. a series may carry its own colour for each class; a year is shown only when there is one
     sub("function binCol(i, ser) { const r = P.seq;", "function binCol(i, ser) { if (ser.cols) return ser.cols[i] || \"rgba(0,0,0,0)\"; const r = P.seq;")
     sub("'<span><i class=\"sw\" style=\"background:transparent;border:1px solid var(--line)\"></i>No figure published</span></div>';", "'<span><i class=\"sw\" style=\"background:transparent;border:1px solid var(--line)\"></i>' + esc(ser.none || \"No figure published\") + '</span></div>';")
@@ -321,7 +343,9 @@ def apply(h):
     i = h.index('data-lay="schools"'); j = h.index("\n", h.index('<div class="desc">', i)); line = h[i:j]; assert line.rstrip().endswith(";"), line[-80:]
     h = h[:j] + "\n  if (GIGA) h += RCH.boxes();" + h[j:]
     sub('  $$("#legBody [data-lay]").forEach(', '  RCH.wire($("#legBody")); $$("#legBody [data-lay]").forEach(')
-    # 5. panels, history and start-up
+    # 5. panels, history and start-up; a click on a country opens its page in the same box
+    a = h.index("function openCountry(name, fly) {"); b = h.index("\n}\n", a) + 3
+    h = h[:a] + "function openCountry(name, fly) { if (CTY[name] && D.cw[name]) { closeDet(); PIC.country(name); } }\n" + h[b:]
     sub("let RESTORE = false;\n", JS + "\nlet RESTORE = false;\n")
     sub("  addLayers(); buildKey(); buildTr(); buildLeg(); wireMap(); wireOverlays(); navDraw(); thrInit(); wireRD();", "  addLayers(); buildKey(); buildTr(); buildLeg(); wireMap(); PPL.add(); wireOverlays(); navDraw(); thrInit(); wireRD(); PIC.start();")
     sub("  STORY.f = f; STORY.steps = f.steps; TL.seg = -1; TL.t = 0; lastPaint = \"\";", "  STORY.f = f; STORY.steps = f.steps; TL.seg = -1; TL.t = 0; lastPaint = \"\"; PIC.light(f.id);")

@@ -376,3 +376,43 @@ Reach (`reach.txt`, grade 0):
 The agreement concerns one small country and has no followers. People in French Polynesia, Algeria, Kazakhstan and Australia who lived near other nuclear tests met the same approach, in which compensation is low and late and the full facts come out after the papers are signed. It is a state's version of the contract that Chisso put before the victims at Minamata.
 
 - Ronald Reagan (at the White House, Washington, DC, `'White House'`; still on the map). President of the United States from 1981 to 1989. He signed three of the rules in red here: the 1984 crime act that lets local police keep most of what they seize when they hand a forfeiture to federal agencies, the compact that closed the claims of the Marshall Islanders over nuclear testing, and the 1988 trade act behind the yearly list of countries whose patent laws the United States objects to.
+
+## Taken off in round 9, because they are not legal instruments
+
+The Xinjiang programmes are now described in the entry on the Uyghur Forced Labor Prevention Act, and the Doing Business report in the one on employment at will.
+
+```
+@ Labour transfer
+Local officials in Xinjiang are given quotas for moving Uyghurs and other Muslim minorities out of their villages and into factory and farm work, some of it in other provinces. The programmes grew while Chen Quanguo was the region's Communist Party secretary. The Chinese government calls them voluntary, a way of relieving poverty with skills and jobs.
+
+China has ratified a convention against forced labour, and the committee of experts that watches over it reported in 2022 that the programmes carried many signs of coercion. Official documents describe quotas, political training and guarded transport. The region grows about a fifth of the world's cotton. China denies any coercion.
+
+@ Doing Business
+From 2003 the World Bank ranked about 190 countries every year by how easy their laws made it to run a company. The economist Simeon Djankov was one of its founders. Governments rewrote their laws to climb, and the bank counted more than 3,500 reforms it had inspired. Lighter rules would bring investment and jobs.
+
+For its first years the ranking marked a country down for having a minimum wage, limits on working hours or protection from dismissal. The bank's own evaluators found in 2008 that the evidence did not support that. In 2021 an outside law firm found that the scores of China, Saudi Arabia and others had been altered under pressure from the bank's leadership, and the report was stopped.
+
+@ Labour transfer programmes in Xinjiang (China) | 2
+As a law it has had little influence. Tibet has a programme of a similar kind, and no other country is known to have copied it. What makes it a matter for the whole world is where the work goes. Cotton, tomatoes, aluminium and much of the material for solar panels come from the region, and they pass through ordinary trade into goods sold on every continent by companies that never signed anything in Xinjiang.
+
+It has also changed the law elsewhere. In 2021 the United States passed an Act that treats anything made there as the product of forced labour unless the importer proves otherwise, which turned the burden of proof round for the first time on such a scale. The European Union adopted a ban on goods made with forced labour in 2024, to apply from the end of 2027. So the programmes are on this map less as a model than as the case that made governments look at what the ordinary rules of trade allow a buyer not to ask.
+
+@ Doing Business rankings (World Bank) | 3
+Few documents without legal force have changed so much law. Governments hired consultants to raise their score, and countries from Rwanda to India and Georgia made the ranking a national goal. It taught a generation of officials that a law protecting workers, land or the public purse is a cost to business. The bank has since replaced it with a new index that gives some weight to labour and the environment.
+
+I("wk", 1, "S", 2017, "Labour transfer programmes in Xinjiang (China)", "Ürümqi", "China", "Ürümqi",
+  "Government programmes that move Uyghurs and other Muslim minorities from villages into factory and farm work, inside Xinjiang and in other provinces, with quotas set for local officials.",
+  "The Chinese government says the programmes are voluntary and relieve poverty by giving rural people skills and jobs.",
+  "The committee of experts of the International Labour Organization, reviewing China's obligations under a convention it has ratified, said in 2022 that the programmes carried many signs of coercive measures. Official documents describe quotas, political training and guarded transport. The region grows about a fifth of the world's cotton. China denies any coercion.",
+  "A", wp="Xinjiang cotton industry")
+
+I("xb", 1, "T", 2003, "Doing Business rankings (World Bank)", "Washington", "United States", "World Bank Group headquarters",
+  "A yearly ranking of about 190 countries by how easy their laws made it to run a company. Governments rewrote laws to climb it: the bank counted more than 3,500 reforms it had inspired.",
+  "The bank said lighter regulation brings investment and jobs, and that a ranking would spur reform.",
+  "For its first years the ranking marked countries down for laws on minimum pay, working hours and dismissal. The bank's own evaluators found in 2008 that the evidence did not support that scoring. In 2021 an outside law firm found that the rankings of China, Saudi Arabia and others had been altered under pressure from the bank's leadership, and the bank stopped publishing the report.",
+  "AB", wp="Ease of doing business index", ppl=[("Simeon Djankov", "World Bank economist; co-founder of the report")])
+
+"Simeon Djankov": "Bulgarian economist at the World Bank. He co-founded the Doing Business report in 2003 from his research on how many steps it takes to register a company, and later served as Bulgaria's finance minister.",
+
+"Chen Quanguo": "Communist Party chief of Xinjiang from 2016 to 2021, after holding the same post in Tibet. The detention camps and the labour transfer quotas grew under him. The United States placed him under sanctions in 2020.",
+```

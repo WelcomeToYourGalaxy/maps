@@ -220,7 +220,7 @@ I("ha", 0, "R", 1992, "Lujan v. Defenders of Wildlife", "Washington, DC", "Unite
   "Held that a person can sue to enforce an environmental law only if they can show a concrete injury to themselves.",
   "The court said the constitution confines judges to real disputes between parties, and leaves the general enforcement of the law to the president.",
   wp="Lujan v. Defenders of Wildlife")
-I("ha", 1, "D", 2025, "Lawsuits against critics (Energy Transfer v. Greenpeace)", "Mandan, North Dakota", "United States", "Mandan, North Dakota",
+I("ha", 1, "D", 2025, "Defamation law used against critics (Energy Transfer v. Greenpeace)", "Mandan, North Dakota", "United States", "Mandan, North Dakota",
   "Defamation and conspiracy law used by a company against the people who campaigned against it. Such cases are known as SLAPPs, for strategic lawsuits against public participation.",
   "The law of defamation exists to protect a reputation from false statements. The pipeline company said the group had spread falsehoods and incited the protests at Standing Rock.",
   "A jury in this town awarded the pipeline company about 667 million dollars against Greenpeace in March 2025, which the judge later reduced to about 345 million. North Dakota is one of the states with no law allowing such cases to be dismissed early. More than 30 states and the European Union have passed such laws, on the ground that the cost of defending the case is itself the punishment.",

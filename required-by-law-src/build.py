@@ -17,6 +17,7 @@ old = json.loads(h[a:b].rstrip(";"))
 CTY = {n: {"iso": v["iso"], "r": v["r"], "flows": [], "players": [], "ex": []} for n, v in old["cty"].items()}
 ISO2NAME = {v["iso"]: n for n, v in CTY.items()}
 REG = old["regions"]; CEN = old["cen"]
+for iso_, c_ in {"MCO": [7.42, 43.74], "NRU": [166.93, -0.53], "TUV": [179.2, -8.52], "VAT": [12.453, 41.903], "XKX": [20.9, 42.6]}.items(): CEN.setdefault(iso_, c_)   # too small for, or missing from, the older map
 e = H.escape
 SER = json.load(open(HERE + "data/series.json"))
 WIKI = json.load(open(HERE + "data/wiki.json"))
@@ -70,6 +71,14 @@ for part in ("\n" + open(HERE + "reach.txt", encoding="utf-8").read()).split("\n
     REACH[nm_] = (int(k_), [x.strip() for x in body.strip().split("\n\n")])
 REACH.update(R8.REACH)
 assert len(REACH) == len(M), [m["n"] for m in M if m["n"] not in REACH]
+
+# what the subject of the map looks like in each country: "@ Name", then a paragraph on each line
+CW = {}
+for i_ in range(1, 6):
+    for part in ("\n" + open(HERE + "countries_%d.txt" % i_, encoding="utf-8").read()).split("\n@ ")[1:]:
+        nm_, body = part.split("\n", 1); nm_ = nm_.strip(); assert nm_ in CTY and nm_ not in CW, nm_
+        CW[nm_] = [x.strip() for x in body.strip().split("\n") if x.strip()]
+assert len(CW) == len(CTY), [n for n in CTY if n not in CW]
 
 # ---------------------------------------------------------------- the people
 OYN = {"Anthony M. Kennedy": "Anthony Kennedy", "David H. Souter": "David Souter", "Stephen G. Breyer": "Stephen Breyer", "William H. Rehnquist": "William Rehnquist", "John G. Roberts, Jr.": "John Roberts",
@@ -175,7 +184,9 @@ def block(i):
     for q in ps:
         here = [n for n, _ in m.get("people", []) if n not in done and n in q]; done.update(here); out.append("<p>" + link(q, here) + "</p>")
     ref = '<a href="' + e(m["ref"]) + '" target="_blank" rel="noopener">' + e(host(m["ref"])) + '</a>' + (', <a href="' + e(m["ref2"]) + '" target="_blank" rel="noopener">' + e(host(m["ref2"])) + '</a>' if m["ref2"] else "")
-    return '<div class="lw' + (" red" if m["flag"] else "") + '"><h4>' + e(m["n"]) + '</h4><div class="lsub">' + e(yr(m) + " · " + where(m)) + '</div><div class="wr">' + "".join(out) + '</div><div class="lr">Read more: ' + ref + \
+    w_ = where(m); c_ = '<a href="#" data-country="' + e(m["c"]) + '">' + e(w_ if not w_.endswith(", " + cn(m["c"])) else cn(m["c"])) + '</a>'
+    if w_.endswith(", " + cn(m["c"])): c_ = e(w_[:-len(cn(m["c"]))]) + c_
+    return '<div class="lw' + (" red" if m["flag"] else "") + '"><h4>' + e(m["n"]) + '</h4><div class="lsub">' + e(yr(m) + " · ") + c_ + '</div><div class="wr">' + "".join(out) + '</div><div class="lr">Read more: ' + ref + \
         ('<br>Part of the story in <a href="#" data-flow="' + m["ch"] + '">' + e(CHT[m["ch"]]) + '</a>' if m["ch"] else "") + '</div></div>'
 def first(m): return re.split(r"(?<=[.])\s+(?=[A-Z])", WR[m["n"]][0])[0]
 PTS = []; SITEOF = {}
@@ -196,7 +207,7 @@ for m in M:
 for i in range(len(M)): block(i)
 assert not BADN, BADN
 MENU = {"fams": [{"k": f[0], "n": f[1], "d": f[2], "ch": sorted(FAMCH[f[0]]), "items": sorted([i for i, m in enumerate(M) if m["fam"] == f[0]], key=lambda i: (-M[i]["flag"], M[i]["y"]))} for f in MN.FAM],
-        "inst": [{"n": m["n"], "y": m["y"], "f": m["flag"], "s": SITEOF[i], "c": m["ch"], "k": max(1, REACH[m["n"]][0]), "h": block(i)} for i, m in enumerate(M)], "people": PL, "porder": PORDER}
+        "inst": [{"n": m["n"], "y": m["y"], "f": m["flag"], "s": SITEOF[i], "c": m["ch"], "cy": m["c"], "k": max(1, REACH[m["n"]][0]), "h": block(i)} for i, m in enumerate(M)], "people": PL, "porder": PORDER}
 
 # ---------------------------------------------------------------- counts used in the text
 kc = collections.Counter(m["kind"] for m in M); tc = collections.Counter(t for m in M for t in m["test"]); fc = collections.Counter(m["fam"] for m in M); fr = collections.Counter(m["fam"] for m in M if m["flag"])
@@ -215,7 +226,7 @@ def words(n): return W2.get(n, str(n))
 second = [n for n, c in topw[1:] if c == topw[1][1]]; assert topw[0][1] > topw[1][1]
 wr_rest = (", ".join(second[:-1]) + " and " + second[-1] if len(second) > 1 else second[0]) + " " + words(topw[1][1]) + (" each" if len(second) > 1 else "")
 gcn = collections.Counter(m["g"] for m in M if not m["flag"])
-N = dict(g_P=gcn["P"], g_N=gcn["N"], g_H=words(gcn["H"]), g_Q=gcn["Q"], r3=len(inst_e_names), nopeople=sum(1 for m in M if m["flag"] and not m["people"]), inst=len(M), red=nred, grey=len(M) - nred, ctys=len({m["c"] for m in M}), sites=len(PTS), us_n=us_n, nonus_red=sum(1 for m in M if m["flag"] and m["c"] != "United States"),
+N = dict(cw_n=len(CW), g_P=gcn["P"], g_N=gcn["N"], g_H=words(gcn["H"]), g_Q=gcn["Q"], r3=len(inst_e_names), nopeople=sum(1 for m in M if m["flag"] and not m["people"]), inst=len(M), red=nred, grey=len(M) - nred, ctys=len({m["c"] for m in M}), sites=len(PTS), us_n=us_n, nonus_red=sum(1 for m in M if m["flag"] and m["c"] != "United States"),
          n_R=kc["R"], n_S=kc["S"], n_T=kc["T"], n_D=kc["D"], n_C=words(kc["C"]), t_A=tc["A"], t_B=tc["B"], t_C=tc["C"], t_D=tc["D"],
          legal_civ=lc[0] + lc[1], legal_com=lc[2] + lc[3], legal_mix=W2.get(lc[4], str(lc[4])).capitalize(),
          suits_usa=sv("suits", "USA"), suits_gbr=sv("suits", "GBR"), suits_deu=sv("suits", "DEU"), suits_bra=sv("suits", "BRA"), dl_usa=sv("dirliab", "USA"), dl_fra=sv("dirliab", "FRA"),
@@ -310,7 +321,7 @@ for k in SER:
 print("series used:", sorted(used_ser), "| not used:", sorted(set(SER) - used_ser))
 
 DATA_OUT = {"meta": {"built": "2027-01-01", "title": PG.TITLE}, "types": OG.TYPES, "regions": REG, "parts": S.PARTS, "flows": FLOWS, "players": PLAY, "ex": EX,
-            "cty": CTY, "gloss": RC.GLOSS, "cen": CEN, "series": SEROUT, "pts": PTS, "pow": {"total": len(M), "file": ""}, "menu": MENU, "ppts": PPTS, "ess": [], "thr": S.THR}
+            "cty": CTY, "cw": CW, "gloss": RC.GLOSS, "cen": CEN, "series": SEROUT, "pts": PTS, "pow": {"total": len(M), "file": ""}, "menu": MENU, "ppts": PPTS, "ess": [], "thr": S.THR}
 nslides = sum(len(x["steps"]) for x in FLOWS)
 wordsn = sum(len(re.sub(r"<[^>]+>", " ", x["sum"] + " " + x["bridge"]).split()) + sum(len(s["t"].split()) for s in x["steps"]) for x in FLOWS)
 print(len(S.PARTS), "parts", len(FLOWS), "chapters", nslides, "slides", len(PLAY), "bodies", len(EX), "records", len(M), "instruments", len(PTS), "places", len(PL), "people", wordsn, "story words")
@@ -320,7 +331,7 @@ rk = collections.Counter(v[0] for v in REACH.values())
 PN = dict(N); PN.update(rk3=rk[3], rk2=rk[2], rk1=rk[1] + rk[0], rk0=words(rk[0]), parts=len(S.PARTS), chapters=len(FLOWS), slides=nslides, orgs=len(PLAY), built=BUILT, testlist=testlist, serlist=serlist, nser=len(SEROUT),
                         wiki_n=sum(1 for m in M if "wikipedia.org" in m["ref"]), oyez_n=sum(1 for n in sc_red if n not in OLD and n not in R8.WR), r8n=len(R8.WR), old_n=len(OLD), manual_n=len({m["wpp"] or m["n"] for m in M if m["n"] not in R8.WR and (not m["wpp"] or m["wpp"] in MANUAL)}), pman_n=sum(1 for q in PLC.P if isinstance(q[0], list) or q[0] in MANUAL))
 ABOUT = PG.ABOUT % PN; METHOD = PG.METHOD % PN
-alltext = json.dumps(FLOWS, ensure_ascii=False) + ABOUT + METHOD + json.dumps(PLAY, ensure_ascii=False) + json.dumps(EX, ensure_ascii=False) + json.dumps(M, ensure_ascii=False) + json.dumps(PL, ensure_ascii=False) + json.dumps(WR, ensure_ascii=False) + json.dumps(REACH, ensure_ascii=False) + json.dumps(PPTS, ensure_ascii=False)
+alltext = json.dumps(FLOWS, ensure_ascii=False) + ABOUT + METHOD + json.dumps(PLAY, ensure_ascii=False) + json.dumps(EX, ensure_ascii=False) + json.dumps(M, ensure_ascii=False) + json.dumps(PL, ensure_ascii=False) + json.dumps(WR, ensure_ascii=False) + json.dumps(REACH, ensure_ascii=False) + json.dumps(PPTS, ensure_ascii=False) + json.dumps(CW, ensure_ascii=False)
 alltext = re.sub(r'https?://[^\s"<\\]+', "", alltext).replace("Our World in Data", "")
 for bad in ["dearer", "Welcome to Your Galaxy", " our ", "Our ", " we ", "We ", " us ", "investigat", "—", "%("]:
     assert bad not in alltext, (bad, alltext[max(0, alltext.find(bad) - 80):alltext.find(bad) + 40])

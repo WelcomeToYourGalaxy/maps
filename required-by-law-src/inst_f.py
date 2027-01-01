@@ -7,7 +7,7 @@ I("co", 0, "T", 1993, "OHADA Treaty and its uniform acts", "Port Louis", "Maurit
 I("pr", 0, "T", 1962, "Permanent sovereignty over natural resources (General Assembly Resolution 1803)", "New York", "United States", "Headquarters of the United Nations",
   "Declares that the resources of a country belong to its people and that a state may nationalise them, with appropriate compensation.",
   "Newly independent states said political independence meant little while foreign companies held their oil, copper and land.", wp="United Nations General Assembly Resolution 1803 (XVII)", g="P")
-I("pr", 1, "D", 1901, "The D'Arcy oil concession (Persia)", "Tehran", "Iran", None,
+I("pr", 1, "D", 1901, "Oil concession agreements (the D'Arcy Concession, Persia)", "Tehran", "Iran", None,
   "Gave one English investor the sole right to oil in about three quarters of Persia for 60 years.",
   "The shah's government needed money, and the investor carried the whole risk of finding nothing.",
   "The payment was fixed before anyone knew what was there, and Persia had no means of checking the accounts on which its share was worked out. The people whose oil it was had no say.",

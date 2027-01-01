@@ -73,3 +73,10 @@ What changed in round 8
 - A filter by reach (three levels) in the list and in the On the map box; `RCH` in `engine.py`.
 - 150 rules added so that every rule with worldwide reach that could be named is on the map: 442 entries, 256 of them with the highest grade. They are kept whole in `round8_a.txt` to `round8_d.txt` (account, reach, people, places); `round8.py` explains the format and loads them. New entries are easiest to add there.
 - Their places and article titles were put into `data/wiki.json` by hand, as were the votes in Ohio v. American Express and Argus Leader. `verify.py` needs Wikipedia and Wikidata, and has not been run over them. It writes `data/wiki.json` afresh, so keep a copy first.
+
+What changed in round 9
+
+- The box of every page stands in the centre of the map, and the map moves so that its place shows just above the box (`PIC.focus` in `engine.py`).
+- A page for each of the 196 countries: `countries_1.txt` to `countries_5.txt`, "@ Name" and then one paragraph on each line. The build stops if a country is missing. It opens from a click on the map, the third button at the top centre, the index, or the country under an entry's title. Written from knowledge; about twenty facts that change were looked up.
+- Every entry has to be a legal instrument or a set of rules. Fourteen were renamed and recast around the instrument, and two without one (Labour transfer programmes in Xinjiang, Doing Business rankings) were moved to `set_aside.md` and replaced by the EU Forced Labour Regulation and the WTO Anti-Dumping Agreement.
+- About 290 passages that only alluded to laws, treaties or cases now name them.

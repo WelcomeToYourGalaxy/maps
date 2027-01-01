@@ -62,7 +62,7 @@ I("pr", 1, "S", 1915, "Crown Lands Ordinance 1915 (Kenya)", "Nairobi", "Kenya", 
   "The colonial government said settlers needed secure title to invest in farming and make the Uganda Railway pay.",
   "A court held in 1921 that Africans had become tenants at will of the Crown on their own land. The best farmland in the highlands was reserved for Europeans. The loss of land was a main cause of the Mau Mau uprising of the 1950s, and in 2013 the British government paid compensation to 5,228 Kenyans tortured during its suppression. Disputes that began with these leases are still before Kenya's National Land Commission.",
   "D", wp="White Highlands", ppl=[("Henry Conway Belfield", "Governor of the East Africa Protectorate; enacted the ordinance")])
-I("pr", 1, "S", 1926, "The Firestone concession (Liberia)", "Harbel", "Liberia", "Harbel",
+I("pr", 1, "S", 1926, "Concession agreements passed into law (Firestone, Liberia)", "Harbel", "Liberia", "Harbel",
   "Leased up to one million acres of Liberia to the Firestone rubber company for 99 years at six cents an acre a year, with a loan from a Firestone subsidiary that put American advisers in charge of the government's revenue.",
   "The Liberian government said the plantation and the loan would bring investment and clear its foreign debts.",
   "The lease covered about a tenth of the country's farmable land. A League of Nations commission reported in 1930 that officials had forced men to work, including on labour recruited for the plantation, and the president and vice-president resigned. The loan repayments took a large share of government revenue through the 1930s. The lease, revised several times, is still in force.",
@@ -145,11 +145,6 @@ I("wk", 1, "S", 1958, "The hukou household registration system (China)", "Beijin
   "The 1958 regulations said registration was needed to keep order and to stop the uncontrolled movement of peasants into cities that could not feed them.",
   "China's factories and building sites have been staffed for four decades by people in this position: about 300 million rural migrant workers by the national statistics office's count. Their employers and the cities are spared the cost of their families' schooling and care. The State Council has announced reform of the system several times since 2014, and the largest cities still restrict registration.",
   "AC", wp="Hukou", big=1)
-I("wk", 1, "S", 2017, "Labour transfer programmes in Xinjiang (China)", "Ürümqi", "China", "Ürümqi",
-  "Government programmes that move Uyghurs and other Muslim minorities from villages into factory and farm work, inside Xinjiang and in other provinces, with quotas set for local officials.",
-  "The Chinese government says the programmes are voluntary and relieve poverty by giving rural people skills and jobs.",
-  "The committee of experts of the International Labour Organization, reviewing China's obligations under a convention it has ratified, said in 2022 that the programmes carried many signs of coercive measures. Official documents describe quotas, political training and guarded transport. The region grows about a fifth of the world's cotton. China denies any coercion.",
-  "A", wp="Xinjiang cotton industry")
 I("wk", 0, "R", 2007, "Viking and Laval (Court of Justice of the European Union)", "Vaxholm", "Sweden", "Vaxholm",
   "Two rulings that a trade union's strike or blockade against a company moving abroad or bringing in cheaper foreign workers restricts the company's freedom under European Union law, and is lawful only if it is justified and proportionate.",
   "The court said the freedom to set up and provide services across borders is a founding rule of the single market and binds unions as well as states.",
@@ -160,7 +155,7 @@ I("wk", 0, "T", 2013, "Accord on Fire and Building Safety in Bangladesh", "Savar
   wp="Accord on Fire and Building Safety in Bangladesh", g="P")
 
 # ============================================================ HARM AND THE COURTS
-I("ha", 1, "D", 1959, "The Minamata sympathy money contract (Japan)", "Minamata", "Japan", "Minamata",
+I("ha", 1, "D", 1959, "Settlements that end all future claims (the Minamata contract, Japan)", "Minamata", "Japan", "Minamata",
   "A contract of December 1959 under which the Chisso chemical company paid small yearly sums to people poisoned by mercury from its factory. It required them to give up any further claim even if Chisso were later proved to be the cause.",
   "Chisso and the prefectural mediators said the cause of the disease was unknown, so the payment was sympathy and not compensation.",
   "Chisso's own factory doctor had produced the disease in a cat fed the factory's waste water two months earlier, and the company kept the result secret. It went on discharging mercury until 1968. In 1973 the Kumamoto District Court held the contract void as contrary to public order and morals.",
@@ -337,7 +332,7 @@ I("xb", 1, "T", 1979, "Loan conditions of the International Monetary Fund and Wo
   "The two institutions said the conditions restored a government's ability to pay its debts and would bring growth.",
   "Per-person income in sub-Saharan Africa and Latin America stagnated or fell through the 1980s and 1990s under these programmes. The Fund's own evaluation office found that programmes had routinely forecast more growth than came. In 2016 three of the Fund's economists wrote in its own magazine that opening to capital flows and cutting budgets had raised inequality and that the benefits had been oversold.",
   "AB", wp="Structural adjustment", big=1)
-I("xb", 1, "T", 2010, "The Greek adjustment programme", "Athens", "Greece", "Syntagma Square",
+I("xb", 1, "T", 2010, "The Greek loan agreement and its memorandum", "Athens", "Greece", "Syntagma Square",
   "The terms of the 110 billion euro loan to Greece from the euro area and the International Monetary Fund in May 2010: cuts to wages, pensions and public spending and rises in tax, with no reduction of the debt owed to private banks.",
   "The lenders said Greece could repay in full, and forecast that the economy would shrink by about 5 per cent and return to growth in 2012.",
   "Output fell by about a quarter and unemployment reached 27 per cent. The Fund's review of its own programme in 2013 listed notable failures, said it had underestimated the damage the cuts would do, and said the delay in restructuring the debt had let private lenders leave at the public's expense. French and German banks held most of that debt in 2010.",
@@ -352,11 +347,6 @@ I("xb", 1, "S", 1988, "Special 301 (United States Trade Act)", "Pretoria", "Sout
   "Congress said American inventions and films were being copied abroad and that trade pressure would stop it.",
   "The list has been used against measures that trade rules allow. South Africa was placed on it in 1998 over a law, signed here, that allowed cheaper imports of patented medicines at the height of its AIDS epidemic, while 39 drug companies sued to block the law. An executive order of 2000 said the United States would stop such pressure on African countries, and the companies dropped the suit in 2001. India is still listed each year for the patent standard its Supreme Court upheld in 2013.",
   "A", wp="Special 301 Report")
-I("xb", 1, "T", 2003, "Doing Business rankings (World Bank)", "Washington", "United States", "World Bank Group headquarters",
-  "A yearly ranking of about 190 countries by how easy their laws made it to run a company. Governments rewrote laws to climb it: the bank counted more than 3,500 reforms it had inspired.",
-  "The bank said lighter regulation brings investment and jobs, and that a ranking would spur reform.",
-  "For its first years the ranking marked countries down for laws on minimum pay, working hours and dismissal. The bank's own evaluators found in 2008 that the evidence did not support that scoring. In 2021 an outside law firm found that the rankings of China, Saudi Arabia and others had been altered under pressure from the bank's leadership, and the bank stopped publishing the report.",
-  "AB", wp="Ease of doing business index", ppl=[("Simeon Djankov", "World Bank economist; co-founder of the report")])
 I("xb", 1, "T", 2019, "European Union trade and fisheries agreements with Morocco covering Western Sahara", "Luxembourg", "Luxembourg", "Court of Justice of the European Union",
   "Extended the European Union's lower tariffs and its fishing rights under agreements with Morocco to Western Sahara, a territory Morocco has controlled since 1975 and which the United Nations lists as not yet decolonised.",
   "The European Commission and Council said the agreements benefited the population of the territory and that they had consulted local groups.",
