@@ -396,11 +396,18 @@ function culpDot(c){return "<span class='cdot' style='background:"+((P.cul||PAL.
 /* text: glossary terms underlined, and the companion map linked */
 function txt(t){return scoreWords(gl(esc(t))).replace(/The Captive Market/g,"<a class='mapl' href='"+CAPT+"' target='_blank' rel='noopener'>The Captive Market</a>")}
 function introHTML(w){return "<div class='ess wu'>"+w.i.map(function(p){return "<p class='essp'>"+txt(p)+"</p>"}).join("")+"</div>"}
-function practicesHTML(w){
+/* the standard a criticism is measured against, and whether this government has agreed to it */
+function measured(m,iso){
+  var s=STD[m];if(!s)return "";
+  var t=s[3],y=t?TR[t][iso]:null,say="";
+  if(t&&UN193.indexOf(iso)>=0)say=y?", which "+pnm(iso)+" joined in "+y:y===0?", which "+pnm(iso)+" has signed but not joined":", which "+pnm(iso)+" has not joined";
+  return "<p class='essp std'>Measured against "+tipSpan("<a class='mapl' href='"+esc(s[2])+"' target='_blank' rel='noopener'>"+esc(s[0])+"</a>","<b>What it says</b><span>"+esc(s[1])+"</span>")+esc(say)+".</p>";
+}
+function practicesHTML(w,iso){
   if(!w.s.length)return "<p class='essp'>Nothing has been written up for this country yet. That means the research has not been done. It does not mean there is nothing to find.</p>";
-  return "<div class='ess wu'><div class='hp-h'>"+w.s.length+" things that are wrong here</div>"+w.s.map(function(sec){
+  return "<div class='ess wu'><div class='hp-h'>"+(w.s.length===1?"One way this system falls short":w.s.length+" ways this system falls short")+"</div><p class='essp'>Each one falls short of a treaty or of rules that governments agreed at the United Nations. The last line of every section names it, and for a treaty it says whether this country has joined.</p>"+w.s.map(function(sec){
     return "<details class='wsec'><summary><span class='wst'>"+esc(sec.h)+"</span></summary><div class='wsb'>"+
-      sec.p.map(function(p){return "<p class='essp'>"+txt(typeof p==="number"?PT[p]:p)+"</p>"}).join("")+srcList(sec.src,"Sources")+"</div></details>"}).join("")+"</div>";
+      sec.p.map(function(p){return "<p class='essp'>"+txt(typeof p==="number"?PT[p]:p)+"</p>"}).join("")+measured(sec.m,iso)+srcList(sec.src,"Sources")+"</div></details>"}).join("")+"</div>";
 }
 function srcList(src,lab){
   if(!src||!src.length)return "";
@@ -496,7 +503,7 @@ function showCulprit(id,evt,fly){
     "<p class='ek'>"+culpDot(c)+esc(cname(c.iso))+"</p><p class='en'>"+esc(c.n)+"</p>"+
     "<p class='er'>"+esc(c.txt).replace(/(https?:\/\/[^\s<]+)/g,"<a class='mapl' href='$1' target='_blank' rel='noopener'>$1</a>")+"</p>"+
     "<p class='er'>"+(city?esc(c.ad.replace(/^city-level:\s*/,"").replace(/^./,function(m){return m.toUpperCase()}))+". The marker is in the right city. The street could not be found on the map.":"Address: "+esc(c.ad)+"."+(c.pn?" "+esc(c.pn):""))+"</p>"+
-    "<div class='ea'>Source: "+c.src.map(function(x){return "<a class='mapl' href='"+esc(x[1])+"' target='_blank' rel='noopener'>"+esc(x[0])+"</a>"}).join(", ")+"<br><span class='cfly' data-fly='"+c.id+"'>Show on map</span></div>";
+    "<div class='ea'>Source: "+c.src.map(function(x){return "<a class='mapl' href='"+esc(x[1])+"' target='_blank' rel='noopener'>"+esc(x[0])+"</a>"}).join(", ")+"</div>";
   card.classList.add("open");placeCard(card,evt);dim(true);
   if(fly){if(!CPREV)CPREV={center:map.getCenter(),zoom:map.getZoom()};
     document.getElementById("det").classList.add("peek");flyCulprit(id)}
@@ -538,7 +545,7 @@ function openCountry(iso,keep){
   var det=document.getElementById("det"),body=document.getElementById("detBody");
   var h="<h3>"+esc(cname(iso))+"</h3>";
   if(WRITE[iso]){
-    h+=introHTML(WRITE[iso])+"<div class='hp-h'>The figures</div>"+indTable(iso)+trendHTML(iso)+practicesHTML(WRITE[iso])+(WRITE[iso].ok?"<div class='ess wu oks'><p class='essp'>"+txt(WRITE[iso].ok)+"</p></div>":"")+culpListHTML(iso)+srcList(WRITE[iso].src,"Sources for the figures");
+    h+=introHTML(WRITE[iso])+"<div class='hp-h'>The figures</div>"+indTable(iso)+trendHTML(iso)+practicesHTML(WRITE[iso],iso)+(WRITE[iso].ok?"<div class='ess wu oks'><p class='essp'>"+txt(WRITE[iso].ok)+"</p></div>":"")+culpListHTML(iso)+srcList(WRITE[iso].src,"Sources for the figures");
   }else{
     h+="<p class='mctry'>The World Prison Brief, Amnesty International and the World Justice Project publish nothing for this territory, and nothing has been written up for it yet.</p>";
   }
@@ -654,8 +661,6 @@ document.addEventListener("click",function(ev){
   if(rg){showRing(rg.getAttribute("data-rg"),ev);return}
   var rkr=t.closest&&t.closest("[data-rk]");
   if(rkr){var rk=rkr.getAttribute("data-rk");S.rk[rk]=!S.rk[rk];refreshRingSource();drawKey();return}
-  var fl=t.closest&&t.closest("[data-fly]");
-  if(fl){var fid=fl.getAttribute("data-fly");CPREV=null;closeEcard();document.getElementById("det").classList.remove("open");flyCulprit(fid);return}
   var cu=t.closest&&t.closest("[data-c]");
   if(cu){var inW=!!(cu.closest&&cu.closest("#det"));showCulprit(cu.getAttribute("data-c"),ev,inW);return}
   var wb=t.closest&&t.closest("[data-w]");

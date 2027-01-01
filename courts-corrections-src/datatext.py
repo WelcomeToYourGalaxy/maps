@@ -51,7 +51,7 @@ def overview(i, d, nm, X):
     else: P.append('The World Prison Brief has no figures for %s, so this map cannot say how many people are locked up there.' % nm)
     L = []
     if pre is not None:
-        if pre >= 50: L.append('Most of the people inside (%s) have not been tried, or are still waiting for a final sentence.' % pc(pre) if pre >= 65 else pick(i, 'o1', 'The first thing to know about these prisons is that most of the people in them (%s) are still waiting for a trial or a final sentence.', 'More than half of the people inside (%s) have not been tried, or are still waiting for a final sentence.') % pc(pre))
+        if pre >= 50: L.append('Most of the people inside (%s) have not been tried, or are still waiting for a final sentence.' % pc(pre) if pre >= 65 else pick(i, 'o1', 'Most of the people in them (%s) are still waiting for a trial or a final sentence.', 'More than half of the people inside (%s) have not been tried, or are still waiting for a final sentence.') % pc(pre))
         elif pre >= 30: L.append('%s of the people inside (%s) are still waiting for a trial or a final sentence.' % (Cap(about(pre)), pc(pre)))
         else: L.append('%s of the people inside are still waiting for a trial or a final sentence (%s), which is %s the world\'s middle figure of %s.' % (Cap(about(pre)) if pre >= 3 else 'Very few', pc(pre), 'below' if pre < X['MEDPRE'] - 1 else 'above' if pre > X['MEDPRE'] + 1 else 'about', pc(X['MEDPRE'])))
     if occ is not None:
@@ -76,7 +76,7 @@ def overview(i, d, nm, X):
     elif 'rate' in w and w['rate']['v'] >= 1.35 * X['MEDRATE']:
         tail = 'A rate this high normally comes from the sentencing law: how many things are punished with prison, and for how many years.'
     elif wj.get('8', 1) < .4:
-        tail = 'So the written law is only part of the story. What matters as much is whether the people applying it can be bought or leaned on.'
+        tail = 'A score that low usually means that bribes, delay or pressure from officials affect what happens in court, so the written law is only a first guide to what you can expect.'
     elif 'total' in w and (wj.get('8', 0) >= .6):
         tail = 'On these measures the country does better than most. That makes it a useful place to study what a system looks like when it locks up fewer people or tries them sooner, and it does not mean every person inside is treated fairly.'
     if L or tail: P.append(' '.join(L + ([tail] if tail else [])))
@@ -96,9 +96,9 @@ def sections(i, d, nm, X):
         a += ' The World Prison Brief puts the share at %s%s%s.%s' % (circa(f), pc(v), dated(f), cnt)
         t = X['TREND'].get(i, {}).get('pre'); y = t.get('y00') if t else None
         if y is not None:
-            if v - y > 3: a += ' In 2000 it was %s, so it has got worse.' % pc(y)
-            elif y - v > 3: a += ' In 2000 it was %s, so it has come down.' % pc(y)
-            else: a += ' It was much the same in 2000, at %s.' % pc(y)
+            if v - y > 3: a += ' In 2000 the share was smaller, at %s.' % pc(y)
+            elif y - v > 3: a += ' In 2000 the share was bigger, at %s.' % pc(y)
+            else: a += ' In 2000 it was about the same, at %s.' % pc(y)
         reg = X['region_mid'](i, 'pre')
         if reg and abs(reg[1] - v) > 4: a += ' The middle figure for %s is %s.' % (reg[0], pc(reg[1]))
         if v >= 50:
@@ -132,12 +132,12 @@ def sections(i, d, nm, X):
         a += '. That number is an average, so some prisons will be much worse than this and some will have room.'
         if v >= 150: b = pick(i, 'c2', 'Prisons this full tend to have the same things wrong with them wherever they are. People sleep on floors and in corridors, or in shifts. A whole room shares one toilet. Scabies and tuberculosis pass from one person to the next, and there are not enough staff to walk the wings, so the strongest prisoners end up in charge.', 'When a prison is this full it usually means people taking turns to lie down, water that runs out, and a long queue for the doctor. With too few guards for the number of people, order inside tends to be kept by whichever group of prisoners is best organised, and new arrivals may have to pay or join.')
         elif v >= 115: b = pick(i, 'c2', 'At this level cells made for one often hold two, and cells made for two hold three. People spend more hours locked in, because there are not enough staff to let everybody out. Visits, classes and medical appointments are the first things to be cancelled.', 'That usually means doubled-up cells, more hours behind the door, and longer waits for a doctor or a visit. Violence tends to go up, for the same reason it would in any building with too many frightened people in it.')
-        else: b = 'A small excess like this is easy to shrug off, but it means there is no slack. When one wing closes for repairs, or there is a wave of arrests, people are doubled up at once.'
+        else: b = 'Even a small excess means that there is no spare room. When one wing closes for repairs, or there is a wave of arrests, people are doubled up at once.'
         pre = w.get('pre', {}).get('v')
         if pre is not None and v * (1 - pre / 100.0) < 100 and pre >= 12:
-            b += ' Here is a sum worth doing. If the people still waiting for trial or sentence were not in there, the same buildings would be at about %d per cent, which is within what they were built for. Not all of those people could safely be let go, but it shows where the crowding comes from.' % round(v * (1 - pre / 100.0))
+            b += ' If the people still waiting for trial or sentence were not in there, the same buildings would be at about %d per cent, which is within what they were built for. Not all of those people could safely be let go, but it shows where the crowding comes from.' % round(v * (1 - pre / 100.0))
         elif pre is not None and v >= 130: b += ' Releasing people who are waiting for trial would help, but it would not be enough by itself here. The number of people being sentenced to prison would have to fall as well.'
-        c = 'Keep in mind that each government decides for itself what counts as a place. %s' % ('Some allow a few square metres for each person and some allow much less, so a prison can look less crowded on paper than it is.')
+        c = 'Each government decides for itself what counts as a place. %s' % ('Some allow a few square metres for each person and some allow much less, so a prison can look less crowded on paper than it is.')
         out['overcrowd'] = ([a, b + ' ' + c], [WPBL(i)])
     # ------------------------------------------------ the death penalty
     dp = d.get('dp'); ex = d.get('ex'); ds = d.get('ds')
@@ -161,17 +161,17 @@ def sections(i, d, nm, X):
         else:
             a = 'The death penalty is part of ordinary criminal law in %s. Amnesty International recorded no death sentence and no execution there in 2025.' % nm
             b = 'That can change without anybody passing a law. While the penalty is on the books, a prosecutor can ask for it and a court can grant it. '
-        b += pick(i, 'd1', 'Every other mistake a court makes can be put right to some degree. You can release a person, clear their name and pay them. Here there is nobody left to release.', 'Every criminal court convicts some innocent people. With any other sentence there is time for the mistake to come out. With this one the state has removed the person who most needed it to.')
+        b += pick(i, 'd1', 'Every other mistake a court makes can be put right to some degree. A prisoner can be released, cleared and paid. After an execution none of that is possible.', 'Every criminal court convicts some innocent people. With a prison sentence, somebody whose innocence is proven later can still be let out. After an execution it is too late.')
         if ex or ds:
             if (ex and ex['p'] and ex['n']) or (ds and ds['p'] and ds['n']): b += ' "At least" is there because Amnesty confirmed that many and believes there were more.'
     elif dp == 'P':
         a = 'The law in %s still allows a court to sentence you to death for ordinary crimes such as murder, but nobody has been executed for at least ten years. Amnesty International calls this abolitionist in practice.' % nm
         if ds: a += ' Courts do still use it: in 2025, %s.' % n_ds().replace('courts ', 'they ')
-        b = 'If you are the one sentenced, the pause is not much to rely on. You live on death row, usually in stricter conditions than other prisoners, and what keeps you alive is a habit of government and not a law. A new president or a shocking crime can end the habit quickly. That is why campaigners push for the penalty to be taken out of the statute altogether, which also cannot be reversed in an afternoon.'
+        b = 'If you are the one sentenced, the pause is not much to rely on. You live on death row, usually in stricter conditions than other prisoners, and what keeps you alive is a habit of government and not a law. A new president or a shocking crime can end the habit quickly. That is why campaigners push for the penalty to be taken out of the law altogether, since bringing it back would then need a new law.'
     elif dp == 'O':
         a = '%s has abolished the death penalty for ordinary crimes such as murder and kept it for exceptional ones, usually crimes under military law or in wartime.' % Cap(nm)
         if ds: a += ' In 2025 %s.' % n_ds()
-        b = 'For most people it will never matter. It matters as a door left open, because what counts as an exceptional time is decided by the government of the day.'
+        b = 'Most people will never be affected by it. The risk is that the government of the day decides what counts as an exceptional time.'
     if dp in ('R', 'P', 'O'):
         bb = [x for x in (n_ds(), n_ex()) if x]
         out['death'] = ([a, b], [X['AMNL']], ("In 2025, by Amnesty International's count, %s. " % ', and '.join(bb) if bb else '') + b)   # the third item follows a researched account
@@ -190,8 +190,8 @@ def sections(i, d, nm, X):
         a += ' %s gets %.2f, %s of %d.%s' % (Cap(nm), v, ordinal(wj['r85']), N, neigh('8.5', v))
         if v < .35: b = pick(i, 'b2', 'A score that low means people expect to pay. It can come up at any step: the officer who decides whether to write down the arrest, the clerk who can lose a file or find it, the prosecutor who picks the charge, the judge who sets bail. Each of them is a place where money changes what happens to you.', 'At this level, paying is part of how a case moves. An officer may want something to let you go at the roadside, and a clerk something to put your file in front of a judge this month and not next year. The sums can be small, and they still decide who goes home.')
         elif v < .5: b = pick(i, 'b2', 'A score in this range means it is common enough that people plan for it. It is less often an envelope for the judge than something smaller and earlier, such as an officer who will forget the report or a clerk who will move a file to the top.', 'In this range bribery is not in every case, but people know it is there. It mostly happens early on and out of sight, at the police station or in the court office, before a judge has seen anything.')
-        else: b = 'A score in this range means most cases are decided without money changing hands, and that enough are not for people to have noticed.'
-        b += ' If you have money, this can look like a way out. If you do not, it is the reason somebody with a stronger case against them walked free last week and you did not. It also works against honest people who have been accused, because paying can be quicker than proving your innocence. Keep a note of names, dates and amounts if you are ever asked. Anti-corruption bodies and journalists can do a lot with a pattern and very little with a rumour.'
+        else: b = 'A score in this range means that most cases are decided without a bribe, but that enough people have paid one, or been asked for one, to pull the score down.'
+        b += ' Somebody who can pay may walk free with strong evidence against them, while somebody who cannot pay stays in jail on weak evidence. Innocent people pay as well, because it can be quicker than proving their innocence. Keep a note of names, dates and amounts if you are ever asked. An anti-corruption body or a journalist usually needs several examples with dates before they can act.'
         if '7.3' in wj: b += ' In the civil courts, where debts, land and divorces are decided, the score is %.2f.' % wj['7.3']
         out['jud_bribe'] = ([a, b], [X['WJPL']])
     if '8.6' in wj and wj['8.6'] < .65:
@@ -200,7 +200,7 @@ def sections(i, d, nm, X):
         a += ' %s gets %.2f, %s of %d.%s' % (Cap(nm), v, ordinal(wj['r86']), N, neigh('8.6', v))
         if v < .3: b = pick(i, 'g2', 'A score this low means people there do not expect a court to rule against those in power. In an ordinary case, a fight or a theft, you may still get an ordinary hearing. Everything changes if you are a reporter, a union organiser, a landowner in the way of a project or a member of the wrong party.', 'At this level, people take it as given that the result of a political case is known before it starts. You feel it most if you have annoyed somebody: a journalist, a protester, a business rival of a minister.')
         elif v < .5: b = pick(i, 'g2', 'A score in this range means pressure happens, and people see it in the cases that matter to politicians. It seldom takes the form of an order. A judge who rules the wrong way is passed over for promotion or moved to a distant town, and the others draw their own conclusions.', 'In this range the courts manage ordinary cases, and the trouble comes when somebody powerful takes an interest. Nobody has to telephone the judge. It is enough that the government has a say in who is promoted, who is transferred and whose budget is cut.')
-        else: b = 'A score in this range means the courts mostly decide for themselves, with exceptions that people have noticed, usually where a minister or a large interest is involved.'
-        b += ' To find the lever in any country, look up three things: who appoints the judges, who can remove them, and who decides which judge gets which case. If one office controls all three, the rest of the law on fair trials rests on that office behaving well.'
+        else: b = 'A score in this range means that people think the courts usually decide for themselves, and do not trust them to do so every time.'
+        b += ' To find the lever in any country, look up three things: who appoints the judges, who can remove them, and who decides which judge gets which case. If one office controls all three, a judge who rules against that office is putting their own career at risk.'
         out['jud_capture'] = ([a, b], [X['WJPL']])
     return out

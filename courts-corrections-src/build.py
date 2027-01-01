@@ -328,16 +328,20 @@ for i, ds in BY.items():
 
 # ---------------------------------------------------------------- practices covered worldwide from legal and survey sources
 import worldtext as WT
+import standards as ST
 try: import arrests as AR
 except ImportError: AR = None
 WD = json.load(open(D('world.json')))
 for _i in WT.STALE:
     if _i in WD: WD[_i].pop('ccp', None); WD[_i].pop('con', None)
+    if _i in WD and _i in WT.CR.T: WD[_i]['ccp'] = WT.CR.T[_i]['ccp']; WD[_i]['con'] = WT.CR.T[_i]['con']
+for _i in ('MLI', 'TGO', 'BFA', 'TLS'): WD[_i]['ccp']['supap_6'] = 1   # a council of the judiciary chooses or proposes the judges
 WD['USA'].pop('age', None)   # differs from state to state; the researched entry covers it
 for i in WD: WD[i].setdefault('un', {})
 UNP = ['United Nations Office on Drugs and Crime, prisoners held, by country', 'https://data.unodc.org/datareport/prison-held']
 UND = ['United Nations Office on Drugs and Crime, deaths in prison, by country', 'https://data.unodc.org/datareport/prison-mortality']
 BKK = ['United Nations Rules for the Treatment of Women Prisoners (the Bangkok Rules), rule 64', 'https://www.unodc.org/documents/justice-and-prison-reform/Bangkok_Rules_ENG_22032015.pdf']
+TR = json.load(open(D('treaties.json'))); TX.update(TR=TR, USF=json.load(open(D('usf.json'))), WG=json.load(open(D('wgeid.json'))))
 TX.update(MANDELA=C.SRC['mandela'], UN193={i for i in IND if 'dp' in IND[i]}, IND=IND, UNP=UNP, UND=UND, BKK=BKK, AGESRC=C.SRC['hrwau'], about=datatext.about)
 _dr = {i: WT.deaths_rate(i, WD, TX) for i in WD}; TX['MEDDEATH'] = statistics.median([r[2] for r in _dr.values() if r]); NDEATH = sum(1 for r in _dr.values() if r)
 TX['MEDFEM'] = statistics.median([IND[i]['wpb']['fem']['v'] for i in IND if 'fem' in IND[i].get('wpb', {})])
@@ -354,11 +358,14 @@ def heading(mid, i):
     if mid == 'lawyer' and min(v.get('clacjstm', 0), v.get('clacjstw', 9)) >= 2: return 'Not everyone gets a lawyer and a fair hearing'
     if mid == 'torture' and v.get('cltort', 0) >= 2: return 'Torture that still happens'
     if mid == 'status_crimes' and min(v.get('cldiscm', 0), v.get('cldiscw', 9)) >= 2: return 'Trouble for saying what you think'
+    if mid == 'who_picks' and i == 'GNB': return 'The council that protected judges was dissolved'
+    if mid == 'who_picks' and i in WT.CR.PICK: return 'Judges picked by the people in power'
+    if mid == 'promises' and i in WT.CR.LEFT: return 'No constitution in use'
+    if mid == 'vanish' and TX['WG'][i][0] < 20: return 'People taken away and never explained'
     if mid == 'hold': return 'Up to %d hours in a cell before a judge sees you' % WT.HR[i] if i in WT.HR else 'No time limit in the constitution for holding you'
     if mid == 'conv_rate': return 'Nearly everyone who is charged is convicted'
     if mid == 'life_nopar': return 'Decades in prison before anyone may look again' if WT.LIFE.get(i) else MECH[mid][1]
     if mid == 'solitary': return 'Alone in a punishment cell'
-    if mid == 'money_bail': return 'No promise of release before trial'
     if mid == 'investig' and x.get('8.1', 0) >= .45: return 'Crimes that go unsolved'
     if mid == 'unequal' and x.get('8.4', 0) >= .5: return 'Not everyone is treated alike'
     if mid == 'costs' and w['db']['cost'] < 40: return 'Going to court is slow or costs a lot'
@@ -495,7 +502,10 @@ ABOUT = """
 """ % CAPT
 METHOD = """
 <h1>Method and sources</h1>
-<p>Updated 31 December 2026. The map holds %d practices and %d country and territory panels. There are %d write-ups researched one at a time in %d countries, accounts of what follows an arrest for %d countries written by hand from one source, and %d more written from published data.</p>
+<p>Updated 1 January 2027. The map holds %d practices and %d country and territory panels. There are %d write-ups researched one at a time in %d countries, accounts of what follows an arrest for %d countries written by hand from one source, and %d more written from published data.</p>
+<h2>Why something is listed as a failing</h2>
+<p>A practice is on this map because it breaks, or falls short of, a standard that governments wrote themselves: the International Covenant on Civil and Political Rights, the Convention against Torture, the Convention on the Rights of the Child, the United Nations rules for prisoners and for judges, and the convention against corruption. The last line of each write-up names the standard and says whether the country has joined the treaty, with the year, from the United Nations Treaty Collection. Rules that governments adopt together at the United Nations but do not sign one by one, such as the Mandela Rules, have no joining year. Some standards are disputed: several governments do not accept that the treaty protects gay people or people who want an abortion. For those practices the line gives the United Nations committee's reading, and the reader can weigh it.</p>
+<p>How a country does on a practice is a separate question from whether the practice is wrong, and it is answered with that country's own law, official figures or a named survey.</p>
 <h2>Write-ups researched one at a time</h2>
 <p>Each lists its sources and has a set of check phrases: the figures or wording it depends on. A script opens every source and confirms the phrases are on the page. If one is missing, the write-up is left out. Fair Trials and Reuters block scripts, so their figures were read by hand. The main sources are Human Rights Watch's World Report 2026; the US Sentencing Commission, Bureau of Justice Statistics and Pew Research Center; The Sentencing Project, the Prison Policy Initiative, the ACLU, the Brennan Center, Worth Rises and the Death Penalty Information Center; the Equal Justice Initiative; B'Tselem and HaMoked; Fair Trials; the Committee to Protect Journalists; and UNODC. %d of them, in %d countries, use a Wikipedia article for a figure that the article itself sources.</p>
 <h2>What can happen to you after an arrest</h2>
@@ -504,14 +514,14 @@ METHOD = """
 <p>The first paragraph of each says what the source records about the country. The second explains what a rule or a figure like that does in daily life. It is general, and describes what usually happens, not something a researcher saw in that country.</p>
 <p><b>Prison numbers:</b> <a href="https://www.prisonstudies.org/" target="_blank" rel="noopener">World Prison Brief</a>, read in December 2026, with the date the Brief gives for each figure. It lists the parts of the United Kingdom and of Bosnia and Herzegovina separately, and the map adds them together. <b>Deaths in prison, drug cases and conviction rates:</b> United Nations Office on Drugs and Crime, latest year for each country. <b>Death penalty:</b> Amnesty International, <a href="https://www.amnesty.org/en/wp-content/uploads/2026/05/ACT5007782026ENGLISH.pdf" target="_blank" rel="noopener">Death Sentences and Executions 2025</a>. Where the report prints a plus sign, Amnesty believes there were more, and the map says "at least".</p>
 <p><b>Court scores:</b> World Justice Project, Rule of Law Index 2025, for %d countries, from surveys of households and legal experts. A bigger score is always better. A write-up appears only where the score is low or middling. <b>Torture, free speech, access to a lawyer, and discipline and dismissal of judges:</b> V-Dem, version 16, which asks several specialists on each country the same questions every year. These are informed opinions and not counts.</p>
-<p><b>What constitutions say:</b> the Comparative Constitutions Project, which codes each constitution by hand up to 2023, checked against the text on <a href="https://www.constituteproject.org/" target="_blank" rel="noopener">Constitute</a>. A right is called missing only if both lack it. Countries whose constitution has since been suspended or replaced, and ones with no single constitution, are left out. The hour limits on police detention were read one by one.</p>
+<p><b>What constitutions say:</b> the Comparative Constitutions Project, which codes each constitution by hand up to 2023, checked against the text on <a href="https://www.constituteproject.org/" target="_blank" rel="noopener">Constitute</a>. A right is called missing only if both lack it. For %d countries the constitution has been replaced, rewritten or brought back into use since, so the text now in force was read by hand for this map and is linked from each write-up. In Niger, Syria and Sudan that is the charter or declaration in use instead of a constitution. Afghanistan has none in use, and the map describes the criminal code issued in January 2026, from a copy published by the rights group Rawadari. Guinea-Bissau voted on a new constitution in August 2026 and Somalia changed its own in 2026; the map makes no claim about rights under either until the final texts have been read. Countries with no single constitution are left out. A right the constitution leaves out may still be in an ordinary law. The hour limits on police detention were read one by one.</p>
 <p><b>Beatings ordered by a court:</b> End Corporal Punishment, country reports. They are written about children, so the map claims only that for countries where the law forbids it. <b>Laws against insulting religion:</b> the End Blasphemy Laws campaign. <b>Detention of migrants:</b> the Global Detention Project. <b>Same-sex relations, abortion, cannabis, life sentences and the age at which a child can be prosecuted:</b> Wikipedia's tables of laws by country, which cite a source for each entry. They were not checked one by one against those sources.</p>
-<p><b>Who may inspect prisons:</b> the Association for the Prevention of Torture's database on the United Nations treaty. <b>Losing the vote:</b> constitutions, and the ACE Electoral Knowledge Network, whose entries were checked in different years, so each write-up gives the year. <b>The cost of going to court:</b> the World Bank's Doing Business 2020. The Bank ended that report in 2021 after an investigation found altered figures for China, Saudi Arabia, the United Arab Emirates and Azerbaijan. <b>Life without parole:</b> a 2012 survey of 193 countries by the University of San Francisco School of Law, and Wikipedia. <b>Punishment cells:</b> Sharon Shalev's 2024 comparison of prison rules.</p>
+<p><b>Who may inspect prisons:</b> the Association for the Prevention of Torture's database on the United Nations treaty. <b>Losing the vote:</b> constitutions, and the ACE Electoral Knowledge Network, whose entries were checked in different years, so each write-up gives the year. <b>The cost of going to court:</b> the World Bank's Doing Business 2020. The Bank ended that report in 2021 after an investigation found altered figures for China, Saudi Arabia, the United Arab Emirates and Azerbaijan. <b>Life without parole, sentences added together, old punishments after the law has changed, and children in adult courts:</b> a 2012 survey of 193 countries by the University of San Francisco School of Law, which has not been repeated, so some laws will have changed; for life without parole, also Wikipedia. <b>Jail for an unpaid fine:</b> a 2023 comparison of national laws in the American Journal of International Law. <b>Plea deals:</b> Maximo Langer's comparison of 60 countries, published in 2021. <b>People taken away and not seen again:</b> the 2025 report of the United Nations Working Group on Enforced or Involuntary Disappearances, which counts only the cases sent to it. <b>Punishment cells:</b> Sharon Shalev's 2024 comparison of prison rules.</p>
 <h2>Addresses</h2>
 <p>Prison offices are pinned at the address the World Prison Brief gives, placed with OpenStreetMap. %d of %d are at a building or on the right street. Where the office publishes only a post box, the marker is on the ministry it comes under or on the main prison, and its card says so.</p>
 <h2>Basemaps</h2>
 <p>The same five basemaps as the other maps in this series.</p>
-""" % (len(C.MECHS), len(WRITE), nhandE, len(HAND), NAR, NGEN, NWIKI, NWIKIC, NWJP, sum(1 for c in CULP if not c['ad'].startswith('city-level')), len(CULP))
+""" % (len(C.MECHS), len(WRITE), nhandE, len(HAND), NAR, NGEN, NWIKI, NWIKIC, NWJP, len(WT.CR.T), sum(1 for c in CULP if not c['ad'].startswith('city-level')), len(CULP))
 COMPLETE = """<h1>How complete is this map?</h1>
 <p>About %d per cent. Here is how that is worked out.</p>
 <p>Think of a grid with every practice down the side and every country across the top. The list has %d practices on the map and %d that belong here and are missing, and there are %d countries and territories, which makes about %s squares. A square counts as filled when the map can say whether the country does this, even if the answer is no. %s are filled.</p>
@@ -551,6 +561,9 @@ data = '\n'.join([
  'var ABOUT=' + J(ABOUT) + ';',
  'var METHOD=' + J(METHOD) + ';',
  'var COMPLETE=' + J({'h': COMPLETE}) + ';',
+ 'var STD=' + J({k: [v[1], v[2], v[3] or BKK[1], v[0]] for k, v in ST.STD.items()}) + ';',
+ 'var TR=' + J({k: {i: y for i, y in v.items()} for k, v in TR.items() if k in ('iccpr', 'cat', 'crc', 'uncac')}) + ';',
+ 'var UN193=' + J(sorted(TX['UN193'])) + ';',
  'var STATS=' + J(STATS) + ';',
 ])
 head = open(os.path.join(HERE, 'shell_head.html'), encoding='utf-8').read()
