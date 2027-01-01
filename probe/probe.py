@@ -1,4 +1,4 @@
-import sys,json,re,time,gzip,io,urllib.request as ur,urllib.robotparser as rp,urllib.parse as up
+import signal,sys,json,re,time,gzip,io,urllib.request as ur,urllib.robotparser as rp,urllib.parse as up
 UA='legislature-list-reader/1.0 (weekly public map build)'; D={}
 def raw(u):
     for i in range(3):
@@ -12,7 +12,10 @@ def ok(u):
     try: R.parse(raw('https://%s/robots.txt'%s.netloc).decode('utf8','replace').splitlines())
     except Exception: return True
     return R.can_fetch(UA,u)
+def boom(*a): raise TimeoutError('took too long')
+signal.signal(signal.SIGALRM,boom)
 def one(n,u,pdf=False):
+    signal.alarm(100)
     try:
         if not ok(u): print(n,'robots say no'); return
         b=raw(u)
@@ -21,7 +24,7 @@ def one(n,u,pdf=False):
         else: D[n]=b.decode('utf8','replace')
         print(n,len(D[n]),flush=True)
     except Exception as e: print(n,str(e)[:150],flush=True)
-    time.sleep(2)
+    signal.alarm(0); time.sleep(2)
 def wp(l,t):
     try:
         q={'action':'query','prop':'revisions','rvprop':'content','rvslots':'main','titles':t,'redirects':1,'format':'json','formatversion':2}
