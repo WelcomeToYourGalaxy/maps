@@ -1,31 +1,30 @@
-# space_industry.html — Free for All
+# space_industry.html — Who Runs Space
 
-Source for `space_industry.html`, a story map of the space industry built on the shared story-map engine (taken from `offshore.html`, so it carries the read-aloud control, the reference library box, the place-names switch in the basemap box, the starfield and the switch between slide text and the "On the map" note).
+Source for `space_industry.html`: a map of every upcoming launch, every spaceport, and the agencies, companies and people of the space industry, with a story map that explains the industry from the top down. Built on the shared story-map engine (taken from `offshore.html`).
 
-- `story.py` — parts, chapters and slides (four parts, six chapters, 19 slides; each slide is one paragraph); every slide that states a fact carries its source link in `src`
-- `common.py` — the slide and chapter helpers, the places used for the camera, pins and lines, and the shared source links
-- `essays.py` — the reference library: four essays, each with its sources and the chapters it draws on
-- `orgs.py` — the directory of bodies, each at its head-office city
-- `records.py` — the documented records and the hover glossary
-- `prep.py` — turns the downloaded files into `data/series.json` (the raw files are not kept here; pass the folder holding them as the first argument, or put them in `raw/`)
-- `prep2.py` — queries Wikidata for every space organisation and spaceport it holds a position for, and writes `data/entities.json`
-- `build.py` — assembles everything into `../space_industry.html`, writes the About and Method text from the counts, letters the Atlas plate and checks every figure quoted from the catalogue against the data
-- `data/series.json` — counts made from the CelesTrak satellite catalogue (https://celestrak.org/pub/satcat.csv, file of 28 December 2026): working satellites and tracked debris by country of owner, launches by year and by launch site; and the lists of parties to the Outer Space Treaty and the Moon Agreement, signatories of the Artemis Accords and members of the International Lunar Research Station, read from the Wikipedia tables on 30 December 2026
-- `data/entities.json` — 753 space organisations and spaceports from Wikidata (659 organisations are drawn as dots; the spaceports go to the spaceport layer) (CC0), collected on 30 December 2026 by `prep2.py`; the rules that decide what is included are at the top of that file
-- `prep3.py`, `wpsites.py` — merge five public lists of launch sites (Wikipedia, Launch Library 2, Wikidata, CelesTrak, the Federal Aviation Administration) into `data/spaceports.json`; the rules for joining and classing sites are at the top and in the tables of `prep3.py`. `wpsites.py` reads the Wikipedia article's wikitext
-- `prep4.py`, `headliners.py` — download every upcoming launch from Launch Library 2 into `data/launches.json`; `headliners.py` holds the patterns that mark a launch as a headliner, the line shown for each, and the six missions on When Rockets Fly that Launch Library 2 does not list yet
-- `add.js`, `add.css` — the spaceport layer and the launch box, put into the page by `build.py`
-- `data/spaceports.json` — 229 launch sites, 30 December 2026
-- `data/launches.json` — 495 upcoming launches from Launch Library 2 and 6 added by hand, 30 December 2026. This is the stored copy; the page asks Launch Library 2 for the current list when it is opened and keeps the answer for six hours
+The page opens on the map. The story opens from the Story map button (in the title box and at the bottom of the screen).
+
+- `story.py` — the story: six parts, six chapters, 22 slides, one paragraph each. Five levels, top down: groups of countries, space agencies, builders, the ground, beside the pad; then all five on one slide. Every slide that states a fact carries its source link in `src`. The sixth argument of `F` is the chapter's own one-line recap, which the page shows at the top of the next chapter
+- `common.py` — the slide and chapter helpers, the places used for the camera and pins, and the source links
+- `orgs.py` — the directory: `O`, 68 bodies in ten kinds; `P`, 35 people, each with post, body, start date where the source gives one, and the dated source the post was checked against (December 2026); `LINKS`, what each body pays for, owns or controls, drawn as lines from its card
+- `records.py` — the 17 documented records and the hover glossary
+- `essays.py` — the reference library: four essays
+- `prep.py`, `prep2.py`, `prep3.py`, `wpsites.py`, `prep4.py`, `headliners.py` — the data steps described below; unchanged
+- `build.py` — assembles everything into `../space_industry.html`, writes the About and Method text from the counts, letters the Atlas plate and checks every figure quoted from the data files
+- `add.js`, `add.css` — the spaceport layer, the launch box, the Story map button and the hollow swatch for people
+- `data/series.json` — counts from the CelesTrak satellite catalogue (file of 28 December 2026), and the Wikipedia lists of Artemis Accords signatories (79) and International Lunar Research Station members (13), read 30 December 2026. The slide Two Teams for the Moon shades both lists; the four countries in both are shaded with the second group
+- `data/entities.json` — 753 space organisations and spaceports from Wikidata (CC0), 30 December 2026; 310 are drawn as small dots after satellite-only operators are filtered out in `build.py`
+- `data/spaceports.json` — 229 launch sites merged from five public lists, 30 December 2026
+- `data/launches.json` — 495 upcoming launches from Launch Library 2 and 6 added by hand, 30 December 2026. The page asks Launch Library 2 for the current list when opened and keeps the answer for six hours
 - `plate.webp` — the Atlas basemap plate with this map's cartouche (Cinzel, SIL Open Font License; the font file is read from `../stock-market-src/`)
 
 Run `python3 build.py` from this folder. It reads `../offshore.html` as the engine template and writes `../space_industry.html`.
 
-The story runs top-down: the working parts, the treaties, the radio registry, national rules, public money, the military, the regulators, the owning companies, the launch sites, the waste, and the Moon. The rings (launch sites, sized by launches since 1957) are off when the map opens and are drawn on the slides that discuss launch sites. The entity layer (every space organisation Wikidata holds a position for) is on from the start, coloured for companies and government bodies, and labelled from zoom 5.4.
+## What changed on 31 December 2026 (second build)
 
-Engine changes made in `build.py`: a slide may carry `cam`, the point the globe should face, so that places on several continents are all in view (the flat map shows the whole world for such a slide); a slide whose place is "The whole world" gets no place label; the legend of a counted series uses the series' own wording for countries with no figure; the template's point layer, which was tied to a tile source this map does not use, is rebuilt for the entity layer with its own colours, labels and hover card; all template wording is replaced.
+The story was rewritten from a clean slate as a plain rundown of who does what, level by level. The earlier thematic chapters (public money, the Starship test flights, injuries, the south pole) are gone from the story; the four library essays are kept. The directory grew from 32 bodies to 68 and gained people. Engine changes made in `build.py` for this: people are a kind of directory entry (`ppl`) drawn as hollow rings (`isPP`, `plFill`, `plStroke`), with their own card layout and an index of their own; a body's card lists its people and the bodies it pays, owns or controls; the title box leads with the map's counts and a Story map button, with the chapter list folded under it; the switch for the story's connecting lines is left out because this story draws none.
 
-The two slides that quote the launch calendar and the spaceport counts are checked against the data files on every build, so after a new `prep3.py` or `prep4.py` run the figures in `story_b.py` and `checks2` in `build.py` have to be updated together. Next Spaceflight does not offer its list for reuse and is linked, not copied.
+People are only included where the current holder of the post could be confirmed from a source dated 2025 or 2026. When updating, re-check each entry in `P` and change the date in the card wording in `build.py` ("checked against the linked source in December 2026").
 
 ## Scope, from 31 December 2026
 

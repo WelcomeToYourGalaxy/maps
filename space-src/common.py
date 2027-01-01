@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Shared helpers, places and source links for the story of space_industry.html (Free for All)."""
+"""Shared helpers, places and source links for the story of space_industry.html (Who Runs Space)."""
 import re
 
 # ---- places used for the camera, pins and lines (longitude, latitude)
@@ -168,3 +168,31 @@ MAKLM = "https://lockheedmartin.com/en-us/news/features/2021/mission-support-are
 MAKNEC = "https://www.nec.com/en/global/ad/cosmos/hayabusa2/6eyes/index.html"
 MAKCAST = "https://cast.cn/english/channel/1673"
 MAKTAS = "https://www.thalesgroup.com/en/node/2738862"
+
+# ---- added for the top-down rundown (Who Runs Space)
+P.update({"Bremen": (8.80, 53.08), "Toyota City": (137.16, 35.08), "Brampton": (-79.76, 43.70), "JSC": (-95.09, 29.55), "Korolyov": (37.81, 55.91), "Bengaluru": (77.57, 13.03),
+          "Tsukuba": (140.13, 36.07), "New Orleans": (-89.91, 30.02), "Promontory": (-112.44, 41.66), "Canoga Park": (-118.60, 34.20), "Golden": (-105.22, 39.76), "Hawthorne": (-118.33, 33.92),
+          "New Norcia": (116.19, -31.05), "Cebreros": (-4.37, 40.45), "Malargue": (-69.40, -35.78), "Jiamusi": (130.77, 46.49), "Kashgar": (76.03, 39.51), "Neuquen": (-70.15, -38.19),
+          "Usuda": (138.36, 36.13), "Byalalu": (77.37, 12.90), "Star City": (38.11, 55.88), "Cologne": (7.12, 50.85), "KSC": (-80.65, 28.57), "Pittsburgh": (-80.02, 40.45),
+          "Cedar Park": (-97.82, 30.52), "Bethesda": (-77.14, 39.03), "Tidbinbilla": (148.98, -35.40), "Helsinki": (24.94, 60.17)})
+KAZ = "https://payloadspace.com/ilrs-member-kazakhstan-joins-the-artemis-accords"
+ILRS17 = "https://en.people.cn/n3/2025/0424/c90000-20306953.html"
+GATEWAY = "https://www.theregister.com/2026/03/24/goodbye_lunar_gateway_nasa_ditches/"
+CANARM = "https://www.canada.ca/en/space-agency/news/2026/08/canada-intends-to-repurpose-canadarm3-investments-to-support-the-next-phase-of-lunar-exploration.html"
+ESABUD = "https://www.space.com/space-exploration/europe-passes-record-breaking-space-budget-while-nasa-hit-with-deep-cuts"
+ESA2026 = "https://www.advanced-television.com/2026/01/12/esa-2026-budget-rises-7-6"
+NASABUD = "https://www.planetary.org/articles/analyzing-the-fy-2027-nasa-budget-request"
+OVERHAUL = "https://www.cbsnews.com/news/nasa-artemis-moon-program-overhaul/"
+ART3CREW = "https://www.nasa.gov/news-release/nasa-marches-toward-artemis-iii-mission-in-2027-names-crew-members/"
+CN99 = "https://www.globaltimes.cn/page/202612/1377116.shtml"
+CNTEST = "https://www.chinadaily.com.cn/a/202602/11/WS698bf2b4a310d6866eb38a93.html"
+CN2027 = "https://global.chinadaily.com.cn/a/202612/25/WS6b2da495e4b03ebf851a4479.html"
+LTV = "https://www.geekwire.com/2026/nasa-taps-blue-origin-to-deliver-lunar-rovers-for-moon-base-initiative/"
+LTVNASA = "https://www.nasa.gov/news-release/nasa-provides-update-on-moon-base-rovers-landers-missions/"
+SUITS = "https://www.scientificamerican.com/article/nasa-reveals-astronauts-who-will-fly-artemis-iii-its-next-step-toward-a-moon-landing/"
+CALTECH = "https://www.jpl.nasa.gov/news/caltech-welcomes-astrophysicist-ray-jayawardhana-as-new-president/"
+DSNWP = "https://en.wikipedia.org/wiki/NASA_Deep_Space_Network"
+ESTRACK = "https://en.wikipedia.org/wiki/ESTRACK"
+CDSN = "https://en.wikipedia.org/wiki/Chinese_Deep_Space_Network"
+ASTRO32 = "https://abc7.com/story/want-fly-moon-nasa-is-looking-new-astronauts-help-grow-artemis-program/20026559/"
+WORKFORCE = "https://www.cbsnews.com/news/nasa-workforce-employees-leave-agency"

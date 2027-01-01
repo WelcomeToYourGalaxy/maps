@@ -1,4 +1,4 @@
-/* Free for All: the launch box and its tabs */
+/* Who Runs Space: the launch box and its tabs */
 #ovSw{display:flex;flex:none;padding:4px;gap:4px}
 #ovSw button{flex:1;font:inherit;font-size:12.5px;line-height:1.5;background:none;border:1px solid var(--line);border-radius:4px;color:var(--ink);padding:3px 8px;cursor:pointer}
 #ovSw button.on{background:var(--accent);border-color:var(--accent-hi);color:#fff;cursor:default}
@@ -63,3 +63,8 @@ body.story-on.lau-story #rcol:has(#lauBox.min) #viewSw button,body.story-on.leg-
 }
 #lauBox.min #lauUp{display:none}
 #lauBox.min .psec,#legBox.min .psec{white-space:nowrap}
+/* the Story map button in the title box, and hollow swatches for people */
+.sgo{display:block;width:100%;margin:6px 0 8px;font:15px 'Marcellus',serif;padding:8px 12px;border-radius:7px;border:1px solid var(--accent-hi);background:var(--accent);color:#fff;cursor:pointer}
+.sgo:hover{filter:brightness(1.12)}
+details.chap{margin-top:2px}
+.fc[data-t="ppl"] .sw.dot{background:transparent!important;box-shadow:inset 0 0 0 2px var(--rc)}
