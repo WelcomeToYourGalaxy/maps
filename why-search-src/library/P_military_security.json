@@ -875,6 +875,25 @@
        "source_url": "https://www.nao.org.uk/press-releases/the-ajax-programme/",
        "source_type": "government",
        "accessed": "2026-12-31"
+      },
+      {
+       "name": "India's audit of its first home-built aircraft carrier",
+       "year": 2016,
+       "country": "IND",
+       "place": "Kochi, Kerala (Cochin Shipyard)",
+       "lat": 9.9679,
+       "lon": 76.2444,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "legislative",
+       "actor_type": "navy and state shipyard",
+       "what_happened": "India's national auditor said the navy made more than 4,270 changes to the carrier's general layout plan, and the shipyard made over 1,150 changes to the hull structure. Frequent changes were one of the main reasons the hull work ran about two years late. The ministry had proposed a cost of 3,261 crore rupees in 2002, and a figure of 19,341 crore was approved in 2014. The part of the report we read does not say how much of that rise came from the changes.",
+       "outcome": "audit report published (no legal action); the navy and the shipyard each said the other's work led to many of the changes",
+       "flows": [],
+       "source_title": "Performance Audit on Construction of Indigenous Aircraft Carrier, Chapter 2 (Comptroller and Auditor General of India)",
+       "source_url": "https://d1jmc0u14z2tmp.cloudfront.net/uploads/download_audit_report/2016/Chapter%202%20%20Performance%20Audit%20on%20Construction%20of%20Indigenous%20Aircraft%20Carrier.pdf",
+       "source_type": "government",
+       "accessed": "2027-01-01"
       }
      ],
      "signs": [
@@ -912,6 +931,25 @@
        "source_url": "https://www.canada.ca/en/auditor-general/media-room/osh-20251007-e-44734.html",
        "source_type": "government",
        "accessed": "2026-12-31"
+      },
+      {
+       "name": "Switzerland faces a higher bill for its F-35A jets",
+       "year": 2025,
+       "country": "CHE",
+       "place": "Bern, Switzerland",
+       "lat": 46.9485,
+       "lon": 7.4522,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "executive",
+       "actor_type": "national government buying foreign jets",
+       "what_happened": "The Swiss government said its F-35A jets could cost between 650 million and 1.3 billion Swiss francs extra. It said the final figure would depend on inflation in the United States, world prices for raw materials, and US tariffs.",
+       "outcome": "the government said it 'remains committed to procuring the F-35A' and ordered a study of its options by the end of November 2025",
+       "flows": [],
+       "source_title": "Federal Council press release on the F-35A, 13 August 2025",
+       "source_url": "https://www.admin.ch/en/newnsb/RDltqKeOFRJxTHJqFQPcB",
+       "source_type": "government",
+       "accessed": "2027-01-01"
       }
      ],
      "signs": [
@@ -968,6 +1006,25 @@
        "source_url": "https://www.canada.ca/en/auditor-general/media-room/osh-20251007-e-44734.html",
        "source_type": "government",
        "accessed": "2026-12-31"
+      },
+      {
+       "name": "German audit of the Gorch Fock navy training ship repair",
+       "year": 2019,
+       "country": "DEU",
+       "place": "Germany",
+       "lat": 51.1638,
+       "lon": 10.4478,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "defence ministry and navy",
+       "what_happened": "Repairs to the German navy's sailing ship were first priced at 10 million euros and had reached 135 million euros. According to press reports, a confidential report by the federal audit office said the damage to the hull was never fully examined, so cost estimates stayed too low for years. It also said nobody checked first whether a new ship would be cheaper.",
+       "outcome": "audit report sent to the defence ministry, which had until April 2019 to respond (no court finding in this source)",
+       "flows": [],
+       "source_title": "Rechnungshof erhebt Vorwurf gegen Bundeswehr (Der Tagesspiegel)",
+       "source_url": "https://www.tagesspiegel.de/politik/rechnungshof-erhebt-vorwurf-gegen-bundeswehr-4028911.html",
+       "source_type": "news report",
+       "accessed": "2027-01-01"
       }
      ],
      "signs": [
@@ -1013,6 +1070,85 @@
       "The 'design phase' is extended and paid for again",
       "Auditors cannot find records of why the bidder was chosen"
      ]
+    },
+    {
+     "id": "P254-r10",
+     "short": "Seller passes rising costs to the buyer",
+     "band": 2,
+     "tone": "neutral",
+     "legality": "legal",
+     "legality_by_country": [],
+     "reason": "The buyer believes the price is fixed, but the seller says the deal lets it pass on higher costs, so the bill grows.",
+     "how_it_works": "Some weapons are bought through another government, which makes its own deal with the manufacturer. Switzerland said it had agreed a fixed price with the United States for F-35A jets. The US agency running the sale called that 'a misunderstanding' and said Switzerland should pay extra because of inflation and higher raw material and energy prices. The sales programme has no outside body to settle such a dispute, so the two governments could only negotiate. In August 2025 Switzerland said it could not insist on a fixed price.",
+     "cases": [
+      {
+       "name": "Switzerland and the United States disagree over a 'fixed price'",
+       "year": 2025,
+       "country": "CHE",
+       "place": "Bern, Switzerland",
+       "lat": 46.9485,
+       "lon": 7.4522,
+       "place_precision": "city",
+       "level": "international",
+       "branch": "executive",
+       "actor_type": "buying government and selling government",
+       "what_happened": "Switzerland said its contract set a fixed price for F-35A jets, and that law firms and the US embassy in Bern had confirmed this. In February 2025 the US Defense Security Cooperation Agency wrote that the fixed price was 'a misunderstanding' and that Switzerland should cover the extra costs.",
+       "outcome": "in June 2025 the Swiss government said it still considered the fixed price valid and would keep negotiating; in August 2025 it said 'it is not possible to assert a fixed price'",
+       "flows": [],
+       "source_title": "Air2030: Current challenges and future steps (Swiss Federal Council, June 2025)",
+       "source_url": "https://www.admin.ch/en/newnsb/5PO2y8QQei-r",
+       "source_type": "government",
+       "accessed": "2027-01-01"
+      }
+     ],
+     "signs": [
+      "The two sides describe the same price in different ways",
+      "The weapon is bought through another government, not straight from the maker",
+      "The contract has no court or outside judge for disputes",
+      "The buyer's government says it has legal opinions backing its view"
+     ],
+     "rules_out": [
+      "The contract's own price clause would show who has to pay for cost rises",
+      "If the buyer ordered extra items, that would explain the rise instead"
+     ]
+    },
+    {
+     "id": "P254-r11",
+     "short": "Buying many before testing is finished",
+     "band": 2,
+     "tone": "negative",
+     "legality": "legal",
+     "legality_by_country": [],
+     "reason": "The military orders a lot of ships or aircraft before tests are complete, to get them sooner or to keep builders competing, and later fixes cost more.",
+     "how_it_works": "When design, building and testing happen at the same time, problems can turn up after ships are already being built. Each fix can then mean redoing finished work. The US Navy first planned to build one or two Littoral Combat Ships and learn from them. It dropped that plan because it thought two competing shipyards could not be expected to build so few. The ship was meant to cost $220 million; Congress later raised the limit twice, to $460 million and then $480 million. Auditors also blamed design changes and the usual high cost of the first ships in a new class.",
+     "cases": [
+      {
+       "name": "GAO report on the US Navy's Littoral Combat Ship",
+       "year": 2013,
+       "country": "USA",
+       "place": "United States",
+       "lat": 39.7837,
+       "lon": -100.4459,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "legislative",
+       "actor_type": "navy shipbuilding programme",
+       "what_happened": "The US Government Accountability Office said the programme faced problems because design, production and testing were happening at the same time. The Navy would have bought or contracted for more than half of the planned ships before key tests were finished. The first ships cost well above estimates and each arrived nearly two years late. The GAO said changes made late can raise costs and lengthen schedules.",
+       "outcome": "audit report published; the Defense Department disagreed with the recommendations and said slowing ship purchases would raise prices",
+       "flows": [],
+       "source_title": "Navy Shipbuilding: Significant Investments in the Littoral Combat Ship Continue Amid Substantial Unknowns about Capabilities, Use, and Cost (GAO-13-530)",
+       "source_url": "https://www.gao.gov/assets/660/656255.txt",
+       "source_type": "government",
+       "accessed": "2027-01-01"
+      }
+     ],
+     "signs": [
+      "Large orders are signed while test reports are still to come",
+      "Ships or jets already delivered go back for changes",
+      "Officials say stopping or slowing orders would cost more",
+      "Auditors use the word 'concurrent' or 'concurrency'"
+     ],
+     "rules_out": []
     },
     {
      "id": "P254-r6",
@@ -1069,6 +1205,44 @@
       "The seller refuses to show what the part costs to make",
       "Orders are many and small, each below the level where cost data is required"
      ]
+    },
+    {
+     "id": "P254-r12",
+     "short": "Buyer did not check the builder's figures",
+     "band": 3,
+     "tone": "negative",
+     "legality": "legal",
+     "legality_by_country": [],
+     "reason": "The ministry accepts the builder's own numbers for hours and outside work without testing them, so it pays more than the job needed.",
+     "how_it_works": "When one shipyard gets a big job by negotiation, the ministry has to check the yard's claims itself. India's national auditor said payments for its aircraft carrier were based on too many working hours per ton of ship, and put the extra at about 476 crore rupees. It also said the ministry did not work out how much of the job would go to outside firms or what that would cost. The parts of the report we read do not say anyone broke the law.",
+     "cases": [
+      {
+       "name": "India's auditor on payments to Cochin Shipyard",
+       "year": 2016,
+       "country": "IND",
+       "place": "Kochi, Kerala (Cochin Shipyard)",
+       "lat": 9.9679,
+       "lon": 76.2444,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "legislative",
+       "actor_type": "defence ministry and state shipyard",
+       "what_happened": "The auditor said the number of working hours per ton had been set too high, so the shipyard was paid about 476.15 crore rupees more than it should have been. It said the ministry 'failed to negotiate/quantify the sub-contracted work/cost', which helped the yard.",
+       "outcome": "audit report published (no legal action); the navy's design office said payments followed agreed milestones, and the auditor called that reply 'evasive'",
+       "flows": [],
+       "source_title": "Performance Audit on Construction of Indigenous Aircraft Carrier, Chapter 2 (Comptroller and Auditor General of India)",
+       "source_url": "https://d1jmc0u14z2tmp.cloudfront.net/uploads/download_audit_report/2016/Chapter%202%20%20Performance%20Audit%20on%20Construction%20of%20Indigenous%20Aircraft%20Carrier.pdf",
+       "source_type": "government",
+       "accessed": "2027-01-01"
+      }
+     ],
+     "signs": [
+      "There was only one builder in the talks",
+      "The builder will not say, or does not record, what outside firms were paid",
+      "Auditors say the hours or labour rates were set too high",
+      "The ministry has no independent estimate of its own"
+     ],
+     "rules_out": []
     },
     {
      "id": "P254-r7",
@@ -1162,6 +1336,44 @@
       "Reports or studies are bought that nobody seems to use",
       "Fraud investigators open a case on the contract"
      ]
+    },
+    {
+     "id": "P254-r13",
+     "short": "Official raises prices for a future employer",
+     "band": 4,
+     "tone": "negative",
+     "legality": "illegal",
+     "legality_by_country": [],
+     "reason": "An official agrees to pay a company more than the job is worth because the official wants a job there, or relatives already work there.",
+     "how_it_works": "An official who sets prices is supposed to bargain for the public. If the same person hopes to be hired by the seller, a higher price can win favour. A former US Air Force buying official admitted she agreed to a higher price for Boeing tanker aircraft than she thought was right. She called it a 'parting gift to Boeing', her future employer. No money needs to change hands in secret, which makes this different from a bribe or kickback.",
+     "cases": [
+      {
+       "name": "Former US Air Force official Darleen Druyun and Boeing",
+       "year": 2004,
+       "country": "USA",
+       "place": "United States",
+       "lat": 39.7837,
+       "lon": -100.4459,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "judicial",
+       "actor_type": "senior air force buying official",
+       "what_happened": "Darleen Druyun admitted agreeing to a higher price for tanker aircraft than she believed was appropriate, as a 'parting gift to Boeing'. Her dealings also affected work on NATO radar planes, C-130 upgrades and a C-17 payment claim. She said the jobs her daughter and son-in-law had at Boeing influenced her decisions.",
+       "outcome": "pleaded guilty to conspiracy to break a US conflict of interest law and was sentenced to nine months in federal prison",
+       "flows": [],
+       "source_title": "Former Air Force official gets nine months in prison (US Air Force)",
+       "source_url": "https://www.af.mil/News/Article-Display/Article/135899/former-air-force-official-gets-nine-months-in-prison",
+       "source_type": "government",
+       "accessed": "2027-01-01"
+      }
+     ],
+     "signs": [
+      "An official leaves to work for a company they used to buy from",
+      "Relatives of the official work for the supplier",
+      "The agreed price is higher than the official's own staff advised",
+      "Old contracts are reopened and checked after the official leaves"
+     ],
+     "rules_out": []
     },
     {
      "id": "P254-r9",
@@ -6568,6 +6780,25 @@
        "source_url": "https://www.bundestag.de/1195336",
        "source_type": "government",
        "accessed": "2026-12-31"
+      },
+      {
+       "name": "Fukuoka City gives the Self-Defense Forces a list of 18 and 22-year-olds",
+       "year": 2026,
+       "country": "JPN",
+       "place": "Fukuoka, Japan",
+       "lat": 33.5899,
+       "lon": 130.4018,
+       "place_precision": "city",
+       "level": "city-municipal",
+       "branch": "executive",
+       "actor_type": "city government",
+       "what_happened": "The city gave Japan's military, the Self-Defense Forces, the names and addresses of residents turning 18 or 22 that year. The city says the list is only for mailing recruitment guides. People could ask in advance to be left off.",
+       "outcome": "the list covered 30,291 people; 577 people who had asked to be left out were removed; the city says consent is not required by law",
+       "flows": [],
+       "source_title": "Fukuoka City page on Self-Defense Forces recruitment (in Japanese)",
+       "source_url": "https://www.city.fukuoka.lg.jp/shimin/kusei-suishin/life/jieikanntoubosyuu.html",
+       "source_type": "government",
+       "accessed": "2027-01-01"
       }
      ],
      "signs": [
@@ -6720,6 +6951,25 @@
        "source_url": "https://www.militarytimes.com/?p=79953",
        "source_type": "news report",
        "accessed": "2026-12-31"
+      },
+      {
+       "name": "French minister on the national youth service and joining up",
+       "year": 2022,
+       "country": "FRA",
+       "place": "Paris, France (Senate hearing)",
+       "lat": 48.8485,
+       "lon": 2.3378,
+       "place_precision": "address",
+       "level": "national",
+       "branch": "executive",
+       "actor_type": "junior armed forces minister",
+       "what_happened": "A minister told a Senate inquiry about the armed forces' plans for young people. She said the second phase of the volunteer youth service (SNU) aims to \"convince the young person to consider a commitment\" (\"un engagement\"), in her ministry or another one. She also said defence classes in schools reached more than 10,500 pupils, but did not describe those classes as recruiting.",
+       "outcome": "the minister said defence classes had grown from 217 to 420 since 2017 and that she aimed to double them",
+       "flows": [],
+       "source_title": "Geneviève Darrieussecq, Senate hearing on citizenship, 12 January 2022 (in French)",
+       "source_url": "https://www.vie-publique.fr/discours/283756-genevieve-darrieussecq-12012022-formation-des-citoyens",
+       "source_type": "government",
+       "accessed": "2027-01-01"
       }
      ],
      "signs": [
@@ -6727,6 +6977,44 @@
       "Retired or serving soldiers teach the class",
       "The class runs for several years",
       "Recruiters come to class events"
+     ],
+     "rules_out": []
+    },
+    {
+     "id": "P264-r9",
+     "short": "Building up a trained reserve",
+     "band": 2,
+     "tone": "neutral",
+     "legality": "legal",
+     "legality_by_country": [],
+     "reason": "The military wants more people with basic training who it can call on later, even if they never become full-time soldiers.",
+     "how_it_works": "School classes can teach basic military skills before pupils finish school. In Poland, military preparation classes have 230 lessons, more than 170 of them practical, and end with a training camp. Graduates who take the military oath go into the reserve. They can also join the army or get extra points when applying to a military university.",
+     "cases": [
+      {
+       "name": "Poland's military preparation classes",
+       "year": 2021,
+       "country": "POL",
+       "place": "Poland",
+       "lat": 52.2159,
+       "lon": 19.1344,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "executive",
+       "actor_type": "defence ministry",
+       "what_happened": "About 7,000 pupils were in military classes at 147 secondary schools, and the defence ministry planned 40 more classes. An army unit sponsors each class. The report said the ministry's recruitment programme aims to increase the number of soldiers and reservists.",
+       "outcome": "the ministry gave 20 permits for new classes that year after receiving 113 applications",
+       "flows": [],
+       "source_title": "Polish defence ministry plans to open more military classes (Rzeczpospolita, in Polish)",
+       "source_url": "https://www.rp.pl/wojsko/art19040331-mon-zamierza-uruchomic-wiecej-klas-wojskowych",
+       "source_type": "news report",
+       "accessed": "2027-01-01"
+      }
+     ],
+     "signs": [
+      "The class teaches practical military skills as well as theory",
+      "A local army unit sponsors the class",
+      "The course ends with a camp or an oath",
+      "Leaflets mention the reserve as well as full-time jobs"
      ],
      "rules_out": []
     },
@@ -6880,6 +7168,88 @@
      ],
      "rules_out": [
       "Published figures on recruits by age would show how much the army depends on under-18s"
+     ]
+    },
+    {
+     "id": "P264-r10",
+     "short": "Finding young drone talent early",
+     "band": 3,
+     "tone": "negative",
+     "legality": "grey",
+     "legality_by_country": [],
+     "reason": "Modern armies need drone pilots, programmers and engineers, and games and school contests can find skilled teenagers early.",
+     "how_it_works": "A game can teach the basics, and contests then pick out the best players. In Russia, an investigation by The Insider described a path from the drone game Berloga to contests and projects linked to weapons makers. Players could earn 10 extra points on the state school exam. The head of a partner company said the contests help firms \"look for talented young staff while they're still in school\".",
+     "cases": [
+      {
+       "name": "The Berloga drone game in Russia",
+       "year": 2025,
+       "country": "RUS",
+       "place": "Russia",
+       "lat": 64.6863,
+       "lon": 97.7453,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "executive",
+       "actor_type": "state-backed agency and defence companies",
+       "what_happened": "The Insider reported that Berloga teaches school pupils to fly drones in a game about protecting \"energy honey\". It said the best pupils moved on to contests and projects linked to defence companies. One teenager said pupils \"were forbidden to say that it was needed for the war\".",
+       "outcome": "investigative report published; officially the game has no connection to the war",
+       "flows": [],
+       "source_title": "The Insider investigation of Russia's Berloga programme",
+       "source_url": "https://theins.press/en/inv/283351",
+       "source_type": "investigative report",
+       "accessed": "2027-01-01"
+      }
+     ],
+     "signs": [
+      "A game or contest about drones gives extra exam points",
+      "The prizes or sponsors come from defence companies",
+      "Top players are invited to camps or engineering projects",
+      "Organisers avoid questions about military use"
+     ],
+     "rules_out": [
+      "A sponsor list or contract would show if defence companies are involved",
+      "Drone clubs with only civilian partners, such as farming or rescue groups, point away from this reason"
+     ]
+    },
+    {
+     "id": "P264-r11",
+     "short": "Enlisting children under occupation",
+     "band": 4,
+     "tone": "negative",
+     "legality": "illegal",
+     "legality_by_country": [],
+     "reason": "An occupying power can use schools to win over local children so that they later join its army.",
+     "how_it_works": "In parts of Ukraine held by Russia, a UN Commission of Inquiry found that schools were used to promote joining the Russian army. Military training was compulsory in school and included handling weapons and shooting exercises. The findings came from an investigation that drew on accounts from 162 children, young people, families and teachers.",
+     "cases": [
+      {
+       "name": "UN Commission of Inquiry on schools in occupied Ukraine",
+       "year": 2026,
+       "country": "UKR",
+       "place": "Russian-occupied areas of Ukraine",
+       "lat": 49.4872,
+       "lon": 31.2718,
+       "place_precision": "country",
+       "level": "international",
+       "branch": "agency-regulator",
+       "actor_type": "UN commission of inquiry",
+       "what_happened": "The commission looked at how Russian authorities treated children in occupied areas from February 2022 to November 2026. It found that military training was compulsory in school and that one goal was to \"promote enlistment in the Russian military\".",
+       "outcome": "the commission found the war crime of inhuman treatment, the crime against humanity of persecution and breaches of the Convention on the Rights of the Child, over the wider treatment of children in schools; these are inquiry findings, not a court conviction, and Russia had not responded to the draft",
+       "flows": [],
+       "source_title": "UN report on militarization of children in occupied Ukraine (RFE/RL)",
+       "source_url": "https://www.rferl.org/a/un-report-militarization-children-ukraine-war-crime/33920464.html",
+       "source_type": "news report",
+       "accessed": "2027-01-01"
+      }
+     ],
+     "signs": [
+      "The school is in an area held by a foreign army",
+      "Weapons training is compulsory",
+      "Soldiers of the occupying army are presented as heroes in class",
+      "Lessons in the children's own language or history have been removed"
+     ],
+     "rules_out": [
+      "Reports by UN investigators or court rulings about the area would confirm it",
+      "A voluntary class run by the country's own government is a different situation"
      ]
     },
     {

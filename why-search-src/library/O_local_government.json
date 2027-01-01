@@ -1083,6 +1083,139 @@
      ]
     },
     {
+     "id": "O239-r9",
+     "short": "Not enough electricity for the project",
+     "band": 1,
+     "tone": "neutral",
+     "legality": "legal",
+     "legality_by_country": [],
+     "reason": "The council refuses or holds back a project because the local power network cannot supply it.",
+     "how_it_works": "A very large building can need more power than the local grid can spare. In Dublin, the council refused a 72,400 square metre Google data centre with eight data halls. One reason it gave was 'the existing insufficient capacity in the electricity network (grid)'. Projects that need a lot of power are more likely to hit this limit than ordinary homes.",
+     "cases": [
+      {
+       "name": "Google data centre refused at Grange Castle, Dublin",
+       "year": 2024,
+       "country": "IRL",
+       "place": "Grange Castle Business Park, Dublin",
+       "lat": 53.3213,
+       "lon": -6.4517,
+       "place_precision": "address",
+       "level": "county-district",
+       "branch": "executive",
+       "actor_type": "county council and technology company",
+       "what_happened": "Google asked to build a third phase of its data centre campus, a 72,400 square metre building with eight data halls. South Dublin County Council pointed to a lack of spare capacity in the electricity grid. It also cited a lack of renewable energy made on the site. Environmental groups had objected because of the effect on Ireland's carbon limits.",
+       "outcome": "South Dublin County Council refused permission; Google could appeal to the national planning board",
+       "flows": [],
+       "source_title": "Permission for Google data centre denied (RTE News)",
+       "source_url": "https://www.rte.ie/news/business/2024/0827/1466894-permission-for-google-data-centre-denied",
+       "source_type": "news report",
+       "accessed": "2027-01-01"
+      }
+     ],
+     "signs": [
+      "The refusal letter names the electricity grid",
+      "The project is a data centre or another heavy power user",
+      "Smaller buildings nearby still get permission",
+      "The council asks how the project will get or make its own power"
+     ],
+     "rules_out": []
+    },
+    {
+     "id": "O239-r10",
+     "short": "Protecting rivers and wildlife from pollution",
+     "band": 1,
+     "tone": "neutral",
+     "legality": "legal",
+     "legality_by_country": [],
+     "reason": "Councils hold back new homes because the extra waste water could harm protected rivers and wetlands.",
+     "how_it_works": "Some protected waters in England already have too many nitrates and phosphates, which make algae grow. The government's nature adviser, Natural England, said builders in those areas must show they have cancelled out any extra nutrients before a project can go ahead. In 2023 the government said this covered 62 local authority areas and affected about 16,500 homes a year. Some homes that already had planning permission were stuck too.",
+     "cases": [
+      {
+       "name": "England's nutrient neutrality rules",
+       "year": 2023,
+       "country": "GBR",
+       "place": "England",
+       "lat": 52.531,
+       "lon": -1.2649,
+       "place_precision": "region",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "nature adviser, local councils and builders",
+       "what_happened": "Natural England's advice on nutrient pollution applied in 27 river catchments across 62 local authority areas, about 14% of England's land. The government said it affected about 16,500 homes a year, or more than 100,000 by the end of the decade. Small builders were hit especially hard.",
+       "outcome": "the government proposed changing the law so that waste water from new homes would no longer hold up planning decisions; the page was withdrawn on 20 September 2023 after a House of Lords vote",
+       "flows": [],
+       "source_title": "Nutrient neutrality announcement: explainer (withdrawn GOV.UK guidance)",
+       "source_url": "https://www.gov.uk/guidance/nutrient-neutrality-announcement-explainer",
+       "source_type": "government",
+       "accessed": "2027-01-01"
+      }
+     ],
+     "signs": [
+      "Many housing projects along the same river stop at the same time",
+      "Letters mention nitrates, phosphates or 'nutrient neutrality'",
+      "Builders pay for new wetlands or similar schemes before building",
+      "Projects that add no new overnight stays still go ahead"
+     ],
+     "rules_out": []
+    },
+    {
+     "id": "O239-r11",
+     "short": "Too few staff and slow office steps",
+     "band": 1,
+     "tone": "neutral",
+     "legality": "legal",
+     "legality_by_country": [],
+     "reason": "Permits wait because the office does not have enough people, or passes files between teams that want different things.",
+     "how_it_works": "Each permit needs trained people to check it, so empty jobs mean longer queues. In Toronto, almost 20 per cent of jobs in intake and plan review were vacant at the start of 2023, and 55% of sampled applications missed their time limits. In Ottawa, an audit blamed bottlenecks and inconsistent expectations between departments. The step between city approval and land registration there grew from an average of 284 days to 649 days.",
+     "cases": [
+      {
+       "name": "Toronto audit of building permit reviews",
+       "year": 2024,
+       "country": "CAN",
+       "place": "Toronto, Ontario",
+       "lat": 43.6535,
+       "lon": -79.3839,
+       "place_precision": "city",
+       "level": "city-municipal",
+       "branch": "agency-regulator",
+       "actor_type": "city auditor general and building division",
+       "what_happened": "The city's auditor general checked 58 building permit files. 32 of them (55%) missed legal or internal time limits, by about 17 working days on average. Almost 20 per cent of intake and plan review jobs were vacant at the start of 2023, and 12 of the files reached review with required documents missing. The audit also said the city did not track the reasons for delays.",
+       "outcome": "audit report published (no finding that anyone broke the law)",
+       "flows": [],
+       "source_title": "Toronto Building Division: Audit of Intake and Plan Review of Applications for Building Permits",
+       "source_url": "https://www.toronto.ca/legdocs/mmis/2024/au/bgrd/backgroundfile-243032.pdf",
+       "source_type": "government",
+       "accessed": "2027-01-01"
+      },
+      {
+       "name": "Ottawa audit of the step after development approval",
+       "year": 2025,
+       "country": "CAN",
+       "place": "Ottawa, Ontario",
+       "lat": 45.4209,
+       "lon": -75.6901,
+       "place_precision": "city",
+       "level": "city-municipal",
+       "branch": "agency-regulator",
+       "actor_type": "city auditor general and city departments",
+       "what_happened": "The auditor general found that the stage between city approval and land registration was getting slower. It took 649 days on average for projects registered in the latest year studied, up from 284 days in 2022, though a few very slow cases pushed the average up. Until September 2025 the city had no lawyers working only on development agreements.",
+       "outcome": "the audit made seven recommendations; the city solicitor said two lawyers now work only on these agreements",
+       "flows": [],
+       "source_title": "'Pain points' found by city audit into sluggish housing development process (CBC News)",
+       "source_url": "https://www.cbc.ca/lite/story/1.7632804",
+       "source_type": "news report",
+       "accessed": "2027-01-01"
+      }
+     ],
+     "signs": [
+      "Job adverts for plan reviewers stay open for months",
+      "Simple projects and big projects are both late",
+      "Different departments send the applicant different instructions",
+      "The office returns files because documents are missing"
+     ],
+     "rules_out": []
+    },
+    {
      "id": "O239-r3",
      "short": "Neighbours use appeals and environmental law",
      "band": 2,
@@ -1176,6 +1309,66 @@
      ]
     },
     {
+     "id": "O239-r12",
+     "short": "Government policy against one group's building",
+     "band": 3,
+     "tone": "negative",
+     "legality": "grey",
+     "legality_by_country": [],
+     "reason": "Political leaders tell planners not to approve building plans for one group, so most of that group's permit requests are refused.",
+     "how_it_works": "A permit usually needs an approved plan for the area. If leaders do not let plans through, officials can refuse each request by saying the land is not zoned for building. In Area C of the West Bank, which Israel administers, 98 of 4,422 Palestinian permit requests were granted from 2009 to 2018. In 2018 the head of Israel's Civil Administration said almost no planning was being approved for Palestinians, on the orders of political leaders. Israeli authorities give other reasons for refusals, including zoning and building that began before a permit was requested.",
+     "cases": [
+      {
+       "name": "Head of Israel's Civil Administration on Palestinian building plans",
+       "year": 2018,
+       "country": "PSE",
+       "place": "Area C, West Bank",
+       "lat": 32.2591,
+       "lon": 35.3016,
+       "place_precision": "region",
+       "level": "national",
+       "branch": "executive",
+       "actor_type": "military-run civil administration and national government",
+       "what_happened": "The head of the Civil Administration told a parliament committee that 'there is just about no planning being approved for the Palestinian sector', and that this followed a 'directive of the political echelon'. A Defense Ministry official later said he meant only master building plans, and that work on existing Palestinian infrastructure was going on. In 2015, 7 of 385 permit requests had been approved.",
+       "outcome": "statement to a parliament committee (no legal finding); the Prime Minister's Office declined to comment on the directive",
+       "flows": [],
+       "source_title": "Defense official: Government ordering us not to approve Palestinian construction (The Times of Israel)",
+       "source_url": "https://www.timesofisrael.com/defense-official-government-ordering-us-not-to-approve-palestinian-construction/",
+       "source_type": "news report",
+       "accessed": "2027-01-01"
+      },
+      {
+       "name": "UN report on Palestinian building plans in Area C",
+       "year": 2021,
+       "country": "PSE",
+       "place": "Area C, West Bank",
+       "lat": 32.2591,
+       "lon": 35.3016,
+       "place_precision": "region",
+       "level": "international",
+       "branch": "agency-regulator",
+       "actor_type": "UN humanitarian office; Israeli Civil Administration",
+       "what_happened": "The UN humanitarian office, using data from the group Peace Now, said 98 of 4,422 Palestinian permit requests in Area C were granted from 2009 to 2018. It said most were rejected because the land had not been zoned for construction. Palestinian communities had submitted 109 outline plans, and five had been approved. Approved plans for Palestinian communities covered less than one per cent of Area C, while plans for Israeli settlements covered at least 8.5 per cent.",
+       "outcome": "report published (no court ruling in the source)",
+       "flows": [],
+       "source_title": "Most Palestinian plans to build in Area C not approved (UN OCHA)",
+       "source_url": "https://ochaopt.org/content/most-palestinian-plans-build-area-c-not-approved",
+       "source_type": "government",
+       "accessed": "2027-01-01"
+      }
+     ],
+     "signs": [
+      "Almost every request from one group is refused, year after year",
+      "Refusals say the land is not zoned, while area plans for that group stay unapproved",
+      "Other communities nearby have approved plans and keep building",
+      "An official says in public that the instruction came from political leaders"
+     ],
+     "rules_out": [
+      "It is supported when officials say they were ordered not to approve plans, or when approval rates differ sharply between groups asking for similar things.",
+      "It is weakened if similar requests from other groups are refused just as often for the same planning reasons."
+     ]
+    },
+    {
      "id": "O239-r5",
      "short": "Bribes and gifts to inspectors for favours",
      "band": 4,
@@ -1241,6 +1434,25 @@
        "source_url": "https://www.nyc.gov/assets/doi/press-releases/2015/jul/pr20sentencings_71615.pdf",
        "source_type": "government",
        "accessed": "2026-12-31"
+      },
+      {
+       "name": "ICAC Operation Galley: Hurstville councillors and a developer",
+       "year": 2023,
+       "country": "AUS",
+       "place": "Hurstville, Sydney, New South Wales",
+       "lat": -33.9607,
+       "lon": 151.1004,
+       "place_precision": "city",
+       "level": "city-municipal",
+       "branch": "legislative",
+       "actor_type": "local councillors and property developer",
+       "what_happened": "The state's anti-corruption commission looked at council votes on two building projects in Hurstville. It found that a developer gave two councillors about $70,000 each in 2015 and $100,000 each in 2018 to reward or encourage decisions that helped his projects. It also found that the councillors voted for the projects without declaring their interests.",
+       "outcome": "the commission found that three former councillors and the developer engaged in serious corrupt conduct; it recommended asking the public prosecutor for advice on prosecuting some of those involved",
+       "flows": [],
+       "source_title": "NSW ICAC Operation Galley: findings of serious corrupt conduct",
+       "source_url": "https://www.icac.nsw.gov.au/ArticleDocuments/1027/NSW%20ICAC%20Operation%20Galley%20findings%20of%20serious%20corrupt%20conduct.pdf.aspx",
+       "source_type": "government",
+       "accessed": "2027-01-01"
       }
      ],
      "signs": [
@@ -2768,6 +2980,44 @@
      ]
     },
     {
+     "id": "O242-r9",
+     "short": "One big deal gets a bigger discount",
+     "band": 1,
+     "tone": "positive",
+     "legality": "legal",
+     "legality_by_country": [],
+     "reason": "A ministry buys software for all schools in one deal because the supplier then offers a much lower price.",
+     "how_it_works": "One central buyer signs with a large software company, and schools use the software without paying for it themselves. In New Zealand the education ministry spends over $10 million a year on deals with Microsoft and Google. It called Microsoft's discounts \"extremely large\". It also said central funding had cut costs for schools.",
+     "cases": [
+      {
+       "name": "New Zealand's national Microsoft and Google deals for schools",
+       "year": 2023,
+       "country": "NZL",
+       "place": "New Zealand",
+       "lat": -41.5001,
+       "lon": 172.8344,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "executive",
+       "actor_type": "national education ministry",
+       "what_happened": "The ministry pays for Microsoft and Google software that schools use at no cost to them. Its Microsoft contract is worth $27 million over three years, and its Google contract is worth $10.5 million for 2018 to 2024. The ministry called the Microsoft deal \"great value for money\" and said schools are free to decide what they use.",
+       "outcome": "news report based on official documents; no legal action",
+       "flows": [],
+       "source_title": "US edtech deeply embedded in NZ school system, with discounted prices, additional benefits (RNZ)",
+       "source_url": "https://www.rnz.co.nz/news/national/504617/us-edtech-deeply-embedded-in-nz-school-system-with-discounted-prices-additional-benefits",
+       "source_type": "news report",
+       "accessed": "2027-01-01"
+      }
+     ],
+     "signs": [
+      "The software is free to the school because someone else pays",
+      "Schools all over the country or region have the same software",
+      "A ministry or group of schools signed the contract, not one school",
+      "Officials talk about discounts when they explain the deal"
+     ],
+     "rules_out": []
+    },
+    {
      "id": "O242-r3",
      "short": "Already tied to one publisher, plus state refunds",
      "band": 2,
@@ -2840,6 +3090,44 @@
       "No one can point to evidence that the product works",
       "The district bought it when extra one-off money was available"
      ]
+    },
+    {
+     "id": "O242-r10",
+     "short": "Changing supplier would cost too much",
+     "band": 2,
+     "tone": "neutral",
+     "legality": "legal",
+     "legality_by_country": [],
+     "reason": "Schools already use one company's software every day, so staying with that company is easier than switching.",
+     "how_it_works": "Teachers build lessons around the tools they know. A new supplier would mean retraining staff and moving files, so the old supplier has an advantage at every renewal. New Zealand's education ministry gave this kind of reason when it asked to skip an open tender for Microsoft licences. It said a change of software \"would cause significant inconvenience and costs for schools\".",
+     "cases": [
+      {
+       "name": "New Zealand ministry seeks to skip open tender for Microsoft licences",
+       "year": 2023,
+       "country": "NZL",
+       "place": "New Zealand",
+       "lat": -41.5001,
+       "lon": 172.8344,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "executive",
+       "actor_type": "national education ministry",
+       "what_happened": "The ministry asked for an exemption from open tender and pointed out that Microsoft software was \"currently deployed in many NZ schools\". The first Microsoft deal is thought to date from 2002, but the ministry says the original records are missing. Schools had also been using Google's products before the ministry began buying them.",
+       "outcome": "the Microsoft deal was renewed for three years; the ministry's chief digital officer called the missing records \"suboptimal\"; no legal action reported",
+       "flows": [],
+       "source_title": "US edtech deeply embedded in NZ school system, with discounted prices, additional benefits (RNZ)",
+       "source_url": "https://www.rnz.co.nz/news/national/504617/us-edtech-deeply-embedded-in-nz-school-system-with-discounted-prices-additional-benefits",
+       "source_type": "news report",
+       "accessed": "2027-01-01"
+      }
+     ],
+     "signs": [
+      "The same contract is renewed again and again",
+      "Officials say that switching would disrupt lessons",
+      "Other companies were not asked to bid at renewal",
+      "Nobody can easily say why the company was first chosen"
+     ],
+     "rules_out": []
     },
     {
      "id": "O242-r5",
@@ -2982,6 +3270,87 @@
       "Payments to the supplier rise quickly with no clear reason",
       "The accounts list less paid to the supplier than was really paid",
       "Invoices do not say what was delivered"
+     ]
+    },
+    {
+     "id": "O242-r11",
+     "short": "The state hands the market to its own company",
+     "band": 4,
+     "tone": "negative",
+     "legality": "illegal",
+     "legality_by_country": [],
+     "reason": "A government makes schools get their books through one state-owned company, which pushes private sellers out.",
+     "how_it_works": "Hungary changed its schoolbook laws from 2012 so that schools got books through one state-owned distributor. The government said buying centrally would strengthen the buyer's position and spend public money better. Before this, schools could choose any distributor. Europe's human rights court noted that the state company had a guaranteed 20% margin, while margins on the free market had been 11 to 16%.",
+     "cases": [
+      {
+       "name": "Könyv-Tár Kft and Others v. Hungary",
+       "year": 2018,
+       "country": "HUN",
+       "place": "Hungary",
+       "lat": 47.1818,
+       "lon": 19.5061,
+       "place_precision": "country",
+       "level": "international",
+       "branch": "judicial",
+       "actor_type": "human rights court and national government",
+       "what_happened": "Three private schoolbook distributors said new laws had taken away their customers. The European Court of Human Rights found that Hungary had \"created a monopolised market in schoolbook distribution\" and that the state-owned company had in effect taken over their clients. The government denied that there was a monopoly.",
+       "outcome": "the court held, by six votes to one, that there had been a violation of Article 1 of Protocol No. 1 (protection of property); it left the question of compensation for later and did not decide whether the government's aim was legitimate",
+       "flows": [],
+       "source_title": "Könyv-Tár Kft and Others v. Hungary (application no. 21623/13), judgment of 16 October 2018",
+       "source_url": "https://lagen.nu/dom/echr/001-186767",
+       "source_type": "court",
+       "accessed": "2027-01-01"
+      }
+     ],
+     "signs": [
+      "A new law names one company that schools must order from",
+      "The company belongs to the state",
+      "Local bookshops or distributors lose their school orders",
+      "Other companies can take part only if they are invited"
+     ],
+     "rules_out": [
+      "A central contract on its own is not illegal. Here the court looked at how the change wiped out existing businesses."
+     ]
+    },
+    {
+     "id": "O242-r12",
+     "short": "Officials tilted the contest for a favoured company",
+     "band": 4,
+     "tone": "negative",
+     "legality": "illegal",
+     "legality_by_country": [],
+     "reason": "Senior officials want one company to win, so they bend the selection process to help it.",
+     "how_it_works": "An official close to a company can pass messages to it during bidding, ignore warnings and fill the judging panel with allies. In the state of Victoria, Australia, the anti-corruption commission looked at a school web portal called Ultranet. It reported improper messages meant to influence the tender and a likely attempt at \"stacking\" the assessment team. It estimated the failed project could have cost $127 million to $240 million, against an official figure of $60.5 million.",
+     "cases": [
+      {
+       "name": "Operation Dunham: Victoria's Ultranet school portal",
+       "year": 2017,
+       "country": "AUS",
+       "place": "Melbourne, Victoria (court where charges were listed)",
+       "lat": -37.8142,
+       "lon": 144.9632,
+       "place_precision": "city",
+       "level": "state-province",
+       "branch": "agency-regulator",
+       "actor_type": "anti-corruption commission and state education department",
+       "what_happened": "The commission said the tender was corrupted so that a group led by Oracle and CSG would win. It said a senior official rejected advice that Oracle was too close to the project and that the bid was too risky. He also exchanged secret emails with Oracle during the bidding. He later went to work for CSG.",
+       "outcome": "the commission's report was tabled in Parliament on 27 January 2017; three people were charged in 2018 with obtaining property by deception, and one of them also with misconduct in public office (the court results are not covered by this source)",
+       "flows": [],
+       "source_title": "Ultranet tender 'corrupted' by official's profit fantasy, says IBAC (iTnews); details of improper conduct from an IBAC report of September 2017, https://ibac.vic.gov.au/media/833/download; charges from IBAC, https://www.ibac.vic.gov.au/article/ibac-charges-three-people-following-investigation-into-corrupted-ultranet-project",
+       "source_url": "https://www.itnews.com.au/news/ultranet-tender-corrupted-by-officials-profit-fantasy-says-ibac-448927",
+       "source_type": "news report",
+       "accessed": "2027-01-01"
+      }
+     ],
+     "signs": [
+      "Experts warned against the winning bid and were overruled",
+      "The people judging the bids are friends or allies of one official",
+      "An official takes a job with the winning company later",
+      "The final cost is far above the figure first announced"
+     ],
+     "rules_out": [
+      "It would be confirmed by an official inquiry, court or audit finding that the process was improper, as in Victoria.",
+      "It is ruled out if records show that all bidders got the same information and the best-scoring bid won."
      ]
     },
     {
@@ -4665,6 +5034,25 @@
        "source_type": "investigative report",
        "flows": [],
        "accessed": "2026-12-31"
+      },
+      {
+       "name": "UK safety camera partnerships",
+       "year": 2004,
+       "country": "GBR",
+       "place": "United Kingdom",
+       "lat": 54.7024,
+       "lon": -3.2766,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "executive",
+       "actor_type": "transport minister",
+       "what_happened": "The transport minister told Parliament that 'the sole objective of safety cameras is to save lives and reduce injuries'. By 2002-03, 24 partnerships of police and local road authorities were in the scheme. The number of people killed or seriously injured at camera sites fell by 40 per cent, or 870 fewer people a year.",
+       "outcome": "evaluation findings reported to Parliament in a written statement (no legal action)",
+       "flows": [],
+       "source_title": "Safety Cameras (House of Commons written statement, 15 June 2004)",
+       "source_url": "https://api.parliament.uk/historic-hansard/written-statements/2004/jun/15/safety-cameras",
+       "source_type": "government",
+       "accessed": "2027-01-01"
       }
      ],
      "signs": [
@@ -4702,6 +5090,25 @@
        "source_type": "news report",
        "flows": [],
        "accessed": "2026-12-31"
+      },
+      {
+       "name": "France's automated speed camera programme",
+       "year": 2003,
+       "country": "FRA",
+       "place": "France",
+       "lat": 46.6034,
+       "lon": 1.8883,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "executive",
+       "actor_type": "national government",
+       "what_happened": "France passed a law in June 2003 that allowed speed cameras on a large scale, and the first one opened on 27 October 2003. A later Senate report said the aim was to fight drivers' feeling that they would never be punished. Checks would become more frequent, and fines would arrive in days instead of months. The plan was for 1,000 cameras by 2005.",
+       "outcome": "cameras rolled out; a 2017 Senate report said road deaths had begun to fall more slowly or rise again, which raised questions about how well cameras still worked",
+       "flows": [],
+       "source_title": "Sur la politique d'implantation des radars (Senate information report no. 644, 2016-2017)",
+       "source_url": "https://www.senat.fr/rap/r16-644/r16-6441.html",
+       "source_type": "government",
+       "accessed": "2027-01-01"
       }
      ],
      "signs": [
@@ -4710,6 +5117,63 @@
       "Officials talk about changing driver habits everywhere, not about one dangerous spot",
       "A warning period comes before fines start"
      ]
+    },
+    {
+     "id": "O246-r8",
+     "short": "Fines cover the cost of running cameras",
+     "band": 2,
+     "tone": "neutral",
+     "legality": "legal",
+     "legality_by_country": [],
+     "reason": "A government lets the fines pay for the cameras, so it can put up and run more of them without taking money from other services.",
+     "how_it_works": "Cameras cost money to buy, run and repair, and police and councils may not want to pay from their own budgets. From 2000, a UK scheme let local partnerships claim those costs back from the fines, with anything left over going to the national Treasury. In its first three years fines brought in about £98.9 million and about £79.3 million went back to the partnerships. This differs from filling a budget, because the money returned was for camera enforcement and driver education.",
+     "cases": [
+      {
+       "name": "UK cost recovery scheme for safety cameras",
+       "year": 2004,
+       "country": "GBR",
+       "place": "United Kingdom",
+       "lat": 54.7024,
+       "lon": -3.2766,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "executive",
+       "actor_type": "transport department, police and local councils",
+       "what_happened": "Camera fines used to go to the Treasury, so police and councils could not use them to run cameras. A pilot in eight areas began in April 2000 and was extended nationally in 2001. It let partnerships recover enforcement and education costs from the fines. In one survey, about half of people agreed that cameras were 'an easy way of making money out of motorists'.",
+       "outcome": "evaluation report published; any surplus went to the Treasury (no legal action)",
+       "flows": [],
+       "source_title": "The national safety camera programme: Three-year evaluation report",
+       "source_url": "https://discovery-pp.ucl.ac.uk/id/eprint/1338/1/2004_31.pdf",
+       "source_type": "study",
+       "accessed": "2027-01-01"
+      },
+      {
+       "name": "France's special account for camera fines",
+       "year": 2017,
+       "country": "FRA",
+       "place": "France",
+       "lat": 46.6034,
+       "lon": 1.8883,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "legislative",
+       "actor_type": "Senate finance committee",
+       "what_happened": "A Senate report looked at where camera fines go. About 26% paid for the cameras themselves, and about 46% went to a national agency that funds transport projects. The report estimated camera fines at about 843.6 million euros in the 2017 budget, against running costs of 221 million euros.",
+       "outcome": "report published; it said better tracking of the money could counter the idea that cameras are a cash machine (no legal action)",
+       "flows": [],
+       "source_title": "La rentabilité des radars, parfois qualifiés de « tirelires » ou de « pompes à fric », est discutable (Senate report no. 644, 2016-2017)",
+       "source_url": "https://www.senat.fr/rap/r16-644/r16-6446.html",
+       "source_type": "government",
+       "accessed": "2027-01-01"
+      }
+     ],
+     "signs": [
+      "A law or council paper says camera fines go into a special road safety or camera fund",
+      "Money left over goes to the national treasury, not the local council",
+      "The number of cameras grows after a change in who keeps the fines",
+      "Yearly reports list both the fines collected and the cost of running the cameras"
+     ],
+     "rules_out": []
     },
     {
      "id": "O246-r3",
@@ -4758,6 +5222,44 @@
        "source_type": "news report",
        "flows": [],
        "accessed": "2026-12-31"
+      },
+      {
+       "name": "Poland's audit office on municipal guards' mobile cameras",
+       "year": 2014,
+       "country": "POL",
+       "place": "Poland",
+       "lat": 52.2159,
+       "lon": 19.1344,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "national audit office and municipal guards",
+       "what_happened": "Poland's Supreme Audit Office asked for municipal guards to lose the right to use mobile speed cameras. Its spokesman said their use was in many cases driven by a wish to top up the local budget, not by road safety. He wanted fixed cameras kept, because they stand near crash sites, schools and dangerous junctions. One lawmaker, a former guard commander, disagreed with the audit office and said the income was a big help to councils.",
+       "outcome": "report presented to parliament; the audit office called for the guards' right to use mobile cameras to be removed",
+       "flows": [],
+       "source_title": "Raport NIK o drogach. Izba: odebrać strażom miejskim prawo do używania mobilnych fotoradarów",
+       "source_url": "https://www.money.pl/gospodarka/wiadomosci/artykul/raport-nik-o-drogach-izba-odebrac-strazom,87,0,1666903.html",
+       "source_type": "news report",
+       "accessed": "2027-01-01"
+      },
+      {
+       "name": "Alberta moves to end 'cash cow' photo radar sites",
+       "year": 2024,
+       "country": "CAN",
+       "place": "Alberta",
+       "lat": 55.0013,
+       "lon": -115.0021,
+       "place_precision": "region",
+       "level": "state-province",
+       "branch": "executive",
+       "actor_type": "provincial government and municipalities",
+       "what_happened": "Alberta's transport minister said the province was getting rid of 'cash cow locations' so that photo radar would be used for safety. Photo radar had brought in $145 million the year before, and four of the top five sites in 2023 were in the Edmonton area. The head of the municipalities' association disagreed: he said cameras were improving safety and the income was a small part of local budgets.",
+       "outcome": "new limits announced, to take effect on April 1, 2025; the province aimed to shut 70 per cent of sites (no finding that any municipality broke the law)",
+       "flows": [],
+       "source_title": "Alberta photo radar changes 2025 (Global News)",
+       "source_url": "https://globalnews.ca/news/10898158/alberta-photo-radar-changes-2025",
+       "source_type": "news report",
+       "accessed": "2027-01-01"
       }
      ],
      "signs": [
