@@ -10,6 +10,7 @@ Rebuild: `python3 build.py`, which writes `../uap.html`.
 - `entries_fifth.py`: round eleven, writers, broadcasters and witnesses, two magazines, early clubs, and Iran.
 - `levels.py`: how far each entry reaches, for the level filter
 - `coverage.py`: the map compared with five outside lists, and the names still missing
+- `figures.py`: founding years and headcounts found in round twelve, laid over the entries after `prose.py`. A whole agency's or company's staff goes in the wording only and never sizes a marker.
 - `prose.py`: the text shown in each entry's box. Change it together with the facts in the entry
 - `locate.py`, `regions.py`: work out where each UFOSINT report happened. Writes `data/places.json` (counts), `data/located.json` (not kept in git) and `ufosint/corrections.json` for the culprits-tiles-more repo, which draws the circles. Run it again for each UFOSINT release
 - `second.py`: a second round for the reports `locate.py` left uncertain or unplaced. Run it straight after. It needs GeoNames (the full list, as SQLite) and OurAirports; paths are at the top of the script
