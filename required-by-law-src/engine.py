@@ -63,9 +63,15 @@ body.story-on #topc #rd:not(.none){display:flex}
 #bev.pgv #bevBody{flex:0 1 auto}
 #bevShade.pgv{display:none}
 body:has(#bev.pgv:not(.min)) #chapBox{visibility:hidden}
-#bevBody .rb{display:inline-flex;gap:2px;align-items:flex-end;margin-right:8px;transform:translateY(1px)}
-#bevBody .rb s{display:block;width:3px;height:9px;background:#d8d2c4;text-decoration:none}
-#bevBody .rb s.o{opacity:.2}
+.rb{display:inline-flex;gap:2px;align-items:flex-end;margin-right:8px;transform:translateY(1px)}
+.rb s{display:block;width:3px;height:9px;background:#d8d2c4;text-decoration:none}
+.rb s.o{opacity:.2}
+.rchs{margin:2px 0 9px}
+.rch{display:flex;gap:7px;align-items:center;font-size:12.6px;line-height:1.3;padding:2.5px 0;cursor:pointer;color:#e6e1ea}
+.rch input{margin:0;flex:none}
+.rch .rb{margin-right:0;flex:none}
+.rch em{font-style:normal;margin-left:auto;color:var(--mute);font-size:11.4px}
+#legBody .rchs{margin:0 0 9px 22px}
 #bevBody .pg h3{margin:0 0 4px;font-size:21px;font-weight:400;color:#f0ece4;line-height:1.25}
 #bevBody .pg .who{font-size:14px;line-height:1.58;color:#e6e1ea;margin:6px 0 12px}
 #bevBody .pg .pgh{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--accent-hi);margin:12px 0 2px}
@@ -113,6 +119,25 @@ function ensureHi() {
 }
 function hiAt(ll) { try { ensureHi(); map.getSource("lawhi").setData(FC(ll.map((p) => ptF(p)))); } catch (e) {} }
 function lawHi(sites) { hiAt(sites.map((s) => [D.pts[s][0], D.pts[s][1]])); }
+/* the filter by reach: 3 much of the world, 2 several countries or a world market, 1 mostly its own country. One setting for the list, the dots and the people. */
+window.RCH = (function () {
+  const on = { 1: true, 2: true, 3: true }, LAB = { 3: "Reach much of the world", 2: "Reach several countries or a world market", 1: "Stay mostly in their own country" };
+  const has = (i) => on[MENU.inst[i].k], all = () => on[1] && on[2] && on[3];
+  const bars = (k) => '<span class="rb" title="' + LAB[k] + '"><s></s><s' + (k < 2 ? ' class="o"' : '') + '></s><s' + (k < 3 ? ' class="o"' : '') + '></s></span>';
+  const boxes = () => '<div class="rchs">' + [3, 2, 1].map((k) => '<label class="rch"><input type="checkbox" data-rch="' + k + '"' + (on[k] ? " checked" : "") + '>' + bars(k) + '<span>' + LAB[k] + '</span><em>' + MENU.inst.filter((x) => x.k === k).length + '</em></label>').join("") + '</div>';
+  const one = (i) => { const it = MENU.inst[i]; return '<span style="color:' + (it.f ? "#f0b8b4" : "#c9cfc9") + '">' + (it.f ? "● " : "○ ") + esc(it.n) + ' <span class="mute">' + it.y + '</span></span><br>'; };
+  function points() {
+    return { type: "FeatureCollection", features: D.pts.map((p, i) => [p, i, p[5].filter(has)]).filter((x) => x[2].length).map(([p, i, ids]) => {
+      const same = ids.length === p[5].length, red = ids.filter((j) => MENU.inst[j].f).length;
+      return { type: "Feature", geometry: { type: "Point", coordinates: [p[0], p[1]] }, properties: { n: p[2], i: i, r: red ? 1 : 0, s: same ? p[4] : Math.min(1, 0.22 + 0.11 * (ids.length - 1)),
+        h: same ? p[3] : "<b>" + esc(p[2]) + "</b><br>" + ids.slice(0, 6).map(one).join("") + (ids.length > 6 ? '<span class="mute">and ' + (ids.length - 6) + ' more</span><br>' : "") } };
+    }) };
+  }
+  function set(k, v) { on[k] = v; $$("[data-rch]").forEach((c) => { c.checked = on[c.dataset.rch]; });
+    if (map.getSource("schools")) map.getSource("schools").setData(points()); PPL.draw(true); PIC.refresh(); }
+  function wire(root) { $$("[data-rch]", root).forEach((c) => c.addEventListener("change", () => set(+c.dataset.rch, c.checked))); }
+  return { has, all, bars, boxes, points, set, wire, person: (i) => all() || MENU.people[i].r.some((r) => has(r[0])) };
+})();
 /* the people: one small figure for each place, merged on screen only while two places are too close to tell apart */
 window.PPL = (function () {
   const NUMS = new Set(); let only = null, lastZ = null;
@@ -130,7 +155,7 @@ window.PPL = (function () {
   function need(n) { const id = "ppl-" + n; if (!NUMS.has(n)) { NUMS.add(n); if (!map.hasImage(id)) map.addImage(id, icon(n), { pixelRatio: 2 }); } return id; }
   function group(z) {
     const S0 = 512 * Math.pow(2, z), px = (q) => { const r = Math.sin(q[1] * Math.PI / 180); return [(q[0] + 180) / 360 * S0, (0.5 - Math.log((1 + r) / (1 - r)) / (4 * Math.PI)) * S0]; };
-    const items = D.ppts.map((q, i) => ({ i: i, q: q, m: q[3].filter((x) => !only || only.has(x)) })).filter((x) => x.m.length).sort((a, b) => b.m.length - a.m.length), out = [];
+    const items = D.ppts.map((q, i) => ({ i: i, q: q, m: q[3].filter((x) => (!only || only.has(x)) && RCH.person(x)) })).filter((x) => x.m.length).sort((a, b) => b.m.length - a.m.length), out = [];
     items.forEach((x) => { const p = px(x.q), g = out.find((o) => Math.hypot(o.p[0] - p[0], o.p[1] - p[1]) < 25); if (g) g.k.push(x); else out.push({ p: p, q: x.q, k: [x] }); });
     return FC(out.map((o) => { const ids = [].concat(...o.k.map((x) => x.m)); return ptF([o.q[0], o.q[1]], { n: ids.length, img: need(ids.length), k: o.k.map((x) => x.i).join("."), one: ids.length === 1 ? ids[0] : -1,
       lab: ids.length === 1 ? MENU.people[ids[0]].n : ids.length + " people", at: o.k.length === 1 ? "At " + o.q[2] : "At " + o.k.length + " places close together" }); }));
@@ -166,31 +191,31 @@ window.PIC = (function () {
   }
   function step(d) { if (at + d < 0 || at + d >= hist.length) return; hist[at].y = $("#bevBody").scrollTop; at += d; draw(); }
   const row = (i) => { const it = MENU.inst[i]; return '<a href="#" class="mi' + (it.f ? " red" : "") + (cur && it.c === cur ? " cur" : "") + '" data-law="' + i + '"><i></i><span>' + esc(it.n) + '</span><u>' + bars(it.k) + it.y + '</u></a>'; };
-  const bars = (k) => '<span class="rb" title="' + ["", "Mostly its own country", "Several countries or a world market", "Much of the world"][k] + '"><s></s><s' + (k < 2 ? ' class="o"' : '') + '></s><s' + (k < 3 ? ' class="o"' : '') + '></s></span>';
+  const bars = RCH.bars; let fill = null;
   function menuList() {
     const q = find.menu.trim().toLowerCase();
     return MENU.fams.map((f) => {
-      const items = f.items.filter((i) => !q || MENU.inst[i].n.toLowerCase().indexOf(q) >= 0); if (q && !items.length) return "";
-      const nr = f.items.filter((i) => MENU.inst[i].f).length;
-      return '<details' + ((q || (cur && f.ch.indexOf(cur) >= 0)) ? " open" : "") + '><summary>' + esc(f.n) + '<span>' + f.items.length + ' · <i>' + nr + ' red</i></span></summary><div class="mfd">' + esc(f.d) + '</div>' + items.map(row).join("") + '</details>';
+      const items = f.items.filter((i) => RCH.has(i) && (!q || MENU.inst[i].n.toLowerCase().indexOf(q) >= 0)); if (!items.length) return "";
+      const nr = items.filter((i) => MENU.inst[i].f).length;
+      return '<details' + ((q || (cur && f.ch.indexOf(cur) >= 0)) ? " open" : "") + '><summary>' + esc(f.n) + '<span>' + items.length + ' · <i>' + nr + ' red</i></span></summary><div class="mfd">' + esc(f.d) + '</div>' + items.map(row).join("") + '</details>';
     }).join("") || '<div class="bvd">No instrument matches.</div>';
   }
   function peopleList() {
     const q = find.people.trim().toLowerCase();
-    return MENU.porder.filter((i) => !q || MENU.people[i].n.toLowerCase().indexOf(q) >= 0).map((i) => { const p = MENU.people[i];
+    return MENU.porder.filter((i) => RCH.person(i)).filter((i) => !q || MENU.people[i].n.toLowerCase().indexOf(q) >= 0).map((i) => { const p = MENU.people[i];
       return '<a href="#" class="pp" data-person="' + i + '"><span>' + esc(p.n) + '<small>' + esc(p.s) + '</small></span><u>' + p.r.length + (p.r.length === 1 ? " rule" : " rules") + '</u></a>'; }).join("") || '<div class="bvd">No name matches.</div>';
   }
   function draw() {
-    const p = page(), el = $("#bevBody"); if (!p) return;
+    const p = page(), el = $("#bevBody"); fill = null; if (!p) return;
     let h = "";
     if (p[0] === "menu" || p[0] === "people") {
       const m = p[0];
       h = '<div class="bvd">' + (m === "menu"
-        ? 'Every legal instrument on the map, in ' + MENU.fams.length + ' families: <b>' + MENU.inst.length + '</b> in all, <b style="color:#f0b8b4">' + MENU.inst.filter((x) => x.f).length + ' in red</b>. The bars show how far each one reaches: ' + bars(3) + 'much of the world, ' + bars(2) + 'several countries or a world market, ' + bars(1) + 'mostly its own country.'
+        ? 'Every legal instrument on the map, in ' + MENU.fams.length + ' families: <b>' + MENU.inst.length + '</b> in all, <b style="color:#f0b8b4">' + MENU.inst.filter((x) => x.f).length + ' in red</b>. Untick a box to hide those rules, here and on the map.'
         : '<b>' + MENU.people.length + '</b> people tied to the rules in red: the judges who wrote or joined a ruling, the legislators who sponsored a statute, the heads of government who signed it, and those who asked for it or acted against it. Click a name to read who they are.') +
-        '</div><input id="bevFind" type="search" placeholder="Find by name" aria-label="Find by name"><div id="bevList"></div>';
+        '</div>' + (m === "menu" ? RCH.boxes() : "") + '<input id="bevFind" type="search" placeholder="Find by name" aria-label="Find by name"><div id="bevList"></div>';
       el.innerHTML = h; const inp = $("#bevFind"); inp.value = find[m];
-      const fill = () => { $("#bevList").innerHTML = m === "menu" ? menuList() : peopleList(); wire($("#bevList")); };
+      RCH.wire(el); fill = () => { $("#bevList").innerHTML = m === "menu" ? menuList() : peopleList(); wire($("#bevList")); };
       inp.addEventListener("input", () => { find[m] = inp.value; fill(); }); fill();
     } else if (p[0] === "law") {
       const it = MENU.inst[p[1]], others = D.pts[it.s][5].filter((i) => i !== p[1]);
@@ -204,8 +229,8 @@ window.PIC = (function () {
       h += '<div class="note">Being named says that this person made, sought, signed or ruled on the rule, in a public role and on the public record. It does not say that the person broke any law.</div></div>';
       el.innerHTML = h; wire(el);
     } else if (p[0] === "place") {
-      const pt = D.pts[p[1]];
-      h = '<div class="pg"><h3>' + esc(pt[2]) + '</h3><div class="bvd">' + pt[5].length + ' of the instruments were made or decided at this place.</div>' + pt[5].map(row).join("") + '</div>';
+      const pt = D.pts[p[1]], f0 = pt[5].filter(RCH.has), v = f0.length ? f0 : pt[5];
+      h = '<div class="pg"><h3>' + esc(pt[2]) + '</h3><div class="bvd">' + v.length + ' of the instruments ' + (RCH.all() ? '' : 'in the filter ') + 'were made or decided at this place.</div>' + v.map(row).join("") + '</div>';
       el.innerHTML = h; wire(el);
     }
     else if (p[0] === "group") {
@@ -234,7 +259,7 @@ window.PIC = (function () {
     $$("[data-flow]", root).forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); show(false); openFlow(a.dataset.flow, true, true); }));
   }
   function open(m) { const p = page(); if (isOpen() && p && p[0] === m) show(false); else go([m]); }
-  function place(si) { const pt = D.pts[si]; if (!pt) return; if (pt[5].length === 1) go(["law", pt[5][0]]); else go(["place", si]); }
+  function place(si) { const pt = D.pts[si]; if (!pt) return; if (pt[5].length === 1) go(["law", pt[5][0]]); else { const v = pt[5].filter(RCH.has); if (v.length === 1) go(["law", v[0]]); else go(["place", si]); } }
   function start() {
     /* on a phone the two buttons join the row of buttons, since the top of the screen holds the title */
     if (window.innerWidth <= 820) { const r = $(".btnrow"); r.prepend($("#bevBtn"), $("#pplBtn")); }
@@ -246,7 +271,7 @@ window.PIC = (function () {
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && isOpen()) show(false); });
   }
   function light(id) { cur = id; }
-  return { start, light, open, go, place, show, isOpen, law: (i) => go(["law", i]), person: (i) => go(["person", i]) };
+  return { refresh: () => { if (fill && isOpen()) fill(); }, start, light, open, go, place, show, isOpen, law: (i) => go(["law", i]), person: (i) => go(["person", i]) };
 })();
 '''
 
@@ -293,6 +318,9 @@ def apply(h):
     sub('  STEPDATA.net = s.net ? s.net.k : null;\n', '  STEPDATA.net = s.net ? s.net.k : null; PPL.step(s);\n')
     sub('  hideChap(); clearStepArt(); map.getSource("arcsPast").setData(FC([]));', '  hideChap(); clearStepArt(); PPL.step(null); map.getSource("arcsPast").setData(FC([]));')
     sub("""  h += '<label class="chk"><input type="checkbox" data-lay="ex"'""", """  h += '<label class="chk"><input type="checkbox" data-lay="people"' + (S.people ? " checked" : "") + '><span class="sw dot" style="background:#262a35;box-shadow:0 0 0 1px ' + P.ln + '"></span>People <span class="n" style="margin-left:auto">' + MENU.people.length + '</span></label>' +\n    '<div class="desc">Each person tied to a rule in red, at the place where they worked at the time. A number means several people in one building, or in places too close to tell apart until you zoom in. Click a figure to read who they are.</div>';\n  h += '<label class="chk"><input type="checkbox" data-lay="ex"'""")
+    i = h.index('data-lay="schools"'); j = h.index("\n", h.index('<div class="desc">', i)); line = h[i:j]; assert line.rstrip().endswith(";"), line[-80:]
+    h = h[:j] + "\n  if (GIGA) h += RCH.boxes();" + h[j:]
+    sub('  $$("#legBody [data-lay]").forEach(', '  RCH.wire($("#legBody")); $$("#legBody [data-lay]").forEach(')
     # 5. panels, history and start-up
     sub("let RESTORE = false;\n", JS + "\nlet RESTORE = false;\n")
     sub("  addLayers(); buildKey(); buildTr(); buildLeg(); wireMap(); wireOverlays(); navDraw(); thrInit(); wireRD();", "  addLayers(); buildKey(); buildTr(); buildLeg(); wireMap(); PPL.add(); wireOverlays(); navDraw(); thrInit(); wireRD(); PIC.start();")
