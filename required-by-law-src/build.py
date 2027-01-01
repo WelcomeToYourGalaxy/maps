@@ -4,7 +4,7 @@ Run:  python3 prep.py <repo dir>/ ; python3 verify.py ; python3 build.py <repo d
 import json, re, sys, os, base64, collections, html as H
 HERE = os.path.dirname(os.path.abspath(__file__)) + "/"
 sys.path.insert(0, HERE)
-import menu as MN, inst_a, inst_b, inst_c, inst_d, inst_e, inst_f, grey as GY, story as S, orgs as OG, records as RC, pages as PG, engine as EN
+import menu as MN, inst_a, inst_b, inst_c, inst_d, inst_e, inst_f, round8 as R8, grey as GY, story as S, orgs as OG, records as RC, pages as PG, engine as EN
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else HERE + "../"
 OUT = sys.argv[2] if len(sys.argv) > 2 else REPO + "required_by_law.html"
@@ -61,12 +61,14 @@ for fn in ("writeups_1.txt", "writeups_2.txt", "writeups_3.txt"):
         hit = [m["n"] for m in M if m["n"] == head] or [m["n"] for m in M if m["n"].startswith(head) and m["n"] not in WR]
         assert len(hit) == 1, (fn, head, hit); assert hit[0] not in WR, ("written twice", head)
         WR[hit[0]] = [x.strip().replace("\n", " ") for x in body.strip().split("\n\n")]
+for n_, t_ in R8.WR.items(): assert n_ not in WR, n_; WR[n_] = t_
 missw = [m["n"] for m in M if m["n"] not in WR]; assert not missw, ("no account for", missw)
 # what each instrument has to do with the rest of the field: how far it reaches beyond its own case or country. 3 worldwide, 2 several countries or world trade, 1 mostly its own country, 0 little beyond itself
 REACH = {}
 for part in ("\n" + open(HERE + "reach.txt", encoding="utf-8").read()).split("\n@ ")[1:]:
     head, body = part.split("\n", 1); nm_, k_ = head.rsplit(" | ", 1); assert nm_ in IDX and nm_ not in REACH, nm_
     REACH[nm_] = (int(k_), [x.strip() for x in body.strip().split("\n\n")])
+REACH.update(R8.REACH)
 assert len(REACH) == len(M), [m["n"] for m in M if m["n"] not in REACH]
 
 # ---------------------------------------------------------------- the people
@@ -110,13 +112,15 @@ for i, m in enumerate(M):
     assert len({n for n, _ in m["people"]}) == len(m["people"]), m["n"]
     for n, r in m["people"]: addp(n, i, r)
 import who as WH
+assert not set(R8.WHO) & set(WH.WHO), set(R8.WHO) & set(WH.WHO)
+WH.WHO.update(R8.WHO)
 miss = [n for n in PEOPLE if n not in WH.WHO]; assert not miss, ("no rundown for", miss)
 extra = [n for n in WH.WHO if n not in PEOPLE]; assert not extra, ("rundown for nobody", extra)
 PL = [{"n": n, "r": r, "w": WH.WHO[n], "s": r[0][1].split(";")[0]} for n, r in PEOPLE.items()]; PIDX = {p["n"]: i for i, p in enumerate(PL)}
 PORDER = sorted(range(len(PL)), key=lambda i: (-len(PL[i]["r"]), PL[i]["n"].split()[-1]))
 import places as PLC
 PPTS = []
-for src_, lab_, names in PLC.P:
+for src_, lab_, names in R8.places(PLC.P):
     ll_ = src_ if isinstance(src_, list) else (WIKI["place"].get(src_) or MANUAL.get(src_)); assert ll_, src_
     ids_ = [PIDX[n] for n in names.split("|")]
     for i in ids_: assert "a" not in PL[i], PL[i]["n"]; PL[i]["a"] = lab_; PL[i]["pp"] = len(PPTS)
@@ -139,7 +143,8 @@ def host(u): return re.sub(r"^www\.", "", re.sub(r"^https?://([^/]+).*$", r"\1",
 def yr(m): return ("about " if m["n"] in ("Sovereign immunity", "The kafala sponsorship system") else "") + str(m["y"])
 def tests(m): return " and ".join(MN.TESTS[x][0].lower() for x in m["test"])
 def names_(l): return l[0] if len(l) == 1 else ", ".join(l[:-1]) + " and " + l[-1]
-def where(m): return m["place"] if m["place"] == m["c"] or m["c"] in m["place"] else m["place"] + ", " + m["c"]
+def cn(c): return {"Turkiye": "Türkiye"}.get(c, c)
+def where(m): return m["place"] if m["place"] == m["c"] or m["c"] in m["place"] else m["place"] + ", " + cn(m["c"])
 def paras(m):
     """the account, with the judges of a United States Supreme Court ruling added in a sentence of their own when the account does not name them"""
     ps = list(WR[m["n"]])
@@ -179,12 +184,12 @@ for si, (key, idxs) in enumerate(sites.items()):
     for i in idxs: SITEOF[i] = si
     places = collections.Counter(M[i]["place"] for i in idxs).most_common(1)[0][0]
     label = M[idxs[0]]["n"] if n == 1 else places
-    hov = "<b>" + e(label if n == 1 else places + ", " + M[idxs[0]]["c"]) + "</b><br>" + ("" if n == 1 else '<span class="mute">' + str(n) + " instruments, " + str(nred) + " in red</span><br>") + \
+    hov = "<b>" + e(label if n == 1 else places + ", " + cn(M[idxs[0]]["c"])) + "</b><br>" + ("" if n == 1 else '<span class="mute">' + str(n) + " instruments, " + str(nred) + " in red</span><br>") + \
           "".join('<span style="color:' + ("#f0b8b4" if M[i]["flag"] else "#c9cfc9") + '">' + ("● " if M[i]["flag"] else "○ ") + e(M[i]["n"]) + ' <span class="mute">' + str(M[i]["y"]) + '</span></span><br>' for i in idxs[:6]) + \
           ('<span class="mute">and ' + str(n - 6) + ' more</span><br>' if n > 6 else "")
     if n == 1: hov = "<b>" + e(label) + "</b><br><span class=\"mute\">" + e(yr(M[idxs[0]]) + " · " + where(M[idxs[0]])) + "</span><br>" + e(first(M[idxs[0]])) + "<br>"
     s = min(1.0, 0.22 + 0.11 * (n - 1) + (0.3 if any(M[i]["big"] for i in idxs) else 0))
-    PTS.append([M[idxs[0]]["ll"][0], M[idxs[0]]["ll"][1], label if n == 1 else places + ", " + M[idxs[0]]["c"], hov, round(s, 2), idxs, 1 if nred else 0])
+    PTS.append([M[idxs[0]]["ll"][0], M[idxs[0]]["ll"][1], label if n == 1 else places + ", " + cn(M[idxs[0]]["c"]), hov, round(s, 2), idxs, 1 if nred else 0])
 FAMCH = collections.defaultdict(set)
 for m in M:
     if m["ch"]: FAMCH[m["fam"]].add(m["ch"])
@@ -316,7 +321,7 @@ PN = dict(N); PN.update(rk3=rk[3], rk2=rk[2], rk1=rk[1] + rk[0], rk0=words(rk[0]
                         wiki_n=sum(1 for m in M if "wikipedia.org" in m["ref"]), oyez_n=sum(1 for n in sc_red if n not in OLD), old_n=len(OLD), manual_n=len({m["wpp"] or m["n"] for m in M if not m["wpp"] or m["wpp"] in MANUAL}), pman_n=sum(1 for q in PLC.P if isinstance(q[0], list) or q[0] in MANUAL))
 ABOUT = PG.ABOUT % PN; METHOD = PG.METHOD % PN
 alltext = json.dumps(FLOWS, ensure_ascii=False) + ABOUT + METHOD + json.dumps(PLAY, ensure_ascii=False) + json.dumps(EX, ensure_ascii=False) + json.dumps(M, ensure_ascii=False) + json.dumps(PL, ensure_ascii=False) + json.dumps(WR, ensure_ascii=False) + json.dumps(REACH, ensure_ascii=False) + json.dumps(PPTS, ensure_ascii=False)
-alltext = alltext.replace("Our World in Data", "")
+alltext = re.sub(r'https?://[^\s"<\\]+', "", alltext).replace("Our World in Data", "")
 for bad in ["dearer", "Welcome to Your Galaxy", " our ", "Our ", " we ", "We ", " us ", "investigat", "—", "%("]:
     assert bad not in alltext, (bad, alltext[max(0, alltext.find(bad) - 80):alltext.find(bad) + 40])
 

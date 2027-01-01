@@ -67,3 +67,9 @@ What changed in round 7
 
 - Seventeen entries with little effect beyond their own case or country were taken off and seventeen with worldwide reach put in (`inst_f.py`, `writeups_3.txt`). The ones taken off are kept whole in `set_aside.md`, with how to put them back.
 - The articles for the new entries were opened by hand and added to `data/wiki.json`, because Wikidata could not be reached; `verify.py` has not been run over them.
+
+What changed in round 8
+
+- A filter by reach (three levels) in the list and in the On the map box; `RCH` in `engine.py`.
+- 150 rules added so that every rule with worldwide reach that could be named is on the map: 442 entries, 256 of them with the highest grade. They are kept whole in `round8_a.txt` to `round8_d.txt` (account, reach, people, places); `round8.py` explains the format and loads them. New entries are easiest to add there.
+- Their places and article titles were put into `data/wiki.json` by hand, as were the votes in Ohio v. American Express and Argus Leader. `verify.py` needs Wikipedia and Wikidata, and has not been run over them. It writes `data/wiki.json` afresh, so keep a copy first.
