@@ -107,6 +107,7 @@ MECHS = [
  ["conv_rate", "Courts that almost never acquit"],
  ["absentia", "Tried without being there"],
  ["witnesses", "No promise that you can question your accusers"],
+ ["forensic", "Evidence from laboratories that got it wrong"],
  ["investig", "Crimes that nobody solves"],
  ["unequal", "Treated worse for who you are"],
  ["costs", "Court that costs too much to use"],
@@ -124,6 +125,8 @@ MECHS = [
  ["oldlaw", "Old, harsher sentences that are never shortened"],
  ["life_nopar", "Prison with no release date"],
  ["aftersent", "Kept in after the sentence is over"],
+ ["forfeit", "Property taken without a conviction"],
+ ["psych", "Locked in a psychiatric hospital before a judge looks"],
  ["drugs", "Cells filled with drug cases"],
  ["status_crimes", "Prison for something you said"],
  ["vagrancy", "Jailed for being poor or homeless"],
@@ -515,9 +518,7 @@ OVER = {
 }
 
 # practices that belong on this map and are not covered yet (listed in "how complete")
-GAPS = ["unreliable forensic evidence", "parole and probation being revoked", "what phone calls and food cost in prison", 
- "property seized without a conviction", "detention in psychiatric hospitals", 
- "punishment boards inside prisons"]
+GAPS = ["parole and probation being revoked", "what phone calls and food cost in prison", "punishment boards inside prisons"]
 
 # ------------------------------------------------------------------ the two essays. {..} values are filled by build.py
 WORLD = dict(title="Courts and prisons, worldwide", p=[

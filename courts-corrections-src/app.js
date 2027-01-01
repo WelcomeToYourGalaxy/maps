@@ -108,7 +108,7 @@ var GLALIAS={};Object.keys(GLALIASRAW).forEach(function(k){GLALIAS[k.toLowerCase
 var GLAUTO=GLAUTORAW.slice();
 
 /* ---------- state ---------- */
-var S={yr:"now",shade:"rate",q:"",sel:null,light:false,ck:{gov:true},rk:{X:true,S:true},names:true};
+var S={yr:"now",shade:"rate",q:"",sel:null,light:false,topic:null,ck:{gov:true},rk:{X:true,S:true},names:true};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function cname(i){return CNAME[i]||i}
 function nf(v,dp){if(v==null)return "";return Number(v).toLocaleString("en-GB",{minimumFractionDigits:dp||0,maximumFractionDigits:dp||0})}
@@ -136,6 +136,7 @@ function computeBreaks(){
   BREAKS=[q(.2),q(.4),q(.6),q(.8)];
 }
 function shadeOf(iso){
+  if(S.topic)return TSEC[S.topic]&&TSEC[S.topic][iso]?{v:1,b:3,c:P.ramp[3]}:null;
   var s=SH[S.shade];
   if(!s||s.k==="none")return null;
   var v=s.get(IND[iso]||{},iso);
@@ -275,7 +276,8 @@ function init(){
     map.getCanvas().style.cursor="pointer";
     var n=MCOUNT[iso]||0,sh=shadeOf(iso),s=SH[S.shade];
     var sub=WRITE[iso]?(n?n+" criticism"+(n===1?"":"s"):"figures only"):"nothing published";
-    if(sh&&s.k!=="count")sub+=" &middot; "+esc(s.n)+": "+esc(shadeText(s,sh));
+    if(S.topic){if(sh)sub+=" &middot; "+esc(TSEC[S.topic][iso])}
+    else if(sh&&s.k!=="count")sub+=" &middot; "+esc(s.n)+": "+esc(shadeText(s,sh));
     tipAt("<b>"+esc(cname(iso))+"</b><span class='tm'>"+sub+"</span>",ev);
   });
   map.on("mouseleave","c-fill",function(){
@@ -288,7 +290,7 @@ function init(){
     if(map.queryRenderedFeatures(ev.point,{layers:["culp-pt"]}).length)return;
     if(ringAt(ev.point).length)return;
     closeEcard();
-    openCountry(f.properties.iso3);
+    openCountry(f.properties.iso3,false,S.topic);
   });
 
   ready=true;
@@ -406,7 +408,7 @@ function measured(m,iso){
 function practicesHTML(w,iso){
   if(!w.s.length)return "<p class='essp'>Nothing has been written up for this country yet. That means the research has not been done. It does not mean there is nothing to find.</p>";
   return "<div class='ess wu'><div class='hp-h'>"+(w.s.length===1?"One way this system falls short":w.s.length+" ways this system falls short")+"</div><p class='essp'>Each one falls short of a treaty, or of rules or advice agreed at the United Nations. The last line of every section names it, and for a treaty it says whether this country has joined.</p>"+w.s.map(function(sec){var u={};
-    return "<details class='wsec'><summary><span class='wst'>"+esc(sec.h)+"</span></summary><div class='wsb'>"+
+    return "<details class='wsec' data-m='"+sec.m+"'><summary><span class='wst'>"+esc(sec.h)+"</span></summary><div class='wsb'>"+
       sec.p.map(function(p){return "<p class='essp'>"+txt(typeof p==="number"?PT[p]:p,u)+"</p>"}).join("")+measured(sec.m,iso)+srcList(sec.src,"Sources")+"</div></details>"}).join("")+"</div>";
 }
 function srcList(src,lab){
@@ -540,7 +542,7 @@ function trendHTML(iso){
   return "<div class='hp-h'>Then and now</div><table class='kv tr'><tr><th></th><td>2000</td><td>2010</td><td>Latest</td><td>Change</td></tr>"+body+"</table>"+
     "<p class='caveat'>World Prison Brief trend tables. Change is the latest figure against 2000: in per cent for the numbers, in percentage points for the share not yet tried.</p>";
 }
-function openCountry(iso,keep){
+function openCountry(iso,keep,mid){
   fadeCountries(false);
   var det=document.getElementById("det"),body=document.getElementById("detBody");
   var h="<h3>"+esc(cname(iso))+"</h3>";
@@ -554,6 +556,8 @@ function openCountry(iso,keep){
   S.sel=iso;map.setFeatureState({source:"countries",id:iso},{sel:true});
   map.setFilter("c-sel",["==",["get","iso3"],iso]);drawKey();
   if(!keep)det.scrollTop=0;
+  var at=mid&&body.querySelector(".wsec[data-m='"+mid+"']");
+  if(at){at.open=true;det.scrollTop+=at.getBoundingClientRect().top-det.getBoundingClientRect().top-46}
 }
 
 /* ---------- left panel ---------- */
@@ -572,27 +576,78 @@ function drawKey(){
      SHADE.map(function(s){return "<option value='"+s.k+"'"+(s.k===S.shade?" selected":"")+">"+esc(s.n)+"</option>"}).join("")+"</select>";
   var sy=SH[S.shade];
   h+="<div class='yrrow"+(sy&&sy.yrs?"":" off")+"' title='"+(sy&&sy.yrs?"Show this measure as it was in 2000, 2010 or the latest year":"This measure has no 2000 and 2010 values")+"'>"+[["y00","2000"],["y10","2010"],["now","Latest"]].map(function(y){return "<button type='button' data-yr='"+y[0]+"'"+(S.yr===y[0]?" class='on'":"")+">"+y[1]+"</button>"}).join("")+"</div>";
-  h+="<div class='psec'>Find a country</div><input id='q' class='inp' placeholder='Type a country name' value='"+esc(S.q)+"'>";
+  h+="<div class='psec'>Find a country or a topic</div><input id='q' class='inp' type='search' autocomplete='off' aria-label='Find a country or a topic' placeholder='Try Kenya, bail or solitary' value='"+esc(S.q)+"'>";
   h+="<div id='flist'></div>";
   k.innerHTML=h;
-  document.getElementById("shadeSel").onchange=function(){S.shade=this.value;if(!SH[S.shade].yrs)S.yr="now";paintCountries();drawLeg();drawKey()};
-  Array.prototype.forEach.call(k.querySelectorAll(".yrrow button"),function(b){b.onclick=function(){if(!SH[S.shade].yrs)return;S.yr=b.getAttribute("data-yr");paintCountries();drawLeg();drawKey()}});
+  document.getElementById("shadeSel").onchange=function(){S.shade=this.value;S.topic=null;if(!SH[S.shade].yrs)S.yr="now";paintCountries();drawLeg();drawKey()};
+  Array.prototype.forEach.call(k.querySelectorAll(".yrrow button"),function(b){b.onclick=function(){if(!SH[S.shade].yrs)return;S.yr=b.getAttribute("data-yr");S.topic=null;paintCountries();drawLeg();drawKey()}});
   var q=document.getElementById("q");
-  q.oninput=function(){S.q=q.value;drawList()};
+  q.oninput=function(){S.q=q.value;if(S.topic)setTopic(null);else drawList()};
   drawList();
 }
+/* topics: every practice on the map, the words people use for it, and the countries it is written up for */
+var TSEC={};Object.keys(WRITE).forEach(function(i){WRITE[i].s.forEach(function(x){(TSEC[x.m]=TSEC[x.m]||{})[i]=x.h})});
+var TWORDS={arrest:"arrests police stop custody",torture:"torture beating police brutality forced confession abuse",deaths:"death in custody suicide killed in prison",death:"death penalty execution capital punishment hanging",
+ deathrow:"death row execution capital punishment",incommunicado:"incommunicado phone call lawyer family secret detention",admin_det:"administrative detention without charge internment preventive terrorism",vanish:"enforced disappearance disappeared missing",
+ hold:"police custody hours 48 hours habeas corpus",pretrial:"pretrial pre-trial remand awaiting trial presumption of innocence",auto_remand:"bail remand release before trial non-bailable",money_bail:"bail bond cash money release",
+ lawyer:"legal aid public defender attorney fair trial due process",plea:"plea bargain plea deal guilty plea",conv_rate:"conviction rate acquittal not guilty",absentia:"in absentia trial without the accused",witnesses:"cross-examination witness",
+ forensic:"forensics DNA lab laboratory drug test expert evidence science",investig:"unsolved crime impunity police investigation",unequal:"discrimination racism minority unequal",costs:"court fees legal costs",
+ jud_capture:"judicial independence political interference government pressure",who_picks:"appointment of judges judicial selection",jud_elect:"elected judges judicial elections",jud_bribe:"corruption bribe bribery",
+ jud_immunity:"judicial misconduct discipline of judges accountability",special_courts:"military court tribunal mass trial",wrongful:"wrongful conviction exoneration innocence innocent",promises:"constitution rights",comp:"compensation wrongful imprisonment",
+ mand_min:"mandatory minimum sentencing trafficking",stacking:"consecutive sentences",oldlaw:"retroactive sentence reduction",life_nopar:"life sentence life without parole whole life",aftersent:"preventive detention dangerous offender indefinite",
+ forfeit:"civil forfeiture asset forfeiture confiscation seizure property unexplained wealth",psych:"psychiatric mental health hospital involuntary commitment asylum sectioned",drugs:"drug war cannabis marijuana possession narcotics",
+ status_crimes:"free speech journalist protest political prisoner",vagrancy:"homeless homelessness begging poverty vagrancy loitering",gay:"lgbt lgbtq homosexuality same-sex sodomy",blasph:"blasphemy religion apostasy",abort:"abortion pregnancy miscarriage",
+ migrants:"immigration detention asylum refugee migrant deportation",extradition:"extradition",children:"juvenile justice child minor age of criminal responsibility",adult_court:"juvenile child tried as adult",women:"women female pregnant mothers gender",
+ race:"race racism ethnic minority indigenous foreigners",corporal:"flogging caning whipping corporal punishment",overcrowd:"overcrowding crowded capacity",inspect:"prison inspection monitoring oversight ombudsman",rehab:"rehabilitation reoffending recidivism",
+ health:"healthcare medical doctor food water sanitation hunger tuberculosis",needs:"disability disabled transgender elderly wheelchair",visits:"family visit visitation contact phone",solitary:"solitary confinement isolation segregation",
+ sexual:"rape sexual assault abuse",strip_search:"strip search body search naked",prison_labour:"prison labor labour forced work slavery wages",private_prisons:"private prison company for-profit contract",pay_stay:"pay to stay fees charged for prison",
+ fines_jail:"fine fines debt debtors prison unpaid",disenfranch:"voting rights felony disenfranchisement election ballot"};
+function low(t){return String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
+/* every word typed has to start a word in the text */
+function hits(t,ws){t=" "+low(t).replace(/[^a-z0-9]+/g," ");return ws.every(function(w){return t.indexOf(" "+w)>=0})}
+function setTopic(m){S.topic=m;paintCountries();drawLeg();drawList()}
+function secText(x){return x.p.map(function(p){return typeof p==="number"?PT[p]:p}).join(" ")}
+function ctryRow(i,sub,m){
+  return "<div class='fi' role='button' tabindex='0' data-i='"+i+"'"+(m?" data-tm='"+m+"'":"")+"><span class='sw' style='background:"+((shadeOf(i)||{}).c||P.nod)+"'></span><span>"+esc(cname(i))+""+(sub?"<span class='fm'>"+esc(sub)+"</span>":"")+"</span></div>";
+}
+function topicRow(m){var n=Object.keys(TSEC[m.id]||{}).length;
+  return "<div class='fi ft' role='button' tabindex='0' data-t='"+m.id+"'><span>"+esc(m.n)+"<span class='fm'>"+n+(n===1?" country":" countries")+"</span></span></div>"}
+function byName(a,b){return cname(a).localeCompare(cname(b))}
 function drawList(){
   var el=document.getElementById("flist");if(!el)return;
-  var ql=S.q.trim().toLowerCase();
-  var list=Object.keys(WRITE).filter(function(i){return !ql||cname(i).toLowerCase().indexOf(ql)>=0})
-    .sort(function(a,b){var d=(MCOUNT[b]||0)-(MCOUNT[a]||0);return d||cname(a).localeCompare(cname(b))});
-  el.innerHTML=list.slice(0,260).map(function(i){
-    var n=MCOUNT[i]||0;
-    return "<div class='fi' data-i='"+i+"'><span class='sw' style='background:"+((shadeOf(i)||{}).c||P.nod)+"'></span><span>"+
-      esc(cname(i))+"<span class='fm'>"+(n?n+" criticism"+(n===1?"":"s"):"figures only")+"</span></span></div>";
-  }).join("")||"<p class='hint'>No country of that name.</p>";
+  var h="",ws=low(S.q).split(/[^a-z0-9]+/).filter(Boolean);
+  if(S.topic){
+    var T=TSEC[S.topic]||{},st=STD[S.topic],c=Object.keys(T).sort(byName);
+    h="<div class='fi fback' role='button' tabindex='0' data-back='1'>&lsaquo; Back to the search</div><div class='ftop'><b>"+esc(MC[S.topic].n)+"</b><span class='fm'>"+c.length+(c.length===1?" country has":" countries have")+" a write-up on this. The map colours them.</span>"+
+      (st?"<span class='fm'>"+esc(st[1])+" <a class='mapl' href='"+esc(st[2])+"' target='_blank' rel='noopener'>"+esc(st[0].charAt(0).toUpperCase()+st[0].slice(1))+"</a></span>":"")+"</div>"+
+      c.map(function(i){return ctryRow(i,T[i]===MC[S.topic].n?"":T[i],S.topic)}).join("");
+  }else{
+    var all=Object.keys(WRITE),list=all.filter(function(i){return !ws.length||hits(cname(i)+" "+pnm(i),ws)})
+      .sort(function(a,b){return (MCOUNT[b]||0)-(MCOUNT[a]||0)||byName(a,b)});
+    var tops=MECHS.filter(function(m){return TSEC[m.id]&&(!ws.length||hits(m.n+" "+(TWORDS[m.id]||""),ws))});
+    var cRows=list.map(function(i){var n=MCOUNT[i]||0;return ctryRow(i,n?n+" criticism"+(n===1?"":"s"):"figures only")}).join("");
+    var tRows=tops.map(topicRow).join("");
+    if(!ws.length)h="<details class='fall'><summary>All "+tops.length+" topics</summary>"+tRows+"</details><div class='fgh'>Countries</div>"+cRows;
+    else{
+      if(cRows)h+="<div class='fgh'>Countries</div>"+cRows;
+      if(tRows)h+="<div class='fgh'>Topics</div>"+tRows;
+      /* words inside the write-ups, for anything that is neither a country nor a topic */
+      if(ws.join("").length>2){
+        var inT={},found=[];tops.forEach(function(m){inT[m.id]=1});
+        all.slice().sort(byName).forEach(function(i){if(list.indexOf(i)>=0)return;WRITE[i].s.forEach(function(x){
+          if(!inT[x.m]&&found.length<61&&hits(x.h+" "+secText({p:x.p.filter(function(p){return typeof p!=="number"})}),ws))found.push([i,x])})});
+        if(found.length)h+="<div class='fgh'>Mentioned in"+(found.length>60?" (first 60)":"")+"</div>"+found.slice(0,60).map(function(f){return ctryRow(f[0],f[1].h,f[1].m)}).join("");
+      }
+    }
+  }
+  el.innerHTML=h||"<p class='hint'>Nothing found. Try a shorter word, such as bail, fine or visit.</p>";
   Array.prototype.forEach.call(el.querySelectorAll(".fi"),function(r){
-    r.onclick=function(){var i=r.getAttribute("data-i");openCountry(i);zoomTo(i)};
+    r.onclick=function(){
+      var i=r.getAttribute("data-i"),t=r.getAttribute("data-t");
+      if(i){openCountry(i,false,r.getAttribute("data-tm"));zoomTo(i)}
+      else{setTopic(t||null);el.scrollTop=0}
+    };
+    r.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();r.onclick()}};
   });
 }
 function zoomTo(iso){
@@ -607,6 +662,9 @@ fetch(CSRC).then(function(r){return r.json()}).then(function(j){window.__CB=j.fe
 /* ---------- legend ---------- */
 function drawLeg(){
   var el=document.getElementById("legBody");if(!el)return;
+  if(S.topic){
+    el.innerHTML="<div style='font-size:12px;color:var(--head);margin:0 0 4px'>"+esc(MC[S.topic].n)+"</div><div class='lgrow'><span class='lgsw' style='background:"+P.ramp[3]+"'></span><span class='lgv'>written up here</span></div><div class='lgrow'><span class='lgsw' style='background:"+P.nod+"'></span><span class='lgv'>not a problem here, or not researched yet</span></div><p class='hint'><span class='mapl' role='button' tabindex='0' id='legBack' style='cursor:pointer'>Go back to the other shading</span></p>";
+    document.getElementById("legBack").onclick=function(){setTopic(null)};sizeBoxes();return}
   var s=SH[S.shade];
   if(!s||s.k==="none"){el.innerHTML="<p class='shdef'>"+esc(s.def)+"</p>";sizeBoxes();return}
   var h="<div style='font-size:12px;color:var(--head);margin:0 0 4px'>"+esc(s.n)+(s.yrs?" &middot; "+({y00:"2000",y10:"2010",now:"latest year"})[S.yr]:"")+"</div>";
