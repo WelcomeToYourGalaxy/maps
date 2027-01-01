@@ -17,7 +17,7 @@ FAM = [
  ("mn", "Agencies, contracts and public money", "How the public agencies were set up and how they buy."),
  ("wa", "Pictures and data from orbit", "Who may photograph the Earth from space, and who may see the pictures."),
 ]
-ST = {"f": "In force", "n": "Agreed, not binding", "d": "Draft or proposal", "e": "No longer in force", "w": "Signed, not yet in force", "r": "Decided"}
+ST = {"f": "In force", "n": "Agreed, not binding", "d": "Draft or proposal", "e": "No longer in force", "w": "Signed, not yet in force", "r": "Decided", "s": "Still under discussion"}
 
 # bodies that made the laws or work under them: key -> (name, what it is here, directory key or None, place)
 BOD = {
@@ -46,6 +46,30 @@ BOD = {
  "spacex": ("SpaceX", "The company most of the newer American rules are written around.", "spacex", "starbase"),
  "blue": ("Blue Origin", "Sued NASA over the Moon lander contract and later won one of its own.", "blue", None),
  "iacourt": ("Inter-American Court of Human Rights", "The court in Costa Rica that ruled against Brazil over Alcântara.", None, "iacourt"),
+ "unoosa": ("United Nations Office for Outer Space Affairs", "The small United Nations office in Vienna that serves the space committee and keeps the world register of launched objects.", "unoosa", "vic"),
+ "cd": ("Conference on Disarmament", "The world's standing forum for arms treaties, in Geneva. It has 65 members and acts only when all of them agree, so any one can stop a talk from starting.", None, "ungeneva"),
+ "pca": ("Permanent Court of Arbitration", "An organisation in The Hague, set up in 1899, that runs private hearings between governments or between a government and a company.", None, "peacepalace"),
+ "iisl": ("International Institute of Space Law", "An international society of space lawyers, founded in 1960. Its papers and its yearly mock trial shape how the treaties are read and taught.", None, None),
+ "haguewg": ("Hague space resources working group", "The lawyers, companies and officials who met at Leiden from 2016 to 2019 to draft rules for mining in space.", None, "leiden"),
+ "noaa": ("Office of Space Commerce", "Part of the American weather and ocean agency. It licenses private satellites that photograph the Earth.", None, "commerce"),
+ "state": ("United States State Department", "Decides who abroad may receive American rocket and spacecraft technology, and speaks for the United States on space agreements.", None, "statedept"),
+ "ussf": ("United States Space Force", "The American armed service for space, created in December 2019.", "ussf", "pentagon"),
+ "india": ("India", "Runs its programme through the space agency ISRO and licenses private firms through IN-SPACe, an office that has no law behind it yet.", "isro", "inspace"),
+ "uae": ("United Arab Emirates", "Passed one of the widest space laws anywhere in 2019. Its space agency gives out the permits.", None, "aegov"),
+ "boeing": ("Boeing", "Builds the Starliner crew capsule and the core of NASA's Moon rocket, and owns half of the launch company United Launch Alliance.", "boeing", None),
+ "lockheed": ("Lockheed Martin", "Builds the Orion capsule for NASA's Moon flights, and owns the other half of United Launch Alliance.", "lockheed", None),
+ "northrop": ("Northrop Grumman", "Builds solid rocket boosters, the Cygnus cargo ship and military spacecraft.", "northrop", None),
+ "airbus": ("Airbus Defence and Space", "Europe's largest maker of spacecraft. Its parent owns half of ArianeGroup, which builds the Ariane rocket.", "airbus", None),
+ "vantor": ("Vantor, formerly Maxar", "An American company that sells sharp pictures of the Earth. It was called Maxar Intelligence until 2025.", None, None),
+ "planet": ("Planet Labs", "An American company whose fleet photographs nearly all the land on Earth every day.", None, None),
+ "ses": ("SES", "A satellite operator based in Luxembourg. It bought its rival Intelsat in July 2025.", None, None),
+ "intelsat": ("Intelsat", "Began in 1964 as a body owned by governments, became a private company in 2001, and has been part of SES since July 2025.", None, None),
+ "astroforge": ("AstroForge", "A Californian start-up that wants to mine metals from asteroids.", "astroforge", None),
+ "ispace": ("ispace", "A Tokyo company that builds Moon landers, with a branch in Luxembourg.", "ispace", None),
+ "csf": ("Commercial Space Federation", "The lobby of American private rocket and space firms, in Washington. It was called the Commercial Spaceflight Federation until recently.", None, None),
+ "sia": ("Satellite Industry Association", "The lobby of American satellite makers and operators, in Washington.", None, None),
+ "aia": ("Aerospace Industries Association", "The lobby of American aircraft, space and weapons makers, near Washington.", None, None),
+ "swf": ("Secure World Foundation", "An American foundation that campaigns for rules against crowding and conflict in orbit. It sits in on the United Nations space committee as an observer.", None, None),
 }
 L = []
 def A(id, fam, kind, st, y, name, place, text, url, by=(), rel=(), big=0):
@@ -111,7 +135,7 @@ N("gr17", 2017, "Greece: law on licensing space activities", "grparl", """Law 45
 N("fi18", 2018, "Finland: Act on Space Activities", "fiparl", """Came into force days after the start-up Iceye put its first radar satellite in orbit. Students had launched Finland's first satellite the year before. An operator must assess the harm to the environment on the Earth, in the air and in space.""")
 N("eg18", 2018, "Egypt: law creating the Egyptian Space Agency", "egparl", """Law 3 of 2018 set up the agency under the president's authority. Egypt also hosts the African Space Agency, which opened in Cairo in 2025.""", rel=(("afsa", "goes with"),))
 N("tr18", 2018, "Türkiye: decree creating the Turkish Space Agency", "trpres", """Presidential decree 23, issued in December 2018 under the new constitution that lets the president create agencies without parliament.""")
-N("pt19", 2019, "Portugal: decree-law on space activities", "ptparl", """Written to bring a launch site to the island of Santa Maria in the Azores. It lets one licence cover a series of launches and puts the telecommunications regulator in charge.""")
+N("pt19", 2019, "Portugal: decree-law on space activities", "ptparl", """Written to bring a launch site to the island of Santa Maria in the Azores. It lets one licence cover a series of launches and puts the telecommunications regulator in charge. It was amended in February 2024.""")
 N("ph19", 2019, "Philippines: Philippine Space Act", "phcong", """Republic Act 11363 set up a space agency under the president and made space a matter of national policy. Among its jobs is warning ships and fishing crews when pieces of Chinese rockets are due to fall in Philippine waters.""")
 N("dz19", 2019, "Algeria: law on space activities", "dzparl", """Law 19-06 makes space work the business of the state and sets up a register. French rockets reached orbit from the Algerian desert in 1965, under a clause of the peace agreement that let France keep the range for five years after independence.""")
 N("ae19", 2019, "United Arab Emirates: Federal Law on the Space Sector", "aegov", """One of the widest space laws anywhere. It covers crewed flight, mining, tourism, debris and even meteorites that fall in the country, and says the terms for owning space resources will be set by the cabinet.""", url="https://space.gov.ae/en/policy-and-regulations", rel=(("ost", "carries out Article VI of"), ("res15", "follows")))
@@ -124,8 +148,8 @@ N("cy23", 2023, "Cyprus: law on authorising space activities", "cyparl", """Law 
 N("am20", 2020, "Armenia: Law on Space-related Activities", "amparl", """The country's first space law, passed two years before its first satellite was launched.""")
 N("sk24", 2024, "Slovakia: Act on the Regulation of Space Activities", "skparl", """Brings in a licence and a register. Slovakia joined the European Space Agency as an associate member two years earlier.""")
 N("br24", 2024, "Brazil: general law on space activities", "brcong", """Law 14.946 of July 2024 is the country's first full space statute, almost sixty years after its first launches. It splits oversight between the civil agency and the air force, which runs Alcântara, and allows private launch sites.""", ("brazil",), big=1)
-N("in23", 2023, "India: Indian Space Policy and its authorisation rules", "inspace", """Until 2020 only the national space agency could do anything in space. The policy of 2023 opened all of it to companies, and detailed rules followed in May 2024. A bill to put this into law has been in draft since 2017, so private launches in India rest on a policy that a minister could change.""", kind="Policy", st="n", url="https://www.inspace.gov.in/", big=1)
-N("it25", 2025, "Italy: Law 89 on the space economy", "itparl", """Italy's first full space law, in force since June 2025, although the country put its first satellite up in 1964. It requires a licence, insurance and a plan for debris, and sets up a fund for the industry. In the debate the opposition objected that it eased the way for SpaceX's Starlink.""", url="https://link.springer.com/article/10.1007/s40812-026-00422-2", big=1)
+N("in23", 2023, "India: Indian Space Policy and its authorisation rules", "inspace", """Until 2020 only the national space agency could do anything in space. The policy of 2023 opened all of it to companies, and detailed rules followed in May 2024. A bill to put this into law is still a draft, so private launches in India rest on a policy that a minister could change.""", kind="Policy", st="n", url="https://www.inspace.gov.in/", big=1)
+N("it25", 2025, "Italy: Law 89 on the space economy", "itparl", """Italy's first full space law, in force since June 2025, although the country put its first satellite up in 1964. It requires a licence, a plan for debris and insurance, normally for 100 million euros an accident and less for start-ups, and sets up a fund for the industry. In the debate the opposition objected that it eased the way for SpaceX's Starlink.""", url="https://link.springer.com/article/10.1007/s40812-026-00422-2", big=1)
 N("pl26", 2026, "Poland: Act on Space Activities", "plsejm", """Dated 13 February 2026, after drafts that went back almost ten years. It brings in a licence and a register of Polish objects. A Polish astronaut had flown to the space station the summer before.""")
 N("de26", 2026, "Germany: draft Space Act", "bundestag", """Germany has the largest space industry in Europe without a space law. A company launching from Norway or Shetland needs that country's licence and none from home. The government set out its aims in September 2024 and has since published a draft, which waits on what the European Union decides.""", st="d", url="https://www.freshfields.com/en/our-thinking/blogs/risk-and-compliance/ready-for-lift-off-key-takeaways-on-the-eu-space-act-and-germanys-draft-space-l-102of29", rel=(("eusa", "waits for"), ("ost", "would carry out")), big=1)
 N("ch26", 2026, "Switzerland: space law in preparation", "chparl", """The Swiss have built parts for most European missions and make some of the best-known space instruments. The government is preparing a first statute on licences and liability.""", st="d")
@@ -231,7 +255,55 @@ A("de07", "wa", "National law", "f", 2007, "Germany: Satellite Data Security Act
 A("charter", "wa", "Agreement", "f", 2000, "International Charter on Space and Major Disasters", "esahq", """Space agencies promise to point their satellites at a flood, fire or earthquake and hand over the pictures at no charge. Started by the European and French agencies in 2000, it has been called on hundreds of times since, and was mapping floods in Paraguay in the last week of 2026.""", "https://disasterscharter.org/", ("esa", "france", "canada"), (("rsp", "carries out"),))
 
 # where each was made: (lng, lat, name, True when only the town is placed)
+
+# =================================================================== entries taken over from the earlier law map of this project, each checked again
+A("wass", "ex", "Agreement", "n", 1996, "Wassenaar Arrangement", "vienna1", """Forty-two countries agree on two lists of goods, one of weapons and one of things with both civil and military uses, and each controls their export under its own law. Spacecraft, sensors and launch equipment are on them. It replaced the Cold War committee that kept technology from the Soviet bloc. It is not a treaty, and every member must agree to a change. Russia is a member and has been blocking additions, so a growing number of countries now control new items on their own.""", "https://www.wassenaar.org/", ("state", "russia"), (("mtcr", "stands beside"), ("itar", "is carried out in part by")))
+A("paros", "ar", "Stalled talks", "s", 1985, "Talks on an arms race in space", "ungeneva", """In 1985 the Conference on Disarmament in Geneva set up a committee on preventing an arms race in space. It met every year until 1994 and was never allowed to negotiate a treaty. The United States opposed giving it that power, and the conference acts only when every member agrees. The subject has stayed on its agenda since. China and Russia put their draft treaty there in 2008. A separate United Nations group, open to all countries, has been meeting since 2025 and is due to finish in 2028.""", "https://vcdnp.org/wp-content/uploads/2025/09/VCDNP_The-History-of-PAROS_web.pdf", ("cd", "russia", "china", "swf"), (("ost", "tries to go beyond"), ("ppwt", "is where countries discuss")))
+A("abmout", "ar", "Policy", "r", 2002, "United States: withdrawal from the missile treaty", "whitehouse", """President George W. Bush gave notice in December 2001 that the United States would leave the Anti-Ballistic Missile Treaty, and it ended six months later, in June 2002. The treaty had allowed either side to leave with six months' notice, and Congress did not vote on it. It had been the only treaty that kept ordinary weapons against missiles out of orbit. The order of 2025 for interceptors in space would have broken it.""", "https://www.armscontrol.org/act/2002-07/news/us-withdraws-abm-treaty-global-response-muted", ("uspres", "russia"), (("abm", "ended"), ("dome", "cleared the way for")))
+A("pcarules", "ha", "Arbitration rules", "f", 2011, "Rules for arbitrating space disputes", "peacepalace", """Arbitration is a private hearing before judges the two sides choose. In December 2011 the Permanent Court of Arbitration wrote a set of rules for disputes about space, open to governments, companies and international bodies, with a list of experts to draw on. Both sides must agree to use them. The hearings are usually closed to the public. No case decided under them has been made public.""", "https://docs.pca-cpa.org/2016/01/Permanent-Court-of-Arbitration-Optional-Rules-for-Arbitration-of-Disputes-Relating-to-Outer-Space-Activities.pdf", ("pca",), (("liab", "offers another route to"),))
+A("devas", "or", "Arbitration award", "r", 2015, "Devas v. Antrix", "newdelhi", """In 2005 Antrix, the sales company of India's space agency, agreed to lease Devas most of the capacity of two satellites and the radio band that went with it. The government cancelled the deal in 2011, saying it needed the band for defence and other public uses. Arbitrators awarded Devas 562.5 million dollars in 2015, and its foreign investors won two further cases against India. In 2021 and 2022 Indian courts closed Devas down, finding the contract a fraud, and set the award aside. Devas has pursued the money abroad. The American Supreme Court let its case go ahead in June 2025, and in August 2026 an appeal court upheld most of it and sent back the question of what the Indian rulings change.""", "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/08/12/20-36024.pdf", ("india", "pca", "uscourt"), (("rr", "fought over a band shared out under"),))
+N("br01", 2001, "Brazil: launch licensing edict", "brcong", """Administrative Edict 27 of the Brazilian Space Agency, from June 2001, set the terms for a licence to launch from Brazilian soil. It dealt only with launches, and government launches did not need a licence. It was written when foreign companies were being invited to use Alcântara. The agency brought in new licensing rules in 2020 and again in 2021, and a full space law followed in 2024.""", ("brazil",), st="e", kind="Regulation", url="https://digitalcommons.unl.edu/spacelaw/40", rel=(("ost", "carried out Article VI of"), ("br24", "came before")))
+N("indbill", 2025, "India: draft Space Activities Bill", "inparl", """Would give IN-SPACe, the office that licenses private firms, legal powers of its own. A first draft in 2017 was never put to parliament. A new one was announced in May 2025 and was to go round the ministries before the cabinet and parliament. It has not been passed.""", ("india",), st="d", kind="National law", url="https://www.amsshardul.com/?p=17910", rel=(("in23", "would put into law"), ("ost", "would carry out Article VI of")))
+N("th24", 2021, "Thailand: draft Space Affairs Act", "thparl", """Would require a licence and a register entry for space work, and set up one agency to run it. Work on it began in 2017 and the cabinet approved a draft in July 2021. It was being revised again in late 2026, with one eye on how to control foreign networks such as Starlink.""", st="d", kind="National law", url="https://www.nationthailand.com/business/tech/40074351", rel=(("ost", "would carry out Article VI of"),))
+N("ee24", 2026, "Estonia: draft Space Act", "eeparl", """Estonia's first space law, drafted because companies as well as students now plan to launch satellites. An operator would need a permit and insurance for damage of up to 60 million euros, with lighter terms for low-risk and research projects. It was still a draft in August 2026.""", st="d", kind="National law", url="https://www.err.ee/1610108974/eesti-valmistub-vastu-votma-riigi-esimest-kosmoseseadust", rel=(("ost", "would carry out Article VI of"), ("eusa", "would sit under")))
+
+# more bodies tied to laws already on the list: why = the reason shown beside the name on the law's page
+WHY = {}
+def TIE(body, law, why, new=True):
+    x = next(y for y in L if y["id"] == law)
+    if new: assert body not in x["by"], (body, law); x["by"].append(body)
+    assert body in x["by"]; WHY[(law, body)] = why
+for a in [
+ ("unoosa", "reg", "keeps the register"), ("unoosa", "ost", "serves the committee that drafted it"), ("nasa", "ost", "works under it"),
+ ("cd", "ppwt", "where it was put forward"), ("iisl", "res15", "called it a possible reading of the treaty, December 2015"),
+ ("haguewg", "hague", "wrote it"), ("haguewg", "srwg", "its paper was a starting point"),
+ ("faa", "res15", "licenses the launches the same act covers"), ("spacex", "res15", "backed the bill, 2015"), ("blue", "res15", "backed the bill, 2015"), ("csf", "res15", "lobbied for the bill, 2015"), ("astroforge", "res15", "plans to own what it mines under it"),
+ ("noaa", "us92", "gives out the licences"), ("noaa", "kyl", "applies the limit"), ("vantor", "us92", "works under a licence"), ("planet", "us92", "works under a licence"),
+ ("vantor", "rsp", "sells pictures it allows"), ("planet", "rsp", "sells pictures it allows"),
+ ("state", "itar", "runs it"), ("state", "mtcr", "speaks for the United States in it"), ("state", "artemis", "wrote it with NASA"), ("state", "tsabr", "signed it"), ("state", "tsanz", "signed it"),
+ ("ussf", "ussf", "was created by it"), ("ussf", "dome", "is buying the interceptors"), ("aia", "ussf", "lobbies on its budget and contracts"),
+ ("india", "in23", "wrote it"), ("uae", "ae19", "wrote it"),
+ ("spacex", "csla", "launches under its licences"), ("blue", "csla", "launches under its licences"), ("boeing", "csla", "launches under its licences"), ("lockheed", "csla", "launches under its licences"), ("northrop", "csla", "launches under its licences"),
+ ("csf", "learn", "lobbied for the extension, 2015"), ("aia", "indem", "asked Congress to make it permanent, 2012"), ("sia", "indem", "lobbied for the extension, 2015"),
+ ("boeing", "indem", "member of the lobbies that asked for it"), ("lockheed", "indem", "member of the lobbies that asked for it"), ("northrop", "indem", "member of the lobbies that asked for it"),
+ ("lockheed", "artemis", "builds the crew capsule for the programme"), ("blue", "artemis", "builds a lander for the programme"), ("ispace", "artemis", "sold Moon dust to NASA in advance under the programme"),
+ ("airbus", "fr08", "part-owns the builder of the Ariane"), ("airbus", "eusa", "would work under it"), ("esa", "eusa", "may be asked to do the technical checks"),
+ ("fcc", "rr", "files the American claims"), ("spacex", "rr", "holds claims for its fleets"), ("ses", "rr", "holds places over the equator"), ("intelsat", "rr", "holds places over the equator"), ("sia", "rr", "lobbies on radio bands"),
+ ("sia", "p100", "lobbied for quicker licences"), ("ses", "lu20", "has its head office there"),
+ ("ispace", "jp21", "got the first licence, 2022"), ("ispace", "lu17", "got the first permit, January 2025"),
+ ("swf", "srwg", "observer at the committee"), ("swf", "ppwt", "takes part in the talks on space weapons")]: TIE(*a)
+for a in [("swf", "paros", "speaks at the talks"), ("pca", "devas", "ran one of the investors' cases"), ("india", "devas", "owns Antrix"), ("uscourt", "devas", "deciding if it can be collected in America"), ("cd", "paros", "where the talks are held"), ("state", "wass", "speaks for the United States in it"), ("pca", "pcarules", "wrote them")]: TIE(*a, new=False)
+
+# what makes the four double-edged treaties double-edged
+EDGE = {
+ "ost": ("Bars any country from owning the Moon or a planet, and bans nuclear weapons in orbit.", "Promises every country free use of space and leaves each government to license its own companies. Ordinary weapons in orbit are not banned, and whether a company may keep what it mines is not said."),
+ "liab": ("Makes the launching country pay when its spacecraft does harm.", "Settles accounts between governments and never asks whether the launch should have happened. In its one use, Canada was paid half of what it claimed, and the people living there got no part in it."),
+ "reg": ("Lets a dangerous object be traced to its owner.", "Also works as the record of who holds what in orbit, written by the same countries that do the launching."),
+ "moonag": ("Calls the Moon a shared inheritance and promises to share the gains from mining it.", "Accepts that mining will come and asks for a body to manage it. No country able to land people there has joined, so it binds none of those it was written for."),
+}
 G = {
+ "vienna1": (16.3722, 48.2030, "Wassenaar Arrangement secretariat, Vienna", True), "peacepalace": (4.2956, 52.0866, "Peace Palace, The Hague"), "newdelhi": (77.2090, 28.6139, "New Delhi", True), "inparl": (77.2083, 28.6172, "Parliament House, New Delhi"),
+ "thparl": (100.5170, 13.7957, "Parliament, Bangkok", True), "eeparl": (24.7372, 59.4358, "Parliament, Tallinn"), "commerce": (-77.0329, 38.8942, "Commerce Department, Washington"), "pentagon": (-77.0560, 38.8719, "The Pentagon, Arlington"),
  "vic": (16.4169, 48.2347, "Vienna International Centre, Vienna"), "unhq": (-73.9680, 40.7490, "United Nations Headquarters, New York"), "itu": (6.1370, 46.2205, "International Telecommunication Union, Geneva"),
  "uscap": (-77.0092, 38.8897, "United States Capitol, Washington"), "whitehouse": (-77.0365, 38.8977, "White House, Washington"), "nasahq": (-77.0163, 38.8830, "NASA Headquarters, Washington"),
  "scotus": (-77.0045, 38.8905, "Supreme Court, Washington"), "faa": (-77.0220, 38.8873, "Federal Aviation Administration, Washington"), "fcc": (-77.0056, 38.9040, "Federal Communications Commission, Washington"),
@@ -267,23 +339,23 @@ for x in L:
 for k, b in BOD.items(): assert any(k in x["by"] for x in L), k
 
 # =================================================================== the filters of the network: each law is sorted six ways
-FORM = [("tr", "Treaty"), ("un", "United Nations text"), ("la", "Law passed by a parliament"), ("rg", "Regulation or agency rule"), ("or", "Executive order, decree or policy"), ("ju", "Court ruling, vote or settlement"), ("ag", "Agreement or contract"), ("ex", "Experts' or countries' statement")]
+FORM = [("tr", "Treaty"), ("un", "United Nations text"), ("la", "Law passed by a parliament"), ("rg", "Regulation or agency rule"), ("or", "Executive order, decree or policy"), ("ju", "Ruling, arbitration, vote or settlement"), ("ag", "Agreement or contract"), ("ex", "Experts' or countries' statement")]
 BRANCH = [("int", "Agreed between countries"), ("leg", "Legislature"), ("exe", "Executive and its agencies"), ("jud", "Courts"), ("exp", "Experts and companies")]
 TIER = [("int", "International"), ("nat", "National")]
-EFFECT = [("gov", "Governing", "Sets who may reach, own, use or arm space, and on what terms."),
-          ("two", "Two-sided", "Protects in one part and opens a door in another. Only the four main treaties on ownership, damage, registration and the Moon are marked this way."),
+EFFECT = [("gov", "Gatekeeping", "Decides who may reach, own, use or arm space, and on whose terms."),
+          ("two", "Double-edged", "Protects in one part and opens a door in another. Only the four main treaties on ownership, damage, registration and the Moon are marked this way."),
           ("pro", "Protective", "Shields people, places, other countries or the shared use of space."),
           ("adm", "Administrative", "Sets up an agency, a register, a partnership or a way of working.")]
-ROLE = [("int", "International body"), ("gov", "National government"), ("leg", "Lawmaker"), ("reg", "Regulator"), ("age", "Space agency"), ("cou", "Court"), ("com", "Company")]
-_KF = {"Treaty": "tr", "Draft treaty": "tr", "Treaty rules": "tr", "UN resolution": "un", "UN guidelines": "un", "National law": "la", "National laws": "la", "State laws": "la", "Regulation": "rg", "Draft regulation": "rg", "Local fine": "rg",
+ROLE = [("int", "International body"), ("gov", "National government"), ("leg", "Lawmaker"), ("reg", "Regulator"), ("age", "Space agency"), ("cou", "Court"), ("com", "Company"), ("mil", "Military"), ("lob", "Lobby or campaign group"), ("sch", "Experts")]
+_KF = {"Treaty": "tr", "Draft treaty": "tr", "Treaty rules": "tr", "UN resolution": "un", "UN guidelines": "un", "National law": "la", "National laws": "la", "State laws": "la", "Regulation": "rg", "Draft regulation": "rg", "Local fine": "rg", "Arbitration rules": "ju", "Arbitration award": "ju", "Stalled talks": "ex",
        "Executive order": "or", "Decree": "or", "Policy": "or", "Court ruling": "ju", "Vote": "ju", "Settlement": "ju", "Agreement": "ag", "Contract term": "ag", "Contract practice": "ag", "Expert text": "ex", "Declaration": "ex"}
 _KB = {"tr": "int", "un": "int", "la": "leg", "rg": "exe", "or": "exe", "ju": "jud", "ag": "int", "ex": "exp"}
 _FX = {"es95": "or", "tr18": "or", "uy22": "or", "ar95": "or", "pt19": "or"}                                             # decrees kept under National law in the list
-_BX = {"veto": "int", "c954": "int", "bogota": "int", "saa": "exe", "marstos": "exp", "eusa": "leg", "eusp": "leg", "ar95": "exe"}   # where the kind alone would say the wrong branch
-_RN = {"saa", "marstos"}; _RI = {"eusa", "eusp", "alcj", "c954", "veto"}
+_BX = {"paros": "int", "veto": "int", "c954": "int", "bogota": "int", "saa": "exe", "marstos": "exp", "eusa": "leg", "eusp": "leg", "ar95": "exe"}   # where the kind alone would say the wrong branch
+_RN = {"saa", "marstos"}; _RI = {"pcarules", "devas", "paros", "eusa", "eusp", "alcj", "c954", "veto"}
 _TWO = set("ost liab reg moonag".split())
 _PRO = set("rescue ptbt r1721 decl63 dbs nps benefits warc88 five cospar onestep c954 abm enmod ppwt asat hcoc nepa camden alcj london charter".split())
-_ADM = set("debris07 lts natrec nprf ar95 es95 cn01 jp08 mx10 ng10 eg18 tr18 ph19 uy22 agencies ilrs esaconv iga code cacrime apsco afsa alce lunar skylab woomera07 nasact saa auth10 auth26 eusp".split())
+_ADM = set("debris07 lts natrec nprf ar95 es95 cn01 mx10 eg18 tr18 uy22 pcarules agencies ilrs esaconv iga code cacrime apsco afsa alce lunar skylab woomera07 nasact saa auth10 auth26 eusp".split())
 _ids = {x["id"] for x in L}
 for _s in (_TWO, _PRO, _ADM, set(_FX), set(_BX), _RN, _RI): assert _s <= _ids, _s - _ids
 assert not (_TWO & _PRO or _TWO & _ADM or _PRO & _ADM)
@@ -291,5 +363,6 @@ for x in L:
     f = _FX.get(x["id"], _KF[x["kind"]]); x["f"] = f; x["b"] = _BX.get(x["id"], _KB[f])
     x["r"] = "nat" if x["id"] in _RN else "int" if (x["id"] in _RI or f in ("tr", "un", "ag", "ex")) else "nat"
     x["e"] = "two" if x["id"] in _TWO else "pro" if x["id"] in _PRO else "adm" if x["id"] in _ADM else "gov"
-_ROLE = {"unga": "int", "copuos": "int", "itu": "int", "cospar": "int", "eu": "int", "uscong": "leg", "states": "leg", "faa": "reg", "fcc": "reg", "nasa": "age", "esa": "age", "uscourt": "cou", "iacourt": "cou", "spacex": "com", "blue": "com"}
+_ROLE = {"unga": "int", "copuos": "int", "itu": "int", "cospar": "int", "eu": "int", "uscong": "leg", "states": "leg", "faa": "reg", "fcc": "reg", "nasa": "age", "esa": "age", "uscourt": "cou", "iacourt": "cou", "spacex": "com", "blue": "com", "unoosa": "int", "cd": "int", "pca": "cou", "iisl": "sch", "haguewg": "sch", "cospar": "sch", "noaa": "reg", "state": "reg", "ussf": "mil", "csf": "lob", "sia": "lob", "aia": "lob", "swf": "lob",
+         "boeing": "com", "lockheed": "com", "northrop": "com", "airbus": "com", "vantor": "com", "planet": "com", "ses": "com", "intelsat": "com", "astroforge": "com", "ispace": "com"}
 BROLE = {k: _ROLE.get(k, "gov") for k in BOD}

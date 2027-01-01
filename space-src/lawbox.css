@@ -55,6 +55,11 @@ body.law-page #bevBody{flex:0 1 auto}
 #bevBody .pg .lr a{color:#f0ece4}
 #bevBody .pg .act{margin:13px 0 4px;display:flex;flex-wrap:wrap;gap:8px}
 #bevBody .pg .act button{font-size:12.6px;padding:6px 12px}
+#bevBody a.mi em.why{display:block;line-height:1.35}
+#bevBody .edge{border:1px solid var(--line);border-left:3px solid var(--accent-hi);border-radius:4px;padding:8px 12px 3px;margin:12px 0 4px}
+#bevBody .edge b{font-weight:400;color:#f6f2ea}
+#bevBody .edge p{margin:3px 0 6px}
+#bevBody .edge i{font-style:normal;color:var(--mute)}
 #bevBody .pg .pgl{font-size:12.6px;color:var(--mute);margin:14px 0 3px}
 #bevBody .pg a.mi{margin-left:0}
 #bevBody .pg details{margin-top:4px}

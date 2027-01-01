@@ -66,13 +66,14 @@ const PIC = (function () {
     else if (p[0] === "law") {
       const x = LAWS[p[1]];
       let h = '<div class="pg"><h3>' + esc(x.n) + '</h3><div class="lsub">' + esc([x.kind, x.y, x.pl, LW.st[x.st]].join(" \u00b7 ")) + '</div><p>' + esc(x.t) + '</p><div class="lr"><a href="' + esc(x.u) + '" target="_blank" rel="noopener">Read more</a></div>';
+      if (x.edge) h += '<div class="edge"><b>Double-edged</b><p><i>Protects.</i> ' + esc(x.edge[0]) + '</p><p><i>Opens a door.</i> ' + esc(x.edge[1]) + '</p></div>';
       if (x.rel.length || x.in.length) h += '<div class="pgl">How it connects to other laws</div>' + x.rel.map((r) => row(LID[r[0]], up(r[1]))).join("");
       const inc = x.in.map((r) => row(r[0], "", r[1] + " this")).join(""); h += x.in.length > 8 ? '<details><summary>' + x.in.length + ' laws that refer back to it</summary>' + inc + '</details>' : inc;
-      if (x.by.length) h += '<div class="pgl">Who made it or works under it</div>' + x.by.map((k) => '<a href="#" class="mi bd" data-lbod="' + k + '"><i></i><span>' + esc(LBOD[k].n) + '</span><u>' + LBOD[k].laws.length + '</u></a>').join("");
+      if (x.by.length) h += '<div class="pgl">Who made it, works under it or lobbied on it</div>' + x.by.map((k) => '<a href="#" class="mi bd" data-lbod="' + k + '"><i></i><span>' + esc(LBOD[k].n) + (x.why && x.why[k] ? '<em class="why">' + esc(x.why[k]) + '</em>' : '') + '</span><u>' + LBOD[k].laws.length + '</u></a>').join("");
       el.innerHTML = h + '</div>'; $$(".pg p", el).forEach(glossify); wire(el);
     } else if (p[0] === "body") {
       const b = LBOD[p[1]];
-      el.innerHTML = '<div class="pg"><h3>' + esc(b.n) + '</h3><p>' + esc(b.d) + '</p>' + (b.k ? '<div class="act"><button type="button" data-lcard="' + b.k + '">Open its card on the map</button></div>' : '') + '<div class="pgl">' + (b.laws.length === 1 ? "The law it made or works under" : "The " + b.laws.length + " laws and rulings it made or works under") + '</div>' + b.laws.map((i) => row(i)).join("") + '</div>';
+      el.innerHTML = '<div class="pg"><h3>' + esc(b.n) + '</h3><p>' + esc(b.d) + '</p>' + (b.k ? '<div class="act"><button type="button" data-lcard="' + b.k + '">Open its card on the map</button></div>' : '') + '<div class="pgl">' + (b.laws.length === 1 ? "The law it is tied to" : "The " + b.laws.length + " laws and rulings it is tied to") + '</div>' + b.laws.map((i) => row(i, "", LAWS[i].why && LAWS[i].why[p[1]])).join("") + '</div>';
       $$(".pg p", el).forEach(glossify); wire(el);
     } else if (p[0] === "place") {
       const t = LPT[p[1]]; el.innerHTML = '<div class="pg"><h3>' + esc(t[2]) + '</h3><div class="lsub">' + t[3].length + ' of the laws and rulings were made here.</div>' + t[3].map((i) => row(i)).join("") + '</div>'; wire(el);
@@ -111,12 +112,12 @@ const LSHAPE = { tr: (s) => "M0 " + -s + "L" + s + " 0L0 " + s + "L" + -s + " 0Z
   ju: (s) => "M" + [0, 1, 2, 3, 4].map((i) => (Math.sin(i * 1.2566) * s).toFixed(2) + " " + (-Math.cos(i * 1.2566) * s).toFixed(2)).join("L") + "Z", ag: (s) => { const a = s * 0.36, b = s * 0.98; return "M" + -a + " " + -b + "H" + a + "V" + -a + "H" + b + "V" + a + "H" + a + "V" + b + "H" + -a + "V" + a + "H" + -b + "V" + -a + "H" + -a + "Z"; },
   ex: (s) => "M" + [0, 1, 2, 3, 4, 5, 6, 7].map((i) => { const r = i % 2 ? s * 0.45 : s * 1.1, a = i * Math.PI / 4; return (Math.sin(a) * r).toFixed(2) + " " + (-Math.cos(a) * r).toFixed(2); }).join("L") + "Z" };
 const LSUB = { tr: "#dccdb8", un: "#8db4cf", na: "#a3b394", mo: "#c795a8", or: "#7488c4", cr: "#79b8ab", ha: "#c98a84", ar: "#a05252", ex: "#8f78b0", gr: "#5f8760", mn: "#bdb0d2", wa: "#6f9aa0" };
-const LBRC = { int: "#f2eee6", leg: "#6ea3d8", exe: "#d0716b", jud: "#a884dc", exp: "#7fb890" }, LROC = { int: "#c9c2b6", gov: "#5f8a86", leg: "#6c93c4", reg: "#b06a72", age: "#8fa07c", cou: "#9a80c0", com: "#8a6a5c" };
+const LBRC = { int: "#f2eee6", leg: "#6ea3d8", exe: "#d0716b", jud: "#a884dc", exp: "#7fb890" }, LROC = { int: "#c9c2b6", gov: "#5f8a86", leg: "#6c93c4", reg: "#b06a72", age: "#8fa07c", cou: "#9a80c0", com: "#8a6a5c", mil: "#8f4747", lob: "#b583a6", sch: "#7fa3a0" };
 const WEB = (function () {
   const W = 1540, H = 1010, N = {}, E = [], Y0 = Math.min(...LAWS.map((x) => x.y)), Y1 = Math.max(...LAWS.map((x) => x.y));
   const fresh = () => ({ sub: new Set(), form: new Set(), branch: new Set(), role: new Set(), tie: new Set(), tier: "", st: "", eff: "", y0: Y0, y1: Y1 });
   let F = fresh(), mode = "all", T = { k: 1, x: 0, y: 0 }, root = null, foc = null, hov = null, seen = "", VN = [], VE = [], VT = {}, panel = window.innerWidth > 820;
-  const STF = { f: (s) => s === "f", p: (s) => s === "d" || s === "w", n: (s) => s === "n", r: (s) => s === "r", e: (s) => s === "e" };
+  const STF = { f: (s) => s === "f", p: (s) => s === "d" || s === "w" || s === "s", n: (s) => s === "n", r: (s) => s === "r", e: (s) => s === "e" };
   const lawOn = (x, skip) => (skip === "sub" || !F.sub.has(LFAM[x.fam][2])) && (skip === "form" || !F.form.has(x.f)) && (skip === "branch" || !F.branch.has(x.b)) && (skip === "tie" || !F.tie.has(x.by.length ? "tied" : "free")) &&
     (skip === "tier" || !F.tier || x.r === F.tier) && (skip === "st" || !F.st || STF[F.st](x.st)) && (skip === "eff" || !F.eff || x.e === F.eff) && x.y >= F.y0 && x.y <= F.y1;
   (function layout() {
@@ -184,7 +185,7 @@ const WEB = (function () {
   function ntip(id, x, y) {
     const n = N[id]; let h = '<b>' + esc(n.n) + '</b><br><span class="mute">';
     if (n.law) { const l = n.law; h += esc(l.y + " \u00b7 " + l.pl + " \u00b7 " + LW.st[l.st]) + '<br>' + esc(nm(LW.form, l.f) + " \u00b7 " + nm(LW.branch, l.b) + " \u00b7 " + nm(LW.effect, l.e)) + l.rel.map((r) => '<br>' + esc(r[1].charAt(0).toUpperCase() + r[1].slice(1) + " " + LAWS[LID[r[0]]].n)).join("") + (l.in.length ? '<br>' + l.in.length + (l.in.length === 1 ? " law refers" : " laws refer") + ' back to it' : ''); }
-    else { h += esc(nm(LW.role, LBOD[n.body].r)) + '<br>Made or works under ' + n.c + (n.c === 1 ? " of the laws shown" : " of the laws and rulings shown"); if (mode === "bodies") [...VT[id].entries()].sort((a, b) => b[1] - a[1]).slice(0, 4).forEach(([k, c]) => { h += '<br>' + c + " shared with " + esc(N[k].n); }); }
+    else { h += esc(nm(LW.role, LBOD[n.body].r)) + '<br>Tied to ' + n.c + (n.c === 1 ? " of the laws shown" : " of the laws and rulings shown"); if (mode === "bodies") [...VT[id].entries()].sort((a, b) => b[1] - a[1]).slice(0, 4).forEach(([k, c]) => { h += '<br>' + c + " shared with " + esc(N[k].n); }); }
     tip(h + '<br>Click to read.</span>', x, y);
   }
   function zoom(f, cx, cy) { const b = box(); cx = cx == null ? b.width / 2 : cx; cy = cy == null ? b.height / 2 : cy; const k = Math.max(0.3, Math.min(6, T.k * f)); T.x = cx - (cx - T.x) * k / T.k; T.y = cy - (cy - T.y) * k / T.k; T.k = k; paint(); }
@@ -199,7 +200,7 @@ const WEB = (function () {
       sec("Type of instrument", "shape", LW.form.map((f) => pick("form", f[0], f[1], sw('<path d="' + LSHAPE[f[0]](7.4) + '" fill="#d8d3c8"/>'), cnt("form", (x) => x.f === f[0]))).join("")) +
       sec("Branch of power", "outline colour", LW.branch.map((f) => pick("branch", f[0], f[1], sw('<circle r="6" fill="none" stroke="' + LBRC[f[0]] + '" stroke-width="3"/>'), cnt("branch", (x) => x.b === f[0]))).join("")) +
       sec("Level", "", one("tier", [["", "All"]].concat(LW.tier.map((t) => [t[0], t[1], "", cnt("tier", (x) => x.r === t[0])])))) +
-      sec("Status", "dashed outline = pending", one("st", [["", "All"], ["f", "In force"], ["p", "Pending", "Proposed, or signed and waiting to take effect"], ["n", "Not binding", "Agreed without being binding"], ["r", "Decided", "A ruling, vote or settlement"], ["e", "Ended", "No longer in force"]].map((o) => [o[0], o[1], o[2] || "", o[0] ? cnt("st", (x) => STF[o[0]](x.st)) : 0]))) +
+      sec("Status", "dashed outline = pending", one("st", [["", "All"], ["f", "In force"], ["p", "Pending", "Proposed, still under discussion, or signed and waiting to take effect"], ["n", "Not binding", "Agreed without being binding"], ["r", "Decided", "A ruling, vote or settlement"], ["e", "Ended", "No longer in force"]].map((o) => [o[0], o[1], o[2] || "", o[0] ? cnt("st", (x) => STF[o[0]](x.st)) : 0]))) +
       '<div class="wsec"><h5>Enacted or decided<em><span id="wy0">' + F.y0 + '</span> to <span id="wy1">' + F.y1 + '</span></em></h5><div class="wyr"><i style="left:' + (F.y0 - Y0) / (Y1 - Y0) * 100 + '%;right:' + (Y1 - F.y1) / (Y1 - Y0) * 100 + '%"></i><input type="range" min="' + Y0 + '" max="' + Y1 + '" value="' + F.y0 + '" data-y="y0" aria-label="From year"><input type="range" min="' + Y0 + '" max="' + Y1 + '" value="' + F.y1 + '" data-y="y1" aria-label="To year"></div></div>' +
       sec("What the law does", "", one("eff", [["", "All"]].concat(LW.effect.map((t) => [t[0], t[1], t[2], cnt("eff", (x) => x.e === t[0])]))) + '<p>' + (F.eff ? esc(LW.effect.find((t) => t[0] === F.eff)[2]) : "Hover over a word for its meaning.") + ' This is a reading made for this map. It does not say whether a law is good or bad.</p>') +
       (bods ? sec("Role of the body", "circle colour", LW.role.map((f) => pick("role", f[0], f[1], sw('<circle r="6.5" fill="' + LROC[f[0]] + '"/>'), LBK.filter((k) => LBOD[k].r === f[0]).length)).join("")) : "") +
