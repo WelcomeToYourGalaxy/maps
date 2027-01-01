@@ -12,10 +12,11 @@ def ok(u):
     try: R.parse(raw('https://%s/robots.txt'%s.netloc).decode('utf8','replace').splitlines())
     except Exception: return True
     return R.can_fetch(UA,u)
-def boom(*a): raise TimeoutError('took too long')
+class Late(BaseException): pass
+def boom(*a): raise Late('took too long')
 signal.signal(signal.SIGALRM,boom)
 def one(n,u,pdf=False):
-    signal.alarm(100)
+    signal.alarm(60)
     try:
         if not ok(u): print(n,'robots say no'); return
         b=raw(u)
@@ -23,7 +24,7 @@ def one(n,u,pdf=False):
             import pypdf; D[n]='\n\f\n'.join(p.extract_text() for p in pypdf.PdfReader(io.BytesIO(b)).pages)
         else: D[n]=b.decode('utf8','replace')
         print(n,len(D[n]),flush=True)
-    except Exception as e: print(n,str(e)[:150],flush=True)
+    except (Exception,Late) as e: print(n,str(e)[:150],flush=True)
     signal.alarm(0); time.sleep(2)
 def wp(l,t):
     try:
