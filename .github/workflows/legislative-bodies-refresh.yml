@@ -81,6 +81,11 @@ jobs:
         run: |
           python3 legislative-bodies-src/tools/office_lists.py legislative-bodies-src/data/office_lists.json
           cp legislative-bodies-src/data/office_lists.json "$RUNNER_TEMP/raw/"
+      # An office whose page cannot be read keeps its last name; a run that lost a third of them keeps them all.
+      - name: who leads each court, audit office, election body, ombudsman and anti-corruption agency
+        run: |
+          python3 legislative-bodies-src/tools/leaders.py legislative-bodies-src/data/leaders.json || echo "leaders kept from the last good run"
+          cp legislative-bodies-src/data/leaders.json "$RUNNER_TEMP/raw/"
       # A house that cannot be read, or comes back too short, keeps its last good list (data/members_read.json).
       - name: member lists from Wikipedia and parliaments' own pages
         run: python3 legislative-bodies-src/tools/fetch_members.py

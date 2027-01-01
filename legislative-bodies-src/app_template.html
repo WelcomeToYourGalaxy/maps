@@ -108,7 +108,7 @@ const num = (n) => (n == null || n === "") ? "" : Number(n).toLocaleString("en-U
 const D = DATA, KINDS = D.kinds, TIERS = D.tiers, C = D.C, LENSES = D.lenses;
 const KI = {}; KINDS.forEach((k, i) => { KI[k.k] = i; });
 // a body: [kind, name, iso3, lat, lng, part of / jurisdiction, head, seats, website, Wikidata id, Parline code, name in its own language, year founded, how it was placed, themes]
-const E = D.E.map((a, i) => ({ i, k: a[0], n: a[1], iso: a[2], lat: a[3], lng: a[4], sub: a[5], head: a[6], seats: a[7], web: a[8], q: a[9], pl: a[10], local: a[11], inc: a[12], how: a[13], themes: a[14], so: a[15], su: a[16], kw: a[17], email: a[18] }));
+const E = D.E.map((a, i) => ({ i, k: a[0], n: a[1], iso: a[2], lat: a[3], lng: a[4], sub: a[5], head: a[6], seats: a[7], web: a[8], q: a[9], pl: a[10], local: a[11], inc: a[12], how: a[13], themes: a[14], so: a[15], su: a[16], kw: a[17], email: a[18], hs: a[19], hu: a[20] }));
 const BY = {}; E.forEach((e) => { (BY[e.iso] = BY[e.iso] || []).push(e); });
 const DIR = "legislative-bodies/";
 const HOW = { capital: "Drawn at the capital: no location is recorded for it.", parliament: "Drawn at the seat of the country's parliament.", parent: "Drawn at the seat of the body it belongs to.", place: "Drawn at the centre of the place it serves: no building is recorded for it.", seat: "", own: "" };
@@ -394,6 +394,7 @@ function openEnt(i, fly) {
   h += '<div class="hp-desc">' + esc(k.d) + '</div>';
   h += kv([[e.iso && c ? "Country or territory" : "", c ? '<a href="#" data-c="' + e.iso + '">' + esc(c.n) + '</a>' : ""], [k.subl || "Part of", esc(e.sub)], [k.headl || "Head", esc(e.head)], [k.k === "committee" || k.k === "group" ? "Members" : "Seats", num(e.seats)],
     ["Type", esc(e.kw)], ["Email", esc(e.email)], ["Subjects", esc((e.themes || []).join(", "))], ["Founded", esc(e.inc)], ["Website", link(e.web, (e.web || "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "").slice(0, 46))]]);
+  if (e.hs && e.head) h += '<p class="mute" style="font-size:11.5px">Name from ' + link(e.hu, e.hs) + '.</p>';
   if (e.lat == null) h += '<div class="note">No location is recorded for this body, so it has no point on the map.</div>';
   else if (HOW[e.how]) h += '<div class="note">' + HOW[e.how] + '</div>';
   if (e.q) h += '<div class="note" id="liveEnt">Checking Wikidata for changes…</div>';

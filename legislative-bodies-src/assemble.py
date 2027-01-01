@@ -566,10 +566,33 @@ if os.path.exists(RAW + '/office_lists.json'):
         OFFICES[o['k'] + ' ' + o['lvl']] += 1
 print('offices added from lists:', dict(OFFICES), {k: len({e['iso'] for e in E if e['k'] == k and e.get('lvl') == 'n'}) for k in ('audit', 'ombudsman', 'election', 'court', 'anticorruption', 'research')}, 'countries with a national one')
 
+# ---------------- who leads each court, audit office, election body, ombudsman and anti-corruption agency ----------------
+# tools/leaders.py reads them. The ombudsmen's own association, read above, comes first where it names someone.
+LED = collections.Counter()
+if os.path.exists(RAW + '/leaders.json'):
+    BYQ, BYN = {}, {}
+    for e in E:
+        if e['k'] in ('court', 'audit', 'election', 'ombudsman', 'anticorruption'):
+            if e.get('q'): BYQ.setdefault((e['k'], e['q']), e)
+            BYN.setdefault((e['k'], e['iso'], norm(e['n'])), e)
+    for r in J(RAW + '/leaders.json')['rows']:
+        if r['n']: e = BYQ.get((r['k'], r['q'])) if r['q'] else BYN.get((r['k'], r['iso'], norm(r['n'])))
+        else:      # an association names the country's one audit office without its name
+            own = [x for x in E if x['k'] == r['k'] and x['iso'] == r['iso'] and x.get('lvl') == 'n']; e = next((x for x in own if x.get('so')), own[0] if own else None)
+        if not e and not r['n'] and r['iso'] in C:      # the association lists an audit office that no other list gives
+            ll = C[r['iso']].get('ll') or house.get(r['iso'])
+            e = {'k': 'audit', 'n': 'Audit office of ' + C[r['iso']]['n'], 'iso': r['iso'], 'll': list(ll) if ll else None, 'how': 'capital' if ll else '', 'sub': '', 'head': '', 'seats': None, 'web': '', 'q': '', 'local': '', 'inc': '', 'lvl': 'n', 'so': r['src'], 'su': r['srcu'], 'read': r['read']}
+            E.append(e); LED['audit offices added'] += 1
+        if not e: LED['no office'] += 1; continue
+        if e['head'] and e.get('so'): LED['already named'] += 1; continue
+        t = ('Acting ' + r['t'][:1].lower() + r['t'][1:] if r['t'] else 'Acting head') if r['acting'] else r['t']
+        e['head'] = (t + ': ' if t else '') + r['head']; e['hs'] = r['src']; e['hu'] = r['srcu']; LED[r['k']] += 1
+print('leaders named:', dict(LED))
+
 # Wikidata's record of who chairs or heads a body carries no end date in most cases, so a person who left years ago still
 # reads as the head. Those names are not shown. Heads are kept only where IPU Parline gives them.
 for e in E:
-    if not e.get('pl') and not e.get('so'): e['head'] = ''
+    if not e.get('pl') and not e.get('so') and not e.get('hs'): e['head'] = ''
 
 # ---------------- people ----------------
 LEGBODY = r"(parliament|senate|assembl|congress|house of (representatives|commons|lords|councillors|councilors|peoples|the people|elders|federation|assembly|delegates|keys|chiefs)|chamber of (deputies|representatives|senators|counsellors|councillors|nationalities)|legislat|council of (states|representatives|the federation|the republic|the nation)|federal council|state duma|\bduma\b|majlis|majilis|mazhilis|knesset|sejm|riksdag|storting|folketing|bundestag|bundesrat|\bdiet\b|cortes|d[aá]il|seanad|shura council|jogorku|khural|eduskunta|althing|saeima|seimas|riigikogu|sabor|skup[sš]tina|verkhovna|\brada\b|oireachtas|lok sabha|rajya sabha|people's council|supreme council|states general|supreme people's assembly)"

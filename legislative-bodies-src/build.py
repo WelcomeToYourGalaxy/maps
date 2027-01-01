@@ -42,7 +42,7 @@ KI = {k['k']: i for i, k in enumerate(kinds)}
 E = []
 for e in W['E']:
     ll = e.get('ll') or [None, None]
-    E.append([KI[e['k']], e['n'], e['iso'], ll[0], ll[1], e.get('sub', ''), e.get('head', ''), e.get('seats') or '', e.get('web', ''), e.get('q', ''), e.get('pl', ''), e.get('local', ''), e.get('inc', ''), e.get('how', ''), e.get('themes') or 0, e.get('so', ''), e.get('su', ''), e.get('kw', ''), e.get('email', '')])
+    E.append([KI[e['k']], e['n'], e['iso'], ll[0], ll[1], e.get('sub', ''), e.get('head', ''), e.get('seats') or '', e.get('web', ''), e.get('q', ''), e.get('pl', ''), e.get('local', ''), e.get('inc', ''), e.get('how', ''), e.get('themes') or 0, e.get('so', ''), e.get('su', ''), e.get('kw', ''), e.get('email', ''), e.get('hs', ''), e.get('hu', '')])
 C = W['C']
 
 # ---------- shading ----------
@@ -137,7 +137,7 @@ STORY = (
 
 ABOUT = (
  '<h2>Method and sources</h2>'
- '<p>Every record on this map was taken from a public source by a script, and each one links back to the record it came from. Nothing was typed in by hand, and nothing was added to fill a gap. The scripts are in the <code>legislative-bodies-src</code> folder of the repository.</p>'
+ '<p>Every record on this map was taken from a public source by a script, and each one links back to the record it came from. Nothing was added to fill a gap. About 140 offices no list names, and @@HND@@ leaders whose page was out of date, were added by hand from a page each card links to. The scripts are in the <code>legislative-bodies-src</code> folder of the repository.</p>'
  '<h3>Where each kind of record comes from</h3>'
  '<table class="cov"><tr><th>What</th><th>Source</th><th>On the map</th></tr>'
  '<tr><td>Houses of national legislatures, with seats, presiding officer, clerk or secretary general, staff, committee and party-group counts, website and address</td><td>IPU Parline</td><td>%s</td></tr>'
@@ -154,6 +154,7 @@ ABOUT = (
  '<tr><td>The council and head the law gives every local unit</td><td>Each country\'s constitution or local government act, as read for How To Make A Law</td><td>%s countries</td></tr>'
  '<tr><td>Heads of state and government</td><td>Wikidata, read again each time a country is opened</td><td></td></tr>'
  '<tr><td>Audit offices, ombudsmen, rights commissions, election bodies, anti-corruption agencies, courts, libraries, research, budget and ethics offices</td><td>Wikidata; the directory of the <a href="https://www.theioi.org/ioi-members" target="_blank" rel="noopener">International Ombudsman Institute</a>, with who holds each office; the members of the <a href="https://ganhri.org/membership/" target="_blank" rel="noopener">Global Alliance of National Human Rights Institutions</a>; the <a href="https://www.idea.int/data-tools/data/electoral-management-design" target="_blank" rel="noopener">Electoral Management Design Database</a> of International IDEA; Wikipedia\'s lists of supreme audit institutions, national supreme courts, constitutional courts and anti-corruption agencies; the front pages of the national parliaments, the <a href="https://www.bcn.cl/wdlrsp/home" target="_blank" rel="noopener">World Directory of Library and Research Services for Parliaments</a> and the <a href="https://euifis.eu/pages/members" target="_blank" rel="noopener">EU fiscal institutions\' network</a>, for libraries and budget offices; about 100 offices confirmed one by one, each with its source</td><td>%s</td></tr>'
+ '<tr><td>Who leads the courts, audit offices, election bodies, ombudsmen and anti-corruption agencies</td><td>The International Ombudsman Institute; the member lists of the African and Caribbean associations of audit offices (<a href="https://afrosai-e.org.za/members/" target="_blank" rel="noopener">AFROSAI-E</a>, <a href="https://carosai.org/members" target="_blank" rel="noopener">CAROSAI</a>); the fact box of the article on the office or the post on Wikipedia, read every week; Wikidata, where it dates the post</td><td>@@LED@@ offices</td></tr>'
  '<tr><td>Assemblies above the country</td><td>Wikidata</td><td>%s</td></tr>'
  '<tr><td>Legislatures of territories and unlisted states; state, provincial and regional legislatures</td><td>Wikidata; the constitutions and local government laws of the countries concerned (Constitute Project, Wikipedia and the law links in How To Make A Law)</td><td>%s</td></tr>'
  '<tr><td>Local councils</td><td>Wikidata; the local government laws read for How To Make A Law, with every municipality, district and county Wikidata lists for those countries</td><td>%s</td></tr></table>'
@@ -176,7 +177,8 @@ ABOUT = (
  '<li><b>A national audit office, ombudsman, election body, court or anti-corruption agency is drawn at the capital</b> unless its own location is recorded, and carries the name its list gives it, which may be a translation. Where no separate body runs the elections, the ministry that does is shown.</li>'
  '<li><b>Local councils come in two kinds.</b> Of the %s here, %s are shown because the law of their country gives every such place a council. Their cards name the law and the place; the point marks the place, and the seats, website and members of the council are not known here. The others have a Wikidata record of their own. Countries whose law has not been read yet have few or none. The <a href="how_to_reach_them.html">How To Make A Law</a> map has contact details for many of them.</li>'
  '@@FNOTE@@'
- '<li><b>Heads are named only where Parline names them.</b> Presiding officers and clerks of national houses, and the chairs of the committees Parline tracks, come from the parliaments themselves. Wikidata also records who chairs many other bodies, but seldom records when that person left, so those names are not shown. Heads of state and government are from Wikidata.</li>'
+ '<li><b>Leaders read from Wikipedia can be out of date.</b> The card of a court, audit office or election body says where the name came from and when that page was last edited. Pages not edited for eighteen months are not used. @@LDN@@ of @@LDA@@ national checking bodies have a leader named.</li>'
+ '<li><b>Other heads are named only where Parline names them.</b> Presiding officers and clerks of national houses, and the chairs of the committees Parline tracks, come from the parliaments themselves. Wikidata also records who chairs many other bodies, but seldom records when that person left, so those names are not shown. Heads of state and government are from Wikidata.</li>'
  '<li><b>Officers below the presiding officer are uneven.</b> Wikipedia names speakers, deputies, floor leaders and whips for most houses, and Parline names the chairs of some committees. Beyond those, %s officers are named, and %s of them are in %s, the one parliament whose committee posts the source carries in full. Party groups and officers read from Wikipedia are as current as its editors keep them; each card gives the date of the last edit.</li>'
  '<li><b>Names from Parline have lost their accents and capitals.</b> Parline publishes an officer\'s name only inside a web address, so "McDonald" arrives as "Mcdonald".</li>'
  '<li><b>Members are matched by spelling.</b> A sitting list exists for %s countries and territories. Lists can be out of date or incomplete. They name %s of the %s seats in the parliaments that are sitting. A house that Parline records as dissolved or replaced is not counted among the seats.</li>'
@@ -189,6 +191,8 @@ ABOUT = (
      OFFLINKS, num(len(W['official'])), num(rep_comm), num(n('committee')),
      num(W['local']), num(W.get('local_law', 0)), num(W['off_holders']), num(W['off_top'][1]), C[W['off_top'][0]]['n'], num(cur_countries), num(named_seats), num(open_seats),
      num(lo['nolevel']), num(lo['nocountry'].get('committee', 0)), num(lo['nocountry'].get('group', 0)), num(W['unplaced']), BUILT)
+LEAD = [e for e in W['E'] if e['k'] in ('court', 'audit', 'election', 'ombudsman', 'anticorruption') and e.get('lvl') == 'n']
+ABOUT = ABOUT.replace('@@LED@@', num(sum(1 for e in LEAD if e.get('head')))).replace('@@LDN@@', num(sum(1 for e in LEAD if e.get('head')))).replace('@@LDA@@', num(len(LEAD))).replace('@@HND@@', num(sum(1 for e in LEAD if 'by hand' in e.get('hs', ''))))
 ABOUT = ABOUT.replace('@@FNOTE@@', FNOTE).replace('@@CHN@@', num(chairs)).replace('@@BXG@@', '%s in %s legislatures' % (num(pgroups), num(BXC['with_groups'])))
 
 DATA = {'kinds': kinds, 'tiers': TIERS, 'E': E, 'C': {iso: {'n': c['n'], 'q': c.get('q', ''), 'll': c['ll'], 'par': {'suspended': (c.get('par') or {}).get('suspended')} if c.get('par') else None, 'sum': c['sum'], 'ch': [{'n': ch['n'], 'seats': ch.get('seats')} for ch in sitting(c)]} for iso, c in C.items()},
