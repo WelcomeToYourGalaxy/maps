@@ -292,6 +292,8 @@ CULP = []
 # prison administrations, from the World Prison Brief
 # the capital lookup placed Reunion's Saint-Denis at the Paris suburb of the same name
 geo['reunion-france'].update(lat=-20.8789, lon=55.4481)
+GEO2 = json.load(open(D('geo2.json')))     # the second and third address passes (tools/geocode2.py), each read by eye
+MIN = re.compile(r'(?i)minist|وزارة|inisterio|inistério|Cekani|Government building')
 for i, ds in BY.items():
     for d in ds:
         g = geo.get(d['slug'])
@@ -302,6 +304,15 @@ for i, ds in BY.items():
         nm = pname(i) if len(ds) == 1 else o['name']
         place = re.sub(r'\s*\(.*?\)', '', o['name']).strip()
         addr = o.get('addr')
+        g2 = GEO2.get(d['slug']); pn = ''
+        if g2:
+            g = dict(lat=g2['lat'], lon=g2['lon'], prec='address', q=g2['q'])
+            hasst = bool(addr and re.search(r'(?i)\d|street|road|avenue|rue|calle|drive|square|place|prison|hala|magu|building|immeuble|edific', re.sub(r'(?i)(p\.? ?o\.? ?box|b\.? ?p\.?|private bag|caixa postal|postboks|apartado)[^,]*', '', addr)))
+            if g2['cls'].startswith('highway') and 'bus_stop' not in g2['cls']: pn = 'The marker is on this street, not on the exact building.'
+            elif g2['cls'] == 'highway/bus_stop': pn = 'The marker is at the stop outside.'
+            elif MIN.search(g2['q'] + ' ' + g2['dn'].split(',')[0]) and not hasst: pn = 'The office gives no street address, so the marker is on the ministry it comes under.'
+            elif 'prison' in g2['cls'] and not (addr and re.search(r'(?i)prison|correction|maison d|central', addr)): pn = 'The office gives no street address, so the marker is on the main prison.'
+            if not addr: addr = re.sub(r'^.*?, ', '', d.get('name') or '') and ('not published by the World Prison Brief')
         if addr: addr = re.sub(r'(\b[\w .]+), \1$', r'\1', addr.strip(' .'))
         if g['prec'] == 'address': ad = addr
         elif addr and re.search(r'\d', addr): ad = 'city-level: the Brief gives the address as ' + addr
@@ -313,7 +324,53 @@ for i, ds in BY.items():
         if o.get('head'): txt += ' Head of the administration as listed by the World Prison Brief: %s.' % o['head'].strip(' .')
         if 'total' in o: txt += ' It holds %s%s people%s.' % (circa(o['total']), num(o['total']['v']), dated(o['total']))
         if o.get('web'): txt += ' Website: %s' % o['web']
-        CULP.append(dict(id='adm_' + d['slug'], n=adm, k='gov', iso=i, lat=round(g['lat'], 5), lon=round(g['lon'], 5), ad=ad, pl=place, m=[adm], txt=txt, src=[['World Prison Brief: ' + o['name'], d['url']]]))
+        CULP.append(dict(id='adm_' + d['slug'], n=adm, k='gov', pn=pn, iso=i, lat=round(g['lat'], 5), lon=round(g['lon'], 5), ad=ad, pl=place, m=[adm], txt=txt, src=[['World Prison Brief: ' + o['name'], d['url']]]))
+
+# ---------------------------------------------------------------- practices covered worldwide from legal and survey sources
+import worldtext as WT
+try: import arrests as AR
+except ImportError: AR = None
+WD = json.load(open(D('world.json')))
+for _i in WT.STALE:
+    if _i in WD: WD[_i].pop('ccp', None); WD[_i].pop('con', None)
+WD['USA'].pop('age', None)   # differs from state to state; the researched entry covers it
+for i in WD: WD[i].setdefault('un', {})
+UNP = ['United Nations Office on Drugs and Crime, prisoners held, by country', 'https://data.unodc.org/datareport/prison-held']
+UND = ['United Nations Office on Drugs and Crime, deaths in prison, by country', 'https://data.unodc.org/datareport/prison-mortality']
+BKK = ['United Nations Rules for the Treatment of Women Prisoners (the Bangkok Rules), rule 64', 'https://www.unodc.org/documents/justice-and-prison-reform/Bangkok_Rules_ENG_22032015.pdf']
+TX.update(MANDELA=C.SRC['mandela'], UN193={i for i in IND if 'dp' in IND[i]}, IND=IND, UNP=UNP, UND=UND, BKK=BKK, AGESRC=C.SRC['hrwau'], about=datatext.about)
+_dr = {i: WT.deaths_rate(i, WD, TX) for i in WD}; TX['MEDDEATH'] = statistics.median([r[2] for r in _dr.values() if r]); NDEATH = sum(1 for r in _dr.values() if r)
+TX['MEDFEM'] = statistics.median([IND[i]['wpb']['fem']['v'] for i in IND if 'fem' in IND[i].get('wpb', {})])
+for i, r in _dr.items():
+    if r and i in IND: IND[i]['dr'] = [round(r[2], 1), r[1]]
+for i in WD:
+    if i in IND and WD[i].get('age', {}).get('lo') is not None: IND[i]['age'] = WD[i]['age']['lo']
+WCOV = {}     # practice -> countries with an answer, good or bad
+def heading(mid, i):
+    """a milder heading where the figures do not support the full one"""
+    w = WD.get(i, {}); v = w.get('vd', {}); x = IND[i].get('wjp', {}); c = w.get('ccp') or {}
+    if mid == 'jud_capture' and (x.get('8.6', 0) >= .5 if '8.6' in x else v.get('juhcind', 0) >= 2): return 'Pressure on the courts from the government'
+    if mid == 'jud_bribe' and (x.get('8.5', 0) >= .5 if '8.5' in x else v.get('jucorrdc', 0) >= 2): return 'Bribes in the courts'
+    if mid == 'lawyer' and min(v.get('clacjstm', 0), v.get('clacjstw', 9)) >= 2: return 'Not everyone gets a lawyer and a fair hearing'
+    if mid == 'torture' and v.get('cltort', 0) >= 2: return 'Torture that still happens'
+    if mid == 'status_crimes' and min(v.get('cldiscm', 0), v.get('cldiscw', 9)) >= 2: return 'Trouble for saying what you think'
+    if mid == 'hold': return 'Up to %d hours in a cell before a judge sees you' % WT.HR[i] if i in WT.HR else 'No time limit in the constitution for holding you'
+    if mid == 'conv_rate': return 'Nearly everyone who is charged is convicted'
+    if mid == 'life_nopar': return 'Decades in prison before anyone may look again' if WT.LIFE.get(i) else MECH[mid][1]
+    if mid == 'solitary': return 'Alone in a punishment cell'
+    if mid == 'money_bail': return 'No promise of release before trial'
+    if mid == 'investig' and x.get('8.1', 0) >= .45: return 'Crimes that go unsolved'
+    if mid == 'unequal' and x.get('8.4', 0) >= .5: return 'Not everyone is treated alike'
+    if mid == 'costs' and w['db']['cost'] < 40: return 'Going to court is slow or costs a lot'
+    if mid == 'inspect' and (w.get('npm') or [None])[0]: return 'Prison inspectors promised and not appointed yet'
+    if mid == 'inspect': return 'No agreement to surprise prison inspections'
+    if mid == 'special_courts': return 'Soldiers as judges'
+    if mid == 'blasph' and w['bl'][0] != 'Prison' and w['bl'][0] != 'Death': return 'A law against insulting religion'
+    if mid == 'drugs' and 'Persons held|Acts involving controlled psycho-active substances' not in w['un']: return 'Prosecuted for having drugs'
+    if mid == 'who_picks':
+        a = {k for k in range(1, 8) if c.get('supnom_%d' % k) == 1 or c.get('supap_%d' % k) == 1}
+        return 'No rule on who picks the top judges' if not a else 'Politicians choose the judges' if a & {4, 5} else MECH[mid][1]
+    return MECH[mid][1]
 
 # where the hand entry already tells the whole story, it stands in place of the text written from data
 REPLACES = {'jud_bribe'}
@@ -321,8 +378,32 @@ WRITE = {}
 NSEC = NHAND = NGEN = 0
 MCOUNT = {}
 for i in sorted(IND):
-    gen = gen_sections(i)
+    gen = gen_sections(i); oks = []
     hand = HAND.get(i, {})
+    if i in WD:
+        for mid, f in WT.GENS.items():
+            r = f(i, WD, TX)
+            if r is None: continue
+            WCOV.setdefault(mid, set()).add(i)
+            if r[0] == 'bad': gen[mid] = (r[1], r[2])
+            elif r[1]: oks.append(r[1])
+        v = WD[i].get('vd', {}); ex = WT.capture_extra(i, WD, TX)
+        if ex:
+            if 'jud_capture' in gen: gen['jud_capture'] = (gen['jud_capture'][0][:1] + [ex[0]] + gen['jud_capture'][0][1:], gen['jud_capture'][1] + ex[1])
+            elif '8.6' not in IND[i].get('wjp', {}) or v.get('juhcind', 9) <= 2: gen['jud_capture'] = ([ex[0], 'You may never notice this in an ordinary case. It shows when your case touches somebody with power: a minister\'s land, a party official\'s son, a protest. To find the lever in any country, look up who appoints the judges, who can remove them, and who decides which judge gets which case.'], ex[1])
+        if 'jucorrdc' in v and '8.5' not in IND[i].get('wjp', {}):
+            WCOV.setdefault('jud_bribe', set()).add(i)
+            if v['jucorrdc'] <= 2:
+                gen['jud_bribe'] = (['How often do people in %s pay a bribe to speed up a case or get the result they want? Specialists asked by the V-Dem project about 2025 say: %s.' % (pname(i), {0: 'always', 1: 'usually', 2: 'about half of the time'}[v['jucorrdc']]),
+                    'It can come up at any step: the officer who decides whether to write down the arrest, the clerk who can lose a file or find it, the judge who sets bail. If you have money it can look like a way out. If you do not, it is the reason somebody with a stronger case against them walked free last week and you did not. Keep a note of names, dates and amounts if you are ever asked. Journalists and anti-corruption bodies can do a lot with a pattern and very little with a rumour.'], ex[1] if ex else [WT.VD])
+            else: oks.append('bribes in the courts are unusual, according to the specialists V-Dem asks')
+        if 'vd' in WD[i] or '8.6' in IND[i].get('wjp', {}): WCOV.setdefault('jud_capture', set()).add(i)
+    if AR and i in AR.T:
+        for mid, t in AR.T[i].items():
+            if mid in gen and mid == 'jud_capture': gen[mid] = ([t] + gen[mid][0], [AR.src(i)] + gen[mid][1])
+            elif mid not in hand or mid == 'arrest': gen[mid] = ([t], [AR.src(i)])
+            WCOV.setdefault(mid, set()).add(i)
+    if IND[i].get('dp') == 'A': oks.insert(0, 'the death penalty has been abolished')
     P = overview(i)
     src = []
     if i in C.OVER and ok('over/' + i):
@@ -339,7 +420,7 @@ for i in sorted(IND):
             ps += x['t']; ss += srcs(x['src'])
         if g and mid in hand and mid == 'death': ps.append(g[2]); ss += g[1]
         seen = set(); ss = [s for s in ss if not (s[1] in seen or seen.add(s[1]))]
-        secs.append(dict(h=MECH[mid][1], m=mid, p=ps, g=0 if mid in hand else 1, src=ss))
+        secs.append(dict(h=MECH[mid][1] if mid in hand else heading(mid, i), m=mid, p=ps, g=0 if mid in hand else 1, src=ss))
         NSEC += 1; NHAND += 1 if mid in hand else 0; NGEN += 0 if mid in hand else 1
     if not P and not secs: continue
     secs.sort(key=lambda s: (s['g'], MORDER.index(s['m'])))
@@ -347,6 +428,7 @@ for i in sorted(IND):
     if 'dp' in IND[i]: src.append(AMNL)
     if 'wjp' in IND[i]: src.append(WJPL)
     WRITE[i] = dict(i=P, s=secs, src=src)
+    if oks: WRITE[i]['ok'] = ('Some of the things this map criticises elsewhere are not a problem here, or less of one. ' if len(oks) > 2 else 'On the other side of the scale: ') + ' '.join(x[0].upper() + x[1:] + '.' for x in oks)
     MCOUNT[i] = len(secs)
 
 # ---------------------------------------------------------------- rings: executions and death sentences, 2025
@@ -387,11 +469,20 @@ nhandE = sum(len(v) for h in HAND.values() for v in h.values())
 WIKIKEYS = {k for k in C.SRC if k.endswith('wiki')}
 WIKIE = [x for x in C.E if ok('%s/%s' % (x['m'], x['iso'])) and WIKIKEYS & set(x['src'])]
 NWIKI, NWIKIC = len(WIKIE), len({x['iso'] for x in WIKIE})
-# coverage: every practice in every country would be one write-up
-NCELL = len(C.MECHS) * len(WRITE)
+# coverage: one answer for every practice in every country. An answer can be that the country does not do it.
 handcells = {(i, m) for i in HAND for m in HAND[i]}
-PH = 100.0 * len(handcells) / NCELL; PG = 100.0 * (NHAND + NGEN) / NCELL
-NGAP = len(C.GAPS); PT = 100.0 * len(C.MECHS) / (len(C.MECHS) + NGAP)
+ANS = {m[0]: set(WCOV.get(m[0], set())) for m in C.MECHS}
+for i in IND:
+    w = IND[i].get('wpb', {}); x = IND[i].get('wjp', {})
+    for m, t in (('pretrial', 'pre' in w), ('overcrowd', 'occ' in w), ('death', 'dp' in IND[i]), ('jud_bribe', '8.5' in x), ('jud_capture', '8.6' in x)):
+        if t: ANS[m].add(i)
+for i, m in handcells: ANS[m].add(i)
+ANS['jud_elect'] |= ANS['who_picks']      # one question, asked once: who chooses the judges
+for m in ANS: ANS[m] &= set(WRITE)
+NGAP = len(C.GAPS); NPR = len(C.MECHS) + NGAP; NCELL = NPR * len(WRITE); NANS = sum(len(v) for v in ANS.values()); PALL = 100.0 * NANS / NCELL
+NAR = len(AR.T) if AR else 0
+wide = [m for m in C.MECHS if len(ANS[m[0]]) >= 120]; thin = sorted((len(ANS[m[0]]), m[1]) for m in C.MECHS if len(ANS[m[0]]) < 120)
+print('COVERAGE %.1f%%: %d of %d | practices %d + %d gaps | wide %d' % (PALL, NANS, NCELL, len(C.MECHS), NGAP, len(wide))); print(thin); print({m: len(v) for m, v in ANS.items()})
 CAPT = 'https://welcometoyourgalaxy.github.io/maps/prison_industry_world.html'
 
 ABOUT = """
@@ -404,38 +495,42 @@ ABOUT = """
 """ % CAPT
 METHOD = """
 <h1>Method and sources</h1>
-<p>Updated 31 December 2026. The map holds %d practices, %d country and territory panels, %d write-ups researched by hand in %d countries, %d more written from published figures, and the prison administrations of %d systems.</p>
-<h2>Two kinds of write-up</h2>
-<p>The first kind was researched one at a time. Each lists its sources, and each has a set of check phrases: the figures or wording it depends on. A script opens every source and confirms the phrases are on the page. If one is missing, the write-up is left out of the map. Fair Trials and Reuters block scripts, so their figures were read by hand.</p>
-<p>The second kind is written from a country's published figures: prisoners still awaiting trial, overcrowding, the death penalty, bribery in the courts and government pressure on them. The numbers and the comparisons with other countries in these are specific to the country. The explanation of what a figure like that means in daily life is general, and describes what usually happens at that level, not something a researcher saw in that particular prison. The write-ups on bribery and government pressure appear only for countries scoring below 0.65 out of 1. Every country's score is in its table of figures whatever it is.</p>
-<h2>Prison figures</h2>
-<p><a href="https://www.prisonstudies.org/" target="_blank" rel="noopener">World Prison Brief</a>, Institute for Crime and Justice Policy Research, Birkbeck, University of London, read in December 2026, with the date the Brief gives for each figure. The Brief lists England and Wales, Scotland and Northern Ireland separately, and the two entities of Bosnia and Herzegovina. The map adds them together and shows each below the country figure. Some countries leave police cells or particular kinds of detention out of their numbers, and the Brief's page for each country says which.</p>
-<h2>Death penalty</h2>
-<p>Amnesty International, <a href="https://www.amnesty.org/en/wp-content/uploads/2026/05/ACT5007782026ENGLISH.pdf" target="_blank" rel="noopener">Death Sentences and Executions 2025</a>: the legal position of each country at 31 December 2025, and the sentences and executions recorded during the year. Where the report prints a plus sign, Amnesty confirmed that number and believes there were more, and the map says "at least".</p>
-<h2>Court scores</h2>
-<p>World Justice Project, Rule of Law Index 2025, for %d countries, taken from the World Bank's Data360 service. The scores come from surveys of households and legal experts, so they measure how the system is experienced, which can be different from what the law says.</p>
-<h2>Write-ups researched by hand</h2>
-<p>The main sources are Human Rights Watch's World Report 2026; the US Sentencing Commission, Bureau of Justice Statistics and Pew Research Center; The Sentencing Project, the Prison Policy Initiative, the ACLU, the Brennan Center, Worth Rises and the Death Penalty Information Center; the Equal Justice Initiative; B'Tselem and HaMoked; Fair Trials; the Committee to Protect Journalists; and UNODC. %d of them, in %d countries, use a Wikipedia article for a figure that the article itself sources. Cases that were still moving were checked again in December 2026.</p>
+<p>Updated 31 December 2026. The map holds %d practices and %d country and territory panels. There are %d write-ups researched one at a time in %d countries, accounts of what follows an arrest for %d countries written by hand from one source, and %d more written from published data.</p>
+<h2>Write-ups researched one at a time</h2>
+<p>Each lists its sources and has a set of check phrases: the figures or wording it depends on. A script opens every source and confirms the phrases are on the page. If one is missing, the write-up is left out. Fair Trials and Reuters block scripts, so their figures were read by hand. The main sources are Human Rights Watch's World Report 2026; the US Sentencing Commission, Bureau of Justice Statistics and Pew Research Center; The Sentencing Project, the Prison Policy Initiative, the ACLU, the Brennan Center, Worth Rises and the Death Penalty Information Center; the Equal Justice Initiative; B'Tselem and HaMoked; Fair Trials; the Committee to Protect Journalists; and UNODC. %d of them, in %d countries, use a Wikipedia article for a figure that the article itself sources.</p>
+<h2>What can happen to you after an arrest</h2>
+<p>Written by hand for each country from the rule of law section of Freedom House's Freedom in the World: the 2025 edition, or the 2024 one where the newer prints no text. So these describe 2023 and 2024, and things may have changed since. Freedom House is paid for mostly by the United States government, which is worth bearing in mind when reading about that country's rivals and friends.</p>
+<h2>Write-ups from data</h2>
+<p>The first paragraph of each says what the source records about the country. The second explains what a rule or a figure like that does in daily life. It is general, and describes what usually happens, not something a researcher saw in that country.</p>
+<p><b>Prison numbers:</b> <a href="https://www.prisonstudies.org/" target="_blank" rel="noopener">World Prison Brief</a>, read in December 2026, with the date the Brief gives for each figure. It lists the parts of the United Kingdom and of Bosnia and Herzegovina separately, and the map adds them together. <b>Deaths in prison, drug cases and conviction rates:</b> United Nations Office on Drugs and Crime, latest year for each country. <b>Death penalty:</b> Amnesty International, <a href="https://www.amnesty.org/en/wp-content/uploads/2026/05/ACT5007782026ENGLISH.pdf" target="_blank" rel="noopener">Death Sentences and Executions 2025</a>. Where the report prints a plus sign, Amnesty believes there were more, and the map says "at least".</p>
+<p><b>Court scores:</b> World Justice Project, Rule of Law Index 2025, for %d countries, from surveys of households and legal experts. A bigger score is always better. A write-up appears only where the score is low or middling. <b>Torture, free speech, access to a lawyer, and discipline and dismissal of judges:</b> V-Dem, version 16, which asks several specialists on each country the same questions every year. These are informed opinions and not counts.</p>
+<p><b>What constitutions say:</b> the Comparative Constitutions Project, which codes each constitution by hand up to 2023, checked against the text on <a href="https://www.constituteproject.org/" target="_blank" rel="noopener">Constitute</a>. A right is called missing only if both lack it. Countries whose constitution has since been suspended or replaced, and ones with no single constitution, are left out. The hour limits on police detention were read one by one.</p>
+<p><b>Beatings ordered by a court:</b> End Corporal Punishment, country reports. They are written about children, so the map claims only that for countries where the law forbids it. <b>Laws against insulting religion:</b> the End Blasphemy Laws campaign. <b>Detention of migrants:</b> the Global Detention Project. <b>Same-sex relations, abortion, cannabis, life sentences and the age at which a child can be prosecuted:</b> Wikipedia's tables of laws by country, which cite a source for each entry. They were not checked one by one against those sources.</p>
+<p><b>Who may inspect prisons:</b> the Association for the Prevention of Torture's database on the United Nations treaty. <b>Losing the vote:</b> constitutions, and the ACE Electoral Knowledge Network, whose entries were checked in different years, so each write-up gives the year. <b>The cost of going to court:</b> the World Bank's Doing Business 2020. The Bank ended that report in 2021 after an investigation found altered figures for China, Saudi Arabia, the United Arab Emirates and Azerbaijan. <b>Life without parole:</b> a 2012 survey of 193 countries by the University of San Francisco School of Law, and Wikipedia. <b>Punishment cells:</b> Sharon Shalev's 2024 comparison of prison rules.</p>
 <h2>Addresses</h2>
-<p>Prison administrations are pinned at the address the World Prison Brief gives, placed with OpenStreetMap's geocoder. Where no street could be found, the point sits in the city or the capital and its card says so.</p>
+<p>Prison offices are pinned at the address the World Prison Brief gives, placed with OpenStreetMap. %d of %d are at a building or on the right street. Where the office publishes only a post box, the marker is on the ministry it comes under or on the main prison, and its card says so.</p>
 <h2>Basemaps</h2>
 <p>The same five basemaps as the other maps in this series.</p>
-""" % (len(C.MECHS), len(WRITE), nhandE, len(HAND), NGEN, len(CULP), NWJP, NWIKI, NWIKIC)
+""" % (len(C.MECHS), len(WRITE), nhandE, len(HAND), NAR, NGEN, NWIKI, NWIKIC, NWJP, sum(1 for c in CULP if not c['ad'].startswith('city-level')), len(CULP))
 COMPLETE = """<h1>How complete is this map?</h1>
-<p>Roughly 5 to 10 per cent of the whole subject. Here is how that is worked out.</p>
-<p>Think of a grid with every practice down the side and every country across the top. With %d practices and %d countries and territories it has about %s squares. So far %d of them have been researched by hand, which is about %.1f per cent. Another %d are filled from published figures, which brings the total to about %d per cent, but those are thinner, because a figure tells you how bad something is and not how the local law does it.</p>
-<p>The list of practices is itself incomplete. These %d are not covered anywhere on the map yet: %s. Counting them, the map covers about %d in every 100 of the practices it ought to.</p>
-<table class='kv cmp'><tr><th>What</th><td>How many</td><td>What is missing</td></tr>
-<tr><th>Prison figures</th><td>%d</td><td>Countries and territories with World Prison Brief figures, which is nearly all of them. It has none for North Korea or Eritrea, for example.</td></tr>
-<tr><th>Court scores</th><td>%d</td><td>Countries the World Justice Project surveys. It does not cover the rest.</td></tr>
-<tr><th>Researched by hand</th><td>%d</td><td>Write-ups in %d countries. The United States has %d of them, because this map started from a section about it. Most countries have none yet.</td></tr>
-<tr><th>Prison offices</th><td>%d</td><td>%d at a street address, the rest in the right city.</td></tr></table>
-<p>If a country has a short list, it means the research has not been done. It does not mean the country has few problems.</p>""" % (
-    len(C.MECHS), len(WRITE), num(round(NCELL, -2)), len(handcells), PH, NGEN, round(PG), NGAP, ', '.join(C.GAPS[:-1]) + ' and ' + C.GAPS[-1], round(PT),
-    sum(1 for i in IND if 'wpb' in IND[i]), NWJP, nhandE, len(HAND), sum(len(v) for v in HAND.get('USA', {}).values()),
-    len(CULP), sum(1 for c in CULP if not c['ad'].startswith('city-level')))
+<p>About %d per cent. Here is how that is worked out.</p>
+<p>Think of a grid with every practice down the side and every country across the top. The list has %d practices on the map and %d that belong here and are missing, and there are %d countries and territories, which makes about %s squares. A square counts as filled when the map can say whether the country does this, even if the answer is no. %s are filled.</p>
+<p><b>Covered nearly everywhere (%d practices):</b> %s.</p>
+<p><b>Covered for only some countries, with the number of countries:</b> %s.</p>
+<p><b>Not covered at all yet:</b> %s.</p>
+<p>A filled square can still be shallow. Most hold what a law or a survey says, and only %d have been researched one at a time. A few squares can never be filled, because the government publishes nothing and nobody is allowed in to look.</p>
+<p>If a country has a short list, it may mean the research has not been done. The paragraph at the end of each country's list names what was looked at and found not to be a problem.</p>""" % (
+    round(PALL), len(C.MECHS), NGAP, len(WRITE), num(round(NCELL, -2)), num(NANS), len(wide), '; '.join(m[1][0].lower() + m[1][1:] for m in wide),
+    '; '.join('%s (%d)' % (t[0].lower() + t[1:], n) for n, t in reversed(thin)), ', '.join(C.GAPS[:-1]) + ' and ' + C.GAPS[-1], len(handcells))
 
 # ---------------------------------------------------------------- emit
+_cnt = {}
+for w in WRITE.values():
+    for x in w['s']:
+        for t in x['p']: _cnt[t] = _cnt.get(t, 0) + 1
+PARAS = sorted(t for t, n in _cnt.items() if n > 1 and len(t) > 60); _ix = {t: n for n, t in enumerate(PARAS)}
+for w in WRITE.values():
+    for x in w['s']: x['p'] = [_ix.get(t, t) for t in x['p']]
 J = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
 STATS = dict(NJ=NJ, NRATE=NRATE, NPRE=NPRE, NOCC=NOCC, NOVER=NOVER, MEDRATE=MEDRATE, MEDPRE=MEDPRE, NWJP=NWJP, nhand=nhandE, ngen=NGEN, nhandc=len(HAND))
 data = '\n'.join([
@@ -443,6 +538,7 @@ data = '\n'.join([
  'var PNAME=' + J({i: pname(i) for i in sorted(CNAME) if pname(i) != CNAME[i]}) + ';',
  'var IND=' + J(IND) + ';',
  'var TREND=' + J(TREND) + ';',
+ 'var PT=' + J(PARAS) + ';',
  'var WRITE=' + J(WRITE) + ';',
  'var GWRITE=' + J(GW) + ';',
  'var CULP=' + J(CULP) + ';',

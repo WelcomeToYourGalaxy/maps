@@ -1,0 +1,1415 @@
+{
+"united-states-america": {
+"lat": 38.8943817,
+"lon": -77.0124497,
+"q": "320 1st Street NW, Washington, DC",
+"n": 0,
+"cls": "building/yes",
+"rank": 30,
+"dn": "320, 1st Street Northwest, Downtown East, Ward 6, Washington, District of Columbia, 20534, United States"
+},
+"china": {
+"lat": 39.9166416,
+"lon": 116.4288181,
+"q": "朝阳门南大街, 朝阳区, 北京",
+"n": 1,
+"cls": "highway/tertiary",
+"rank": 26,
+"dn": "朝阳门南大街, 朝外街道, 朝阳区, 北京市, 100004, 中国"
+},
+"brazil": {
+"lat": -15.787088,
+"lon": -47.8830851,
+"q": "SCN Quadra 3, Brasília",
+"n": 1,
+"cls": "highway/tertiary",
+"rank": 26,
+"dn": "SCN Quadra 2, Setor Comercial Norte, Brasília, Plano Piloto, Distrito Federal, Região Centro-Oeste, 70711-000, Brasil"
+},
+"turkey": {
+"lat": 39.9436223,
+"lon": 32.8486622,
+"q": "Agah Efendi Caddesi, Altındağ, Ankara",
+"n": 1,
+"cls": "highway/residential",
+"rank": 26,
+"dn": "Agah Efendi Caddesi, Ulus, Hacı Bayram Mahallesi, Altındağ, Ankara, İç Anadolu Bölgesi, 06050, Türkiye"
+},
+"thailand": {
+"lat": 13.8490298,
+"lon": 100.4902752,
+"q": "กรมราชทัณฑ์, นนทบุรี",
+"n": 0,
+"cls": "highway/bus_stop",
+"rank": 30,
+"dn": "กรมราชทัณฑ์ กระทรวงยุติธรรม, ถนนนนทบุรี 1, ท่าน้ำนนทบุรี, สวนใหญ่, ตำบลสวนใหญ่, เทศบาลนครนนทบุรี, อำเภอเมืองนนทบุรี, จังหวัดนนทบุรี, 11000, ประเทศไทย"
+},
+"russian-federation": {
+"lat": 55.7309825,
+"lon": 37.6156075,
+"q": "Житная улица 14, Москва",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "Министерство юстиции РФ, 14 с1, Житная улица, район Якиманка, Москва, Центральный федеральный округ, 119049, Россия"
+},
+"mexico": {
+"lat": 19.4397294,
+"lon": -99.1678138,
+"q": "Melchor Ocampo 171, Tlaxpana, Ciudad de México",
+"n": 0,
+"cls": "highway/motorway",
+"rank": 26,
+"dn": "Circuito Interior Melchor Ocampo, Tlaxpana, Ciudad de México, Miguel Hidalgo, Ciudad de México, 11370, México"
+},
+"philippines": {
+"lat": 14.6693796,
+"lon": 121.0324222,
+"q": "BJMP National Headquarters, Quezon City",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "Bureau of Jail Management & Penology National Headquarters, Mindanao Avenue, Maligaya, Bahay Toro, Project 8, 1st District, Quezon City, Eastern Manil"
+},
+"colombia": {
+"lat": 4.6244209,
+"lon": -74.0778087,
+"q": "INPEC, Bogotá",
+"n": 0,
+"cls": "highway/bus_stop",
+"rank": 30,
+"dn": "INPEC, Avenida Calle 34, UPZs de Bogotá, Localidad Teusaquillo, Bogotá ciudad, Bogotá, Distrito Capital, RAP (Especial) Central, 111311, Colombia"
+},
+"myanmar-formerly-burma": {
+"lat": 16.8935995,
+"lon": 96.0978049,
+"q": "Insein Prison, Yangon",
+"n": 0,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "အင်းစိန်ထောင်, ဘုရင့်နောင်လမ်း, ရွာမ (အလယ်) ရပ်ကွက်, အင်းစိန်, အင်းစိန်ခရိုင်, ရန်ကုန်မြို့, ရန်ကုန်တိုင်းဒေသကြီး, 11111, မြန်မာ"
+},
+"algeria": {
+"lat": 36.7691005,
+"lon": 3.0362565,
+"q": "Bir Hakeim, El Biar, Alger",
+"n": 1,
+"cls": "amenity/fountain",
+"rank": 30,
+"dn": "بئر حاكم, ساحة بئر حاكم, El Biar ⵍⴻⴱⵢⴰⵔ الأبيار, المقاطعة الإدارية بوزريعة ⴰⵙⵓⵏ ⵏ ⵜⴷⴱⵍⵜ ⵏ ⴱⵓⵣⵔⵔⵉⵄⴰ, ولاية الجزائر, 16000, ⵍⵣⵣⴰⵢⴻⵔ الجزائر"
+},
+"france": {
+"lat": 48.8677822,
+"lon": 2.3287528,
+"q": "13 Place Vendôme, Paris",
+"n": 0,
+"cls": "place/house",
+"rank": 30,
+"dn": "13, Place Vendôme, Quartier Vendôme, Paris 1er Arrondissement, Paris, Île-de-France, France métropolitaine, 75001, France"
+},
+"malaysia": {
+"lat": 2.9990182,
+"lon": 101.8135507,
+"q": "Ibu Pejabat Penjara Malaysia, Kajang",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "Ibu Pejabat Penjara Malaysia, Jalan TTDI Grove 1/1, Grove 1 @ TTDI Grove Square, Majlis Perbandaran Kajang, Hulu Langat, Selangor, Malaysia"
+},
+"uganda": {
+"lat": 0.3138455,
+"lon": 32.5868603,
+"q": "Parliament Avenue, Kampala",
+"n": 0,
+"cls": "highway/residential",
+"rank": 26,
+"dn": "Parliament Avenue, Nakasero, Central, Kampala Capital City, Kampala, Central Region, Uganda"
+},
+"poland": {
+"lat": 52.2075781,
+"lon": 21.0094113,
+"q": "Rakowiecka 37A, Warszawa",
+"n": 0,
+"cls": "building/government",
+"rank": 30,
+"dn": "37A, Rakowiecka, Osiedle Batorego, Stary Mokotów, Mokotów, Warszawa, województwo mazowieckie, 02-521, Polska"
+},
+"taiwan": {
+"lat": 24.9802022,
+"lon": 121.3349833,
+"q": "法務部矯正署",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "法務部矯正署, 180, 宏德新村, 山頂里, 龜山區, 桃園市, 333222, 臺灣"
+},
+"kenya": {
+"lat": -1.290524,
+"lon": 36.8126003,
+"q": "Prisons Headquarters, Bishop Road, Nairobi",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "Kenya Prisons Service Headquarters, Bishop Road, Upper Hill, Kilimani ward, Kilimani division, Westlands, Nairobi, 40326, Kenya"
+},
+"republic-south-korea": {
+"lat": 37.4266588,
+"lon": 126.9835336,
+"q": "정부과천청사 1동",
+"n": 0,
+"cls": "building/yes",
+"rank": 30,
+"dn": "정부과천청사 1동, 47, 관문로, 중앙동, 과천시, 경기도, 13809, 대한민국"
+},
+"chile": {
+"lat": -33.4357088,
+"lon": -70.6553947,
+"q": "Rosas 1264, Santiago",
+"n": 0,
+"cls": "building/yes",
+"rank": 30,
+"dn": "Gendarmería de Chile, 1264, Littré Quiroga Carvajal, Santiago, Provincia de Santiago, Región Metropolitana de Santiago, 8320000, Chile"
+},
+"democratic-republic-congo": {
+"lat": -4.3106554,
+"lon": 15.2807839,
+"q": "Place de l'Indépendance, Gombe, Kinshasa",
+"n": 0,
+"cls": "highway/tertiary",
+"rank": 26,
+"dn": "Place de l'Indépendance, Cliniques, Gombe, Kinshasa, République démocratique du Congo"
+},
+"japan": {
+"lat": 35.6764115,
+"lon": 139.7533497,
+"q": "法務省, 霞が関",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "法務省, 1, 霞が関一丁目, 霞が関, 千代田区, 東京都, 100-0013, 日本"
+},
+"canada": {
+"lat": 45.4178795,
+"lon": -75.6999523,
+"q": "340 Laurier Avenue West, Ottawa",
+"n": 0,
+"cls": "building/office",
+"rank": 30,
+"dn": "Sir Wilfrid Laurier Building, 340, Laurier Avenue West, Centretown, Somerset, Ottawa, Eastern Ontario, Ontario, K1P 1C8, Canada"
+},
+"kazakhstan": {
+"lat": 51.141733,
+"lon": 71.4659576,
+"q": "улица Майлина 2, Астана",
+"n": 0,
+"cls": "building/commercial",
+"rank": 30,
+"dn": "2, Бейімбет Майлин көшесі, Алматы ауданы, Астана, 010000, Қазақстан"
+},
+"ukraine": {
+"lat": 50.4681737,
+"lon": 30.4686209,
+"q": "вулиця Юрія Іллєнка 81, Київ",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "Державна кримінально-виконавча служба України, 81, вулиця Юрія Іллєнка, Загорівщина, Лукʼянівка, Шевченківський район, Київ, 04050, Україна"
+},
+"sri-lanka": {
+"lat": 6.9349375,
+"lon": 79.8782409,
+"q": "150 Baseline Road, Colombo",
+"n": 1,
+"cls": "highway/trunk",
+"rank": 26,
+"dn": "Dr. Danister de Silva Mawatha (Baseline Road), Dematagoda, Maligawatte, Colombo, Colombo District, Western Province, 00900, Sri Lanka"
+},
+"bolivia": {
+"lat": -16.5058274,
+"lon": -68.1291026,
+"q": "Avenida Arce 2316, La Paz",
+"n": 0,
+"cls": "highway/primary",
+"rank": 26,
+"dn": "Avenida Aniceto Arce, Centro, Municipio Nuestra Señora de La Paz, Provincia Pedro Domingo Murillo, La Paz, Bolivia"
+},
+"tunisia": {
+"lat": 36.8174281,
+"lon": 10.1870287,
+"q": "Rue 8003, Montplaisir, Tunis",
+"n": 0,
+"cls": "highway/residential",
+"rank": 26,
+"dn": "نهج شط الرمان, مونبليزير, خير الدين باشا, معتمدية حي الخضراء, تونس, ولاية تونس, 1073, تونس"
+},
+"belarus": {
+"lat": 53.8767715,
+"lon": 27.5316749,
+"q": "вуліца Брылеўская 14, Мінск",
+"n": 0,
+"cls": "building/apartments",
+"rank": 30,
+"dn": "14, Брылеўская вуліца, Кастрычніцкі раён, Мінск, 220039, Беларусь"
+},
+"zambia": {
+"lat": -14.382144,
+"lon": 28.3988976,
+"q": "Mukobeko Maximum Prison, Kabwe",
+"n": 2,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "Mukobeko Maximum Security Prison, D195, Kabwe, Kabwe District, Central Province, Zambia"
+},
+"nepal": {
+"lat": 27.7014297,
+"lon": 85.3253828,
+"q": "Department of Prison Management, Kathmandu",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "Department of Prison Management, Kalika Marga, कालिकास्थान, Kathmandu-29, काठमाडौँ महानगरपालिका, काठमाडौं जिल्ला, बागमती प्रदेश, 44605, नेपाल"
+},
+"tanzania": {
+"lat": -6.0515692,
+"lon": 35.7500022,
+"q": "Makao Makuu ya Magereza",
+"n": 2,
+"cls": "office/government",
+"rank": 30,
+"dn": "Makao Makuu ya Magereza, T5, Msalato, Dodoma City, Dodoma, Central Zone, Tanzania"
+},
+"guatemala": {
+"lat": 14.6411578,
+"lon": -90.508815,
+"q": "7a Calle 10-54, Zona 1, Guatemala",
+"n": 1,
+"cls": "office/government",
+"rank": 30,
+"dn": "Direccion General de Sistema Penitenciario, 10-54, 7a Calle, Zona 1, Centro Histórico, Ciudad de Guatemala, Zona 2, Departamento de Guatemala, 01001, "
+},
+"costa-rica": {
+"lat": 9.9285276,
+"lon": -84.0789097,
+"q": "Ministerio de Justicia y Paz, San José",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "Ministerio de Justicia y Paz, 0044, Avenida 12 República de Chile, Dolorosa, Ángeles, Catedral, San José, Área Metropolitana de San José, San José, 10"
+},
+"mozambique": {
+"lat": -25.9591847,
+"lon": 32.6029989,
+"q": "1235 Avenida Julius Nyerere, Maputo",
+"n": 0,
+"cls": "highway/secondary",
+"rank": 26,
+"dn": "Avenida Julius Nyerere, Sommerschield, Distrito Municipal de KaMpfumu, Cidade de Maputo, Zona Sul, 0101-11, Moçambique"
+},
+"malawi": {
+"lat": -15.3967782,
+"lon": 35.3119979,
+"q": "Zomba Central Prison",
+"n": 0,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "Zomba Central Prison, M3, Zomba, Southern Region, Malawi"
+},
+"greece": {
+"lat": 37.9891679,
+"lon": 23.7729234,
+"q": "Μεσογείων 96, Αθήνα",
+"n": 0,
+"cls": "place/house",
+"rank": 30,
+"dn": "96, Μεσογείων, Αμπελόκηποι, 7η Κοινότητα Αθηνών, Αθήνα, Δήμος Αθηναίων, Περιφερειακή Ενότητα Κεντρικού Τομέα Αθηνών, Περιφέρεια Αττικής, Αποκεντρωμένη"
+},
+"portugal": {
+"lat": 38.7188231,
+"lon": -9.1408084,
+"q": "Travessa da Cruz do Torel 1, Lisboa",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "Direcção Geral dos Serviços Prisionais, 1, Travessa da Cruz do Torel, Pena, Arroios, Lisboa, 1150-122, Portugal"
+},
+"georgia": {
+"lat": 41.7213468,
+"lon": 44.7174205,
+"q": "Zurab Anjaparidze Street, Tbilisi",
+"n": 0,
+"cls": "highway/secondary",
+"rank": 26,
+"dn": "ზურაბ ანჯაფარიძის ქუჩა, საბურთალო, ვაჟა-ფშაველას კვარტლები, ვაკის რაიონი, თბილისი, 0168, საქართველო"
+},
+"laos": {
+"lat": 17.9690842,
+"lon": 102.6257625,
+"q": "Nongbone Road, Vientiane",
+"n": 0,
+"cls": "highway/tertiary",
+"rank": 26,
+"dn": "ຖະໜົນໜອງບອນ, ນາໄຊ, ວຽງຈັນ, ໄຊເສດຖາ, ນະຄອນຫຼວງວຽງຈັນ, 01003, ປະເທດລາວ"
+},
+"serbia": {
+"lat": 44.803962,
+"lon": 20.4624894,
+"q": "Nemanjina 22, Beograd",
+"n": 0,
+"cls": "building/office",
+"rank": 30,
+"dn": "22, Немањина, МЗ Западни Врачар, Градска општина Савски венац, Београд, Град Београд, Централна Србија, 11102, Србија"
+},
+"new-zealand": {
+"lat": -41.276853,
+"lon": 174.778992,
+"q": "20 Aitken Street, Thorndon, Wellington",
+"n": 0,
+"cls": "place/house",
+"rank": 30,
+"dn": "20, Aitken Street, Paekākā, Thorndon, Wellington, Wellington City, Wellington, 6145, New Zealand / Aotearoa"
+},
+"hong-kong-china": {
+"lat": 22.280188,
+"lon": 114.1724022,
+"q": "Wanchai Tower, 12 Harbour Road, Hong Kong",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "灣仔政府大樓 Wanchai Tower, 12, 港灣道 Harbour Road, 灣仔北 Wan Chai North, 灣仔區 Wan Chai District, 香港島 Hong Kong Island, 香港 Hong Kong, 中国"
+},
+"lebanon": {
+"lat": 33.881348,
+"lon": 35.5169252,
+"q": "Internal Security Forces, Achrafieh, Beirut",
+"n": 0,
+"cls": "amenity/police",
+"rank": 30,
+"dn": "المديرية العامة لقوى الأمن الداخلي, Rue Adiba Ishac, العدلية, أوتيل ديو, الأشرفية, محافظة بيروت, 2052 6703, لبنان"
+},
+"slovakia": {
+"lat": 48.1475257,
+"lon": 17.1300493,
+"q": "Šagátova 1, Bratislava",
+"n": 0,
+"cls": "building/yes",
+"rank": 30,
+"dn": "1085/1, Šagátová, Nivy, Bratislava-Ružinov, okres Bratislava II, Bratislava, Bratislavský kraj, 821 08, Slovensko"
+},
+"haiti": {
+"lat": 18.5347688,
+"lon": -72.2908978,
+"q": "Delmas 75, Port-au-Prince",
+"n": 1,
+"cls": "highway/tertiary",
+"rank": 26,
+"dn": "Delmas 75, Fragneau Ville, Musseau, 1re Saint-Martin, Commune de Delmas, Arrondissement de Port-au-Prince, Département de l'Ouest, 6120, Ayiti"
+},
+"switzerland": {
+"lat": 46.9447891,
+"lon": 7.4427068,
+"q": "Bundesrain 20, Bern",
+"n": 0,
+"cls": "place/house",
+"rank": 30,
+"dn": "20, Bundesrain, Marzili, Sandrain, Stadtteil III, Bern, Verwaltungskreis Bern-Mittelland, Verwaltungsregion Bern-Mittelland, Bern/Berne, 3005, Schweiz"
+},
+"moldova-republic": {
+"lat": 46.9959312,
+"lon": 28.8663564,
+"q": "Strada Nicolae Titulescu 35, Chișinău",
+"n": 0,
+"cls": "building/commercial",
+"rank": 30,
+"dn": "35, Strada Nicolae Titulescu, Botanica de Jos, Chișinău, sectorul Botanica, Municipiul Chișinău, MD-2015, Moldova"
+},
+"puerto-rico-usa": {
+"lat": 18.4270937,
+"lon": -66.0689049,
+"q": "Departamento de Corrección y Rehabilitación, San Juan",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "Departamento de Corrección y Rehabilitación, Calle Juan Calaf, Hato Rey Norte, Río Piedras, San Juan, Puerto Rico, 00936, United States"
+},
+"mongolia": {
+"lat": 47.9201619,
+"lon": 106.92332,
+"q": "Бага тойруу 13, Улаанбаатар",
+"n": 0,
+"cls": "highway/secondary",
+"rank": 26,
+"dn": "Бага Тойруу, Бага Тойрог ᠪᠠᠭ᠎ᠠ ᠲᠣᠭᠣᠷᠢᠭ, Сүхбаатар ᠰᠦᠬᠡ ᠪᠠᠭᠠᠲᠤᠷ, Улаанбаатар ᠤᠯᠠᠭᠠᠨ ᠪᠠᠭᠠᠲᠤᠷ, 14191, Монгол улс ᠮᠤᠩᠭᠤᠯ ᠤᠯᠤᠰ"
+},
+"ireland-republic": {
+"lat": 53.7330733,
+"lon": -7.7746564,
+"q": "Irish Prison Service, Longford",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "Irish Prison Service, IDA Business & Technology Park Longford, Lisnamuck, Longford, County Longford, Leinster, Éire / Ireland"
+},
+"papua-new-guinea": {
+"lat": -9.4495138,
+"lon": 147.1790734,
+"q": "Wards Road, Hohola, Port Moresby",
+"n": 0,
+"cls": "highway/primary",
+"rank": 26,
+"dn": "Wards Road, Hohola, Port Moresby, National Capital District, Southern Region, 121, Papua Niugini"
+},
+"sierra-leone": {
+"lat": 8.4705692,
+"lon": -13.2419113,
+"q": "Jomo Kenyatta Road, Freetown",
+"n": 0,
+"cls": "highway/secondary",
+"rank": 26,
+"dn": "Jomo Kenyatta Road, Krio Warf Community, New England, Freetown, Western Area Urban, Western Area, Sierra Leone"
+},
+"lithuania": {
+"lat": 54.6957989,
+"lon": 25.3085588,
+"q": "L. Sapiegos g. 1, Vilnius",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "Lietuvos kalėjimų tarnyba prie LR teisingumo ministerijos, 1, L. Sapiegos g., Antakalnis, Antakalnio seniūnija, Vilnius, Vilniaus miesto savivaldybė, "
+},
+"albania": {
+"lat": 41.3554463,
+"lon": 19.84763,
+"q": "Rruga Zef Serembe, Tiranë",
+"n": 0,
+"cls": "highway/residential",
+"rank": 26,
+"dn": "Rruga Zef Serembe, Kinostudio, Njësia Bashkiake Nr. 4, Tiranë, Bashkia Tiranë, Qarku i Tiranës, 1700, Shqipëria"
+},
+"finland": {
+"lat": 60.1838645,
+"lon": 24.9615319,
+"q": "Lintulahdenkatu 5, Helsinki",
+"n": 0,
+"cls": "building/office",
+"rank": 30,
+"dn": "5, Lintulahdenkatu, Merihaka, Vilhonvuori, Sörnäinen, Keskinen suurpiiri, Helsinki, Helsingin seutukunta, Uusimaa, Manner-Suomi, 00530, Suomi / Finlan"
+},
+"armenia": {
+"lat": 40.1454879,
+"lon": 44.4978961,
+"q": "Արշակունյաց պողոտա 63, Երևան",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "63, Արշակունյաց պողոտա, Շենգավիթ, Երևան, 0061, Հայաստան"
+},
+"cape-verde-cabo-verde": {
+"lat": 14.9081178,
+"lon": -23.5187884,
+"q": "Rua Cidade do Funchal, Praia",
+"n": 0,
+"cls": "highway/residential",
+"rank": 26,
+"dn": "Rua Cidade do Funchal, Achada Santo António, Praia, 7602, Cabo Verde"
+},
+"lesotho": {
+"lat": -29.3201679,
+"lon": 27.4791401,
+"q": "Maseru Central Prison",
+"n": 1,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "Maseru Central Prison, Pope John Paul II Road, Sosolo, Maseru, Maseru District, 100, Lesotho"
+},
+"guyana": {
+"lat": 6.8063705,
+"lon": -58.1562305,
+"q": "Brickdam, Georgetown",
+"n": 1,
+"cls": "highway/residential",
+"rank": 26,
+"dn": "Brickdam Street, Stabroek, City of Georgetown, Plaisance-Industry Local Government, Demerara-Mahaica, Guyana"
+},
+"united-kingdom-northern-ireland": {
+"lat": 54.5959504,
+"lon": -5.82682,
+"q": "Dundonald House, Upper Newtownards Road, Belfast",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "Department of Agriculture, Environment and Rural Affairs, Upper Newtownards Road, Gilnahirk, Belfast City District, County Down, Northern Ireland / Tu"
+},
+"fiji": {
+"lat": -18.1407875,
+"lon": 178.422501,
+"q": "Suva Civic Centre",
+"n": 1,
+"cls": "office/government",
+"rank": 30,
+"dn": "Suva Civic Centre, Stinson Parade, Toorak, Suva, Rewa, Central, Viti"
+},
+"kosovokosova": {
+"lat": 42.6595557,
+"lon": 21.1559958,
+"q": "Ish-Rilindja, Prishtinë",
+"n": 1,
+"cls": "office/government",
+"rank": 30,
+"dn": "Ndërtesa Qeveritare (Ish-Rilindja), Ukshin Hoti, Lakrishtë, Prishtinë, Komuna e Prishtinës / Opština Priština, Rajoni i Prishtinës / Prištinski okrug,"
+},
+"belize": {
+"lat": 17.4799933,
+"lon": -88.4080276,
+"q": "Belize Central Prison, Hattieville",
+"n": 0,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "Belize Central Prison, Burrell Boom Road, Old Hattieville, Hattieville, Belize District, Belize"
+},
+"cyprus-republic": {
+"lat": 35.1803455,
+"lon": 33.3425143,
+"q": "Κεντρικές Φυλακές, Λευκωσία",
+"n": 1,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "Κεντρικές Φυλακές Λευκωσίας, Andrea Georgiou, Agios Andreas, Arap Ahmet, Λευκωσία, Δήμος Λευκωσίας, Επαρχία Λευκωσίας, Κύπρος, 2363, Κύπρος - Kıbrıs"
+},
+"martinique-france": {
+"lat": 14.6031257,
+"lon": -61.0697384,
+"q": "26 Rue Ernest Deproge, Fort-de-France",
+"n": 0,
+"cls": "place/house",
+"rank": 30,
+"dn": "26, Rue Ernest Deproge, Pointe Simon, Fort-de-France, Martinique, 97200, France"
+},
+"guadeloupe-france": {
+"lat": 16.246754,
+"lon": -61.5335308,
+"q": "Rond-Point Miquel, Les Abymes",
+"n": 0,
+"cls": "highway/primary",
+"rank": 26,
+"dn": "Rond Point Miquel, Morne Miquel, Vieux-Bourg, Les Abymes, Pointe-à-Pitre, Guadeloupe, 97183, France"
+},
+"french-guianaguyane-france": {
+"lat": 4.8755745,
+"lon": -52.2989708,
+"q": "Centre pénitentiaire, Rémire-Montjoly",
+"n": 0,
+"cls": "highway/bus_stop",
+"rank": 30,
+"dn": "Centre Pénitentiaire, La Matourienne, Remire-Montjoly, Cayenne, Guyane, Guyane française, 97354, France"
+},
+"timor-leste-formerly-east-timor": {
+"lat": -8.5597687,
+"lon": 125.5737959,
+"q": "Rua de Caicoli, Dili",
+"n": 0,
+"cls": "highway/secondary",
+"rank": 26,
+"dn": "Rua de Caicoli, Caicoli, Dili, Vera Cruz, Dili, Timor-Leste"
+},
+"french-polynesia-france": {
+"lat": -17.5568504,
+"lon": -149.5898853,
+"q": "Centre pénitentiaire de Faa'a Nuutania",
+"n": 0,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "Centre pénitentiaire de Faa’a-Nuutania, Aratia Nuutania, Socredo Pamatai, Pamatai, Faʻaʻā, Îles du Vent, Polynésie Française, 98704, France"
+},
+"barbados": {
+"lat": 13.1417113,
+"lon": -59.4806746,
+"q": "Dodds Prison, Saint Philip",
+"n": 0,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "Her Majesty's Prison (HMP) Dodds, Highway 4B, Dodd's, Halton, Church Village, Saint Philip, BB18011, Barbados"
+},
+"mayotte-france": {
+"lat": -12.7517224,
+"lon": 45.2280885,
+"q": "Centre pénitentiaire de Majicavo",
+"n": 1,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "Centre pénitentiaire de Majicavo, Rue des Makis, Val Fleuri, Les Hauts Vallons, Majicavo-Lamir, Koungou, Mayotte, 97600, France"
+},
+"brunei-darussalam": {
+"lat": 4.9545613,
+"lon": 114.8408109,
+"q": "Jalan Jerudong, Brunei",
+"n": 1,
+"cls": "highway/primary",
+"rank": 26,
+"dn": "Jalan Jerudong, Jerudong, Mukim Sengkurong, Brunei-Muara, BG3122, Brunei بروني"
+},
+"guinea-bissau": {
+"lat": 11.8589411,
+"lon": -15.5805515,
+"q": "Ministério da Justiça, Bissau",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "Ministério da Justiça, Avenida Amilcar Cabral, Praça, Reino, Bissau, Sector autónomo de Bissau, 1021, Guiné-Bissau"
+},
+"st-lucia": {
+"lat": 13.8957155,
+"lon": -60.8945579,
+"q": "Bordelais Correctional Facility, Dennery",
+"n": 0,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "Bordelais Correctional Facility, Bordelas Drive, Dennery, LC16 101, Saint Lucia"
+},
+"new-caledonia-france": {
+"lat": -22.2712437,
+"lon": 166.4243981,
+"q": "Centre pénitentiaire de Nouméa",
+"n": 0,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "Centre pénitentiaire de Nouméa, 2, Rue du Capitaine Bois, Nouville, Secteur Ouest, Nouméa, Province Sud, Nouvelle-Calédonie, 98845, France"
+},
+"tonga": {
+"lat": -21.2047854,
+"lon": -175.1611102,
+"q": "Hu'atolitoli Prison",
+"n": 1,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "Hu'atolitoli Men's Prison, Hala Vaha'atofi'a, Tatakamotonga, Vahe Vaini, Tongatapu, Tonga"
+},
+"gambia": {
+"lat": 13.4640654,
+"lon": -16.6031541,
+"q": "Mile 2 Prison, Banjul",
+"n": 0,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "Mile 2 Prison, Banjul - Serrekunda Highway, Banjul, Serrekunda, Kanifing, Gambia"
+},
+"seychelles": {
+"lat": -4.7057772,
+"lon": 55.4979028,
+"q": "Montagne Posée",
+"n": 1,
+"cls": "highway/secondary",
+"rank": 26,
+"dn": "Montagne Posée Road, Anse Boileau, Au Cap, Sesel"
+},
+"curacao-netherlands": {
+"lat": 12.0921764,
+"lon": -68.8915027,
+"q": "Sentro di Detenshon i Korekshon Kòrsou",
+"n": 1,
+"cls": "amenity/police",
+"rank": 30,
+"dn": "Centrum voor Detentie en Correctie Curaçao, 182, Kaya Shers, Wastuin, Koraal Specht, Willemstad, Curaçao, Nederland"
+},
+"antigua-barbuda": {
+"lat": 17.1225793,
+"lon": -61.8383446,
+"q": "Coronation Road, St. John's",
+"n": 1,
+"cls": "highway/residential",
+"rank": 26,
+"dn": "Coronation Road, St. John's, Saint John, Antigua, Antigua and Barbuda"
+},
+"samoa": {
+"lat": -13.8970459,
+"lon": -171.916382,
+"q": "Tanumalala Prison",
+"n": 0,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "Tanumalala Prison Grounds, Public Road, Tanumalala, Aʻana, Sāmoa"
+},
+"dominica": {
+"lat": 15.3114632,
+"lon": -61.3844353,
+"q": "Stock Farm Prison, Roseau",
+"n": 0,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "Stock Farm Prison, Cherry Lane, Stockfarm, Roseau, Saint George Parish, Dominica"
+},
+"aruba-netherlands": {
+"lat": 12.4384092,
+"lon": -69.8795354,
+"q": "Korrektie Instituut Aruba",
+"n": 0,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "Korrektie Instituut Aruba, Mount O'Reillyweg, De Vuyst, San Nicolaas, Aruba, Nederland"
+},
+"vanuatu": {
+"lat": -17.7358725,
+"lon": 168.3138558,
+"q": "Rue Pasteur, Port Vila",
+"n": 0,
+"cls": "highway/unclassified",
+"rank": 26,
+"dn": "Pasteur Street, Quartier Chinois, Port Vila, Shefa, Vanuatu"
+},
+"jersey-united-kingdom": {
+"lat": 49.1790642,
+"lon": -2.2191857,
+"q": "HMP La Moye, Jersey",
+"n": 0,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "HMP La Moye, Chemin des Signaux, La Moye, La Vingtaine de la Moye, St Brelade, JE3 8ND, Jersey"
+},
+"northern-mariana-islands-usa": {
+"lat": 15.1580137,
+"lon": 145.7072795,
+"q": "Department of Corrections, Saipan",
+"n": 0,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "CNMI Department of Corrections, PO Box 506506, Tekken Street, Susupe, Saipan Municipality, Northern Mariana Islands, 96950, United States"
+},
+"greenland-denmark": {
+"lat": 55.676697,
+"lon": 12.596377,
+"q": "Strandgade 100, København",
+"n": 0,
+"cls": "place/house",
+"rank": 30,
+"dn": "100, Strandgade, Gammelholm, Christianshavn, København, Københavns Kommune, Region Østdanmark, 1401, Danmark"
+},
+"bermuda-united-kingdom": {
+"lat": 32.3245707,
+"lon": -64.8382198,
+"q": "Westgate Correctional Facility, Bermuda",
+"n": 0,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "Westgate Correctional Facility, Pender Road, Royal Naval Dockyard, Sandys, MA 01, Bermuda"
+},
+"isle-man-united-kingdom": {
+"lat": 54.3558177,
+"lon": -4.5287375,
+"q": "Isle of Man Prison, Jurby",
+"n": 0,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "Isle of Man Prison, Saint Patrick's Close, Jurby West, Jurby, Michael, IM7 3JP, Isle of Man"
+},
+"iceland": {
+"lat": 64.1519091,
+"lon": -21.9856488,
+"q": "Austurströnd 5, Seltjarnarnes",
+"n": 0,
+"cls": "building/commercial",
+"rank": 30,
+"dn": "5, Austurströnd, Seltjarnarnesbær, Höfuðborgarsvæðið, 170, Ísland"
+},
+"gibraltar-united-kingdom": {
+"lat": 36.1194215,
+"lon": -5.344185,
+"q": "HM Prison, Windmill Hill, Gibraltar",
+"n": 0,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "HM Prison Windmill Hill, 1 Alectoris Lane, Windmill Hill Road, Gibraltar, GX11 1AA, Gibraltar"
+},
+"sint-maarten-netherlands": {
+"lat": 18.0179858,
+"lon": -63.0348331,
+"q": "Point Blanche Prison",
+"n": 1,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "Point Blanche Prison, Mountaindove Road, Pointe Blanche, Sint Maarten, Nederland"
+},
+"andorra": {
+"lat": 42.4979217,
+"lon": 1.519679,
+"q": "Centre Penitenciari, La Comella",
+"n": 0,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "Centre penitenciari, Carretera de la Comella, La Comella, Andorra la Vella, AD500, Andorra"
+},
+"nauru": {
+"lat": -0.5352268,
+"lon": 166.9419276,
+"q": "Nauru Prison",
+"n": 1,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "Nauru Prison, Island Ring Road, Anibare, Anabar, Naoero"
+},
+"cook-islands-new-zealand": {
+"lat": -21.2167379,
+"lon": -159.8227683,
+"q": "Cook Islands Prison",
+"n": 1,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "Prison, Ara Metua, Avatiu, Nikao, Arorangi, Rarotonga, Kūki ʻĀirani"
+},
+"san-marino": {
+"lat": 43.9332766,
+"lon": 12.4487152,
+"q": "Carcere dei Cappuccini, San Marino",
+"n": 0,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "Carcere dei Cappuccini, Piazzetta Madroni, Fratta, Murata, Città di San Marino, 47890, San Marino"
+},
+"faeroe-islands-denmark": {
+"lat": 55.676697,
+"lon": 12.596377,
+"q": "Strandgade 100, København",
+"n": 0,
+"cls": "place/house",
+"rank": 30,
+"dn": "100, Strandgade, Gammelholm, Christianshavn, København, Københavns Kommune, Region Østdanmark, 1401, Danmark"
+},
+"liechtenstein": {
+"lat": 47.1260451,
+"lon": 9.5218783,
+"q": "Gewerbeweg 4, Vaduz",
+"n": 1,
+"cls": "amenity/police",
+"rank": 30,
+"dn": "Landespolizei, 4, Gewerbeweg, Vaduz, Oberland, 9490, Liechtenstein"
+},
+"monaco": {
+"lat": 43.7318004,
+"lon": 7.4272267,
+"q": "Maison d'arrêt de Monaco",
+"n": 0,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "Maison d'Arrêt de Monaco, 4, Avenue Saint-Martin, Monaco-Ville, Monaco, 98000, Monaco"
+},
+"ethiopia": {
+"lat": 8.9138508,
+"lon": 38.7640477,
+"q": "Kality Prison, Addis Ababa",
+"n": 1,
+"cls": "amenity/police",
+"rank": 30,
+"dn": "Kality Prison Center, A1, ቃበና, Akaki Kaliti, አዲስ አበባ, 0006, ኢትዮጵያ"
+},
+"cameroon": {
+"lat": 3.8618903,
+"lon": 11.5154993,
+"q": "Ministère de la Justice, Yaoundé",
+"n": 0,
+"cls": "building/office",
+"rank": 30,
+"dn": "Ministère de la Justice, Rue 3.021, Centre Administratif, Yaoundé III, Communauté urbaine de Yaoundé, Mfoundi, Centre, Cameroun"
+},
+"iraq": {
+"lat": 33.3309834,
+"lon": 44.3924005,
+"q": "وزارة العدل, بغداد",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "وزارة العدل, شارع حيفا, محلة 218, حي الكرخ, ناحية مرکز قضاء الکرخ, قضاء الکرخ, بغداد, بلدية الكرخ, قضاء الزوراء, محافظة بغداد, 10044, العراق"
+},
+"turkmenistan": {
+"lat": 37.9433623,
+"lon": 58.3841532,
+"q": "Ministry of Internal Affairs, Ashgabat",
+"n": 1,
+"cls": "office/government",
+"rank": 30,
+"dn": "Içeri Işler Ministrligi, 83, Magtymguly (2033) şaýoly, Köpetdag etraby, Aşgabat, 744012, Türkmenistan"
+},
+"uzbekistan": {
+"lat": 41.3041805,
+"lon": 69.2642181,
+"q": "Министерство внутренних дел, Ташкент",
+"n": 1,
+"cls": "amenity/police",
+"rank": 30,
+"dn": "Ministry of Internal Affairs of Uzbekistan, Ходжентская улица, Yunus Rajabiy mahallasi, Yakkasaroy Tumani, Toshkent, 100000, Oʻzbekiston"
+},
+"cote-divoire": {
+"lat": 5.390338,
+"lon": -4.0761786,
+"q": "Maison d'arrêt et de correction d'Abidjan",
+"n": 1,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "Maison d’Arrêt et de Correction d’Abidjan, Voie 1, Zone Industrielle, Yopougon, Abidjan, Côte d’Ivoire"
+},
+"jordan": {
+"lat": 31.9021908,
+"lon": 35.8756878,
+"q": "مديرية الأمن العام, عمان",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "Public Security Directorate HQ مديرية الأمن العام, شارع القدس, الصحابة, ناحية القويسمة, لواء القويسمة, عمان, 11732, الأردن"
+},
+"paraguay": {
+"lat": -25.2949022,
+"lon": -57.631728,
+"q": "Ministerio de Justicia, Asunción",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "Ministerio de Justicia, Avenida Doctor José Gaspar Rodriguez de Francia y Velasco, San Roque, Asunción, Distrito Capital, Región Oriental, 001219, Par"
+},
+"libya": {
+"lat": 32.8630609,
+"lon": 13.2705449,
+"q": "جهاز الشرطة القضائية, طرابلس",
+"n": 0,
+"cls": "amenity/police",
+"rank": 30,
+"dn": "جهاز الشرطة القضائية, الطريق الدائري الثالث, السبعة, ⵍⵙⴱⵄⴰ السبعة, طرابلس, ⵟⵔⴰⴱⵍⵙ طرابلس Tripoli, ⵍⵉⴱⵢⴰ ليبيا Libya"
+},
+"niger": {
+"lat": 13.5319406,
+"lon": 2.1077634,
+"q": "Ministère de la Justice, Niamey",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "Ministére de la Justice, Boulevard du Zarmaganda, Abidjan, Kalley 2, Arrondissement Communal Niamey 2, Niamey, Kollo, 8002, Niger"
+},
+"syria": {
+"lat": 33.5045356,
+"lon": 36.2787433,
+"q": "وزارة الداخلية, دمشق",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "وزارة الداخلية, شارع 17 نيسان, حي الربوة, بلدية المزة, ناحية دمشق, منطقة دمشق, محافظة دمشق, سوريا"
+},
+"united-arab-emirates": {
+"lat": 24.4112912,
+"lon": 54.4646316,
+"q": "Ministry of Interior, Abu Dhabi",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "Ministry of Interior, شارع أبو الضُّلُوع, الجامع الكبير, أبو ظبي, أبوظبي, أبو ظبي, الإمارات العربية المتحدة"
+},
+"chad": {
+"lat": 12.1291269,
+"lon": 15.1038227,
+"q": "Ministère de la Justice, N'Djamena",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "Ministère de la Justice, garde des sceaux, chargé des droits humains, Boulevard François Tombalbaye طريق تمبلباي, Djari Daressalam نجير دار السلام, 8è"
+},
+"south-sudan": {
+"lat": 4.8511845,
+"lon": 31.6181474,
+"q": "Juba Central Prison",
+"n": 0,
+"cls": "amenity/police",
+"rank": 30,
+"dn": "Prison, Adis Ababa Street, Juba Quarter Council, Juba, Central Equatoria, South Sudan"
+},
+"guinea-republic": {
+"lat": 9.5128631,
+"lon": -13.7153825,
+"q": "Ministère de la Justice, Conakry",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "Ministère de la justice, Chancellerie, 9e Avenue, Almamiya 1, Kaloum, Conakry, 258, Guinée"
+},
+"gabon": {
+"lat": 0.385929,
+"lon": 9.4461838,
+"q": "Ministère de la Justice, Libreville",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "Ministere de la Justice, Garde des Sceaux, Avenue Augustin Boumah, Nombakele, 3ème Arrondissement, Libreville, Estuaire, 547, Gabon"
+},
+"togo": {
+"lat": 6.1219599,
+"lon": 1.220647,
+"q": "Ministère de la Justice, Lomé",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "Ministere chargé de la justice - Direction certificat de Nationalité, Rue Yotsi, Quartier Administratif, 1er Arrondissement, Lomé, Région Maritime, To"
+},
+"kuwait": {
+"lat": 29.2789279,
+"lon": 47.8587738,
+"q": "Central Prison, Sulaibiya",
+"n": 1,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "السجن المركزي, 604, الصليبية الصناعية, الصليبية الصناعية 2, محافظة الجهراء, الكويت"
+},
+"yemen": {
+"lat": 15.3856144,
+"lon": 44.2132384,
+"q": "وزارة الداخلية, صنعاء",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "وزارة الداخلية, شارع المطار, عرهب, مدينة صنعاء, مديرية شعوب, أمانة العاصمة, اليمن"
+},
+"bahrain": {
+"lat": 26.2219203,
+"lon": 50.5754188,
+"q": "Ministry of Interior, Manama",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "Ministry of Interior, طريق 1130, السلمانية, المنامة, محافظة العاصمة, 309, البحرين"
+},
+"mauritania": {
+"lat": 18.0881622,
+"lon": -15.9711009,
+"q": "Ministère de la Justice, Nouakchott",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "Ministère de la Justice وزارة العدل, Mohamed Lamine Sakho نهج محمد لمين صاخو, القصر, Nouakchott نواكشوط, تفرغ زينة, Nouakchott Ouest نواكشوط الغربية, "
+},
+"somalia-federal-republic": {
+"lat": 2.027094,
+"lon": 45.3347991,
+"q": "Mogadishu Central Prison",
+"n": 0,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "Mogadishu Central Prison, Via Alma Mata شارع ألما ماتر, Xamar Jajab حامار جاباب, Hamar Jabjab, Banaadir بنادر, BN 09010, Soomaaliya الصومال"
+},
+"central-african-republic": {
+"lat": 4.3647064,
+"lon": 18.5821044,
+"q": "Ministère de la Justice, Bangui",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "Ministère de la Justice et des Droits de l'Homme, Avenue de Normandie, Point Kilométre 0, Bangui, Ködörösêse tî Bêafrîka / République centrafricaine"
+},
+"qatar": {
+"lat": 25.305811,
+"lon": 51.5055258,
+"q": "Ministry of Interior, Doha",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "Ministry of Interior, شارع عنيزة, وادي السيل, الدوحة, قطر"
+},
+"congo-republic": {
+"lat": -4.282175,
+"lon": 15.2617633,
+"q": "Ministère de la Justice, Brazzaville",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "Ministère de la Justice, Boulevard Denis Sassou-Nguesso, Bacongo, Bacongo (arrondissement 2), Brazzaville (commune), Brazzaville (département), Congo"
+},
+"micronesia-federated-states": {
+"lat": 6.9613597,
+"lon": 158.2108451,
+"q": "Pohnpei State Government, Kolonia",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "Pohnpei State Government building, Kaselehlie Street, Kolonia, Sapwohn Kousapw, Pohnpei, 96941, Micronesia"
+},
+"south-africa": {
+"lat": -25.7473076,
+"lon": 28.1754991,
+"q": "124 W F Nkomo Street, Pretoria",
+"n": 0,
+"cls": "highway/secondary",
+"rank": 26,
+"dn": "W.F. Nkomo Street, Tshwane Ward 58, Pretoria, City of Tshwane Metropolitan Municipality, Gauteng, 0142, South Africa"
+},
+"bangladesh": {
+"lat": 23.7225591,
+"lon": 90.3955594,
+"q": "Bakshi Bazar Road, Dhaka",
+"n": 3,
+"cls": "highway/bus_stop",
+"rank": 30,
+"dn": "Bokshi Bazaar Bus stop, Bakshi Bazar Road, Dhaka, অর্ফানেজ রোড, চানখারপুল, খাজে দেওয়ান, বকশীবাজার, ঢাকা মহানগর, ঢাকা জেলা, ঢাকা বিভাগ, 1211, বাংলাদেশ"
+},
+"ecuador": {
+"lat": -0.1977611,
+"lon": -78.4880854,
+"q": "Avenida Francisco de Orellana, Quito",
+"n": 0,
+"cls": "highway/secondary",
+"rank": 26,
+"dn": "Avenida Francisco de Orellana, La Colón, Mariscal Sucre, Quito, Pichincha, 170522, Ecuador"
+},
+"panama": {
+"lat": 9.0257541,
+"lon": -79.5228766,
+"q": "Ministerio de Gobierno, Panamá",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "Ministerio de Gobierno, Vía Ricardo Joaquín Alfaro, Nuevo Paraiso, Betania, Ancón, Distrito de Panamá, Provincia de Panamá, 0818, Panamá"
+},
+"dominican-republic": {
+"lat": 18.4579538,
+"lon": -69.9096304,
+"q": "Procuraduría General de la República Dominicana",
+"n": 0,
+"cls": "amenity/community_centre",
+"rank": 30,
+"dn": "Procuraduria General de la Republica, Avenida George Washington, La Primavera, Zona Colonial, Santo Domingo de Guzmán, Distrito Nacional, 10207, Repúb"
+},
+"angola": {
+"lat": -8.8103625,
+"lon": 13.2316136,
+"q": "Avenida 4 de Fevereiro",
+"n": 0,
+"cls": "highway/primary",
+"rank": 26,
+"dn": "Avenida 4 de Fevereiro, Coqueiros, Kinanga, Luanda, Angola"
+},
+"nicaragua": {
+"lat": 12.1842314,
+"lon": -86.0852885,
+"q": "Cárcel La Modelo, Tipitapa",
+"n": 0,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "Complejo Penitenciario Jorge Navarro, 9a Avenida SE, Tipitapa, Managua, 15100, Nicaragua"
+},
+"israel": {
+"lat": 31.93292,
+"lon": 34.88055,
+"q": "כלא איילון",
+"n": 1,
+"cls": "highway/bus_stop",
+"rank": 30,
+"dn": "כלא איילון, שדרות ירושלים, רמלה, נפת רמלה, מחוז המרכז, 7135275, ישראל"
+},
+"senegal": {
+"lat": 14.7503175,
+"lon": -17.5062648,
+"q": "Ministère de la Justice, Dakar",
+"n": 2,
+"cls": "office/government",
+"rank": 30,
+"dn": "Ministère de la justice, NG-211, Arrondissement des Almadies, Dakar, Région de Dakar, 18524, Sénégal"
+},
+"namibia": {
+"lat": -22.5531388,
+"lon": 17.0785545,
+"q": "Ministry of Home Affairs, Windhoek",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "Ministry of Home Affairs and Immigration, Harvey Street, Windhoek North, Windhoek, Khomas Region, 10007, Namibia"
+},
+"norway": {
+"lat": 59.9569031,
+"lon": 11.0517487,
+"q": "Kriminalomsorgsdirektoratet",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "Kriminalomsorgsdirektoratet, Teatergata, Volla, Lillestrøm, Akershus, 2000, Norge"
+},
+"bahamas": {
+"lat": 25.0501872,
+"lon": -77.2916991,
+"q": "Fox Hill Road, Nassau",
+"n": 1,
+"cls": "highway/secondary",
+"rank": 26,
+"dn": "Fox Hill Road, Fox Hill Village, Nassau, New Providence, The Bahamas"
+},
+"maldives": {
+"lat": 4.1724076,
+"lon": 73.5030986,
+"q": "Maldives Correctional Service",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "Maldives Correctional Service, Shaheed Ali Hingun, މާފަންނު, މާލެ, 20329, ދިވެހިރާއްޖެ"
+},
+"guam-usa": {
+"lat": 13.4524949,
+"lon": 144.79305,
+"q": "Dairy Road, Mangilao",
+"n": 2,
+"cls": "highway/secondary",
+"rank": 26,
+"dn": "Dairy Road, Ordot, Mangilao Municipality, Guam, 96923, United States"
+},
+"grenada": {
+"lat": 12.0517065,
+"lon": -61.738835,
+"q": "Richmond Hill, St. George's",
+"n": 0,
+"cls": "highway/tertiary",
+"rank": 26,
+"dn": "Richmond Hill, Tempe, St. George's, Saint George, Grenada"
+},
+"sao-tome-e-principe": {
+"lat": 0.3444638,
+"lon": 6.7367246,
+"q": "Ministério da Justiça, São Tomé",
+"n": 1,
+"cls": "office/government",
+"rank": 30,
+"dn": "Ministério da Justiça, Avenida Marginal 12 Julho, Igreja Adventista do Sétimo Dia-Príncipe, Ponta Mina, São Tomé, Água Grande, São Tomé e Príncipe"
+},
+"st-kitts-nevis": {
+"lat": 17.2966547,
+"lon": -62.7369574,
+"q": "Cayon Street",
+"n": 0,
+"cls": "highway/secondary",
+"rank": 26,
+"dn": "Cayon Street, Buckley's Estate, Port Zante, Brumaire, Saint George Basseterre, Saint Kitts, Saint Kitts and Nevis"
+},
+"virgin-islands-united-kingdom": {
+"lat": 18.4544624,
+"lon": -64.5677455,
+"q": "Her Majesty's Prison, Tortola",
+"n": 2,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "Her Majesty's Prison, Prison Road, Parham Town, Tortola, VG1120, British Virgin Islands"
+},
+"vietnam": {
+"lat": 20.9846184,
+"lon": 105.8391092,
+"q": "Phố Định Công, Hà Nội",
+"n": 1,
+"cls": "highway/tertiary",
+"rank": 26,
+"dn": "Phố Định Công, Phương Liệt, Phường Phương Liệt, Thành phố Hà Nội, 11412, Việt Nam"
+},
+"macau-china": {
+"lat": 22.1355479,
+"lon": 113.5780347,
+"q": "路環監獄",
+"n": 0,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "路環監獄 Estabelecimento Prisional de Coloane, 九澳聖母馬路 Estrada de Nossa Senhora de Ká Hó, 聖母村  Vila Nossa Senhora, 九澳村 Povoação Ká Hó, 聖方濟各堂區 São Francisco"
+},
+"suriname": {
+"lat": 5.7493586,
+"lon": -55.267918,
+"q": "Santo Boma",
+"n": 2,
+"cls": "amenity/police",
+"rank": 30,
+"dn": "Politie Station Santo Boma, Welgedacht A weg, Koewarasan, Wanica, Suriname"
+},
+"nigeria": {
+"lat": 8.9648602,
+"lon": 7.246264,
+"q": "Bill Clinton Drive",
+"n": 2,
+"cls": "highway/primary",
+"rank": 26,
+"dn": "Bill Clinton Drive, Municipal Area Council, Federal Capital Territory, Nigeria"
+},
+"guernsey-united-kingdom": {
+"lat": 49.4773529,
+"lon": -2.5405684,
+"q": "Les Nicolles Prison",
+"n": 0,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "Les Nicolles Prison, Rue du Dol, St Sampson, L'Islet, St Sampson, Guernsey, GY2 4YT, Guernsey"
+},
+"egypt": {
+"lat": 30.0407341,
+"lon": 31.2400599,
+"q": "وزارة الداخلية",
+"n": 0,
+"cls": "office/government",
+"rank": 30,
+"dn": "وزارة الداخلية, شارع الشيخ ريحان, الجزيره الجديده, باب اللوق, القاهرة, 11613, مصر"
+},
+"sudan": {
+"lat": 15.6232092,
+"lon": 32.5528351,
+"q": "سجن كوبر",
+"n": 0,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "سجن كوبر, شارع الحاج يوسف, كوبر, بحري, ولاية الخرطوم, 11012, السودان"
+},
+"mali": {
+"lat": 12.637216,
+"lon": -7.9967165,
+"q": "Ministère de la Justice",
+"n": 1,
+"cls": "building/residential",
+"rank": 30,
+"dn": "Ministère de la Justice, Rue 303, Centre Ville, Niaréla, Médina Coura, Bamako, Mali"
+},
+"burkina-faso": {
+"lat": 12.3882938,
+"lon": -1.4894789,
+"q": "MACO Ouagadougou",
+"n": 1,
+"cls": "highway/bus_stop",
+"rank": 30,
+"dn": "MACO, Avenue Pape Jean Paul II, Ouagadougou, Kadiogo, Centre, Burkina Faso"
+},
+"reunion-france": {
+"lat": -20.9192611,
+"lon": 55.5046841,
+"q": "Centre pénitentiaire, Saint-Denis, La Réunion",
+"n": 0,
+"cls": "amenity/prison",
+"rank": 30,
+"dn": "Centre pénitentiaire de Saint-Denis, Chemin Saint-Léonard, Domenjod, La Bretagne, Saint-Denis, La Réunion, 97490, France"
+},
+"marshall-islands": {
+"lat": 7.1071215,
+"lon": 171.3742971,
+"q": "Majuro Courthouse",
+"n": 2,
+"cls": "highway/residential",
+"rank": 26,
+"dn": "Courthouse Road, Wūlka, Delap-Uliga-Darrit, Mājro, Ratak, 96960, Ṃajeḷ"
+},
+"spain": {
+"lat": 40.41829,
+"lon": -3.69826,
+"q": "Calle de Alcalá",
+"n": 0,
+"cls": "highway/tertiary",
+"rank": 26,
+"dn": "Calle de Alcalá, Madrid"
+},
+"el-salvador": {
+"lat": 13.7012,
+"lon": -89.1948,
+"q": "7a Avenida Norte",
+"n": 0,
+"cls": "highway/residential",
+"rank": 26,
+"dn": "7a Avenida Norte, San Salvador"
+},
+"ghana": {
+"lat": 5.55199,
+"lon": -0.19538,
+"q": "Ministry of the Interior",
+"n": 0,
+"cls": "building/yes",
+"rank": 30,
+"dn": "Ministry of the Interior, Accra"
+}
+}

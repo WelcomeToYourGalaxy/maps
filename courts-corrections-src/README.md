@@ -15,7 +15,9 @@ Needs `pycountry` and `country_converter`. `verify.py` needs network access and 
 - `shell_head.html`  styles, page shell and the basemap module, taken from `inequality.html`
 - `app.js`           the map application
 - `content.py`       the practices, the researched write-ups with their sources and check strings, the two essays, the list of gaps, glossary
-- `datatext.py`      turns each country's published figures into running text
+- `datatext.py`      turns prison, death penalty and court survey figures into running text
+- `worldtext.py`     one function per practice, turning worldwide data into write-ups. Each returns nothing (no data), `ok` (not a problem there) or `bad` (the paragraphs and their sources)
+- `arrests.py`       what can happen after an arrest, hand-written for 197 countries from Freedom House
 - `build.py`         joins the data and emits the page
 - `make_plate.py`    letters the Atlas cartouche (`plate.webp`); the plate is square, so its bottom edge is -85.05
 - `verify.py`        the no-fabrication check
@@ -23,9 +25,17 @@ Needs `pycountry` and `country_converter`. `verify.py` needs network access and 
 - `data/geo_wpb.json` prison administration addresses placed with Nominatim (tools/geocode.py)
 - `data/wjp.json`    World Justice Project Rule of Law Index, factors 7 and 8, from World Bank Data360
 - `data/amnesty_*`   Amnesty International, Death Sentences and Executions 2025: status lists
+- `data/world.json`  the worldwide data behind `worldtext.py`, made by `tools/world/`
+- `data/fh_edition.json` which Freedom House edition each arrest text comes from
+- `data/geo2.json`   offices placed on the second and third passes (tools/geocode2.py)
+- `tools/world/`     scripts that download and trim the worldwide data; `world.py` first, then `extra.py`
 - `tools/hrw.py`     pulls justice-system sentences from Human Rights Watch World Report chapters, for research
 
 Companies are left out on purpose: they are on `prison_industry_world.html`.
+
+## Coverage
+
+`build.py` prints it: practices on the map plus the ones in `GAPS`, times the number of countries, and how many of those squares have an answer.
 
 ## Adding a country entry
 

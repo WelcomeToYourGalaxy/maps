@@ -73,7 +73,13 @@ var SHADE=[
  {k:"w83",n:"Prisons that reduce reoffending",unit:"",dp:2,rev:true,get:function(d,i){return wj(i,"8.3")},
   def:"A score from 0 to 1 for whether the correctional system is effective in reducing criminal behaviour, in the World Justice Project's wording.",
   note:"World Justice Project 2025, sub-factor 8.3. Darker is a lower score."},
- {k:"count",n:"Number of practices recorded here",unit:"",dp:0,get:function(d,i){return MCOUNT[i]||null},
+ {k:"dr",n:"Deaths in prison per 1,000 prisoners",unit:"",dp:1,get:function(d){return d.dr?d.dr[0]:null},
+  def:"Out of every 1,000 people held, how many died during the latest year reported.",
+  note:"United Nations Office on Drugs and Crime, latest year for each country, 2016 to 2024. Some countries leave out people who were sent to hospital to die."},
+ {k:"age",n:"Age at which a child can be prosecuted",unit:"",dp:0,rev:true,brk:[9,11,13,14],lab:["9 or younger","10 or 11","12 or 13","14","15 or older"],get:function(d){return d.age==null?null:d.age},
+  def:"The youngest age at which a child can be put on trial, even if only for some crimes. United Nations experts say it should be 14 or older.",
+  note:"Wikipedia, Age of criminal responsibility, which cites each country's law. The brightest countries prosecute the youngest children."},
+ {k:"count",n:"Number of criticisms recorded here",unit:"",dp:0,get:function(d,i){return MCOUNT[i]||null},
   def:"A count of how many practices this map has written up for each country. It shows how much research has been done, and a high number does not mean the country is worse than its neighbours.",
   note:"Highest where the most research has been done so far."}
 ];
@@ -120,6 +126,7 @@ var BREAKS=null;
 function computeBreaks(){
   var s=SH[S.shade];
   if(!s||s.k==="none"||s.cat){BREAKS=null;return}
+  if(s.brk){BREAKS=s.brk;return}
   var vals=[],keep=S.yr,yrs=s.yrs?["y00","y10","now"]:[S.yr];
   yrs.forEach(function(y){S.yr=y;Object.keys(IND).forEach(function(i){var v=s.get(IND[i]||{},i);if(v!=null&&isFinite(v))vals.push(v)})});
   S.yr=keep;
@@ -267,7 +274,7 @@ function init(){
     if(ringAt(ev.point).length)return;
     map.getCanvas().style.cursor="pointer";
     var n=MCOUNT[iso]||0,sh=shadeOf(iso),s=SH[S.shade];
-    var sub=WRITE[iso]?(n?n+" practice"+(n===1?"":"s")+" written up":"figures only"):"nothing published";
+    var sub=WRITE[iso]?(n?n+" criticism"+(n===1?"":"s"):"figures only"):"nothing published";
     if(sh&&s.k!=="count")sub+=" &middot; "+esc(s.n)+": "+esc(shadeText(s,sh));
     tipAt("<b>"+esc(cname(iso))+"</b><span class='tm'>"+sub+"</span>",ev);
   });
@@ -291,7 +298,7 @@ function init(){
       Math.max(-180,Math.min(180,ll.lng)),Math.max(-85,Math.min(85,ll.lat))),zoom:z}})}catch(e){}
   paintCountries();drawKey();drawLeg();drawBase();sizeBoxes();
   document.getElementById("lede2").innerHTML=MECHS.length+" practices &middot; "+Object.keys(WRITE).length+" countries and territories &middot; "+
-    STATS.nhand+" write-ups researched one at a time &middot; "+STATS.ngen+" written from published figures &middot; <span class='cmpl' id='cmplBtn' role='button' tabindex='0' title='What this map covers, and what it leaves out'>how complete</span>";
+    STATS.nhand+" write-ups researched one at a time &middot; "+STATS.ngen.toLocaleString("en-GB")+" written from published figures &middot; <span class='cmpl' id='cmplBtn' role='button' tabindex='0' title='What this map covers, and what it leaves out'>how complete</span>";
 }
 
 /* ---------- country panel ---------- */
@@ -314,10 +321,8 @@ function indTable(iso){
     (d.ds||d.ex?"<div class='dp2'><div><b>"+esc(dpN(d.ds))+"</b><span>sentenced to death by a court</span></div><div><b>"+esc(dpN(d.ex))+"</b><span>executed by the state</span></div></div>":""));
   if(x){
     function sc(k,rk){return x[k]==null?null:x[k].toFixed(2)+" out of 1"+(rk?", "+ord(x[rk])+" of "+STATS.NWJP:"")}
-    add("Criminal justice score",null,sc("8","r8"),"2025");
-    add("Free of corruption",null,sc("8.5","r85"),"2025");
-    add("Free of government pressure",null,sc("8.6","r86"),"2025");
-    add("Due process for the accused",null,sc("8.7","r87"),"2025");
+    [["8","r8"],["8.5","r85"],["8.6","r86"],["8.7","r87"]].forEach(function(q){var v=x[q[0]];if(v==null)return;
+      add(SCW[q[0]][0],null,tipSpan(sc(q[0],q[1]),scoreTip(q[0],v,x[q[1]]))+" <span class='vd'>"+verdict(v,x[q[1]])+"</span>","2025")});
   }
   var h="<table class='kv'>"+rows.join("")+"</table>";
   if(d.parts){
@@ -331,6 +336,22 @@ function indTable(iso){
 }
 /* one figure of the pair: people sentenced, or people executed */
 function dpN(x){if(!x)return "none recorded";if(x.n==null)return x.t?"thousands (kept secret)":"some (number unknown)";return (x.p?"at least ":"")+nf(x.n,0)}
+/* every figure explains itself: which way is better, and where the country stands */
+var SCW={"8":["Criminal justice score","how well and how fairly the whole criminal justice system works"],"8.5":["Free of corruption","whether police, prosecutors and judges in criminal cases are clean"],
+  "8.6":["Free of government pressure","whether the criminal courts are left alone by the government"],"8.7":["Due process for the accused","whether people who are accused are treated lawfully and get a fair hearing"]};
+var SCA={};["8","8.5","8.6","8.7"].forEach(function(k){var v=Object.keys(IND).map(function(i){return wj(i,k)}).filter(function(x){return x!=null}).sort(function(a,b){return a-b});
+  SCA[k]={lo:v[0],hi:v[v.length-1],mid:v[Math.floor(v.length/2)]}});
+function verdict(v,r){var n=STATS.NWJP;return r<=n*.15?"one of the best results":r<=n*.4?"better than most":r<=n*.6?"about average":r<=n*.85?"worse than most":"one of the worst results"}
+function scoreTip(k,v,r){var a=SCA[k];return "<b>"+SCW[k][0]+"</b><span>A bigger score is better. The scale runs from 0, the worst, to 1, the best, and it measures "+SCW[k][1]+". Here it is "+v.toFixed(2)+".<br><br>"+
+  "For the place in the list it is the other way round: a smaller number is better. 1st is the best country and "+STATS.NWJP+"th is the worst, so "+ord(r)+" is "+verdict(v,r)+".<br><br>The middle country scores "+a.mid.toFixed(2)+", the best "+a.hi.toFixed(2)+" and the worst "+a.lo.toFixed(2)+".</span>"}
+function tipSpan(html,tip){return "<span class='gt' data-tip=\""+tip.replace(/&/g,"&amp;").replace(/"/g,"&quot;")+"\">"+html+"</span>"}
+/* the same help on scores that appear inside a sentence */
+function scoreWords(h){
+  return h.replace(/\b([01]\.\d\d), (\d+(?:st|nd|rd|th)) of (\d+)|\b([01]\.\d\d) out of 1\b|\b(\d+(?:st|nd|rd|th)) of (\d{3})\b/g,function(m,v,r,n,v2,r3,n3){
+    if(v)return tipSpan(m,"<b>"+m+"</b><span>A bigger score is better: 0 is the worst possible and 1 is the best. A smaller place in the list is better: 1st is the best country and "+n+"th is the worst. So this is "+verdict(+v,parseInt(r,10))+".</span>");
+    if(v2)return tipSpan(m,"<b>"+m+"</b><span>A bigger score is better: 0 is the worst possible and 1 is the best."+(+v2<.4?" This is a low score.":+v2<.6?" This is a middling score.":" This is a fairly good score.")+"</span>");
+    return tipSpan(m,"<b>"+m+"</b><span>A smaller place in the list is better: 1st is the best country and "+n3+"th is the worst. So this is "+verdict(0,parseInt(r3,10))+".</span>")});
+}
 function ord(n){var s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}
 
 function culpGeo(){
@@ -373,13 +394,13 @@ function refreshCulpSource(){var src=map.getSource("culp");if(src)src.setData(cu
 function culpByCountry(iso){return CULP.filter(function(c){return c.iso===iso})}
 function culpDot(c){return "<span class='cdot' style='background:"+((P.cul||PAL.satellite.cul)[c.k])+"'></span>"}
 /* text: glossary terms underlined, and the companion map linked */
-function txt(t){return gl(esc(t)).replace(/The Captive Market/g,"<a class='mapl' href='"+CAPT+"' target='_blank' rel='noopener'>The Captive Market</a>")}
+function txt(t){return scoreWords(gl(esc(t))).replace(/The Captive Market/g,"<a class='mapl' href='"+CAPT+"' target='_blank' rel='noopener'>The Captive Market</a>")}
 function introHTML(w){return "<div class='ess wu'>"+w.i.map(function(p){return "<p class='essp'>"+txt(p)+"</p>"}).join("")+"</div>"}
 function practicesHTML(w){
   if(!w.s.length)return "<p class='essp'>Nothing has been written up for this country yet. That means the research has not been done. It does not mean there is nothing to find.</p>";
-  return "<div class='ess wu'><div class='hp-h'>How people end up inside, and what happens there</div>"+w.s.map(function(sec){
+  return "<div class='ess wu'><div class='hp-h'>"+w.s.length+" things that are wrong here</div>"+w.s.map(function(sec){
     return "<details class='wsec'><summary><span class='wst'>"+esc(sec.h)+"</span></summary><div class='wsb'>"+
-      sec.p.map(function(p){return "<p class='essp'>"+txt(p)+"</p>"}).join("")+srcList(sec.src,"Sources")+"</div></details>"}).join("")+"</div>";
+      sec.p.map(function(p){return "<p class='essp'>"+txt(typeof p==="number"?PT[p]:p)+"</p>"}).join("")+srcList(sec.src,"Sources")+"</div></details>"}).join("")+"</div>";
 }
 function srcList(src,lab){
   if(!src||!src.length)return "";
@@ -474,7 +495,7 @@ function showCulprit(id,evt,fly){
   document.getElementById("ecardBody").innerHTML=
     "<p class='ek'>"+culpDot(c)+esc(cname(c.iso))+"</p><p class='en'>"+esc(c.n)+"</p>"+
     "<p class='er'>"+esc(c.txt).replace(/(https?:\/\/[^\s<]+)/g,"<a class='mapl' href='$1' target='_blank' rel='noopener'>$1</a>")+"</p>"+
-    "<p class='er'>"+(city?esc(c.ad.replace(/^city-level:\s*/,"").replace(/^./,function(m){return m.toUpperCase()}))+". The marker is in the right city, not at the exact street address.":"Address: "+esc(c.ad)+".")+"</p>"+
+    "<p class='er'>"+(city?esc(c.ad.replace(/^city-level:\s*/,"").replace(/^./,function(m){return m.toUpperCase()}))+". The marker is in the right city. The street could not be found on the map.":"Address: "+esc(c.ad)+"."+(c.pn?" "+esc(c.pn):""))+"</p>"+
     "<div class='ea'>Source: "+c.src.map(function(x){return "<a class='mapl' href='"+esc(x[1])+"' target='_blank' rel='noopener'>"+esc(x[0])+"</a>"}).join(", ")+"<br><span class='cfly' data-fly='"+c.id+"'>Show on map</span></div>";
   card.classList.add("open");placeCard(card,evt);dim(true);
   if(fly){if(!CPREV)CPREV={center:map.getCenter(),zoom:map.getZoom()};
@@ -517,7 +538,7 @@ function openCountry(iso,keep){
   var det=document.getElementById("det"),body=document.getElementById("detBody");
   var h="<h3>"+esc(cname(iso))+"</h3>";
   if(WRITE[iso]){
-    h+=introHTML(WRITE[iso])+"<div class='hp-h'>The figures</div>"+indTable(iso)+trendHTML(iso)+practicesHTML(WRITE[iso])+culpListHTML(iso)+srcList(WRITE[iso].src,"Sources for the figures");
+    h+=introHTML(WRITE[iso])+"<div class='hp-h'>The figures</div>"+indTable(iso)+trendHTML(iso)+practicesHTML(WRITE[iso])+(WRITE[iso].ok?"<div class='ess wu oks'><p class='essp'>"+txt(WRITE[iso].ok)+"</p></div>":"")+culpListHTML(iso)+srcList(WRITE[iso].src,"Sources for the figures");
   }else{
     h+="<p class='mctry'>The World Prison Brief, Amnesty International and the World Justice Project publish nothing for this territory, and nothing has been written up for it yet.</p>";
   }
@@ -561,7 +582,7 @@ function drawList(){
   el.innerHTML=list.slice(0,260).map(function(i){
     var n=MCOUNT[i]||0;
     return "<div class='fi' data-i='"+i+"'><span class='sw' style='background:"+((shadeOf(i)||{}).c||P.nod)+"'></span><span>"+
-      esc(cname(i))+"<span class='fm'>"+(n?n+" practice"+(n===1?"":"s")+" written up":"figures only")+"</span></span></div>";
+      esc(cname(i))+"<span class='fm'>"+(n?n+" criticism"+(n===1?"":"s"):"figures only")+"</span></span></div>";
   }).join("")||"<p class='hint'>No country of that name.</p>";
   Array.prototype.forEach.call(el.querySelectorAll(".fi"),function(r){
     r.onclick=function(){var i=r.getAttribute("data-i");openCountry(i);zoomTo(i)};
@@ -594,13 +615,14 @@ function drawLeg(){
   labs.push("under "+b[0]);
   for(var i=0;i<3;i++)labs.push(b[i]+" to "+b[i+1]);
   labs.push("over "+b[3]);
+  if(s.lab)labs=s.lab;
   var order=s.rev?[4,3,2,1,0]:[0,1,2,3,4];
   order.forEach(function(idx){
     var lab=s.rev?labs[4-idx]:labs[idx];
     h+="<div class='lgrow'><span class='lgsw' style='background:"+P.ramp[idx]+"'></span><span class='lgv'>"+lab+(s.unit||"")+"</span></div>";
   });
   h+="<div class='lgrow'><span class='lgsw' style='background:"+P.nod+"'></span><span class='lgv'>not published</span></div>";
-  h+="<p class='hint'>"+esc(s.note||"")+(s.yrs?" Breaks are the same for 2000, 2010 and the latest year, so colours can be compared across years.":" Breaks are fifths of the countries with data.")+"</p>";
+  h+="<p class='hint'>"+esc(s.note||"")+(s.yrs?" Breaks are the same for 2000, 2010 and the latest year, so colours can be compared across years.":s.brk?"":" Breaks are fifths of the countries with data.")+"</p>";
   el.innerHTML=h;sizeBoxes();
 }
 function sizeBoxes(){
@@ -647,6 +669,7 @@ function showGloss(el,ev){
   if(!gtip){gtip=document.createElement("div");gtip.id="gtip";gtip.className="card";document.body.appendChild(gtip)}
   var k=el.getAttribute("data-g");
   gtip.innerHTML="<button id='gtipX' type='button' title='Close'>&times;</button><b>"+esc(el.textContent)+"</b><span>"+esc(GLKEY[k]||"")+"</span>";
+  if(el.getAttribute("data-tip"))gtip.innerHTML="<button id='gtipX' type='button' title='Close'>&times;</button>"+el.getAttribute("data-tip");
   gtip.querySelector("#gtipX").onclick=function(e){e.stopPropagation();hideGloss()};
   gtip.style.display="block";
   var r=el.getBoundingClientRect(),w=320;
