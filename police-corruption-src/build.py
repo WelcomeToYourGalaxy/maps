@@ -8,7 +8,7 @@ import common as S, s0, s1, s2, s3, orgs as OG, records as RC, pages as PG
 
 REPO = os.environ.get("MAPS_REPO", HERE + "../"); TEMPLATE = REPO + "religion.html"
 OUT = sys.argv[1] if len(sys.argv) > 1 else REPO + "police_corruption.html"
-BUILT = "29 December 2026"
+BUILT = "1 January 2027"
 
 h = open(TEMPLATE, encoding="utf-8").read()
 a = h.index("window.RELIGION_DATA = ") + len("window.RELIGION_DATA = "); b = h.index("\n", a)
@@ -38,10 +38,6 @@ raw5 = json.load(open(DATA + "series5.json"))
 SER["polrate"] = {"label": "Police officers per 100,000 people", "unit": "", "fmt": "int", "breaks": [150, 300, 450], "src": S.WP_POLNUM,
                   "srcname": "List of countries and dependencies by number of police officers, citing national police bodies, Eurostat and the United Nations",
                   "v": {i: [v[0], v[1]] for i, v in raw5["polrate"].items() if i in ISO2NAME}, "tip": {i: v[2] for i, v in raw5["polrate"].items() if i in ISO2NAME}}
-SER["duty"] = {"label": "Court rulings on a police duty to protect a person", "unit": "", "fmt": "int", "breaks": [2, 3, 4], "cat": True, "mc": True, "src": S.WP_CASTLE,
-               "cats": ["A national court has held the police or the state liable", "Bound by an international human rights court to act on a known, immediate risk", "No duty of care in national law; a European human rights claim can be brought", "Highest court: no constitutional right to police protection"],
-               "none": "Not examined for this map", "srcname": "the court rulings named on the slide",
-               "v": {i: [v[0], v[1]] for i, v in raw2["duty"].items() if i in ISO2NAME}, "tip": {i: v[2] for i, v in raw2["duty"].items() if i in ISO2NAME}}
 SER["solved"] = {"label": "People convicted for every ten homicide victims, by region", "unit": "", "fmt": "int", "breaks": [2, 3, 4], "cat": True, "mc": True, "src": S.GSH,
                  "cats": ["Europe: about 8 convicted for every 10 victims", "Asia: about 6", "Americas: fewer than 2"], "none": "No regional figure published",
                  "srcname": "UNODC, Global Study on Homicide 2023 (regional figures for 2021)",
@@ -62,7 +58,12 @@ SER["just"] = vdem("just", "Secure and effective access to justice (as scored fo
 SER["rspct"] = vdem("rspct", "Whether public officials apply the law rigorously and impartially", ["The law is generally fully respected by public officials", "Mostly respected; arbitrary or biased administration is limited", "Modestly respected; arbitrary or biased administration is moderate", "Weakly respected; arbitrary or biased administration is widespread", "Not respected; arbitrary or biased administration is rampant"], "v2clrspct")
 SER["trnslw"] = vdem("trnslw", "Whether laws are clear and enforced in a predictable way", ["Very strong: laws are made and enforced in a non-arbitrary way", "Fairly strong", "Somewhat limited: enforcement is rather arbitrary in some parts of the country", "Severely limited: laws are more often than not made or enforced arbitrarily", "Almost non-existent: completely arbitrary"], "v2cltrnslw")
 SER["excrpt"] = vdem("excrpt", "How routinely public employees grant favours in exchange for bribes", ["Never or hardly ever", "Scattered: a small minority, from time to time", "Sometimes: about half or fewer", "Common: a majority of public employees, regularly", "Extremely common: most public employees, almost all the time"], "v2excrptps")
-SER["jucomp"] = vdem("jucomp", "How often the government complies with court decisions it disagrees with", ["Always", "Usually", "About half of the time", "Seldom", "Never"], "v2jucomp")
+# towns that depend on fines, by American state: [over 10 per cent of general revenue, over 20 per cent], Governing 2019
+FINES = json.load(open(DATA + "fines_by_state.json")); ST = json.load(open(DATA + "us_states.json"))
+assert sum(v[0] for v in FINES.values()) == 583 and sum(v[1] for v in FINES.values()) == 284 and len(FINES) == 33 and set(FINES) <= {x["p"] for x in ST}
+SER["fines"] = {"label": "Towns, cities and counties that take more than a tenth of their budget from fines", "unit": "", "fmt": "int", "breaks": [5, 20, 50], "geo": "us", "src": S.GOV_STATES,
+                "none": "None recorded, or no accounts found", "srcname": "Governing, Local Governments With High Fine Revenues, by State (2019)", "nm": {x["p"]: x["n"] for x in ST},
+                "v": {k: [v[0], 2019] for k, v in FINES.items()}, "tip": {k: "%d of them take more than a fifth" % v[1] for k, v in FINES.items()}}
 SER["harjrn"] = vdem("harjrn", "Harassment of journalists by governmental or other powerful actors", ["Journalists are never harassed", "Rarely, and those responsible would be punished", "Some who offend powerful actors are forced to stop", "Almost always harassed and eventually forced to stop", "No journalist dares to offend powerful actors"], "v2meharjrn")
 SER["acjstw"] = vdem("acjstw", "Secure and effective access to justice for women", ["Almost always observed", "Usually observed", "Inconsistently observed", "Usually not established or widely respected", "Non-existent"], "v2clacjstw")
 SER["csrep"] = vdem("csrep", "Whether the government represses civil society organisations", ["No", "Weakly", "Moderately", "Substantially", "Severely"], "v2csreprss")
@@ -85,7 +86,6 @@ assert V("pkill", "BRA") / V("pkill", "GBR") > 600
 assert [V("sea", i) for i in ["RUS", "TUR", "SAU", "BRA", "NGA", "IDN", "PHL", "ZAF", "MEX", "IND", "CHN", "USA", "GBR"]] == [9, 9, 9, 8.5, 8, 8, 8, 8, 7.5, 7, 7, 4.5, 3]
 assert [V("polcor", i) for i in ["SLE", "CMR", "NGA", "VEN", "MEX", "ARG", "IND", "THA", "FIN", "SWE", "DEU"]] == [73, 70, 70, 82, 69, 44, 46, 37, 2, 2, 3]
 for i in ["USA", "CAN", "GBR", "RUS", "AUS"]: assert i not in SER["polcor"]["v"], i
-assert [V("duty", i) for i in ["USA", "GBR", "CAN", "ZAF", "FRA", "MEX", "TUR"]] == [4, 3, 1, 1, 2, 2, 2] and "RUS" not in SER["duty"]["v"]
 assert [V("solved", i) for i in ["FRA", "IND", "BRA", "USA", "JPN"]] == [1, 2, 3, 3, 2] and "NGA" not in SER["solved"]["v"] and "AUS" not in SER["solved"]["v"]
 assert [V("wjp81", i) for i in ["VEN", "SLV", "ECU", "MEX", "RUS", "IND", "NGA", "USA", "GBR", "SGP"]] == [9, 12, 18, 19, 19, 26, 40, 65, 67, 77]
 assert [V("wjp85", i) for i in ["KHM", "BOL", "MEX", "NGA", "IND", "RUS", "USA", "GBR"]] == [16, 18, 28, 37, 46, 46, 76, 86]
@@ -100,7 +100,7 @@ assert len(FEP) == 31496 and len(ENF) == 73
 N = dict(bribe_n=len(SER["bribe"]["v"]), bribe_30=cnt("bribe", lambda x: x >= 30), bribe_50=cnt("bribe", lambda x: x >= 50), wjp_n=len(SER["wjp23"]["v"]), wjp_low=cnt("wjp23", lambda x: x < 50),
          pk_rows=raw["pkill_rows"], sea_n=len(SER["sea"]["v"]), sea_6=cnt("sea", lambda x: x >= 6), sea_8=cnt("sea", lambda x: x >= 8),
          fe_n=format(len(FEP), ","), enf_n=len(ENF), settle_n=len(SETTLE), settle_total="2.98 billion",
-         polcor_n=len(SER["polcor"]["v"]), polcor_33=cnt("polcor", lambda x: x >= 33), polcor_50=cnt("polcor", lambda x: x >= 50), duty_n=len(SER["duty"]["v"]), enf_c=len({e[3] for e in ENF}))
+         polcor_n=len(SER["polcor"]["v"]), polcor_33=cnt("polcor", lambda x: x >= 33), polcor_50=cnt("polcor", lambda x: x >= 50), enf_c=len({e[3] for e in ENF}))
 N.update(polrate_n=len(SER["polrate"]["v"]), polrate_400=cnt("polrate", lambda x: x >= 400), polrate_100=cnt("polrate", lambda x: x < 100))
 assert [V("polrate", i) for i in ["RUS", "DEU", "CHN", "USA", "GBR", "IND", "MLI", "NER"]] == [525, 349, 258, 242, 238, 155, 38, 42]
 N.update(wjp81_low=cnt("wjp81", lambda x: x < 50), wjp85_low=cnt("wjp85", lambda x: x < 50), vd_n=len(SER["tort"]["v"]), tort_hi=cnt("tort", lambda x: x >= 4), tort_sys=cnt("tort", lambda x: x == 5),
@@ -108,9 +108,10 @@ N.update(wjp81_low=cnt("wjp81", lambda x: x < 50), wjp85_low=cnt("wjp85", lambda
 N.update(cas_n=format(len(CASES), ","), cas_2000=format(sum(1 for c in CASES if c[3] >= 2000), ","), cas_old=format(sum(1 for c in CASES if 0 < c[3] < 2000), ","), cas_und=format(sum(1 for c in CASES if not c[3]), ","),
          cas_c=len({c[4] for c in CASES if c[4]}), cas_art=format(CASF["n_articles"], ","), cas_en=format(CASF["n_en"], ","), cas_ol=CASF["n_ol"], cas_olonly=CASF["n_ol_only"], cas_olkept=sum(1 for c in CASES if len(c) > 7 and c[7][0] != "book"), cas_plread=CASF["nplread"], cas_book=CASF["nbook"], cas_read=CASF["nread"],
          cas_prec=format(sum(c[6] for c in CASES), ","), cas_cen=sum(1 for c in CASES if not c[6]), cas_drop=sum(CASF["dropped"].values()), cas_dloose=CASF["dropped"]["loose"] + CASF["dropped"]["notcase"] + CASF["dropped"]["protest"] + CASF["dropped"]["person"] + CASF["dropped"]["list"], cas_dtopic=CASF["dropped"]["topic"], cas_dnoplace=CASF["dropped"]["noplace"])
+N.update(fines_n=583, fines_20=284, r7_placed=CASF["round7"]["placed"], r7_moved=CASF["round7"]["moved"], r7_dropped=len(CASF["round7"]["dropped"])); assert N["cas_cen"] == 0
 N["lginv_n"] = len(SER["lginv"]["v"])
-for kk in ["juacc", "rspct", "trnslw", "excrpt", "jucomp", "harjrn", "acjstw", "csrep", "lginv", "exbribe"]: N[kk + "_hi"] = cnt(kk, lambda x: x >= 4)
-assert N["polcor_n"] == 96 and N["duty_n"] == 69 and N["wjp81_low"] == 99, N
+for kk in ["juacc", "rspct", "trnslw", "excrpt", "harjrn", "acjstw", "csrep", "lginv", "exbribe"]: N[kk + "_hi"] = cnt(kk, lambda x: x >= 4)
+assert N["polcor_n"] == 96 and N["wjp81_low"] == 99, N
 assert N["bribe_n"] == 105 and N["bribe_30"] == 44 and N["wjp_n"] == 142 and N["wjp_low"] == 52 and N["pk_rows"] == 65 and N["sea_n"] == 193 and N["sea_6"] == 118 and N["sea_8"] == 61, N
 print("counts", N, "| over half in Africa:", over50)
 TXT = ["title", "kick", "sum", "bridge", "out", "rec"]
@@ -147,7 +148,7 @@ def region_of(ll):
         d = ((ll[0] - r["ll"][0]) ** 2 + (ll[1] - r["ll"][1]) ** 2) ** .5
         if d < bd: best, bd = r["k"], d
     return best
-FLOWS = []; used_ex = set(); used_pl = set()
+PINLOG = []; FLOWS = []; used_ex = set(); used_pl = set()
 for fl in S.FLOWS:
     fl = dict(fl)
     for k in TXT: fl[k] = f(fl[k])
@@ -176,8 +177,18 @@ for fl in S.FLOWS:
                 xs.append(s["ll"][0]); ys.append(s["ll"][1]); regs.add(region_of(s["ll"]))
             for p in s["pins"]: xs.append(p[0]); ys.append(p[1])
             for c in s["add"]: regs.add(CTY[c]["r"])
+        pins = []
+        for p in s["pins"]:
+            k = p[3] if len(p) > 3 else None
+            if k: assert k in s["ex"], (s["cap"], k)
+            else:
+                near = sorted((((RC.R[x]["lng"] - p[0]) * 0.8) ** 2 + (RC.R[x]["lat"] - p[1]) ** 2, x) for x in s["ex"])
+                if near and near[0][0] < 0.36: k = near[0][1]; PINLOG.append((s["cap"][:34], p[2][:60], k, [x for d_, x in near if d_ < 0.36]))
+                elif len(s["ex"]) == 1: k = s["ex"][0]   # the one record behind every figure on the slide
+            pins.append([p[0], p[1], p[2]] + ([EXI[k]] if k else []))
+        fnu = [next((u for t_, u in S.FNLINK if t_ in x), None) for x in s.get("fn", [])]; assert all(fnu), s.get("fn")
         steps.append({"y": s["y"], "p": s["p"], "ll": s["ll"], "z": s["z"], "cap": s["cap"], "t": s["t"], "w": s["w"], "nosrc": False, "reg": s["reg"], "m": m, "plt": None,
-                      "add": s["add"], "arcs": s["arcs"], "an": s["an"], "pins": s["pins"], "pl": [] if s["data"] else s["pl"], "fn": s.get("fn", []), "pts": s.get("pts", 0), "ex": exi, "src": s["src"], "net": None, "data": s["data"]})
+                      "add": s["add"], "arcs": s["arcs"], "an": s["an"], "pins": pins, "fnu": fnu, "pl": [] if s["data"] else s["pl"], "fn": s.get("fn", []), "pts": s.get("pts", 0), "ex": exi, "src": s["src"], "net": None, "data": s["data"]})
         assert bool(s["reg"]) == s["t"].startswith("Regional Example: ") == s["cap"].startswith("Regional Example: "), s["cap"]
         for c, r in s["add"].items(): fcty[c] = r
         for k in s["pl"]:
@@ -199,11 +210,11 @@ ids = [x["id"] for x in FLOWS]; assert len(ids) == len(set(ids))
 
 mx = max(s[3] for s in SETTLE)
 PTS = [[s[0], s[1], s[2], "%d|%d" % (s[3], s[4]), round((s[3] / mx) ** 0.5, 3)] for s in SETTLE]
-DATA_OUT = {"meta": {"built": "2026-12-22", "title": PG.TITLE}, "types": OG.TYPES, "regions": REG, "parts": None, "flows": FLOWS, "players": PLAY, "ex": EX,
-            "cty": CTY, "gloss": RC.GLOSS, "cen": CEN, "series": SER, "xl": {"fe": FEP, "enf": ENF, "cas": CASES}, "pts": PTS, "pow": {"total": len(PTS), "file": ""}}
+DATA_OUT = {"meta": {"built": "2027-01-01", "title": PG.TITLE}, "types": OG.TYPES, "regions": REG, "parts": None, "flows": FLOWS, "players": PLAY, "ex": EX,
+            "cty": CTY, "gloss": RC.GLOSS, "cen": CEN, "series": SER, "ust": ST, "xl": {"fe": FEP, "enf": ENF, "cas": CASES}, "pts": PTS, "pow": {"total": len(PTS), "file": ""}}
 PARTS = [
  {"t": "How Policing Is Organised", "d": "From the international bodies that cannot arrest anyone, down through the national level and the designs forces were built on, to the single force, the private guard and the officer on the street."},
- {"t": "What the Police Have Become", "d": "What the public says about its police, the largest proved cases in every region, what courts say the police owe a person in danger, and how much crime is solved."},
+ {"t": "What the Police Have Become", "d": "What the public says about its police, the largest proved cases in every region, and how much crime is solved."},
  {"t": "The Money", "d": "Bribes country by country, property taken without a charge, towns that live on fines, and officers who sell what they seize."},
  {"t": "The Evidence", "d": "Lying under oath, planted drugs and weapons, forced confessions, and records that were rewritten."},
  {"t": "The Violence", "d": "Killings by police, officers who use the job to rape, stalk and spy, and police units that work as organised crime."},
@@ -313,7 +324,7 @@ sub("const D = window.RELIGION_DATA;", "const D = window.POLICE_DATA;")
 a = h.index('window.PLATE_IMG = "data:image/webp;base64,') + len('window.PLATE_IMG = "data:image/webp;base64,'); b = h.index('"', a)
 h = h[:a] + base64.b64encode(open(HERE + "plate.webp", "rb").read()).decode() + h[b:]
 sub("""/* The Business of Belief: who runs organised religion, who holds its money, what governments use it for.""", """/* Standard Procedure: police corruption behind the scenes, and how common each practice is.""")
-LINE = """It starts with how widespread police corruption is and what the police owe the public, then follows the money, the evidence, the violence and the wall of silence around them."""
+LINE = """It starts with how policing is organised and how widespread police corruption is, then follows the money, the evidence, the violence and the wall of silence around them."""
 for old_ in ["""It starts with what every major religion has in common and how that was built, then works down: who commands, how governments enforce it, what they get back, where the money goes, and what happens to the member.""",
              """It starts with a short overview, then works down: how governments enforce belief and choose the leaders, what those in power get back, where the money goes, and what happens to the member."""]:
     if old_ in h: h = h.replace(old_, LINE)
@@ -338,7 +349,7 @@ m = re.search(r"(else )?if \(f\.layer\.id === \"ba\"\) tip\(.*?oe\.clientX, oe\.
 # ---------------------------------------------------------------- 26 December 2026: footnotes, category maps, stars, camera, panel width
 sub(r"""<div class="sl-b">' + esc(s.t).replace(/\n\n/g, "<br><br>") + '</div>' +""",
     r"""<div class="sl-b">' + esc(s.t).replace(/\n\n/g, "<br><br>").replace(/\[(\d)\]/g, '<sup class="fnm">$1</sup>') + '</div>' +
-    (s.fn && s.fn.length ? '<div class="sl-fn">' + s.fn.map((x, i) => '<sup>' + (i + 1) + '</sup> ' + esc(x) + ' <a href="' + FNURL + '" target="_blank" rel="noopener">Library record</a>').join("<br>") + '</div>' : '') +""")
+    (s.fn && s.fn.length ? '<div class="sl-fn">' + s.fn.map((x, i) => '<sup>' + (i + 1) + '</sup> ' + esc(x) + ' <a href="' + s.fnu[i][0] + '" target="_blank" rel="noopener">' + s.fnu[i][1] + '</a>').join("<br>") + '</div>' : '') +""")
 sub("""function binOf(v, ser) { if (ser.cat) return v ? 3 : 0;""", """const FNURL = """ + json.dumps(S.ROMMEL) + """;
 function binOf(v, ser) { if (ser.mc) return Math.max(0, Math.min(4, v - 1)); if (ser.cat) return v ? 3 : 0;""")
 sub("""binCol(i ? 3 : 0, ser) + '"></i>' + esc(c) + '</span>').join("") +""", """binCol(ser.mc ? i : (i ? 3 : 0), ser) + '"></i>' + esc(c) + '</span>').join("") +""")
@@ -451,7 +462,7 @@ sub("""      addL({ id: "enf", type: "circle", source: "enf", layout: { visibili
 sub("""function visX() { ["fe", "enf", "pol"]""", """function visX() { ["fe", "enf", "pol", "cas"]""")
 sub("""schools: true, fe: true, enf: true, pol: true,""", """schools: true, fe: true, enf: true, pol: true, cas: true,""")
 sub("""[["fe", feHtml], ["enf", enfHtml], ["schools", schoolHtml]]""", """[["fe", feHtml], ["enf", enfHtml], ["cas", casHtml], ["schools", schoolHtml]]""")
-sub("""function bHtml(kind, p) {""", """function casHtml(p) { const e = D.xl.cas[p.i]; if (!e) return ""; return '<b>' + esc(e[2]) + '</b><br><span class="mute">' + (e[3] ? e[3] : "year not recorded") + (e[4] ? ' · ' + esc(e[4]) : '') + '</span>' + (e[5] ? '<br>' + esc(e[5]) : '') + (e[6] ? '' : '<br><span class="mute">No town could be found for this article in its coordinates, its recorded location or its description, so the dot is placed at the centre of the country or American state.</span>') + (e[7] && e[7][0] === "book" ? '<br>Source: Michael Newton, Killer Cops: An Encyclopedia of Lawless Lawmen (1997)' : '<br><a href="https://' + (e[7] ? e[7][0] : "en") + '.wikipedia.org/wiki/' + encodeURIComponent((e[7] ? e[7][1] : e[2]).replace(/ /g, "_")) + '" target="_blank" rel="noopener">Wikipedia article' + (e[7] ? ' (no English version; language code ' + esc(e[7][0]) + ')' : '') + '</a>'); }
+sub("""function bHtml(kind, p) {""", """function casHtml(p) { const e = D.xl.cas[p.i]; if (!e) return ""; return '<b>' + esc(e[2]) + '</b><br><span class="mute">' + (e[3] ? e[3] : "year not recorded") + (e[4] ? ' · ' + esc(e[4]) : '') + '</span>' + (e[5] ? '<br>' + esc(e[5]) : '') + (e[7] && e[7][0] === "book" ? '<br>Source: Michael Newton, Killer Cops: An Encyclopedia of Lawless Lawmen (1997)' : '<br><a href="https://' + (e[7] ? e[7][0] : "en") + '.wikipedia.org/wiki/' + encodeURIComponent((e[7] ? e[7][1] : e[2]).replace(/ /g, "_")) + '" target="_blank" rel="noopener">Wikipedia article' + (e[7] ? ' (no English version; language code ' + esc(e[7][0]) + ')' : '') + '</a>'); }
 function bHtml(kind, p) {""")
 sub(""""dots", "ba", "schools", "enf", "fe", "pol"];""", """"dots", "ba", "schools", "enf", "cas", "fe", "pol"];""")
 sub("""    else if (f.layer.id === "enf") tip(enfHtml(p), oe.clientX, oe.clientY);""", """    else if (f.layer.id === "enf") tip(enfHtml(p), oe.clientX, oe.clientY);
@@ -459,8 +470,133 @@ sub("""    else if (f.layer.id === "enf") tip(enfHtml(p), oe.clientX, oe.clientY
 sub("""map.setPaintProperty("enf", "circle-stroke-color", P.halo);""", """map.setPaintProperty("enf", "circle-stroke-color", P.halo); map.setPaintProperty("cas", "circle-color", P.sch[1]); map.setPaintProperty("cas", "circle-stroke-color", P.halo);""")
 sub("""({ players: 0, ex: 1, "ex-story": 1, enf: 2, schools: 2, fe: 3, pol: 4 }""", """({ players: 0, ex: 1, "ex-story": 1, enf: 2, cas: 2, schools: 2, fe: 3, pol: 4 }""")
 sub("""    '<label class="chk"><input type="checkbox" data-lay="fe"'""", """    '<label class="chk"><input type="checkbox" data-lay="cas"' + (S.cas ? " checked" : "") + '><span class="sw dot" style="background:' + P.sch[1] + ';box-shadow:0 0 0 1px ' + P.halo + '"></span>Police misconduct cases with a Wikipedia article <span class="n" style="margin-left:auto">' + D.xl.cas.length.toLocaleString("en") + '</span></label>' +
-    '<div class="desc">Articles filed under the police misconduct category of Wikipedia and its sub-categories about police, in English and in 35 other language editions: killings, beatings, corruption cases, scandals and convicted officers. Protests, activists, organisations and wartime cases have been taken out. Brighter dots are cases since 2000. Click a dot for the year, a one-line description and the article. It is a list of what has a Wikipedia article, so it is far from a full count.</div>' +
+    '<div class="desc">Articles filed under the police misconduct category of Wikipedia and its sub-categories about police, in English and in 35 other language editions: killings, beatings, corruption cases, scandals and convicted officers. Protests, activists, organisations and wartime cases have been taken out. Each dot is at the town or building where the case happened. Brighter dots are cases since 2000. Click a dot to open the case. It is a list of what has a Wikipedia article, so it is far from a full count.</div>' +
     '<label class="chk"><input type="checkbox" data-lay="fe"'""")
+# ---------------------------------------------------------------- 1 January 2027: place names switch, every icon opens its own write-up, bodies at their true places, American states shaded
+sub("""data-proj="mercator">Flat map</button></div>';""", """data-proj="mercator">Flat map</button><button type="button" class="btn' + (NAMES.on ? " on" : "") + '" data-names aria-pressed="' + NAMES.on + '" title="Show or hide the names of places on the map">Place names</button></div>';
+  $("#trBody [data-names]").addEventListener("click", (e) => { NAMES.on = !NAMES.on; e.currentTarget.classList.toggle("on", NAMES.on); e.currentTarget.setAttribute("aria-pressed", NAMES.on); namesVis(); });""")
+sub("""let TOPSTEP = false;""", """let TOPSTEP = false;
+// the basemap's own names of places: hidden and brought back by the button beside Flat map, on whichever basemap is showing
+const NAMES = { on: true, hid: new Set() };
+function namesVis(newBase) {
+  const mine = new Set(MINE);
+  if (newBase) NAMES.hid.forEach((id) => { if (!/^outline-places-/.test(id)) NAMES.hid.delete(id); });
+  if (NAMES.on) { NAMES.hid.forEach((id) => vis(id, true)); NAMES.hid.clear(); return; }
+  map.getStyle().layers.forEach((l) => { if (mine.has(l.id) || !(l.type === "symbol" || l.id === "labels" || l.id === "outline-places-dot")) return;
+    if ((l.layout || {}).visibility !== "none") { NAMES.hid.add(l.id); vis(l.id, false); } });
+}""")
+sub("""    if (ready) { restyle(); buildKey(); buildLeg(); if (STORY.f)""", """    if (ready && !NAMES.on) namesVis(true);
+    if (ready) { restyle(); buildKey(); buildLeg(); if (STORY.f)""")
+# true positions: no fanning
+a_ = h.index("  const groups = {};\n  vis.forEach((p) => { const key = p.city"); b_ = h.index("  return FC(out);\n}\nfunction setPlayers()")
+h = h[:a_] + """  const out = vis.map((p) => ptF([p.lng, p.lat], { k: p.k, n: p.n, t: p.t, c: typeCol(p.t), fp: p.t === "fp" || p.t === "mill" ? 1 : 0 }));
+""" + h[b_:]
+sub("""  const z = map.getZoom();
+  const vis = PLAY.filter(""", """  const vis = PLAY.filter(""")
+sub("""  let fanT = 0; map.on("zoom", () => { const t = performance.now(); if (t - fanT > 90) { fanT = t; setPlayers(); } }); map.on("zoomend", setPlayers);
+""", "")
+sub("""Each is its own point at every zoom; where several share a city they sit in a small ring around it.""", """Each is drawn at its own headquarters, so several in one city can overlap until you zoom in; click one and the card lists the others at that spot.""")
+sub("""(p.prec === "address" ? "at its headquarters" : "in its headquarters city")""", """"at its headquarters, as generally known\"""")
+sub("""the largest city forces and the highest courts.</div>""", """and the largest city forces.</div>""")
+# American states
+sub("""  addL({ id: "cty-line", type: "line", source: "bounds",""", """  map.addSource("ust", { type: "geojson", data: FC((D.ust || []).map((s) => ({ type: "Feature", properties: { p: s.p, n: s.n }, geometry: { type: "MultiPolygon", coordinates: s.g } }))) });
+  addL({ id: "st-fill", type: "fill", source: "ust", layout: { visibility: "none" }, paint: { "fill-color": "rgba(0,0,0,0)", "fill-opacity": 0.8 } });
+  addL({ id: "st-line", type: "line", source: "ust", layout: { visibility: "none" }, paint: { "line-color": P.ln, "line-width": 0.7, "line-opacity": 0.55 } });
+  addL({ id: "cty-line", type: "line", source: "bounds",""")
+sub("""  const ser = SER[st.data.k]; STEPDATA.k = st.data.k; STEPDATA.only = st.data.only;
+""", """  const ser = SER[st.data.k]; STEPDATA.k = st.data.k; STEPDATA.only = st.data.only;
+  if (ser.geo === "us") {
+    const m = ["match", ["get", "p"]]; Object.entries(ser.v).forEach(([k, vy]) => m.push(k, binCol(binOf(vy[0], ser), ser))); m.push("rgba(0,0,0,0)");
+    map.setPaintProperty("st-fill", "fill-color", m); map.setPaintProperty("st-fill", "fill-opacity", Math.min(0.85, P.fo + 0.25)); map.setPaintProperty("st-line", "line-color", P.ln);
+    vis("st-fill", true); vis("st-line", true);
+    map.setPaintProperty("cty-fill", "fill-color", "rgba(0,0,0,0)"); map.setPaintProperty("cty-dim", "fill-opacity", 0);
+    map.setFilter("cty-line", ["in", ["get", "iso3"], ["literal", []]]);
+    map.getSource("vals").setData(FC(D.ust.filter((s) => ser.v[s.p]).map((s) => ptF(s.c, { t: fmtv(ser.v[s.p][0], ser) })))); return;
+  }
+  vis("st-fill", false); vis("st-line", false);
+""")
+sub("""function clearStepArt() {""", """function clearStepArt() { vis("st-fill", false); vis("st-line", false);""")
+sub("""else { STEPDATA.k = null; map.getSource("vals").setData(FC([])); lightCountries(litUpTo(k), k);""", """else { STEPDATA.k = null; vis("st-fill", false); vis("st-line", false); map.getSource("vals").setData(FC([])); lightCountries(litUpTo(k), k);""")
+sub("""</i>No figure published</span></div>';""", """</i>' + esc(ser.none || "No figure published") + '</span></div>';""")
+sub("""        const c = map.queryRenderedFeatures(e.point, { layers: ["cty-fill"] }), oe = e.originalEvent;
+        if (c.length) { const iso = c[0].properties.iso3, ser = SER[STEPDATA.k],""", """        const us = SER[STEPDATA.k].geo === "us", c = map.queryRenderedFeatures(e.point, { layers: [us ? "st-fill" : "cty-fill"] }), oe = e.originalEvent;
+        if (c.length) { const iso = us ? c[0].properties.p : c[0].properties.iso3, ser = SER[STEPDATA.k],""")
+# every icon opens its own write-up
+sub("""properties: { n: p[2], h: p[3] } })) });
+      map.addSource("fe\"""", """properties: { n: p[2], h: p[3] } })) });
+      const xfi = (a) => { const r = xfc(a); r.features.forEach((f, i) => { f.properties.i = i; }); return r; };
+      map.addSource("fe\"""")
+sub("""data: xfc(D.xl.fe)""", """data: xfi(D.xl.fe)""")
+sub("""features: D.pts.map((p) => ({ type: "Feature", geometry: { type: "Point", coordinates: [p[0], p[1]] }, properties: { n: p[2], h: p[3], s: p[4] } }))""", """features: D.pts.map((p, i) => ({ type: "Feature", geometry: { type: "Point", coordinates: [p[0], p[1]] }, properties: { n: p[2], h: p[3], s: p[4], i: i } }))""")
+sub("""  const pins = s.pins.map((p) => ptF([p[0], p[1]], { n: p[2] }));""", """  const pins = s.pins.map((p) => ptF([p[0], p[1]], p.length > 3 ? { n: p[2], i: p[3] } : { n: p[2] }));""")
+sub("""function bHtml(kind, p) {""", """/* the write-up of one dot, and the list of what else is at the same spot */
+const SPOT = { cas: "Police misconduct case", enf: "Case in the drug trade", fe: "Death in a police encounter", schools: "Misconduct settlements" };
+const casUrl = (e) => 'https://' + (e[7] ? e[7][0] : "en") + '.wikipedia.org/wiki/' + encodeURIComponent((e[7] ? e[7][1] : e[2]).replace(/ /g, "_"));
+const wikiKey = (u) => { try { return decodeURIComponent(String(u)).replace(/_/g, " ").toLowerCase(); } catch (x) { return String(u); } };
+function spotRow(id) {
+  const [l, v] = id.split(":"), i = +v;
+  if (l === "players") return PBY[v] ? [PBY[v].n, TYPES[TYPE_I[PBY[v].t]][1]] : null;
+  if (l === "ex") return EX[i] ? [EX[i].n, EX[i].y] : null;
+  const e = l === "schools" ? D.pts[i] : D.xl[l][i]; if (!e) return null;
+  return l === "fe" ? [e[2] || "Name not given", String(e[3] || "").split("|")[0]] : l === "schools" ? [e[2] + ": settlements", "2010 to 2019"] : [e[2], l === "cas" ? (e[3] || "") : (e[4] || "")];
+}
+function openSpot(id, also, fly) {
+  const [l, v] = id.split(":"), i = +v;
+  if (l === "players") openPlayer(v, false); else if (l === "ex") openExample(i, false);
+  else {
+    const e = l === "schools" ? D.pts[i] : D.xl[l][i]; if (!e) return;
+    const cl = (c) => c ? (CTY[c] ? '<a href="#" data-cty="' + esc(c) + '">' + esc(c) + '</a>' : esc(c)) : "";
+    let b = "";
+    if (l === "cas") {
+      const u = casUrl(e), rec = e[7] ? null : EX.find((x) => x.url && wikiKey(x.url) === wikiKey(u)), book = e[7] && e[7][0] === "book";
+      b = '<h3>' + esc(e[2]) + '</h3><div class="hp-sub">' + [cl(e[4]), e[3] || "year not recorded"].filter(Boolean).join(" · ") + '</div>' + (e[5] && !rec ? '<div class="hp-desc">' + esc(e[5].charAt(0).toUpperCase() + e[5].slice(1)) + '</div>' : '') +
+        (rec ? '<div class="hp-desc">' + rec.d + '</div><div class="hp-h">Record in the story</div><div class="rec stk" data-ex="' + rec.i + '"><div class="rh"><b>' + esc(rec.n) + '</b><span class="n">' + rec.y + '</span></div></div>' : '') +
+        '<div class="hp-src">' + (book ? 'Michael Newton, Killer Cops: An Encyclopedia of Lawless Lawmen (1997)' : '<a href="' + esc(u) + '" target="_blank" rel="noopener">Read the full Wikipedia article</a>' + (e[7] ? ' (no English version; language code ' + esc(e[7][0]) + ')' : '')) + '</div>';
+    } else if (l === "enf") b = '<h3>' + esc(e[2]) + '</h3><div class="hp-sub">' + [cl(e[3]), e[4], esc(ENFST[e[5]] || e[5] || "")].filter(Boolean).join(" · ") + '</div><div class="hp-desc">' + esc(e[6] || "") + '</div><div class="hp-src">' + esc(e[7] || "") + '</div>';
+    else if (l === "fe") { const a = String(e[3] || "").split("|"); b = '<h3>' + esc(e[2] || "Name not given") + '</h3><div class="hp-sub">' + [cl("United States"), esc(a[1] || ""), esc(a[0] || "")].filter(Boolean).join(" · ") + '</div><div class="hp-desc">' + (a[2] ? 'Highest force recorded: ' + esc(a[2]) + '. ' : '') + (a[3] ? 'Agency: ' + esc(a[3]) + '.' : '') + '</div><div class="hp-src"><a href="https://fatalencounters.org/" target="_blank" rel="noopener">Fatal Encounters</a></div>'; }
+    else b = '<h3>' + esc(e[2]) + '</h3><div class="hp-desc">' + schoolHtml({ n: e[2], h: e[3] }).replace(/^<b>.*?<\\/b><br>/, "").replace(/<br><span class="mute">.*$/, "") + '</div><div class="hp-src"><a href="https://github.com/fivethirtyeight/police-settlements" target="_blank" rel="noopener">FiveThirtyEight and The Marshall Project</a></div>';
+    show('<div class="hp"><div class="hp-k">' + SPOT[l] + '</div>' + b + '</div>', ["x", id]);
+    map.getSource("plinks").setData(FC([]));
+  }
+  const rows = (also || []).filter((x) => x !== id).map((x) => [x, spotRow(x)]).filter((x) => x[1]), hp = $("#detBody .hp");
+  if (rows.length && hp) { const d = document.createElement("div"), all = [id].concat(rows.map((r) => r[0])), cap = 15;
+    d.innerHTML = '<div class="hp-h">Also at this spot</div>' + rows.slice(0, cap).map(([x, r]) => '<div class="rec stk" data-spot="' + esc(x) + '"><div class="rh"><b>' + esc(r[0]) + '</b><span class="n">' + esc(r[1]) + '</span></div></div>').join("") + (rows.length > cap ? '<div class="sub">' + (rows.length - cap) + ' more. Zoom in to separate them.</div>' : '');
+    hp.insertBefore(d, hp.querySelector(".hp-src")); $$("[data-spot]", d).forEach((a) => a.addEventListener("click", () => openSpot(a.dataset.spot, all))); }
+}
+// what is under the pointer, nearest first; at the same distance a labelled point, a record, a body, then the dots
+function spotsAt(pt) {
+  const ls = ["pins", "ex-story", "ex", "players", "enf", "cas", "schools", "fe"], rk = { pins: 0, "ex-story": 1, ex: 1, players: 2, enf: 3, cas: 3, schools: 4, fe: 5 }, R = 5, seen = new Set(), out = [];
+  map.queryRenderedFeatures([[pt.x - R, pt.y - R], [pt.x + R, pt.y + R]], { layers: ls.filter((l) => map.getLayer(l) && map.getLayoutProperty(l, "visibility") !== "none") }).forEach((f) => {
+    const l = f.layer.id, p = f.properties; if (l === "pins" && p.i == null) return;
+    const id = (l === "pins" || l === "ex-story" ? "ex" : l) + ":" + (l === "players" ? p.k : p.i);
+    const q = map.project(f.geometry.coordinates); out.push({ id, d: Math.round(Math.max(0, Math.hypot(q.x - pt.x, q.y - pt.y) - (l === "pins" || l === "ex-story" ? 5 : 0)) / 3), r: rk[l] });
+  });
+  out.sort((a, b) => a.d - b.d || a.r - b.r);
+  return out.filter((x) => !seen.has(x.id) && seen.add(x.id)).map((x) => x.id);
+}
+function bHtml(kind, p) {""")
+sub("""else if (s[0] === "e") openExample(s[1], false); }""", """else if (s[0] === "e") openExample(s[1], false); else if (s[0] === "x") openSpot(s[1]); }""")
+sub("""const NAVNAME = { f: "chapter",""", """const NAVNAME = { x: "case", f: "chapter",""")
+a_ = h.index("""  [["fe", feHtml], ["enf", enfHtml], ["cas", casHtml], ["schools", schoolHtml]].forEach("""); h = h[:a_] + h[h.index("\n", a_) + 1:]
+a_ = h.index("""    const fs = map.queryRenderedFeatures(e.point, { layers: ["players", "ex-story", "ex", "arcs-hit"]"""); b_ = h.index("""    const c = map.queryRenderedFeatures(e.point, { layers: ["cty-fill"] });
+    if (c.length) { const nm = ISO2NAME""", a_)
+h = h[:a_] + """    tip(null);
+    const at = spotsAt(e.point), q = e.point;
+    // a label with no record of its own, such as a national figure, only repeats its words
+    const pn = map.queryRenderedFeatures([[q.x - 4, q.y - 4], [q.x + 4, q.y + 4]], { layers: ["pins"] }).find((f) => f.properties.i == null);
+    if (pn && !(at[0] || "").startsWith("ex:")) { tip('<b>' + esc(pn.properties.n) + '</b>', e.originalEvent.clientX, e.originalEvent.clientY); return; }
+    if (at.length) return openSpot(at[0], at);
+    const fs = map.queryRenderedFeatures(e.point, { layers: ["arcs-hit"].filter((l) => map.getLayoutProperty(l, "visibility") !== "none") });
+    if (fs.length) return openFlow(fs[0].properties.f, true, true);
+""" + h[b_:]
+sub("""  const hoverable = ["players",""", """  const hoverable = ["pins", "players",""")
+sub("""({ players: 0, ex: 1,""", """({ pins: 0, players: 0, ex: 1,""")
+sub("""    if (f.layer.id === "players") tip(""", """    if (f.layer.id === "pins") tip('<b>' + esc(p.n) + '</b>' + (p.i != null ? '<br><span class="mute">Click for the case</span>' : ''), oe.clientX, oe.clientY);
+    else if (f.layer.id === "players") tip(""")
+sub("openPlayer, openCountry, openExample,", "openPlayer, openCountry, openExample, openSpot, spotsAt, NAMES,")
+for p_ in PINLOG:
+    if len(p_[3]) > 1: print("PIN", p_)
+
 open(OUT, "w", encoding="utf-8").write(h)
 print("wrote", OUT, len(h), "bytes")
 js = h[h.index("const D = window.POLICE_DATA;"):]

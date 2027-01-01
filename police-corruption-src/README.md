@@ -15,3 +15,7 @@ Rebuild: `python3 prep.py` and `python3 prep2.py` (only if the data changes; the
 - `export_text.py`, `Standard Procedure - story text.md` — the story text in one file
 - `prep3.py`, `data/series3.json`, `data/vdem_police_2025.csv` — World Justice Project and V-Dem country maps added on 27 December 2026
 - `prep4.py`, `data/cases.json` — the layer of police misconduct cases with a Wikipedia article (built from a category crawl through the Wikidata query service; the crawl scripts are described in prep4.py)
+- `prep6.py`, `data/case_places2.json` — run once on 1 January 2027: puts every dot in `data/cases.json` at a real place (the city, court, prison or street of the case), corrects country labels, and drops cases and duplicates that have no single place. No dot may sit on a country or state centre
+- `data/fines_by_state.json`, `data/us_states.json` — the American map on the speed-trap slide: Governing's 2019 count, by state, of places that take more than a tenth of their budget from fines, and simplified state outlines (from the us-atlas package)
+
+How the map behaves (set in `build.py`): an icon always opens its own write-up, with anything else at the same spot listed below it; a click on empty land opens the country. The Place names button beside Flat map hides or shows place names on every basemap.
