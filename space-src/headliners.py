@@ -85,3 +85,9 @@ X = [
 # Telescopes and crewed flights that stay in Earth orbit (Artemis III among them) are not counted. The page applies the same pattern to the live list.
 BY = r"Artemis (IV|V|VI|VII)$|Lunar|Moon|Luna 2|Chang'e|Chandrayaan|Nova-C|Griffin|Blue Ghost|ispace|Astrobotic|LUPEX|PROMISE| LTV|Gateway|Argonaut|\bMars\b|Tianwen|Venus|DAVINCI|EnVision|VERITAS|Dragonfly|Comet|DESTINY|MBR Explorer|Rosalind"
 MOON = r"Artemis|Lunar|Moon|Luna 2|Chang'e|Chandrayaan|Nova-C|Griffin|Blue Ghost|ispace|Astrobotic|LUPEX|PROMISE| LTV|Gateway|Argonaut"
+
+# The database files military and secret flights under one heading. They are split by who the flight is for: SEC matches the two spy agencies
+# (the United States National Reconnaissance Office and Japan's Cabinet Satellite Intelligence Center); the rest of the heading is military.
+# MIL is used only for flights that are newer than the stored list, which reach the page without a heading.
+SEC = r"NROL|\bNRO\b|^IGS\b"
+MIL = r"^USSF|\(USSF|^SDA Tranche|^STP-|^VICTUS|^JSDF|COMSATBw|^WGS-|^SBS-|^NGG-"

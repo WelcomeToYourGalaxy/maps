@@ -35,7 +35,9 @@ body.story-on.lau-story #slide,body.story-on.lau-story #legBox{display:none!impo
 .lz.hl .lz-n{font-size:14px;color:#fff}
 .lz-h{font-size:12px;line-height:1.45;color:#e2ddd3;margin-top:2px}
 .lz-k{font-size:9.8px;letter-spacing:1.1px;text-transform:uppercase;color:var(--accent-hi)}
-.lz.mil .lz-m::after{content:"Military";margin-left:6px;padding:0 5px;border:1px solid var(--line);border-radius:3px;font-size:10px;color:#d6cfc4;white-space:nowrap}
+.lz.sec .lz-m::after{content:"Secret"}
+.lz.mil .lz-m::after{content:"Military"}
+.lz.mil .lz-m::after,.lz.sec .lz-m::after{margin-left:6px;padding:0 5px;border:1px solid var(--line);border-radius:3px;font-size:10px;color:#d6cfc4;white-space:nowrap}
 .lz.on{outline:1px solid var(--accent-hi)}
 #lauFoot{font-size:10.8px;line-height:1.45;color:var(--mute);padding-top:7px;border-top:1px solid var(--line2)}
 .sw.pad{border-radius:0;clip-path:polygon(50% 0,100% 100%,50% 76%,0 100%);width:12px;height:12px}
@@ -52,12 +54,12 @@ body.story-on.lau-story #rcol:has(#lauBox.min) #viewSw button,body.story-on.leg-
 /* place names sit beside the Flat map button */
 .seg.vw{display:flex;align-items:center;gap:0}
 .seg.vw .nm{margin:0 0 0 14px;white-space:nowrap;font-size:12.8px;gap:6px}
-/* the title box and the reference library are one width and touch */
+/* the title box and the reference library are one width with a small gap between them */
 @media (min-width:821px){
   #key,#key.min{width:346px;max-width:none}
-  #key{max-height:calc(100% - 26px - var(--libh,0px))!important;border-bottom-left-radius:0;border-bottom-right-radius:0}
+  #key{max-height:calc(100% - 26px - var(--libh,0px))!important}
   body.story-on #key.min,body.story-on #lib.min{width:clamp(190px,calc((100vw - 800px)/2),300px)}
-  #lib{bottom:auto;max-height:31vh;border-top-left-radius:0;border-top-right-radius:0}
+  #lib{bottom:auto;max-height:31vh}
 }
 #lauBox.min #lauUp{display:none}
 #lauBox.min .psec,#legBox.min .psec{white-space:nowrap}

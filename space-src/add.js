@@ -94,13 +94,21 @@ function lzGroup(r) {
 const LZS = { 12: "Cape Canaveral", 27: "Kennedy Space Center", 11: "Vandenberg", 13: "Kourou", 10: "Mahia", 14: "Sriharikota", 21: "Wallops Island", 26: "Tanegashima", 8: "Wenchang", 16: "Xichang", 17: "Jiuquan", 15: "Baikonur", 24: "Uchinoura", 9: "Naro", 18: "Vostochny", 181: "Bowen", 150: "Alc\u00e2ntara", 32: "Hokkaido", 185: "Haiyang", 178: "Esrange", 186: "Etlaq, Oman", 161: "And\u00f8ya", 157: "SaxaVord", 166: "Kii", 3: "at sea", 144: "from an aircraft" };
 const lzSite = (r) => r.lo == null ? "" : LZS[r.lo] || (PORT_OF[r.lo] != null ? PORTS[PORT_OF[r.lo]].n : (D.lau.loc[r.lo] || ""));
 const LZP = { "China Aerospace Science and Technology Corporation": "CASC", "Indian Space Research Organization": "ISRO", "National Aeronautics and Space Administration": "NASA", "Russian Federal Space Agency (ROSCOSMOS)": "Roscosmos", "Korea Aerospace Research Institute": "KARI", "Japan Aerospace Exploration Agency": "JAXA", "China National Space Administration": "CNSA", "Mitsubishi Heavy Industries": "Mitsubishi", "United Launch Alliance": "ULA", "Unknown": "" };
-const lzMil = (r) => r.ty >= 0 && D.lau.types[r.ty] === "Government/Top Secret";
+const LZSEC = new RegExp(D.lau.sec), LZMIL = new RegExp(D.lau.mil);
+const lzGov = (r) => r.ty >= 0 ? D.lau.types[r.ty] === "Government/Top Secret" : !r.x && (LZSEC.test(r.n) || LZMIL.test(r.n));
+const lzSec = (r) => lzGov(r) && LZSEC.test(r.n), lzMil = (r) => lzGov(r) && !LZSEC.test(r.n);
 function lzHtml(r, long) {
   const w0 = r.pr >= 0 ? D.lau.prov[r.pr] : "", who = w0 in LZP ? LZP[w0] : w0;
-  return '<button type="button" class="lz' + (r.h ? " hl" : "") + (lzMil(r) ? " mil" : "") + '" data-lz="' + esc(r.id) + '">' + (r.h ? '<span class="lz-k">Headliner</span>' : '') + '<span class="lz-t"><span class="lz-n">' + esc(r.n) + '</span><span class="lz-d">' + lzTab(r) + '</span></span>' +
+  return '<button type="button" class="lz' + (r.h ? " hl" : "") + (lzMil(r) ? " mil" : lzSec(r) ? " sec" : "") + '" data-lz="' + esc(r.id) + '">' + (r.h ? '<span class="lz-k">Headliner</span>' : '') + '<span class="lz-t"><span class="lz-n">' + esc(r.n) + '</span><span class="lz-d">' + lzTab(r) + '</span></span>' +
     (r.h ? '<span class="lz-h" style="display:block">' + esc(r.h) + '</span>' : '') + '<span class="lz-m" style="display:block">' + esc([r.r === "Unknown" ? "" : r.r.replace(/ Block 5$/, ""), lzSite(r), who && !r.r.startsWith(who.split(" ")[0]) ? who : ""].filter(Boolean).join(" \u00b7 ")) + '</span></button>';
 }
-const LZF = { all: () => true, hl: (r) => !!r.h, by: (r) => !!r.b, mil: lzMil };
+const LZF = { all: () => true, hl: (r) => !!r.h, by: (r) => !!r.b, mil: lzMil, sec: lzSec };
+const LZTIP = {
+  all: "Every flight on the public launch calendar, whatever it carries.",
+  by: "Flights that leave Earth orbit, bound for the Moon, a planet, an asteroid or a comet.",
+  hl: "The biggest news, picked for this map: crews, Moon and planet missions, major telescopes, first flights of large rockets and business firsts.",
+  mil: "Flights booked for armed forces, such as the U.S. Space Force. Some of their cargo is undisclosed too.",
+  sec: "Flights for a spy agency: the U.S. National Reconnaissance Office (NROL) or Japan\u2019s Cabinet Satellite Intelligence Center (IGS)." };
 function lzNext() {
   const r = LZ.rows.find((x) => /Minute|Hour/.test(x.p) && Date.parse(x.t + "Z") > Date.now()); if (!r) { $("#lauNext").innerHTML = ""; return; }
   const s = Math.floor((Date.parse(r.t + "Z") - Date.now()) / 60000), d = Math.floor(s / 1440), h = Math.floor(s / 60) % 24, m = s % 60, w = (n, u) => n + " " + u + (n === 1 ? "" : "s");
@@ -117,7 +125,7 @@ function lzList() {
 }
 function buildLau() {
   const n = (f) => LZ.rows.filter(LZF[f]).length;
-  $("#lauCtl").innerHTML = [["all", "All"], ["by", "Moon and planets"], ["hl", "Headliners"], ["mil", "Military or secret"]].map((x) => '<span class="fc" role="button" tabindex="0" data-f="' + x[0] + '">' + x[1] + '<span class="n">' + n(x[0]) + '</span></span>').join("");
+  $("#lauCtl").innerHTML = [["all", "All"], ["by", "Moon and planets"], ["hl", "Headliners"], ["mil", "Military"], ["sec", "Secret"]].map((x) => '<span class="fc" role="button" tabindex="0" aria-label="' + esc(x[1] + ": " + LZTIP[x[0]]) + '" data-f="' + x[0] + '">' + x[1] + '<span class="n">' + n(x[0]) + '</span></span>').join("");
   $("#lauUp").textContent = (LZ.live ? "live, " : "as of ") + new Date(LZ.at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
   lzNext(); lzList();
 }
@@ -142,7 +150,7 @@ function lzGo(id) {
   const p = r.lo != null && PORT_OF[r.lo] != null ? PORTS[PORT_OF[r.lo]] : null; if (!p) return;
   if (STORY.f) { TL.free = true; pauseTL(); }
   map.getSource("pins").setData(FC([ptF([p.lng, p.lat], { n: r.n + ", from " + p.n })])); map.getSource("pulse").setData(FC([ptF([p.lng, p.lat])]));
-  map.flyTo({ center: [p.lng, p.lat], zoom: Math.max(map.getZoom(), 3.4), padding: pad(), duration: 1400 });
+  map.flyTo({ center: [p.lng, p.lat], zoom: Math.max(map.getZoom(), 6.8), padding: pad(), duration: 2000 });
 }
 function setOv(v) { document.body.classList.toggle("lau-view", v === "lau"); $$("#ovSw button").forEach((b) => b.classList.toggle("on", b.dataset.ov === v)); }
 function wireLau() {
@@ -150,6 +158,9 @@ function wireLau() {
   lzSet(D.lau.rows.map((r) => Object.assign({}, r)), D.lau.asof, false); buildLau(); setOv("lau");
   $$("#ovSw button").forEach((b) => b.addEventListener("click", () => setOv(b.dataset.ov)));
   $("#lauCtl").addEventListener("click", (e) => { const c = e.target.closest(".fc"); if (c) { LZ.f = c.dataset.f; lzList(); } });
+  const ftip = (e) => { const c = e.target.closest(".fc"); if (!c) return; const b = c.getBoundingClientRect(); tip('<b>' + esc(c.firstChild.textContent) + '</b><br><span class="mute">' + esc(LZTIP[c.dataset.f]) + '</span>', b.left, b.bottom - 6); };
+  $("#lauCtl").addEventListener("mouseover", ftip); $("#lauCtl").addEventListener("focusin", ftip);
+  $("#lauCtl").addEventListener("mouseout", () => tip("")); $("#lauCtl").addEventListener("focusout", () => tip(""));
   $("#lauCtl").addEventListener("keydown", (e) => { const c = e.target.closest(".fc"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); LZ.f = c.dataset.f; lzList(); } });
   $("#toggleLau").addEventListener("click", () => { const k = $("#lauBox"); k.classList.toggle("min"); $("#toggleLau").textContent = k.classList.contains("min") ? "+" : "\u2212"; });
   document.addEventListener("change", (e) => { if (e.target && e.target.dataset && e.target.dataset.lay === "ba") BA_SET = true; }, true);
