@@ -17,7 +17,7 @@ P = {
  "kuwait78": ["Kuwait Institute for Scientific Research"], "hungary": ["Hungarian Defence Forces"], "cubacad": ["Academy of Sciences of Cuba"], "mufonmaroc": ["@mufon|Mutual UFO Network"],
  "ceifo": ["Ministry of National Defence"], "sedena": ["Mexican Air Force", "Ministry of National Defence (SEDENA)"], "citefa": ["Ministry of Defence"], "lapan": ["Indonesian Air Force and the space agency LAPAN"], "pagasa": ["PAGASA, the weather service", "Department of Science and Technology"],
  "twinkle": [AF, W], "stork": ["@battelle|Battelle", CONTRACT + "Air Force"], "aoimsg": ["Under secretary for intelligence and security", W],
- "atic": [AF, W], "uaforces": ["Ministry of Defence"], "plpetition": ["Petitions committee of the Sejm"], "dhs": ["Executive branch"], "xppac": ["@prg|Paradigm Research Group"], "acern": ["Independent group"], "oufoil": ["@ufoil|UFO Investigators League"],
+ "iran76": ["Imperial Iranian Air Force"], "atic": [AF, W], "uaforces": ["Ministry of Defence"], "plpetition": ["Petitions committee of the Sejm"], "dhs": ["Executive branch"], "xppac": ["@prg|Paradigm Research Group"], "acern": ["Independent group"], "oufoil": ["@ufoil|UFO Investigators League"],
  # hidden programmes
  "aawsap": ["@dia|Defense Intelligence Agency", W], "konablue": ["Proposed to the Department of Homeland Security"], "yankee": [AF, W], "mogul": ["Army Air Forces, then Air Force", W], "moondust": [AF, W], "area51": ["@cia|Central Intelligence Agency", "with the Air Force"],
  "robertson": ["Office of Scientific Intelligence", "@cia|Central Intelligence Agency"], "bennewitz": ["@afosi|Air Force Office of Special Investigations", AF, W], "inst22": ["Academy of Sciences and Ministry of Defence", "Soviet Union"],

@@ -7,6 +7,7 @@ Rebuild: `python3 build.py`, which writes `../uap.html`.
 - `entries.py`, `entries_more.py`: every organisation, programme, company and person, and the money and headcount comparisons, each with its sources. `entries_base.py` describes the form of an entry
 - `entries_third.py`: the entries of round nine. Their descriptions are the finished text
 - `entries_fourth.py`: round ten, the small clubs and newer bodies on the outside lists. Texts are in the file, as in `entries_third.py`.
+- `entries_fifth.py`: round eleven, writers, broadcasters and witnesses, two magazines, early clubs, and Iran.
 - `levels.py`: how far each entry reaches, for the level filter
 - `coverage.py`: the map compared with five outside lists, and the names still missing
 - `prose.py`: the text shown in each entry's box. Change it together with the facts in the entry

@@ -42,7 +42,7 @@ H = {  # the body it belonged to
 }
 V = {k: CAPI for k in "p_rogers p_turner p_elizondo p_grusch p_graves p_schumer p_rounds p_reid p_luna p_burchett p_burlison".split()}
 V.update({"p_hamada": (35.6759, 139.7449), "p_doty": (35.0402, -106.5490), "p_loeb": None, "p_nolan": None, "p_vallee": None, "p_rock": None, "p_lazar": None, "sol": None, "ukdg": None, "kaokala": None, "uapafrique": None, "uforia": None})
-V.update({k: None for k in "p_hynek p_keyhoe p_ruppelt p_mcdonald p_menzel p_pope p_kean p_hellyer p_benitez p_gillibrand p_kirkpatrick p_adamski".split()})
+V.update({k: None for k in "p_hynek p_keyhoe p_ruppelt p_mcdonald p_menzel p_pope p_kean p_hellyer p_benitez p_gillibrand p_kirkpatrick p_adamski p_hill p_corso p_michel p_maccabee p_hall p_jacobs p_hastings p_sheehan p_balducci".split()})
 AREA = {"mufon": ((39.1033, -84.4186), "Its office is near Lunken Airport, where the marker is. The street address was not found."),
         "nufohrc": ((35.2334, -106.6645), "It is at Martin Luther King Jr. Elementary School in Rio Rancho. The marker is at the centre of the town."),
         "nuforc": (None, "It works from a bunker at a former missile site about 50 miles west of Spokane. The marker is at the centre of Davenport."),
