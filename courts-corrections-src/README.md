@@ -19,6 +19,8 @@ Needs `pycountry` and `country_converter`. `verify.py` needs network access and 
 - `worldtext.py`     one function per practice, turning worldwide data into write-ups. Each returns nothing (no data), `ok` (not a problem there) or `bad` (the paragraphs and their sources)
 - `constread.py`     constitutions replaced or rewritten since the 2023 dataset, read by hand from the text in force
 - `inside.py`        prisons and police stations from the inside, trials without the accused, vagrancy laws, death row: one line per country, typed by hand
+- `inside21.py`     the same for subjects the 2023 reports skip, from the 2021 edition: bail, visits, seeing a lawyer, being at your own trial, strip searches
+- `glossary.py`     plain definitions of the underlined words; `build.py` keeps only the ones the texts use
 - `standards.py`     the international standard each practice is measured against, with its link
 - `arrests.py`       what can happen after an arrest, hand-written for 197 countries from Freedom House
 - `build.py`         joins the data and emits the page
@@ -31,7 +33,7 @@ Needs `pycountry` and `country_converter`. `verify.py` needs network access and 
 - `data/world.json`  the worldwide data behind `worldtext.py`, made by `tools/world/`
 - `data/treaties.json` year each country joined the human rights treaties (tools/world/treaties.py)
 - `data/usf.json`    University of San Francisco 2012 sentencing survey (tools/world/usfparse.py)
-- `data/usdos.json`  ecoi.net document number of each State Department report for 2023
+- `data/usdos.json`  ecoi.net document number of each State Department report for 2023, and `data/usdos21.json` for 2021
 - `data/wgeid.json`  UN Working Group on Enforced Disappearances, cases per country (tools/world/wgeid.py)
 - `data/fh_edition.json` which Freedom House edition each arrest text comes from
 - `data/geo2.json`   offices placed on the second and third passes (tools/geocode2.py)

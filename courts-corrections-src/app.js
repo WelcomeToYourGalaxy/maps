@@ -44,7 +44,7 @@ function wj(i,k){var x=(IND[i]||{}).wjp;return x&&x[k]!=null?x[k]:null}
 var SHADE=[
  {k:"none",n:"No shading",def:"Countries are left unshaded. Click any of them to read what is recorded there.",get:function(){return null}},
  {k:"rate",n:"People in prison per 100,000 residents",unit:"",dp:0,yrs:true,get:function(d,i){return tv(i,"rate")},
-  def:"The number of people in prison for every 100,000 people living in the country. It lets a small country be compared with a large one.",
+  def:"The number of people in prison for every 100,000 people living in the country. It lets you compare a small country with a large one.",
   note:"World Prison Brief, latest figure for each country; 2000 and 2010 from the Brief's trend tables. Counting rules differ: some countries leave out police cells or pre-trial facilities run by another ministry."},
  {k:"drate",n:"Change in the prison rate since 2000",unit:"%",dp:0,get:function(d,i){return tchg(i)},
   def:"How much the number of prisoners per 100,000 residents has risen (or fallen, if negative) between 2000 and the latest figure, in per cent.",
@@ -54,7 +54,7 @@ var SHADE=[
   note:"World Prison Brief. 2000 and 2010 from its pre-trial trend tables, where it publishes them."},
  {k:"occ",n:"How full the prisons are",unit:"%",dp:0,get:function(d,i){return wv(i,"occ")},
   def:"The prison population as a percentage of the number of places the government says the prisons have. Over 100 means more prisoners than places.",
-  note:"World Prison Brief occupancy level, based on each country's official capacity. Capacity is defined by the country itself, so a system can look less crowded simply by allowing less space per person."},
+  note:"World Prison Brief occupancy level, based on each country's official capacity. Each country defines capacity for itself, so a system can look less crowded simply by allowing less space per person."},
  {k:"dp",n:"Death penalty",cat:{A:0,O:1,P:2,R:4},get:function(d){return d.dp||null},
   def:"Whether the state may execute people. Amnesty International's four groups, as of 31 December 2025.",
   note:"Amnesty International, Death Sentences and Executions 2025, Annex II."},
@@ -68,7 +68,7 @@ var SHADE=[
   def:"A score from 0 to 1 for whether the criminal courts decide cases without improper influence from the government. 1 is free.",
   note:"World Justice Project 2025, sub-factor 8.6. Darker is a lower score."},
  {k:"w87",n:"Due process and rights of the accused",unit:"",dp:2,rev:true,get:function(d,i){return wj(i,"8.7")},
-  def:"A score from 0 to 1 for whether suspects are presumed innocent, can see a lawyer, are not held or abused unlawfully, and get a fair hearing.",
+  def:"A score from 0 to 1 for whether the courts treat suspects as innocent until proven guilty, let them see a lawyer, keep them safe from abuse and give them a fair hearing.",
   note:"World Justice Project 2025, sub-factor 8.7. Darker is a lower score."},
  {k:"w83",n:"Prisons that reduce reoffending",unit:"",dp:2,rev:true,get:function(d,i){return wj(i,"8.3")},
   def:"A score from 0 to 1 for whether the correctional system is effective in reducing criminal behaviour, in the World Justice Project's wording.",
@@ -89,10 +89,10 @@ var SH={};SHADE.forEach(function(s){SH[s.k]=s});
 var GLRX=null;
 function buildGl(){var terms=GLAUTO.slice().sort(function(a,b){return b.length-a.length});
   GLRX=new RegExp("\\b("+terms.map(function(t){return t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}).join("|")+")\\b","i")}
-function gl(html){
+function gl(html,used){
   if(!GLRX)buildGl();
-  var out="",rest=html,used={},guard=0;
-  while(guard++<40){
+  used=used||{};var out="",rest=html,guard=0;
+  while(guard++<200){
     var m=GLRX.exec(rest);if(!m)break;
     var raw=m[1],key=(GLALIAS[raw.toLowerCase()]||raw.toLowerCase()),def=GLKEY[key];
     if(!def||used[key]){out+=rest.slice(0,m.index+raw.length);rest=rest.slice(m.index+raw.length);continue}
@@ -103,7 +103,7 @@ function gl(html){
   return out+rest;
 }
 function glLabel(label,key){return GLKEY[key]?"<span class='gt' data-g=\""+key+"\">"+label+"</span>":label}
-var GLKEY={};Object.keys(GLOSS).forEach(function(k){GLKEY[k.toLowerCase()]=GLOSS[k]});
+var GLKEY={};var GLNAME={};Object.keys(GLOSS).forEach(function(k){GLKEY[k.toLowerCase()]=GLOSS[k];GLNAME[k.toLowerCase()]=k.charAt(0).toUpperCase()+k.slice(1)});
 var GLALIAS={};Object.keys(GLALIASRAW).forEach(function(k){GLALIAS[k.toLowerCase()]=GLALIASRAW[k].toLowerCase()});
 var GLAUTO=GLAUTORAW.slice();
 
@@ -338,7 +338,7 @@ function indTable(iso){
 function dpN(x){if(!x)return "none recorded";if(x.n==null)return x.t?"thousands (kept secret)":"some (number unknown)";return (x.p?"at least ":"")+nf(x.n,0)}
 /* every figure explains itself: which way is better, and where the country stands */
 var SCW={"8":["Criminal justice score","how well and how fairly the whole criminal justice system works"],"8.5":["Free of corruption","whether police, prosecutors and judges in criminal cases are clean"],
-  "8.6":["Free of government pressure","whether the criminal courts are left alone by the government"],"8.7":["Due process for the accused","whether people who are accused are treated lawfully and get a fair hearing"]};
+  "8.6":["Free of government pressure","whether the government leaves the criminal courts alone"],"8.7":["Due process for the accused","whether the authorities treat accused people lawfully and give them a fair hearing"]};
 var SCA={};["8","8.5","8.6","8.7"].forEach(function(k){var v=Object.keys(IND).map(function(i){return wj(i,k)}).filter(function(x){return x!=null}).sort(function(a,b){return a-b});
   SCA[k]={lo:v[0],hi:v[v.length-1],mid:v[Math.floor(v.length/2)]}});
 function verdict(v,r){var n=STATS.NWJP;return r<=n*.15?"one of the best results":r<=n*.4?"better than most":r<=n*.6?"about average":r<=n*.85?"worse than most":"one of the worst results"}
@@ -394,8 +394,8 @@ function refreshCulpSource(){var src=map.getSource("culp");if(src)src.setData(cu
 function culpByCountry(iso){return CULP.filter(function(c){return c.iso===iso})}
 function culpDot(c){return "<span class='cdot' style='background:"+((P.cul||PAL.satellite.cul)[c.k])+"'></span>"}
 /* text: glossary terms underlined, and the companion map linked */
-function txt(t){return scoreWords(gl(esc(t))).replace(/The Captive Market/g,"<a class='mapl' href='"+CAPT+"' target='_blank' rel='noopener'>The Captive Market</a>")}
-function introHTML(w){return "<div class='ess wu'>"+w.i.map(function(p){return "<p class='essp'>"+txt(p)+"</p>"}).join("")+"</div>"}
+function txt(t,u){return scoreWords(gl(esc(t),u)).replace(/The Captive Market/g,"<a class='mapl' href='"+CAPT+"' target='_blank' rel='noopener'>The Captive Market</a>")}
+function introHTML(w){var u={};return "<div class='ess wu'>"+w.i.map(function(p){return "<p class='essp'>"+txt(p,u)+"</p>"}).join("")+"</div>"}
 /* the standard a criticism is measured against, and whether this government has agreed to it */
 function measured(m,iso){
   var s=STD[m];if(!s)return "";
@@ -405,9 +405,9 @@ function measured(m,iso){
 }
 function practicesHTML(w,iso){
   if(!w.s.length)return "<p class='essp'>Nothing has been written up for this country yet. That means the research has not been done. It does not mean there is nothing to find.</p>";
-  return "<div class='ess wu'><div class='hp-h'>"+(w.s.length===1?"One way this system falls short":w.s.length+" ways this system falls short")+"</div><p class='essp'>Each one falls short of a treaty, or of rules or advice agreed at the United Nations. The last line of every section names it, and for a treaty it says whether this country has joined.</p>"+w.s.map(function(sec){
+  return "<div class='ess wu'><div class='hp-h'>"+(w.s.length===1?"One way this system falls short":w.s.length+" ways this system falls short")+"</div><p class='essp'>Each one falls short of a treaty, or of rules or advice agreed at the United Nations. The last line of every section names it, and for a treaty it says whether this country has joined.</p>"+w.s.map(function(sec){var u={};
     return "<details class='wsec'><summary><span class='wst'>"+esc(sec.h)+"</span></summary><div class='wsb'>"+
-      sec.p.map(function(p){return "<p class='essp'>"+txt(typeof p==="number"?PT[p]:p)+"</p>"}).join("")+measured(sec.m,iso)+srcList(sec.src,"Sources")+"</div></details>"}).join("")+"</div>";
+      sec.p.map(function(p){return "<p class='essp'>"+txt(typeof p==="number"?PT[p]:p,u)+"</p>"}).join("")+measured(sec.m,iso)+srcList(sec.src,"Sources")+"</div></details>"}).join("")+"</div>";
 }
 function srcList(src,lab){
   if(!src||!src.length)return "";
@@ -454,11 +454,11 @@ function showRingList(ids,evt){
 }
 function dpStory(e){
   var s=e.S,x=e.X,t=[];
-  if(s&&x)t.push("A death sentence is a judge's order that somebody be killed. An execution is the state carrying that order out. Years can pass between the two, so the people executed in 2025 are often not the ones who were sentenced that year.");
-  else if(s)t.push("These people were sentenced to death by a court in 2025. Amnesty International recorded nobody being executed here that year. A sentence like this stays open until a court or the government cancels it.");
-  else t.push("Amnesty International recorded no new death sentences here in 2025. The people who were executed had been sentenced before.");
-  if((s&&s.t)||(x&&x.t))t.push("The government keeps the numbers secret. Amnesty believes they run into the thousands, and the circle is drawn at a nominal size.");
-  else if((s&&s.n==null)||(x&&x.n==null))t.push("Where it says the number is unknown, Amnesty confirmed that it happened and could not establish how often. The circle is drawn at a small nominal size.");
+  if(s&&x)t.push("A death sentence is a judge's order to kill somebody. An execution is the state carrying that order out. Years can pass between the two, so the people executed in 2025 are often not the ones whom a court sentenced that year.");
+  else if(s)t.push("A court sentenced these people to death in 2025. Amnesty International recorded no execution here that year. A sentence like this stays open until a court or the government cancels it.");
+  else t.push("Amnesty International recorded no new death sentences here in 2025. The people whom the state executed got their sentences in earlier years.");
+  if((s&&s.t)||(x&&x.t))t.push("The government keeps the numbers secret. Amnesty believes they run into the thousands, and the map draws the circle at a nominal size.");
+  else if((s&&s.n==null)||(x&&x.n==null))t.push("Where it says the number is unknown, Amnesty confirmed that it happened and could not establish how often. The map draws the circle at a small nominal size.");
   if((s&&s.p&&s.n!=null)||(x&&x.p&&x.n!=null))t.push("\"At least\" means Amnesty confirmed that many and believes there were more.");
   return t.join(" ");
 }
@@ -502,7 +502,7 @@ function showCulprit(id,evt,fly){
   document.getElementById("ecardBody").innerHTML=
     "<p class='ek'>"+culpDot(c)+esc(cname(c.iso))+"</p><p class='en'>"+esc(c.n)+"</p>"+
     "<p class='er'>"+esc(c.txt).replace(/(https?:\/\/[^\s<]+)/g,"<a class='mapl' href='$1' target='_blank' rel='noopener'>$1</a>")+"</p>"+
-    "<p class='er'>"+(city?esc(c.ad.replace(/^city-level:\s*/,"").replace(/^./,function(m){return m.toUpperCase()}))+". The marker is in the right city. The street could not be found on the map.":"Address: "+esc(c.ad)+"."+(c.pn?" "+esc(c.pn):""))+"</p>"+
+    "<p class='er'>"+(city?esc(c.ad.replace(/^city-level:\s*/,"").replace(/^./,function(m){return m.toUpperCase()}))+". The marker is in the right city. OpenStreetMap did not find the street.":"Address: "+esc(c.ad)+"."+(c.pn?" "+esc(c.pn):""))+"</p>"+
     "<div class='ea'>Source: "+c.src.map(function(x){return "<a class='mapl' href='"+esc(x[1])+"' target='_blank' rel='noopener'>"+esc(x[0])+"</a>"}).join(", ")+"</div>";
   card.classList.add("open");placeCard(card,evt);dim(true);
   if(fly){if(!CPREV)CPREV={center:map.getCenter(),zoom:map.getZoom()};
@@ -521,7 +521,7 @@ function openWorld(key){
   var w=GWRITE[key];if(!w)return;
   fadeCountries(false);
   var det=document.getElementById("det"),body=document.getElementById("detBody");
-  var h="<h3>"+esc(w.t)+"</h3><div class='ess wu'>"+w.p.map(function(p){return "<p class='essp'>"+txt(p)+"</p>"}).join("")+"</div>"+srcList(w.src,"Sources");
+  var u={},h="<h3>"+esc(w.t)+"</h3><div class='ess wu'>"+w.p.map(function(p){return "<p class='essp'>"+txt(p,u)+"</p>"}).join("")+"</div>"+srcList(w.src,"Sources");
   body.innerHTML=h;
   det.classList.add("open");
   if(S.sel){map.setFeatureState({source:"countries",id:S.sel},{sel:false});map.setFilter("c-sel",["==",["get","iso3"],"__none__"]);S.sel=null;drawKey()}
@@ -567,7 +567,7 @@ function drawKey(){
     var n=RINGS.filter(function(e){return e[k[0]]}).length;
     h+="<div class='row"+(S.rk[k[0]]?"":" off")+"' data-rk='"+k[0]+"'>"+rRing(k[0])+k[1]+"<span class='n'>"+n+" countries</span></div>";
   });
-  h+="<p class='cunote'>A sentence is a judge ordering that somebody be killed. An execution is the state doing it, sometimes decades later, and some sentences are never carried out. Bigger circles mean more people.</p>";
+  h+="<p class='cunote'>In a death sentence a judge orders the state to kill somebody. In an execution the state does it, sometimes decades later. Some people with a death sentence never face an execution. Bigger circles mean more people.</p>";
   h+="<div class='psec'>Shading</div><select id='shadeSel' class='inp'>"+
      SHADE.map(function(s){return "<option value='"+s.k+"'"+(s.k===S.shade?" selected":"")+">"+esc(s.n)+"</option>"}).join("")+"</select>";
   var sy=SH[S.shade];
@@ -629,7 +629,7 @@ function drawLeg(){
     h+="<div class='lgrow'><span class='lgsw' style='background:"+P.ramp[idx]+"'></span><span class='lgv'>"+lab+(s.unit||"")+"</span></div>";
   });
   h+="<div class='lgrow'><span class='lgsw' style='background:"+P.nod+"'></span><span class='lgv'>not published</span></div>";
-  h+="<p class='hint'>"+esc(s.note||"")+(s.yrs?" Breaks are the same for 2000, 2010 and the latest year, so colours can be compared across years.":s.brk?"":" Breaks are fifths of the countries with data.")+"</p>";
+  h+="<p class='hint'>"+esc(s.note||"")+(s.yrs?" Breaks are the same for 2000, 2010 and the latest year, so you can compare colours across years.":s.brk?"":" Breaks are fifths of the countries with data.")+"</p>";
   el.innerHTML=h;sizeBoxes();
 }
 function sizeBoxes(){
@@ -673,11 +673,11 @@ var gtip=null;
 function showGloss(el,ev){
   if(!gtip){gtip=document.createElement("div");gtip.id="gtip";gtip.className="card";document.body.appendChild(gtip)}
   var k=el.getAttribute("data-g");
-  gtip.innerHTML="<button id='gtipX' type='button' title='Close'>&times;</button><b>"+esc(el.textContent)+"</b><span>"+esc(GLKEY[k]||"")+"</span>";
+  gtip.innerHTML="<button id='gtipX' type='button' title='Close'>&times;</button><b>"+esc(GLNAME[k]||el.textContent)+"</b><span>"+esc(GLKEY[k]||"")+"</span>";
   if(el.getAttribute("data-tip"))gtip.innerHTML="<button id='gtipX' type='button' title='Close'>&times;</button>"+el.getAttribute("data-tip");
   gtip.querySelector("#gtipX").onclick=function(e){e.stopPropagation();hideGloss()};
   gtip.style.display="block";
-  var r=el.getBoundingClientRect(),w=320;
+  var r=el.getBoundingClientRect(),w=gtip.offsetWidth||320;
   gtip.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+"px";
   var top=r.bottom+7;
   if(top+gtip.offsetHeight>innerHeight-8)top=Math.max(8,r.top-gtip.offsetHeight-7);

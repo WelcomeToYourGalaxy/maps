@@ -29,6 +29,20 @@ CNAME, PNAME = names['CNAME'], names['PNAME']
 # ---------------------------------------------------------------- jurisdictions -> ISO3
 SPECIAL = {'kosovokosova': 'XKX', 'democratic-republic-congo': 'COD', 'virgin-islands-usa': 'VIR',
            'virgin-islands-united-kingdom': 'VGB'}
+OKSRC = re.compile(r"^(According to (?:the specialists V-Dem asks|an? [^,]*?(?:survey|report)[^,]*|the World Justice Project survey)), (.*)$")
+def okjoin(oks):
+    """Say each source once, then carry on with it: 'According to X, a. It also says that b.'"""
+    plain, by = [], {}
+    for x in oks:
+        x = x[0].upper() + x[1:]; m = OKSRC.match(x)
+        if m: by.setdefault(m.group(1), []).append(m.group(2))
+        else: plain.append(x + '.')
+    for src, l in by.items():
+        they = 'specialists' in src
+        for n, t in enumerate(l):
+            plain.append(('%s, %s.' % (src, t)) if n == 0 else '%s %s.' % ((('They also say that', 'They add that', 'They say too that') if they else ('It also says that', 'It adds that', 'It says too that'))[(n - 1) % 3], t))
+    return ' '.join(plain)
+
 def iso3_of(slug, d):
     if slug in SPECIAL: return SPECIAL[slug]
     if d['iso2'] == 'dg': return 'COD'
@@ -359,7 +373,9 @@ def heading(mid, i):
     if mid == 'torture' and v.get('cltort', 0) >= 2: return 'Torture that still happens'
     if mid == 'status_crimes' and min(v.get('cldiscm', 0), v.get('cldiscw', 9)) >= 2: return 'Trouble for saying what you think'
     if mid == 'incommunicado': return 'Cut off from a lawyer and family after an arrest'
-    if mid == 'auto_remand': return 'No release before trial, whatever the evidence'
+    if mid == 'auto_remand': return 'Bail that judges rarely give' if i in WT.I2.BAIL and WT.I2.BAIL[i][0] == 'R' else 'No release before trial for some crimes'
+    if mid == 'money_bail' and i in WT.I2.BAILH: return 'Bail that people cannot afford'
+    if mid == 'strip_search': return 'Strip searches used to humiliate'
     if mid == 'private_prisons': return 'Prisons run for profit'
     if mid == 'solitary' and i in WT.IN.SOLI and i not in WT.SOLD: return 'Kept alone in a cell'
     if mid == 'sexual': return 'Sexual violence in custody'
@@ -402,20 +418,20 @@ for i in sorted(IND):
         v = WD[i].get('vd', {}); ex = WT.capture_extra(i, WD, TX)
         if ex:
             if 'jud_capture' in gen: gen['jud_capture'] = (gen['jud_capture'][0][:1] + [ex[0]] + gen['jud_capture'][0][1:], gen['jud_capture'][1] + ex[1])
-            elif '8.6' not in IND[i].get('wjp', {}) or v.get('juhcind', 9) <= 2: gen['jud_capture'] = ([ex[0], 'You may never notice this in an ordinary case. It shows when your case touches somebody with power: a minister\'s land, a party official\'s son, a protest. To find the lever in any country, look up who appoints the judges, who can remove them, and who decides which judge gets which case.'], ex[1])
+            elif '8.6' not in IND[i].get('wjp', {}) or v.get('juhcind', 9) <= 2: gen['jud_capture'] = ([ex[0], 'You may never notice this in an ordinary case. You see it when your case touches somebody with power: a minister\'s land, a party official\'s son, a protest. To find out how a government does this in any country, look up three things. Who appoints the judges? Who can remove them? Who decides which judge gets which case?'], ex[1])
         if 'jucorrdc' in v and '8.5' not in IND[i].get('wjp', {}):
             WCOV.setdefault('jud_bribe', set()).add(i)
             if v['jucorrdc'] <= 2:
                 gen['jud_bribe'] = (['How often do people in %s pay a bribe to speed up a case or get the result they want? Specialists asked by the V-Dem project about 2025 say: %s.' % (pname(i), {0: 'always', 1: 'usually', 2: 'about half of the time'}[v['jucorrdc']]),
-                    'It can come up at any step: the officer who decides whether to write down the arrest, the clerk who can lose a file or find it, the judge who sets bail. If you have money it can look like a way out. If you do not, you may stay in jail on weak evidence while somebody who paid goes home. Keep a note of names, dates and amounts if you are ever asked. A journalist or an anti-corruption body usually needs several examples with dates before they can act.'], ex[1] if ex else [WT.VD])
-            else: oks.append('bribes in the courts are unusual, according to the specialists V-Dem asks')
+                    'Anyone along the way can ask for one. An officer decides whether to write down the arrest. A clerk can lose a file or find it, and a judge sets bail. If you have money it can look like a way out. If you do not, you may stay in jail on weak evidence while somebody who paid goes home. If anyone ever asks you for a bribe, write down the name, the date and the amount. A journalist or an anti-corruption body usually needs several examples with dates before they can act.'], ex[1] if ex else [WT.VD])
+            else: oks.append('according to the specialists V-Dem asks, people rarely bribe the courts')
         if 'vd' in WD[i] or '8.6' in IND[i].get('wjp', {}): WCOV.setdefault('jud_capture', set()).add(i)
     if AR and i in AR.T:
         for mid, t in AR.T[i].items():
             if mid in gen and mid == 'jud_capture': gen[mid] = ([t] + gen[mid][0], [AR.src(i)] + gen[mid][1])
             elif mid not in hand or mid == 'arrest': gen[mid] = ([t], [AR.src(i)])
             WCOV.setdefault(mid, set()).add(i)
-    if IND[i].get('dp') == 'A': oks.insert(0, 'the death penalty has been abolished')
+    if IND[i].get('dp') == 'A': oks.insert(0, 'the country has abolished the death penalty')
     P = overview(i)
     src = []
     if i in C.OVER and ok('over/' + i):
@@ -440,7 +456,7 @@ for i in sorted(IND):
     if 'dp' in IND[i]: src.append(AMNL)
     if 'wjp' in IND[i]: src.append(WJPL)
     WRITE[i] = dict(i=P, s=secs, src=src)
-    if oks: WRITE[i]['ok'] = ('Some of the things this map criticises elsewhere are not a problem here, or less of one. ' if len(oks) > 2 else 'On the other side of the scale: ') + ' '.join(x[0].upper() + x[1:] + '.' for x in oks)
+    if oks: WRITE[i]['ok'] = ('This country does better on some of the things this map criticises elsewhere. ' if len(oks) > 2 else 'This country does better on one or two things. ') + okjoin(oks)
     MCOUNT[i] = len(secs)
 
 # ---------------------------------------------------------------- rings: executions and death sentences, 2025
@@ -499,32 +515,32 @@ CAPT = 'https://welcometoyourgalaxy.github.io/maps/prison_industry_world.html'
 
 ABOUT = """
 <h1>About this map</h1>
-<p>This map goes with the Courts and Corrections section of the Suppression page on Welcome to Your Galaxy. That section is about the United States: how its courts and prisons came to be run in a way that keeps the cells full. Here the same question is asked everywhere. Which laws and everyday procedures put people in prison who would not be there otherwise, and what does it look like from the inside of a case?</p>
-<p>Click a country. It opens with a short account of the place. Then come the figures: how many people are locked up, how many are still waiting for a trial, how full the buildings are, whether the state kills people, and how the courts score when local households and lawyers are asked about them. Below the figures are the practices written up so far. Open any of them to read how it works, who decides, and what it does to the person caught in it.</p>
+<p>This map goes with the Courts and Corrections section of the Suppression page on Welcome to Your Galaxy. That section is about the United States: how its courts and prisons came to be run in a way that keeps the cells full. This map asks the same question everywhere. Which laws and everyday procedures put people in prison who would not be there otherwise, and what does it look like from the inside of a case?</p>
+<p>Click a country. It opens with a short account of the place. Then come the figures: how many people are in prison, how many are still waiting for a trial, how full the buildings are and whether the state kills people. They also show how local households and lawyers score their own courts. Below the figures are the practices I have covered so far. Open any of them to read how it works, who decides, and what it does to the person caught in it.</p>
 <p>The points are the offices that run each country's prisons, with an address, so you know where a letter goes. The circles show the death penalty in 2025: an open ring for the people sentenced to death and a shaded disc inside it for the people killed.</p>
-<p>The companies that make money from prisons have a map of their own, <a href="%s" target="_blank" rel="noopener">The Captive Market</a>, so they are not repeated here.</p>
+<p>The companies that make money from prisons have a map of their own, <a href="%s" target="_blank" rel="noopener">The Captive Market</a>, so this one does not repeat them.</p>
 <p>I made this map with Claude AI. Take it as you will.</p>
 """ % CAPT
 METHOD = """
 <h1>Method and sources</h1>
-<p>Updated 1 January 2027. The map holds %d practices and %d country and territory panels. There are %d write-ups researched one at a time in %d countries, accounts of what follows an arrest for %d countries written by hand from one source, and %d more written from published data.</p>
+<p>Updated 1 January 2027. The map holds %d practices and %d country and territory panels. I researched %d write-ups one at a time, in %d countries. For %d countries there is an account of what follows an arrest, written by hand from one source. Another %d write-ups come from published data.</p>
 <h2>Why something is listed as a failing</h2>
 <p>A practice is on this map because it breaks, or falls short of, a standard that governments wrote themselves: the International Covenant on Civil and Political Rights, the Convention against Torture, the Convention on the Rights of the Child, the United Nations rules for prisoners and for judges, and the convention against corruption. The last line of each write-up names the standard and says whether the country has joined the treaty, with the year, from the United Nations Treaty Collection. Rules that governments adopt together at the United Nations but do not sign one by one, such as the Mandela Rules, have no joining year. Some standards are disputed: several governments do not accept that the treaty protects gay people or people who want an abortion. For those practices the line gives the United Nations committee's reading, and the reader can weigh it.</p>
-<p>How a country does on a practice is a separate question from whether the practice is wrong, and it is answered with that country's own law, official figures or a named survey.</p>
+<p>How a country does on a practice is a separate question from whether the practice is wrong. The answer comes from that country's own law, from official figures or from a named survey.</p>
 <h2>Write-ups researched one at a time</h2>
-<p>Each lists its sources and has a set of check phrases: the figures or wording it depends on. A script opens every source and confirms the phrases are on the page. If one is missing, the write-up is left out. Fair Trials and Reuters block scripts, so their figures were read by hand. The main sources are Human Rights Watch's World Report 2026; the US Sentencing Commission, Bureau of Justice Statistics and Pew Research Center; The Sentencing Project, the Prison Policy Initiative, the ACLU, the Brennan Center, Worth Rises and the Death Penalty Information Center; the Equal Justice Initiative; B'Tselem and HaMoked; Fair Trials; the Committee to Protect Journalists; and UNODC. %d of them, in %d countries, use a Wikipedia article for a figure that the article itself sources.</p>
+<p>Each lists its sources and has a set of check phrases: the figures or wording it depends on. A script opens every source and confirms the phrases are on the page. If one is missing, the map leaves the write-up out. Fair Trials and Reuters block scripts, so I read their figures by hand. The main sources are Human Rights Watch's World Report 2026; the US Sentencing Commission, Bureau of Justice Statistics and Pew Research Center; The Sentencing Project, the Prison Policy Initiative, the ACLU, the Brennan Center, Worth Rises and the Death Penalty Information Center; the Equal Justice Initiative; B'Tselem and HaMoked; Fair Trials; the Committee to Protect Journalists; and UNODC. %d of them, in %d countries, use a Wikipedia article for a figure that the article itself sources.</p>
 <h2>What can happen to you after an arrest</h2>
-<p>Written by hand for each country from the rule of law section of Freedom House's Freedom in the World: the 2025 edition, or the 2024 one where the newer prints no text. So these describe 2023 and 2024, and things may have changed since. Freedom House is paid for mostly by the United States government, which is worth bearing in mind when reading about that country's rivals and friends.</p>
+<p>I wrote these by hand for each country from the rule of law section of Freedom House's Freedom in the World: the 2025 edition, or the 2024 one where the newer prints no text. So these describe 2023 and 2024, and things may have changed since. The United States government has paid for most of Freedom House's work for years. Bear that in mind when you read about that country's rivals and friends.</p>
 <h2>What happens inside prisons and police stations</h2>
-<p>The write-ups on food, water and medical care, prisoners with disabilities, visits, sexual violence, being cut off after an arrest, being held without a charge, and some of those on solitary confinement, deaths, prison work, bail, military courts and trials without the accused were written by hand from the United States State Department's human rights reports for 2023, read in the copies kept by <a href="https://www.ecoi.net/" target="_blank" rel="noopener">ecoi.net</a>, for %d countries. The edition for 2024 left out much of this, so the older one was used. Much of what these reports say comes from local groups, United Nations experts and the press, and a good deal of it is described there as reported and not proven. The State Department is part of a government with friends and rivals, and it does not write about the United States. For Syria the report describes the government that fell in December 2024. Where a country has no write-up on one of these subjects, it means that the report did not mention it, and not that all is well.</p>
+<p>These write-ups cover food, water and medical care, prisoners with disabilities, visits, sexual violence, strip searches, being cut off after an arrest and being held without a charge. They also include some of those on solitary confinement, deaths, prison work, bail, military courts and trials without the accused. I wrote them by hand from the United States State Department's human rights reports for 2023, in the copies kept by <a href="https://www.ecoi.net/" target="_blank" rel="noopener">ecoi.net</a>, for %d countries. The edition for 2024 left out much of this, so the map uses the older one. Where the 2023 report says nothing on a subject, the map uses the one for 2021, which went through bail, visits, access to a lawyer and the right to be at your own trial country by country. Each write-up gives the year. Most of these laws are still the same, and some will have changed. Much of what the reports say comes from local groups, United Nations experts and the press. The reports often say that something was reported, and not that it was proven. The State Department is part of a government with friends and rivals, and it does not write about the United States. For Syria the report describes the government that fell in December 2024. Where a country has no write-up on one of these subjects, it means that the report did not mention it, and not that all is well.</p>
 <h2>Write-ups from data</h2>
 <p>The first paragraph of each says what the source records about the country. The second explains what a rule or a figure like that does in daily life. It is general, and describes what usually happens, not something a researcher saw in that country.</p>
 <p><b>Prison numbers:</b> <a href="https://www.prisonstudies.org/" target="_blank" rel="noopener">World Prison Brief</a>, read in December 2026, with the date the Brief gives for each figure. It lists the parts of the United Kingdom and of Bosnia and Herzegovina separately, and the map adds them together. <b>Deaths in prison, drug cases and conviction rates:</b> United Nations Office on Drugs and Crime, latest year for each country. <b>Death penalty:</b> Amnesty International, <a href="https://www.amnesty.org/en/wp-content/uploads/2026/05/ACT5007782026ENGLISH.pdf" target="_blank" rel="noopener">Death Sentences and Executions 2025</a>. Where the report prints a plus sign, Amnesty believes there were more, and the map says "at least".</p>
 <p><b>Court scores:</b> World Justice Project, Rule of Law Index 2025, for %d countries, from surveys of households and legal experts. A bigger score is always better. A write-up appears only where the score is low or middling. <b>Torture, free speech, access to a lawyer, and discipline and dismissal of judges:</b> V-Dem, version 16, which asks several specialists on each country the same questions every year. These are informed opinions and not counts.</p>
-<p><b>What constitutions say:</b> the Comparative Constitutions Project, which codes each constitution by hand up to 2023, checked against the text on <a href="https://www.constituteproject.org/" target="_blank" rel="noopener">Constitute</a>. A right is called missing only if both lack it. For %d countries the constitution has been replaced, rewritten or brought back into use since, so the text now in force was read by hand for this map and is linked from each write-up. In Niger, Syria and Sudan that is the charter or declaration in use instead of a constitution. Afghanistan has none in use, and the map describes the criminal code issued in January 2026, from a copy published by the rights group Rawadari. Guinea-Bissau voted on a new constitution in August 2026 and Somalia changed its own in 2026; the map makes no claim about rights under either until the final texts have been read. Countries with no single constitution are left out. A right the constitution leaves out may still be in an ordinary law. The hour limits on police detention were read one by one.</p>
-<p><b>Beatings ordered by a court:</b> End Corporal Punishment, country reports. They are written about children, so the map claims only that for countries where the law forbids it. <b>Laws against insulting religion:</b> the End Blasphemy Laws campaign. <b>Detention of migrants:</b> the Global Detention Project. <b>Same-sex relations, abortion, cannabis, life sentences and the age at which a child can be prosecuted:</b> Wikipedia's tables of laws by country, which cite a source for each entry. They were not checked one by one against those sources.</p>
-<p><b>Who may inspect prisons:</b> the Association for the Prevention of Torture's database on the United Nations treaty. <b>Losing the vote:</b> constitutions, and the ACE Electoral Knowledge Network, whose entries were checked in different years, so each write-up gives the year. <b>The cost of going to court:</b> the World Bank's Doing Business 2020. The Bank ended that report in 2021 after an investigation found altered figures for China, Saudi Arabia, the United Arab Emirates and Azerbaijan. <b>Life without parole, sentences added together, old punishments after the law has changed, and children in adult courts:</b> a 2012 survey of 193 countries by the University of San Francisco School of Law, which has not been repeated, so some laws will have changed; for life without parole, also Wikipedia. <b>Jail for an unpaid fine:</b> a 2023 comparison of national laws in the American Journal of International Law. <b>Plea deals:</b> Maximo Langer's comparison of 60 countries, published in 2021. <b>People taken away and not seen again:</b> the 2025 report of the United Nations Working Group on Enforced or Involuntary Disappearances, which counts only the cases sent to it. <b>Punishment cells:</b> Sharon Shalev's 2024 comparison of prison rules.</p>
-<p><b>Being poor or homeless as a crime:</b> the Southern Africa Litigation Centre's table of African laws from January 2018. Countries known to have a new penal code since then were left out, and others may have changed. No such table was found for the rest of the world. <b>Trials without the accused:</b> for Europe, what each government told the Council of Europe in 2013, and the State Department for other countries. <b>People held after their sentence:</b> the Council of Europe's prison statistics for 31 January 2025. Only countries that report such prisoners are listed, because some that report none are known to have them under another name. <b>People waiting to be executed:</b> Amnesty International.</p>
+<p><b>What constitutions say:</b> the Comparative Constitutions Project, which codes each constitution by hand up to 2023, checked against the text on <a href="https://www.constituteproject.org/" target="_blank" rel="noopener">Constitute</a>. A right is called missing only if both lack it. For %d countries the constitution has been replaced, rewritten or brought back into use since, so I read the text now in force by hand, and each write-up links to it. In Niger, Syria and Sudan that is the charter or declaration in use instead of a constitution. Afghanistan has none in use, and the map describes the criminal code issued in January 2026, from a copy published by the rights group Rawadari. Guinea-Bissau voted on a new constitution in August 2026 and Somalia changed its own in 2026; the map makes no claim about rights under either until I have read the final texts. The map leaves out countries with no single constitution. A right the constitution leaves out may still be in an ordinary law. I read the hour limits on police detention one by one.</p>
+<p><b>Beatings ordered by a court:</b> End Corporal Punishment, country reports. They are written about children, so the map claims only that for countries where the law forbids it. <b>Laws against insulting religion:</b> the End Blasphemy Laws campaign. <b>Detention of migrants:</b> the Global Detention Project. <b>Same-sex relations, abortion, cannabis, life sentences and the age at which a child can be prosecuted:</b> Wikipedia's tables of laws by country, which cite a source for each entry. I did not check them one by one against those sources.</p>
+<p><b>Who may inspect prisons:</b> the Association for the Prevention of Torture's database on the United Nations treaty. <b>Losing the vote:</b> constitutions, and the ACE Electoral Knowledge Network, which checked its entries in different years, so each write-up gives the year. <b>The cost of going to court:</b> the World Bank's Doing Business 2020. The Bank ended that report in 2021 after an investigation found altered figures for China, Saudi Arabia, the United Arab Emirates and Azerbaijan. <b>Life without parole, sentences added together, old punishments after the law has changed, and children in adult courts:</b> a 2012 survey of 193 countries by the University of San Francisco School of Law, which has not been repeated, so some laws will have changed; for life without parole, also Wikipedia. <b>Jail for an unpaid fine:</b> a 2023 comparison of national laws in the American Journal of International Law. <b>Plea deals:</b> Maximo Langer's comparison of 60 countries, published in 2021. <b>People taken away and not seen again:</b> the 2025 report of the United Nations Working Group on Enforced or Involuntary Disappearances, which counts only the cases sent to it. <b>Punishment cells:</b> Sharon Shalev's 2024 comparison of prison rules.</p>
+<p><b>Being poor or homeless as a crime:</b> the Southern Africa Litigation Centre's table of African laws from January 2018. The map leaves out countries that I know have a new penal code since then, and others may have changed. I found no such table for the rest of the world. <b>Trials without the accused:</b> for Europe, what each government told the Council of Europe in 2013, and the State Department for other countries. <b>People held after their sentence:</b> the Council of Europe's prison statistics for 31 January 2025. The map lists only countries that report such prisoners, because some that report none have them under another name. <b>People waiting to be executed:</b> Amnesty International.</p>
 <h2>Addresses</h2>
 <p>Prison offices are pinned at the address the World Prison Brief gives, placed with OpenStreetMap. %d of %d are at a building or on the right street. Where the office publishes only a post box, the marker is on the ministry it comes under or on the main prison, and its card says so.</p>
 <h2>Basemaps</h2>
@@ -540,6 +556,16 @@ COMPLETE = """<h1>How complete is this map?</h1>
 <p>If a country has a short list, it may mean the research has not been done. The paragraph at the end of each country's list names what was looked at and found not to be a problem.</p>""" % (
     round(PALL), len(C.MECHS), NGAP, len(WRITE), num(round(NCELL, -2)), num(NANS), len(wide), '; '.join(m[1][0].lower() + m[1][1:] for m in wide),
     '; '.join('%s (%d)' % (t[0].lower() + t[1:], n) for n, t in reversed(thin)), ', '.join(C.GAPS[:-1]) + ' and ' + C.GAPS[-1], len(handcells))
+
+# ---------------------------------------------------------------- glossary: keep the terms the texts use
+from glossary import MORE
+GLOSS = dict(C.GLOSS); GLAUTO = list(C.GLAUTO); GLALIAS = dict(C.GLALIAS)
+_all = ' '.join([t for w in WRITE.values() for t in w['i'] + [w.get('ok', '')] + [q for x in w['s'] for q in x['p']]] + [C.WORLD['p'][k] for k in range(len(C.WORLD['p']))] + C.INTL['p']).lower()
+for k, (forms, d) in MORE.items():
+    u = [f for f in ([] if k == 'charge' else [k]) + forms if re.search(r'\b' + re.escape(f.lower()) + r'\b', _all)]
+    if not u: continue
+    GLOSS[k] = d; GLAUTO += u; GLALIAS.update({f.lower(): k.lower() for f in u if f != k})
+print('glossary terms', len(GLOSS), 'forms', len(GLAUTO))
 
 # ---------------------------------------------------------------- emit
 _cnt = {}
@@ -563,9 +589,9 @@ data = '\n'.join([
  'var RINGS=' + J(RINGS) + ';',
  'var MECHS=' + J([dict(id=m[0], n=m[1]) for m in C.MECHS]) + ';',
  'var MCOUNT=' + J(MCOUNT) + ';',
- 'var GLOSS=' + J(C.GLOSS) + ';',
- 'var GLAUTORAW=' + J(C.GLAUTO) + ';',
- 'var GLALIASRAW=' + J(C.GLALIAS) + ';',
+ 'var GLOSS=' + J(GLOSS) + ';',
+ 'var GLAUTORAW=' + J(GLAUTO) + ';',
+ 'var GLALIASRAW=' + J(GLALIAS) + ';',
  'var ABOUT=' + J(ABOUT) + ';',
  'var METHOD=' + J(METHOD) + ';',
  'var COMPLETE=' + J({'h': COMPLETE}) + ';',
