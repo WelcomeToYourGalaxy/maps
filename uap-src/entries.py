@@ -61,8 +61,9 @@ e("ciae", "Aerospace Identification Centre (CIAE)", "gov", "Argentina", "Buenos 
   None, "A director, one captain and a few civilian staff (2022)", "About 232 cases from 2015 to 2021", files=[["CIAE yearly case reports", "https://www.argentina.gob.ar/fuerzaaerea/centro-de-identificacion-aeroespacial"]],
   src=[["La Nación, March 2022", "https://www.lanacion.com.ar/lifestyle/quien-es-y-como-trabaja-el-piloto-militar-que-estudia-los-posibles-avistamientos-en-el-pais-nid30032022/"]], site="https://www.argentina.gob.ar/fuerzaaerea/centro-de-identificacion-aeroespacial")
 e("difaa", "DIFAA", "gov", "Peru", "Lima", -12.0464, -77.0428, 2001, None,
-  "The Peruvian Air Force department for anomalous aerial phenomena. It closed for five years and reopened in October 2013. No source confirming its work today was found.",
-  src=[["Phys.org, October 2013", "https://phys.org/news/2013-10-peru-air-ufo-probe-team.html"]], site="https://www.gob.pe/fap")
+  "The Peruvian Air Force department for anomalous aerial phenomena. It closed for five years and reopened in October 2013. No source confirming its work after 2015 was found.",
+  12, "8 specialists from several fields and 4 from the Air Force (2015)",
+  src=[["Phys.org, October 2013", "https://phys.org/news/2013-10-peru-air-ufo-probe-team.html"], ["La Mula, June 2015 (staff)", "https://lamula.pe/2015/06/05/fuerza-aerea-vs-ovnis/ramonespejo/"]], site="https://www.gob.pe/fap")
 e("ami", "Italian Air Force, General Security Department", "gov", "Italy", "Rome", 41.9028, 12.5120, 1978, None,
   "The prime minister gave the air force the job of collecting and checking UFO reports after a wave of sightings in 1978. It publishes the cases it has looked into.",
   files=[["Italian Air Force, UFO page and sightings", "https://www.aeronautica.difesa.it/en/?p=66216"], ["Italian Air Force archive, 1991 to 2000", "https://www.aeronautica.difesa.it/wp-content/uploads/2023/05/Archivio_OVNI_periodo1991-2000.pdf"]],
@@ -256,4 +257,4 @@ MONEY = [
  ["Condon Committee, 1966 to 1968", 500000, "Whole study, more than", WP + "Condon_Committee", "uap"],
  ["National UFO Reporting Center", 60000, "One year, upper estimate", WP + "National_UFO_Reporting_Center", "uap"],
 ]
-PEOPLE = [["US military band personnel, 2016", 6656, "https://www.gao.gov/products/gao-17-657", "cmp"], ["MUFON members", 4000, WP + "Mutual_UFO_Network", "uap"], ["AARO, more than", 40, "https://defensescoop.com/2024/01/10/pentagons-uap-investigation-hub-works-to-reach-full-operational-capability/", "uap"], ["GEIPAN, France", 3, "https://www.connexionfrance.com/news/inside-frances-ufo-bureau-we-explain-what-people-have-seen/189460", "uap"], ["National UFO Reporting Center", 2, WP + "National_UFO_Reporting_Center", "uap"]]
+PEOPLE = [["Official UFO work in nine countries, more than", 100, "", "uap"], ["US military band personnel, 2016", 6656, "https://www.gao.gov/products/gao-17-657", "cmp"], ["MUFON members", 4000, WP + "Mutual_UFO_Network", "uap"], ["AARO, more than", 40, "https://defensescoop.com/2024/01/10/pentagons-uap-investigation-hub-works-to-reach-full-operational-capability/", "uap"], ["GEIPAN, France", 3, "https://www.connexionfrance.com/news/inside-frances-ufo-bureau-we-explain-what-people-have-seen/189460", "uap"], ["National UFO Reporting Center", 2, WP + "National_UFO_Reporting_Center", "uap"]]
