@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Run after towns.py. Makes data/rates.json, the two weighted sightings layers. The world is cut into H3 hexagons (resolution 3, about 12,400 km2 each).
+"""Run after towns.py and recent.py. Makes data/rates.json, the two weighted sightings layers. The world is cut into H3 hexagons (resolution 3, about 12,400 km2 each).
 Reports: UFOSINT records with a full date and a position, one for each day and 0.1 degree place, so that copies in several catalogues count once.
 Land is compared with people, and with people who are connected. Sea is compared with ship traffic.
 Run: python3 rates.py <ufosint/pieces> <countries-10m.geojson> <pop_2020.npy> <factbook.json folder> <cells.csv>   (needs numpy shapely h3 pycountry)
@@ -77,6 +77,9 @@ for f in sorted(glob.glob(A[1] + "/*.json.gz")):
         if near[lat, lng] < .12: seen.add((d,) + k)
         elif str(r.get("location_state") or "") in OCEAN or AT.search(str(r.get("location_raw_text") or "").upper()): seasee.add((d,) + k)
         else: bad += 1
+late = json.load(open(HERE + "data/recent.json"))             # the reports from April 2023 on, all placed in towns
+for la, lo, v in late["at"]:
+    for q in v: seen.add((q[1], round(la, 1), round(lo, 1)))
 rep = C.Counter(h3.latlng_to_cell(a, b, RES) for _, a, b in seen); reps = C.Counter(h3.latlng_to_cell(a, b, RES) for _, a, b in seasee - seen)
 # Sea hexagons have their centre more than 0.5 degrees from land. Coastal ones are judged by the people on the shore.
 cells = set(pop) | set(rep) | set(reps) | set(ship); kind = {}

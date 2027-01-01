@@ -5,7 +5,7 @@ W = "@dod|Department of War"; AF = "@usaf|United States Air Force"; CONTRACT = "
 P = {
  # open offices
  "aaro": ["Office of the Secretary of War", W], "geipan": ["CNES, the national space agency", "Research, economy and armed forces ministries"], "sefaa": ["Civil aviation directorate (DGAC)", "Chilean Air Force", "Ministry of National Defence"],
- "cridovni": ["Uruguayan Air Force", "Ministry of National Defence"], "ciae": ["Argentine Air Force", "Ministry of Defence"], "difaa": ["Peruvian Air Force", "Ministry of Defence"], "ami": ["Italian Air Force", "Ministry of Defence"],
+ "cridovni": ["Uruguayan Air Force", "Ministry of National Defence"], "ciae": ["Argentine Air Force", "Ministry of Defence"], "difaa": ["Directorate of aerospace interests (DINAE)", "Peruvian Air Force", "Ministry of Defence"], "ami": ["Air Staff", "Italian Air Force", "Ministry of Defence"],
  "pla": ["People's Liberation Army", "Central Military Commission"], "jmod": ["Ministry of Defense"], "comae": ["Aerospace operations command", "Brazilian Air Force", "Ministry of Defence"],
  # closed programmes
  "sweden46": ["Defence Staff", "Swedish Armed Forces"], "bluebook": ["Air technical intelligence, Wright-Patterson", AF, W], "condon": ["University of Colorado", CONTRACT + "Air Force"], "uaptf": ["Office of Naval Intelligence", "@navy|United States Navy", W],
@@ -14,6 +14,7 @@ P = {
  "fin33": ["General Staff", "Finnish Defence Forces"], "swe34": ["Upper Norrland military command", "Swedish Armed Forces"], "finarmy": ["Finnish Defence Forces"], "foa": ["Ministry of Defence"], "norfiles": ["Armed forces, foreign ministry and police security service"],
  "belaf": ["Belgian Air Force", "Ministry of Defence"], "swissaf": ["Swiss Air Force", "Federal defence department"], "portaf": ["Portuguese Air Force", "Ministry of National Defence"], "greece46": ["Hellenic Army"], "greeceaf": ["Hellenic Air Force", "Ministry of National Defence"],
  "romania": ["Ministry of National Defence"], "dosaaf": ["DOSAAF, the volunteer defence society", "Soviet Union"], "anomcom": ["Union of scientific and technical societies", "Soviet Union"], "kgb": ["KGB", "Soviet Union"], "kazakh": ["Kazakh Academy of Sciences"],
+ "kuwait78": ["Kuwait Institute for Scientific Research"], "hungary": ["Hungarian Defence Forces"], "cubacad": ["Academy of Sciences of Cuba"], "mufonmaroc": ["@mufon|Mutual UFO Network"],
  "ceifo": ["Ministry of National Defence"], "sedena": ["Mexican Air Force", "Ministry of National Defence (SEDENA)"], "citefa": ["Ministry of Defence"], "lapan": ["Indonesian Air Force and the space agency LAPAN"], "pagasa": ["PAGASA, the weather service", "Department of Science and Technology"],
  "twinkle": [AF, W], "stork": ["@battelle|Battelle", CONTRACT + "Air Force"], "aoimsg": ["Under secretary for intelligence and security", W],
  # hidden programmes
@@ -25,10 +26,10 @@ P = {
  "congress": ["Legislative branch"], "mexcong": ["Legislative branch"], "skycan": ["Office of the Chief Science Advisor"], "un": ["International body"], "odni": ["Executive branch"], "nsa": [W], "nro": [W], "nga": [W], "navy": [W], "faa": ["Department of Transportation"],
  "nara": ["National Archives and Records Administration"], "taskforce": ["House Oversight Committee", "House of Representatives", "@congress|Congress"], "cadors": ["Transport Canada"], "japleague": ["National Diet"], "euparl": ["European Union"], "frassem": ["Parliament"], "indarmy": ["Ministry of Defence"],
  # universities, societies and hosts
- "galileo": ["Harvard University"], "hessdalen": ["Østfold University College"], "ifex": ["University of Würzburg"], "sigma2": ["3AF, the French aerospace society"], "kyivobs": ["National Academy of Sciences of Ukraine"], "uapx": ["University at Albany", "State University of New York"],
+ "galileo": ["Harvard University"], "hessdalen": ["Volunteers, with Østfold University College"], "ifex": ["University of Würzburg"], "sigma2": ["3AF, the French aerospace society"], "kyivobs": ["National Academy of Sciences of Ukraine"], "uapx": ["University at Albany", "State University of New York"],
  "aiaa": ["American Institute of Aeronautics and Astronautics"], "rgs": ["Russian Geographical Society"], "iceu": ["Indian Astrobiology Research Foundation"], "iino": ["City of Fukushima"], "csi": ["Center for Inquiry"], "nids": ["Private institute of Robert Bigelow"],
  # companies
- "baass": ["Bigelow Aerospace", CONTRACT + "Defense Intelligence Agency"], "history": ["A&E Networks", "Hearst and Disney"], "c2c": ["Premiere Networks", "iHeartMedia"], "newsnation": ["Nexstar Media Group"], "ufod": ["Tuttle Capital Management"], "mcmen": ["McMenamins"],
+ "baass": ["Bigelow Aerospace", CONTRACT + "Defense Intelligence Agency"], "history": ["A+E Global Media", "Hearst"], "c2c": ["Premiere Networks", "iHeartMedia"], "newsnation": ["Nexstar Media Group"], "ufod": ["Tuttle Capital Management"], "mcmen": ["McMenamins"],
  "istmus": ["@sirius|Sirius UFO Space Sciences Research Center"], "revufo": ["@cbpdv|Brazilian Center for Flying Saucer Research"],
 }
 ALONE = {"vol": "Independent group", "sci": "Independent group", "biz": "Independent company or organisation"}
