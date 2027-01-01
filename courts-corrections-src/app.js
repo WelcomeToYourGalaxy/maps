@@ -405,7 +405,7 @@ function measured(m,iso){
 }
 function practicesHTML(w,iso){
   if(!w.s.length)return "<p class='essp'>Nothing has been written up for this country yet. That means the research has not been done. It does not mean there is nothing to find.</p>";
-  return "<div class='ess wu'><div class='hp-h'>"+(w.s.length===1?"One way this system falls short":w.s.length+" ways this system falls short")+"</div><p class='essp'>Each one falls short of a treaty or of rules that governments agreed at the United Nations. The last line of every section names it, and for a treaty it says whether this country has joined.</p>"+w.s.map(function(sec){
+  return "<div class='ess wu'><div class='hp-h'>"+(w.s.length===1?"One way this system falls short":w.s.length+" ways this system falls short")+"</div><p class='essp'>Each one falls short of a treaty, or of rules or advice agreed at the United Nations. The last line of every section names it, and for a treaty it says whether this country has joined.</p>"+w.s.map(function(sec){
     return "<details class='wsec'><summary><span class='wst'>"+esc(sec.h)+"</span></summary><div class='wsb'>"+
       sec.p.map(function(p){return "<p class='essp'>"+txt(typeof p==="number"?PT[p]:p)+"</p>"}).join("")+measured(sec.m,iso)+srcList(sec.src,"Sources")+"</div></details>"}).join("")+"</div>";
 }
