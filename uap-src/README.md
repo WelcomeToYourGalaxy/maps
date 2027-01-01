@@ -17,3 +17,5 @@ Rebuild: `python3 build.py`, which writes `../uap.html`.
 - `official.py`, `data/official.json`: outlines of the countries with official work now. Run it again when a country is added
 - `data/pre1900.json`: the accounts from before 1900, from `../site/site_ufo_pre1900.html`
 - `make_plate.py`, `plate.webp`, `cinzel.ttf`: the title plate for the Atlas basemap
+
+`where.py` holds where each marker sits and how exactly that is known. After adding an entry, run `python3 where.py <GeoNames cities500.json>` to refresh `data/centres.json`.
