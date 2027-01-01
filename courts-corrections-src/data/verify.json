@@ -3,17 +3,31 @@
   "ok": true,
   "fail": [],
   "via": "fetch",
-  "n": 2,
+  "n": 6,
   "manual": 0
  },
  "plea/USA": {
   "ok": true,
   "fail": [],
   "via": "fetch",
-  "n": 3,
+  "n": 4,
+  "manual": 0
+ },
+ "money_bail/USA": {
+  "ok": true,
+  "fail": [],
+  "via": "fetch",
+  "n": 6,
   "manual": 0
  },
  "life_nopar/USA": {
+  "ok": true,
+  "fail": [],
+  "via": "fetch",
+  "n": 6,
+  "manual": 0
+ },
+ "death/USA": {
   "ok": true,
   "fail": [],
   "via": "fetch",
@@ -31,45 +45,45 @@
   "ok": true,
   "fail": [],
   "via": "fetch",
-  "n": 3,
+  "n": 5,
+  "manual": 0
+ },
+ "jud_immunity/USA": {
+  "ok": true,
+  "fail": [],
+  "via": "search",
+  "n": 0,
   "manual": 0
  },
  "private_prisons/USA": {
   "ok": true,
   "fail": [],
   "via": "fetch",
-  "n": 4,
+  "n": 6,
   "manual": 0
  },
  "prison_labour/USA": {
   "ok": true,
   "fail": [],
   "via": "fetch",
-  "n": 5,
+  "n": 6,
   "manual": 0
  },
  "pay_stay/USA": {
   "ok": true,
   "fail": [],
   "via": "fetch",
-  "n": 1,
+  "n": 4,
   "manual": 0
  },
  "solitary/USA": {
   "ok": true,
   "fail": [],
   "via": "fetch",
-  "n": 2,
+  "n": 4,
   "manual": 0
  },
  "sexual/USA": {
-  "ok": true,
-  "fail": [],
-  "via": "fetch",
-  "n": 1,
-  "manual": 0
- },
- "money_bail/USA": {
   "ok": true,
   "fail": [],
   "via": "fetch",
@@ -80,77 +94,77 @@
   "ok": true,
   "fail": [],
   "via": "fetch",
-  "n": 2,
+  "n": 6,
   "manual": 0
  },
  "children/USA": {
   "ok": true,
   "fail": [],
   "via": "fetch",
-  "n": 2,
+  "n": 3,
   "manual": 0
  },
  "disenfranch/USA": {
   "ok": true,
   "fail": [],
   "via": "fetch",
-  "n": 4,
-  "manual": 0
- },
- "jud_immunity/USA": {
-  "ok": true,
-  "fail": [],
-  "via": "search",
-  "n": 0,
-  "manual": 0
- },
- "special_courts/SLV": {
-  "ok": true,
-  "fail": [],
-  "via": "fetch",
-  "n": 2,
+  "n": 7,
   "manual": 0
  },
  "admin_det/SLV": {
   "ok": true,
   "fail": [],
   "via": "fetch+search",
-  "n": 2,
+  "n": 6,
   "manual": 0
  },
- "children/SLV": {
+ "special_courts/SLV": {
   "ok": true,
   "fail": [],
   "via": "fetch",
-  "n": 2,
+  "n": 4,
   "manual": 0
  },
- "auto_remand/MEX": {
-  "ok": true,
-  "fail": [],
-  "via": "fetch",
-  "n": 2,
-  "manual": 0
- },
- "jud_elect/MEX": {
-  "ok": true,
-  "fail": [],
-  "via": "fetch",
-  "n": 2,
-  "manual": 0
- },
- "incommunicado/JPN": {
+ "jud_capture/SLV": {
   "ok": true,
   "fail": [],
   "via": "fetch",
   "n": 3,
   "manual": 0
  },
+ "children/SLV": {
+  "ok": true,
+  "fail": [],
+  "via": "fetch",
+  "n": 4,
+  "manual": 0
+ },
+ "auto_remand/MEX": {
+  "ok": true,
+  "fail": [],
+  "via": "fetch",
+  "n": 5,
+  "manual": 0
+ },
+ "jud_elect/MEX": {
+  "ok": true,
+  "fail": [],
+  "via": "fetch",
+  "n": 4,
+  "manual": 0
+ },
+ "incommunicado/JPN": {
+  "ok": true,
+  "fail": [],
+  "via": "fetch",
+  "n": 4,
+  "manual": 0
+ },
  "conv_rate/JPN": {
   "ok": true,
   "fail": [],
   "via": "fetch",
-  "n": 1,
+  "n": 2,
   "manual": 0
  },
  "death/JPN": {
@@ -171,8 +185,8 @@
   "ok": true,
   "fail": [],
   "via": "fetch",
-  "n": 0,
-  "manual": 1
+  "n": 1,
+  "manual": 0
  },
  "plea/RUS": {
   "ok": true,
@@ -192,17 +206,10 @@
   "ok": true,
   "fail": [],
   "via": "fetch",
-  "n": 2,
-  "manual": 0
- },
- "fines_jail/DEU": {
-  "ok": true,
-  "fail": [],
-  "via": "fetch",
   "n": 3,
   "manual": 0
  },
- "private_prisons/AUS": {
+ "fines_jail/DEU": {
   "ok": true,
   "fail": [],
   "via": "fetch",
@@ -213,7 +220,7 @@
   "ok": true,
   "fail": [],
   "via": "fetch",
-  "n": 3,
+  "n": 7,
   "manual": 0
  },
  "mand_min/AUS": {
@@ -223,32 +230,39 @@
   "n": 2,
   "manual": 0
  },
- "private_prisons/GBR": {
+ "private_prisons/AUS": {
   "ok": true,
   "fail": [],
   "via": "fetch",
   "n": 3,
+  "manual": 0
+ },
+ "private_prisons/GBR": {
+  "ok": true,
+  "fail": [],
+  "via": "fetch",
+  "n": 4,
   "manual": 0
  },
  "admin_det/ISR": {
   "ok": true,
   "fail": [],
   "via": "fetch",
-  "n": 3,
+  "n": 5,
   "manual": 0
  },
  "special_courts/ISR": {
   "ok": true,
   "fail": [],
   "via": "fetch",
-  "n": 1,
+  "n": 2,
   "manual": 0
  },
  "deaths/ISR": {
   "ok": true,
   "fail": [],
   "via": "fetch",
-  "n": 1,
+  "n": 3,
   "manual": 0
  },
  "jud_capture/TUR": {
@@ -262,36 +276,43 @@
   "ok": true,
   "fail": [],
   "via": "fetch",
-  "n": 2,
+  "n": 3,
   "manual": 0
  },
  "death/SGP": {
   "ok": true,
   "fail": [],
   "via": "fetch+search",
-  "n": 0,
-  "manual": 1
+  "n": 2,
+  "manual": 0
  },
  "status_crimes/THA": {
   "ok": true,
   "fail": [],
   "via": "fetch",
-  "n": 2,
+  "n": 3,
   "manual": 0
  },
  "death/IRN": {
   "ok": true,
   "fail": [],
   "via": "fetch+search",
-  "n": 1,
-  "manual": 1
+  "n": 3,
+  "manual": 0
  },
  "death/SAU": {
   "ok": true,
   "fail": [],
   "via": "fetch+search",
-  "n": 0,
-  "manual": 1
+  "n": 4,
+  "manual": 0
+ },
+ "special_courts/IRN": {
+  "ok": true,
+  "fail": [],
+  "via": "fetch",
+  "n": 2,
+  "manual": 0
  },
  "money_bail/PHL": {
   "ok": true,
@@ -304,7 +325,7 @@
   "ok": true,
   "fail": [],
   "via": "fetch",
-  "n": 1,
+  "n": 3,
   "manual": 0
  },
  "pretrial/HTI": {
@@ -325,17 +346,31 @@
   "ok": true,
   "fail": [],
   "via": "fetch",
-  "n": 2,
+  "n": 3,
   "manual": 0
  },
  "deaths/EGY": {
   "ok": true,
   "fail": [],
   "via": "fetch",
-  "n": 1,
+  "n": 2,
   "manual": 0
  },
  "pretrial/BGD": {
+  "ok": true,
+  "fail": [],
+  "via": "fetch",
+  "n": 2,
+  "manual": 0
+ },
+ "pretrial/IND": {
+  "ok": true,
+  "fail": [],
+  "via": "fetch",
+  "n": 2,
+  "manual": 0
+ },
+ "deaths/IND": {
   "ok": true,
   "fail": [],
   "via": "fetch",
@@ -346,42 +381,49 @@
   "ok": true,
   "fail": [],
   "via": "fetch",
-  "n": 2,
+  "n": 3,
   "manual": 0
  },
  "special_courts/UGA": {
   "ok": true,
   "fail": [],
   "via": "fetch",
-  "n": 2,
+  "n": 4,
+  "manual": 0
+ },
+ "status_crimes/UGA": {
+  "ok": true,
+  "fail": [],
+  "via": "fetch",
+  "n": 3,
   "manual": 0
  },
  "special_courts/TUN": {
   "ok": true,
   "fail": [],
   "via": "fetch",
-  "n": 1,
+  "n": 4,
   "manual": 0
  },
  "special_courts/MMR": {
   "ok": true,
   "fail": [],
   "via": "fetch",
-  "n": 1,
+  "n": 4,
   "manual": 0
  },
  "migrants/MYS": {
   "ok": true,
   "fail": [],
   "via": "fetch",
-  "n": 2,
+  "n": 4,
   "manual": 0
  },
  "migrants/CAN": {
   "ok": true,
   "fail": [],
   "via": "fetch",
-  "n": 2,
+  "n": 3,
   "manual": 0
  },
  "children/ECU": {
@@ -391,32 +433,32 @@
   "n": 1,
   "manual": 0
  },
+ "deaths/ECU": {
+  "ok": true,
+  "fail": [],
+  "via": "fetch",
+  "n": 4,
+  "manual": 0
+ },
  "deaths/NIC": {
   "ok": true,
   "fail": [],
   "via": "fetch",
-  "n": 1,
+  "n": 2,
   "manual": 0
  },
  "deaths/TJK": {
   "ok": true,
   "fail": [],
   "via": "fetch",
-  "n": 1,
+  "n": 3,
   "manual": 0
  },
  "jud_capture/GTM": {
   "ok": true,
   "fail": [],
   "via": "fetch",
-  "n": 1,
-  "manual": 0
- },
- "admin_det/IND": {
-  "ok": true,
-  "fail": [],
-  "via": "fetch",
-  "n": 1,
+  "n": 4,
   "manual": 0
  },
  "over/USA": {
@@ -426,32 +468,18 @@
   "n": 2,
   "manual": 0
  },
- "culp/us_geo": {
+ "essay/world": {
   "ok": true,
   "fail": [],
   "via": "fetch",
   "n": 2,
   "manual": 0
  },
- "culp/us_cxw": {
+ "essay/intl": {
   "ok": true,
   "fail": [],
   "via": "fetch",
-  "n": 1,
-  "manual": 0
- },
- "culp/gb_serco": {
-  "ok": true,
-  "fail": [],
-  "via": "fetch",
-  "n": 2,
-  "manual": 0
- },
- "culp/fr_sodexo": {
-  "ok": true,
-  "fail": [],
-  "via": "fetch",
-  "n": 2,
+  "n": 28,
   "manual": 0
  }
 }

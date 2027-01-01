@@ -180,7 +180,8 @@ sys.path.insert(0, os.path.join(HERE, 'tools'))
 from g import fetch
 # Amnesty's site refuses automated fetching, so the annex figures below are transcribed from the
 # report and checked against it by hand. If the report can be fetched, amn_check re-checks them.
-AMNTXT = re.sub(r'\s+', ' ', fetch(C.SRC['amn'][1]))
+_al = os.path.join(HERE, '.cache', 'amnesty_2025_local.txt')   # a copy saved by hand; the site refuses scripts
+AMNTXT = re.sub(r'\s+', ' ', open(_al, encoding='utf-8').read() if os.path.exists(_al) else fetch(C.SRC['amn'][1]))
 AMNOK = 'ABOLITIONIST' in AMNTXT.upper()
 # Annex I, typed from the report and checked against its text below. n=None with plus: figure not given ("+" or "1,000s")
 EX25 = [('China', None, 1, '1,000s'), ('Iran', 2159, 1), ('Saudi Arabia', 356, 1), ('Yemen', 51, 1), ('USA', 47, 0), ('Egypt', 23, 0), ('Somalia', 17, 1),
@@ -250,86 +251,30 @@ def circa(f): return 'about ' if f.get('c') else ''
 def dated(f): return ' (%s)' % f['y'] if f.get('y') else ''
 WPBL = lambda i: ['World Prison Brief: ' + IND[i]['wpb']['name'], IND[i]['wpb']['url']]
 AMNL = C.SRC['amn']; WJPL = C.SRC['wjp']
-DPTXT = {'A': 'The death penalty has been abolished for all crimes.',
-         'O': 'The death penalty remains in law only for exceptional crimes, such as those under military law.',
-         'P': 'The death penalty is still in the law, but no one has been executed for at least ten years.',
-         'R': 'The death penalty is in use.'}
-
-def overview(i):
-    d = IND[i]; w = d.get('wpb'); nm = pname(i); P = []
-    if w and 'total' in w:
-        s = '%s holds %s%s people in prison%s' % (Cap(nm), circa(w['total']), num(w['total']['v']), dated(w['total']))
-        if 'rate' in w:
-            r = w['rate']['v']; rk = rate_rank(r)
-            s += ', or %s for every 100,000 residents. That is the %s among the %d prison systems the World Prison Brief lists; the middle one holds %s per 100,000.' % (
-                num(r), 'highest rate' if rk == 1 else ordinal(rk) + ' highest rate', NRATE, num(MEDRATE))
-            t = TREND.get(i, {}).get('rate')
-            if t and t.get('y00'):
-                ch = 100.0 * (r - t['y00']) / t['y00']
-                if abs(ch) < 3: s += ' In 2000 the rate was about the same, at %s.' % num(t['y00'])
-                else: s += ' In 2000 the rate was %s, so it has %s by %s per cent.' % (num(t['y00']), 'risen' if ch > 0 else 'fallen', num(abs(ch)))
-        else: s += '.'
-        if w.get('combined'): s += ' The Brief lists its jurisdictions separately; the figures here add them together.'
-        P.append(s)
-    s = []
-    if w and 'pre' in w: s.append('Of the people held, %s%s have not been tried or finally sentenced%s.' % (circa(w['pre']), pc(w['pre']['v']), dated(w['pre'])))
-    if w and 'occ' in w:
-        s.append('The prisons are at %s%s of their official capacity%s%s' % (circa(w['occ']), pc(w['occ']['v']), dated(w['occ']),
-                 ', which means more prisoners than places.' if w['occ']['v'] > 100 else '.'))
-    if 'dp' in d:
-        x = DPTXT[d['dp']]
-        if d['dp'] == 'R':
-            bits = [b for b in (cnt(d.get('ex'), 'execution'), cnt(d.get('ds'), 'death sentence')) if b]
-            x = 'The death penalty is in use' + (': Amnesty International recorded %s there in 2025.' % ' and '.join(bits) if bits else '; Amnesty International recorded no execution or death sentence there in 2025.')
-        elif d.get('ds'):
-            x = x[:-1] + '; courts still passed %s in 2025.' % cnt(d['ds'], 'death sentence')
-        s.append(x)
-    if 'wjp' in d:
-        s.append("The World Justice Project's 2025 index scores the criminal justice system %.2f out of 1, which places it %s of %d countries." % (d['wjp']['8'], ordinal(d['wjp']['r8']), NWJP))
-    if s: P.append(' '.join(s))
-    return P
-
+# ---------------------------------------------------------------- regions, for comparisons
+import country_converter
+REGNAME = {'Southern Europe': 'southern Europe', 'Northern Europe': 'northern Europe', 'Western Europe': 'western Europe', 'Eastern Europe': 'eastern Europe',
+           'Western Asia': 'western Asia', 'Southern Asia': 'southern Asia', 'South-eastern Asia': 'south-east Asia', 'Eastern Asia': 'eastern Asia', 'Central Asia': 'central Asia',
+           'Northern Africa': 'northern Africa', 'Western Africa': 'western Africa', 'Middle Africa': 'central Africa', 'Eastern Africa': 'eastern Africa', 'Southern Africa': 'southern Africa',
+           'Caribbean': 'the Caribbean'}
+_cc = country_converter.CountryConverter().data
+REG = {a: REGNAME.get(r, r) for a, r in zip(_cc['ISO3'], _cc['UNregion']) if isinstance(r, str)}   # the United Nations regions
+def region_mid(i, k):
+    r = REG.get(i)
+    if not r: return None
+    v = [IND[j]['wpb'][k]['v'] for j in IND if REG.get(j) == r and k in IND[j].get('wpb', {})]
+    return (r, round(statistics.median(v), 1)) if len(v) >= 5 else None
+def region_ends(i, k):
+    r = REG.get(i)
+    if not r: return None
+    v = sorted((WJ[j][k], j) for j in WJ if REG.get(j) == r and k in WJ[j])
+    return (r, (v[-1][1], v[-1][0]), (v[0][1], v[0][0])) if len(v) >= 4 else None
+import datatext
+TX = dict(Cap=Cap, num=num, pc=pc, circa=circa, dated=dated, ordinal=ordinal, rate_rank=rate_rank, NRATE=NRATE, MEDRATE=MEDRATE, MEDPRE=MEDPRE, NWJP=NWJP, TREND=TREND,
+          WPBL=WPBL, WJPL=WJPL, AMNL=AMNL, ICCPR=C.SRC['iccpr'], region_mid=region_mid, region_ends=region_ends, pname=pname)
+def overview(i): return datatext.overview(i, IND[i], pname(i), TX)
+def gen_sections(i): return datatext.sections(i, IND[i], pname(i), TX)
 MECH = {m[0]: m for m in C.MECHS}
-def gen_sections(i):
-    """Entries written from a published per-country figure."""
-    d = IND[i]; w = d.get('wpb') or {}; nm = pname(i); out = {}
-    if 'pre' in w:
-        f = w['pre']
-        s = 'In %s, %s%s of prisoners are awaiting trial or a final sentence%s' % (nm, circa(f), pc(f['v']), dated(f))
-        if f.get('n'): s += ': %s people' % num(f['n'])
-        s += '. Across the %d prison systems with a published figure, the middle value is %s per cent.' % (NPRE, num(MEDPRE, 1))
-        t = TREND.get(i, {}).get('pre')
-        if t and t.get('y00') is not None: s += ' In 2000 the share was %s.' % pc(t['y00'])
-        out['pretrial'] = (s, [WPBL(i)])
-    if 'occ' in w and w['occ']['v'] > 100:
-        f = w['occ']
-        s = 'The prison system of %s holds %s%s of the number it was built for%s' % (nm, circa(f), pc(f['v']), dated(f))
-        if 'cap' in w and 'total' in w and not w.get('combined'):
-            if abs(100.0 * w['total']['v'] / w['cap']['v'] - f['v']) <= 2:
-                s += ': an official capacity of %s and a population of %s' % (num(w['cap']['v']), num(w['total']['v']))
-            else:   # the Brief's occupancy figure covers part of the system, or another date
-                s += ', against an official capacity of %s' % num(w['cap']['v'])
-        s += '. %d of the %d prison systems with a published figure are over 100 per cent.' % (NOVER, NOCC)
-        out['overcrowd'] = (s, [WPBL(i)])
-    if d.get('dp') in ('O', 'P', 'R'):
-        if d['dp'] == 'O': s = '%s has abolished the death penalty for ordinary crimes but keeps it for exceptional ones, such as crimes under military law.' % Cap(nm)
-        elif d['dp'] == 'P': s = '%s keeps the death penalty in law for ordinary crimes such as murder. Amnesty International classes it as abolitionist in practice, because it has executed no one for at least ten years.' % Cap(nm)
-        else: s = '%s retains the death penalty for ordinary crimes.' % Cap(nm)
-        bits = [b for b in (cnt(d.get('ex'), 'execution'), cnt(d.get('ds'), 'death sentence')) if b]
-        if bits: s += ' In 2025 Amnesty International recorded %s there.' % ' and '.join(bits)
-        elif d['dp'] == 'R': s += ' Amnesty International recorded no execution or death sentence there in 2025.'
-        s += ' Status as of 31 December 2025.'
-        out['death'] = (s, [AMNL])
-    if 'wjp' in d:
-        x = d['wjp']
-        if '8.5' in x:
-            s = "The World Justice Project's 2025 index scores %s %.2f out of 1 on whether its criminal justice system is free of corruption, where 1 is clean. That ranks %s of %d countries." % (nm, x['8.5'], ordinal(x['r85']), NWJP)
-            if '7.3' in x: s += ' For the civil courts the score is %.2f.' % x['7.3']
-            out['jud_bribe'] = (s, [WJPL])
-        if '8.6' in x:
-            s = "On whether the criminal courts are free of improper government influence, the World Justice Project's 2025 index scores %s %.2f out of 1, %s of %d countries." % (nm, x['8.6'], ordinal(x['r86']), NWJP)
-            out['jud_capture'] = (s, [WJPL])
-    return out
 
 # ---------------------------------------------------------------- assemble country write-ups
 def ok(key): return ver.get(key, {}).get('ok')
@@ -341,31 +286,9 @@ for x in C.E:
     HAND.setdefault(x['iso'], {}).setdefault(x['m'], []).append(x)
 if dropped: print('dropped (failed verification):', dropped)
 def srcs(keys): return [C.SRC[k] for k in keys]
-FAMORDER = [f[0] for f in C.FAMS]
 MORDER = [m[0] for m in C.MECHS]
 
 CULP = []
-def culp_for(i, mid):
-    return [[c['id'], c['up']] for c in CULP if c['iso'] == i and c.get('mech') and mid in c['mech']]
-
-# hand culprits: geocode once, cache
-HG = D('geo_hand.json')
-hgeo = json.load(open(HG)) if os.path.exists(HG) else {}
-def nominatim(q):
-    u = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + urllib.parse.quote(q)
-    r = subprocess.run(['curl', '-s', '-m', '25', '-A', 'WelcomeToYourGalaxy-maps/1.0 (github.com/WelcomeToYourGalaxy/maps)', u], capture_output=True, text=True).stdout
-    time.sleep(1.1)
-    j = json.loads(r)
-    return [float(j[0]['lat']), float(j[0]['lon'])] if j else None
-for c in C.CULP_HAND:
-    if not ok('culp/' + c['id']): print('dropped culprit', c['id']); continue
-    if c['id'] not in hgeo:
-        hgeo[c['id']] = nominatim(c['q']); json.dump(hgeo, open(HG, 'w'))
-    ll = hgeo[c['id']]
-    assert ll, c['id']
-    CULP.append(dict(id=c['id'], n=c['n'], k=c['k'], iso=c['iso'], lat=round(ll[0], 5), lon=round(ll[1], 5), ad=c['ad'], pl=c['pl'], m=c['m'], role=c['role'],
-                     up=c['up'], txt=c['txt'], src=srcs(c['src']), mech=['private_prisons']))
-
 # prison administrations, from the World Prison Brief
 # the capital lookup placed Reunion's Saint-Denis at the Paris suburb of the same name
 geo['reunion-france'].update(lat=-20.8789, lon=55.4481)
@@ -379,6 +302,7 @@ for i, ds in BY.items():
         nm = pname(i) if len(ds) == 1 else o['name']
         place = re.sub(r'\s*\(.*?\)', '', o['name']).strip()
         addr = o.get('addr')
+        if addr: addr = re.sub(r'(\b[\w .]+), \1$', r'\1', addr.strip(' .'))
         if g['prec'] == 'address': ad = addr
         elif addr and re.search(r'\d', addr): ad = 'city-level: the Brief gives the address as ' + addr
         elif g['prec'] in ('capital', 'country'): ad = 'city-level: pinned in the capital, %s; the Brief gives no street address' % g['q']
@@ -389,35 +313,40 @@ for i, ds in BY.items():
         if o.get('head'): txt += ' Head of the administration as listed by the World Prison Brief: %s.' % o['head'].strip(' .')
         if 'total' in o: txt += ' It holds %s%s people%s.' % (circa(o['total']), num(o['total']['v']), dated(o['total']))
         if o.get('web'): txt += ' Website: %s' % o['web']
-        CULP.append(dict(id='adm_' + d['slug'], n=adm, k='gov', iso=i, lat=round(g['lat'], 5), lon=round(g['lon'], 5), ad=ad, pl=place, m=[adm], role='enables',
-                         up=['Runs the prison system'], txt=txt, src=[['World Prison Brief: ' + o['name'], d['url']]]))
+        CULP.append(dict(id='adm_' + d['slug'], n=adm, k='gov', iso=i, lat=round(g['lat'], 5), lon=round(g['lon'], 5), ad=ad, pl=place, m=[adm], txt=txt, src=[['World Prison Brief: ' + o['name'], d['url']]]))
 
+# where the hand entry already tells the whole story, it stands in place of the text written from data
+REPLACES = {'jud_bribe'}
 WRITE = {}
 NSEC = NHAND = NGEN = 0
 MCOUNT = {}
 for i in sorted(IND):
-    gen = gen_sections(i) if True else {}
+    gen = gen_sections(i)
     hand = HAND.get(i, {})
     P = overview(i)
     src = []
     if i in C.OVER and ok('over/' + i):
-        P.append(C.OVER[i]['t']); src += srcs(C.OVER[i]['src'])
+        P = P[:1] + [C.OVER[i]['t']]; src += srcs(C.OVER[i]['src'])
     secs = []
     for mid in MORDER:
         if mid not in gen and mid not in hand: continue
-        m = MECH[mid]; ps = []; ss = []
-        if mid in gen: ps.append(gen[mid][0]); ss += gen[mid][1]
+        ps = []; ss = []
+        g = gen.get(mid)
+        # beside a researched account only the figure is kept, and for the death penalty the explanation of sentences and executions follows the account
+        if g and mid not in hand: ps += g[0]; ss += g[1]
+        elif g and mid not in REPLACES and mid != 'death': ps += g[0][:1]; ss += g[1]
         for x in hand.get(mid, []):
-            ps.append(x['t']); ss += srcs(x['src'])
+            ps += x['t']; ss += srcs(x['src'])
+        if g and mid in hand and mid == 'death': ps.append(g[2]); ss += g[1]
         seen = set(); ss = [s for s in ss if not (s[1] in seen or seen.add(s[1]))]
-        secs.append(dict(h=m[2], m=mid, f=m[1], d=m[3], p=ps, how=m[4], g=0 if mid in hand else 1, cul=culp_for(i, mid), src=ss))
+        secs.append(dict(h=MECH[mid][1], m=mid, p=ps, g=0 if mid in hand else 1, src=ss))
         NSEC += 1; NHAND += 1 if mid in hand else 0; NGEN += 0 if mid in hand else 1
     if not P and not secs: continue
     secs.sort(key=lambda s: (s['g'], MORDER.index(s['m'])))
     if 'wpb' in IND[i]: src.insert(0, WPBL(i))
     if 'dp' in IND[i]: src.append(AMNL)
     if 'wjp' in IND[i]: src.append(WJPL)
-    WRITE[i] = dict(t='Courts and prisons in ' + pname(i), i=P, s=secs, c=[], src=src)
+    WRITE[i] = dict(i=P, s=secs, src=src)
     MCOUNT[i] = len(secs)
 
 # ---------------------------------------------------------------- rings: executions and death sentences, 2025
@@ -427,130 +356,98 @@ CENTFIX = {'USA': [-98.5, 39.5], 'RUS': [60, 58], 'CAN': [-100, 57], 'CHN': [104
            'TTO': [-61.25, 10.45]}
 cent.update(CENTFIX)
 RINGS = []
-def ring(kind, rows, noun, off):
-    for i, x in rows.items():
-        if i not in cent: print('  no centroid for ring', i); continue
-        n = x['n']
-        RINGS.append(dict(id='%s_%s' % (kind, i), k=kind, iso=i, n=n, p=x['p'], t=x['t'], lon=round(cent[i][0] + off, 3), lat=cent[i][1],
-                          lab=Cap(cnt(x, noun))))
-ring('X', EX, 'execution', 0); ring('S', DS, 'death sentence', 0)
+for i in sorted(set(EX) | set(DS)):
+    if i not in cent: print('  no centroid for ring', i); continue
+    RINGS.append(dict(iso=i, lon=round(cent[i][0], 3), lat=cent[i][1], X=EX.get(i), S=DS.get(i),
+                      labX=Cap(cnt(EX[i], 'execution')) if i in EX else None, labS=Cap(cnt(DS[i], 'death sentence')) if i in DS else None))
 
 # ---------------------------------------------------------------- world and international write-ups
 EXTOT = sum(x['n'] for x in EX.values() if x['n'])
 assert EXTOT + 8 == 2707, EXTOT   # Amnesty counts each '+'-only country as two
+def lst(rows, f):
+    o = ['%s (%s)' % (pname(i), f(v)) for v, i in rows]
+    return ', '.join(o[:-1]) + ' and ' + o[-1]
+big = lambda i: IND[i]['wpb'].get('total', {}).get('v', 0) >= 1000   # the essay names only systems holding at least 1,000 people
 top_rate = sorted([(IND[i]['wpb']['rate']['v'], i) for i in IND if 'wpb' in IND[i] and 'rate' in IND[i]['wpb']], reverse=True)[:5]
-top_pre = sorted([(IND[i]['wpb']['pre']['v'], i) for i in IND if 'wpb' in IND[i] and 'pre' in IND[i]['wpb']], reverse=True)[:5]
+top_pre = sorted([(IND[i]['wpb']['pre']['v'], i) for i in IND if 'wpb' in IND[i] and 'pre' in IND[i]['wpb'] and big(i)], reverse=True)[:5]
 top_occ = sorted([(IND[i]['wpb']['occ']['v'], i) for i in IND if 'wpb' in IND[i] and 'occ' in IND[i]['wpb']], reverse=True)[:5]
-lst = lambda rows, f: ', '.join('%s (%s)' % (pname(i), f(v)) for v, i in rows)
 NPRE50 = sum(1 for v in PRES if v >= 50)
 wj8 = sorted([(o['8'], i) for i, o in WJ.items()])
+jprate = num(IND['JPN']['wpb']['rate']['v'])
+FILL = dict(npre50=NPRE50, npre=NPRE, toppre=lst(top_pre, lambda v: num(v, 1) + '%'), nover=NOVER, nocc=NOCC, topocc=lst(top_occ, lambda v: num(v) + '%'),
+            nwjp=NWJP, lowwj=', '.join(pname(i) for v, i in wj8[:4]) + ' and ' + pname(wj8[4][1]), extot=num(EXTOT + 8), nrate=NRATE,
+            toprate='%s in %s' % (num(top_rate[0][0]), pname(top_rate[0][1])), jprate=jprate)
 GW = {}
-GW['world'] = dict(
- t='Courts and Prisons Worldwide: What Most Countries Share',
- i=['The %d prison systems listed by the World Prison Brief hold %s people between them, on the latest figure published for each. The United Nations Office on Drugs and Crime put the world total at an estimated 11.5 million in 2022, or 144 of every 100,000 people alive. A prison population rate counts prisoners per 100,000 residents, so that a small country can be compared with a large one. The five highest are %s.' % (NJ, num(WORLD_TOTAL), lst(top_rate, lambda v: num(v))),
-    'This map does not ask whether a country has courts and prisons, because every country does. It asks what the rules are: who can be locked up before any verdict, how a conviction is obtained, who the judges answer to, what a sentence costs the person serving it, and who is paid when the cells are full. Click a country for its figures and for the rules recorded there. The sections below are the patterns that recur.'],
- s=[
-  dict(h='A third of the world\'s prisoners have not been convicted', p=[
-   'Around 3.5 million of the people in prison worldwide in 2022 were in pre-trial detention, up from 3.1 million in 2012, and their share of all prisoners has stayed at about 30 per cent for a decade, UNODC reports. Africa and Oceania have the highest share, 36 per cent each.',
-   'In %d of the %d prison systems with a published figure, people awaiting trial or sentence are at least half of everyone held. The highest shares are in %s.' % (NPRE50, NPRE, lst(top_pre, lambda v: num(v, 1) + '%'))],
-   how='In much of the world the usual prisoner is a person no court has found guilty. They wait in a cell for months or years, and many would have been released sooner if they had simply been convicted.', src=[C.SRC['unodc'], C.SRC['wpb']]),
-  dict(h='The trial is disappearing', p=[
-   'Fair Trials and the law firm Freshfields studied 90 countries and found that 66 had a formal system for encouraging suspects to admit guilt and give up a full trial. In 1990 only 19 did. Once such a system exists it takes over: in Georgia the share of cases settled by plea bargain went from 12.7 per cent in 2005 to 87.8 per cent in 2012. In the United States federal courts, 89.5 per cent of defendants pleaded guilty in fiscal year 2022 and 0.4 per cent were acquitted at trial.'],
-   how='In most countries a criminal conviction is now the result of a negotiation in which one side can threaten years in prison. The public trial, where evidence is tested, has become the exception.', src=[C.SRC['ft'], C.SRC['pew23']]),
-  dict(h='Sentences fixed before the judge sees the case', p=[
-   'Some 137 countries, 81 per cent, have a mandatory minimum sentence requirement, a 2015 review by the Center for Prison Reform found; 31 of them allow the minimum to be lowered. In the United States federal courts, 24.3 per cent of all cases sentenced in fiscal year 2024 carried one.'],
-   how='In most countries there are offences where the judge has no choice about the least a person will serve. Whoever chooses the charge chooses the sentence.', src=[C.SRC['cpr'], C.SRC['ussc']]),
-  dict(h='More prisoners than places', p=[
-   '%d of the %d prison systems with a published occupancy figure hold more people than their own governments say they were built for. The most crowded are %s.' % (NOVER, NOCC, lst(top_occ, lambda v: num(v, 1) + '%'))],
-   how='In most of the world a prison sentence means sharing a cell built for fewer people, with what follows for sleep, food, disease and violence.', src=[C.SRC['wpb']]),
-  dict(h='Killing by court order is concentrated in a few states', p=[
-   'Amnesty International recorded at least %s executions in 2025 in 17 countries, the highest total it has recorded since 1981. Iran carried out at least 2,159 of them and Saudi Arabia at least 356. The total leaves out China, where the figure is a state secret and Amnesty believes executions run into the thousands, and Viet Nam and North Korea. By the end of 2025, 113 countries had abolished the death penalty for all crimes and 145 had abolished it in law or in practice; 54 retained it.' % num(EXTOT + 8),
-   'Thirty-four countries keep the death penalty for drug offences, Harm Reduction International counts.'],
-   how='Most of the world has stopped executing people. A small number of governments account for nearly all of it, and several of them will not say how many they kill.', src=[C.SRC['amn'], C.SRC['amnff'], C.SRC['hri']]),
-  dict(h='Where the courts themselves are distrusted', p=[
-   "The World Justice Project surveys households and legal experts in %d countries and scores each criminal justice system from 0 to 1 on seven tests, among them whether it is free of corruption, free of improper government influence, and whether it respects due process. The lowest overall scores in its 2025 index are %s. Choose a World Justice Project measure under Shading to see every country." % (NWJP, lst(wj8[:5], lambda v: '%.2f' % v))],
-   how='In many countries the people who use the courts say that the result of a case depends on money or on what the government wants.', src=[C.SRC['wjp']]),
- ], c=[], src=[C.SRC['wpb'], C.SRC['unodc'], C.SRC['amn'], C.SRC['wjp'], C.SRC['ft']])
-GW['intl'] = dict(
- t='The International Level: What Crosses Borders',
- i=['Criminal law is national, and no international body runs a prison. What crosses borders is models and companies: a way of obtaining convictions without trials, a business of running prisons under contract, and drug laws that carry the death penalty. The treaties that set limits, such as the UN standard that no one be held in solitary confinement for more than 15 days, bind only the states that choose to follow them.'],
- s=[
-  dict(h='Plea bargaining, exported', m='plea', p=[
-   'Formal trial waiver systems existed in 19 of the 90 countries Fair Trials studied in 1990 and in 66 by 2017. Russia\'s use of plea deals rose from 37 per cent of cases in 2008 to 64 per cent in 2014.'],
-   how='A practice built in one country\'s courts has been copied into most of the world\'s in a single generation, usually sold as a way to clear backlogs cheaply.', src=[C.SRC['ft']]),
-  dict(h='Prison companies that operate across borders', m='private_prisons', p=[
-   'At least 11 countries, in North America, South America, Europe, Africa and Oceania, have privatised some of their prisons, The Sentencing Project found in 2013. Outside the United States the market is dominated by three firms: The GEO Group, of Florida, and two British companies, G4S and Serco. Australia held 19 per cent of its prisoners privately, Scotland 17 per cent and England and Wales about 14 per cent. Immigration detention is privatised further still: 73 per cent of detainees in the United Kingdom were held by private firms, and Australia\'s system is wholly private.'],
-   how='The same few companies sell imprisonment to governments on several continents, and are paid by the number of people held.',
-   cul=[['us_geo', ['Private prisons']], ['gb_serco', ['Private prisons']], ['fr_sodexo', ['Private prisons']]], src=[C.SRC['igt']]),
-  dict(h='The death penalty for drugs', m='death', p=[
-   'Thirty-four countries retain the death penalty for drug offences. Amnesty International recorded 1,257 executions for drug offences in 2025, close to half of all the executions it recorded, in five countries: China, Iran, Kuwait, Saudi Arabia and Singapore.'],
-   how='Nearly half of the people known to have been executed in 2025 were killed over drugs.', src=[C.SRC['hri'], C.SRC['amnff']]),
- ], c=[], src=[C.SRC['ft'], C.SRC['igt'], C.SRC['hri'], C.SRC['amnff']])
-for w in GW.values():
-    for s in w['s']: s.setdefault('cul', []); s.setdefault('m', None)
+for k, e in (('world', C.WORLD), ('intl', C.INTL)):
+    assert ok('essay/' + k), 'essay failed verification: ' + k
+    GW[k] = dict(t=e['title'], p=[re.sub(r'\{(\w+)\}', lambda m: str(FILL[m.group(1)]), x) for x in e['p']], src=srcs(e['src']))
 
 # ---------------------------------------------------------------- about, method, completeness
-nfull = sum(1 for i in WRITE if any(not s['g'] for s in WRITE[i]['s']))
 nhandE = sum(len(v) for h in HAND.values() for v in h.values())
 WIKIKEYS = {k for k in C.SRC if k.endswith('wiki')}
 WIKIE = [x for x in C.E if ok('%s/%s' % (x['m'], x['iso'])) and WIKIKEYS & set(x['src'])]
 NWIKI, NWIKIC = len(WIKIE), len({x['iso'] for x in WIKIE})
+# coverage: every practice in every country would be one write-up
+NCELL = len(C.MECHS) * len(WRITE)
+handcells = {(i, m) for i in HAND for m in HAND[i]}
+PH = 100.0 * len(handcells) / NCELL; PG = 100.0 * (NHAND + NGEN) / NCELL
+NGAP = len(C.GAPS); PT = 100.0 * len(C.MECHS) / (len(C.MECHS) + NGAP)
+CAPT = 'https://welcometoyourgalaxy.github.io/maps/prison_industry_world.html'
 
 ABOUT = """
 <h1>About this map</h1>
-<p>This map goes with the Courts and Corrections section of the Suppression page on Welcome to Your Galaxy. That section describes how courts and prisons in the United States came to be organised around keeping caseloads and prison populations high. This map takes the practices it names (mandatory minimum sentences, plea bargaining, money bail, elected judges, private prisons with occupancy guarantees, prison labour, pay-to-stay fees and the rest) and shows where each is recorded around the world, with the figures.</p>
-<h2>Reading a country</h2>
-<p>Click a country. The panel opens with its <b>measured outcomes</b>: how many people are in prison, how that has changed since 2000, how many have not been tried, how full the prisons are, whether the state executes people, and how the World Justice Project scores its courts. Below that is a short <b>overview</b>, then the <b>rules and practices</b> recorded there, each closed by default. Open one for the definition, the record for that country, what it means for a person caught in it, and the sources.</p>
-<p>Entries marked <b>from data</b> are written directly from a published figure for that country. The others were researched one at a time.</p>
-<h2>Points and rings</h2>
-<p>Each <b>point</b> is a body that runs or profits from imprisonment: the prison administration of every country, pinned at the address the World Prison Brief publishes for it, and the companies named in the write-ups. Each <b>ring</b> is a country where Amnesty International recorded executions or death sentences in 2025, sized by the number.</p>
-<h2>What it is for</h2>
-<p>To let a reader see that these are rules somebody wrote and somebody administers, and to give the name and address of who that is.</p>
+<p>This map goes with the Courts and Corrections section of the Suppression page on Welcome to Your Galaxy. That section is about the United States: how its courts and prisons came to be run in a way that keeps the cells full. Here the same question is asked everywhere. Which laws and everyday procedures put people in prison who would not be there otherwise, and what does it look like from the inside of a case?</p>
+<p>Click a country. It opens with a short account of the place. Then come the figures: how many people are locked up, how many are still waiting for a trial, how full the buildings are, whether the state kills people, and how the courts score when local households and lawyers are asked about them. Below the figures are the practices written up so far. Open any of them to read how it works, who decides, and what it does to the person caught in it.</p>
+<p>The points are the offices that run each country's prisons, with an address, so you know where a letter goes. The circles show the death penalty in 2025: an open ring for the people sentenced to death and a shaded disc inside it for the people killed.</p>
+<p>The companies that make money from prisons have a map of their own, <a href="%s" target="_blank" rel="noopener">The Captive Market</a>, so they are not repeated here.</p>
 <p>I made this map with Claude AI. Take it as you will.</p>
-"""
+""" % CAPT
 METHOD = """
 <h1>Method and sources</h1>
-<p>Built 30 December 2026. The map holds %d rules and practices in %d families; %d country and territory panels; %d hand-researched entries in %d countries; %d entries written from published data; %d mapped bodies; and %d rings.</p>
-<h2>The no-fabrication rule</h2>
-<p>Every hand-researched entry carries its sources and a set of check strings: the specific figures or phrases the entry relies on. A script fetches each source and confirms those strings are on the page. An entry that fails is left out of the map. A few sources refuse automated fetching: Amnesty International, Fair Trials and Reuters. Their figures were read off the published reports by hand, and Amnesty's annex tables are transcribed into this map's data files so they can be checked line by line.</p>
+<p>Updated 31 December 2026. The map holds %d practices, %d country and territory panels, %d write-ups researched by hand in %d countries, %d more written from published figures, and the prison administrations of %d systems.</p>
+<h2>Two kinds of write-up</h2>
+<p>The first kind was researched one at a time. Each lists its sources, and each has a set of check phrases: the figures or wording it depends on. A script opens every source and confirms the phrases are on the page. If one is missing, the write-up is left out of the map. Fair Trials and Reuters block scripts, so their figures were read by hand.</p>
+<p>The second kind is written from a country's published figures: prisoners still awaiting trial, overcrowding, the death penalty, bribery in the courts and government pressure on them. The numbers and the comparisons with other countries in these are specific to the country. The explanation of what a figure like that means in daily life is general, and describes what usually happens at that level, not something a researcher saw in that particular prison. The write-ups on bribery and government pressure appear only for countries scoring below 0.65 out of 1. Every country's score is in its table of figures whatever it is.</p>
 <h2>Prison figures</h2>
-<p><a href="https://www.prisonstudies.org/" target="_blank" rel="noopener">World Prison Brief</a>, Institute for Crime and Justice Policy Research, Birkbeck, University of London: one page per prison system, read in December 2026. Prison population total, rate per 100,000, pre-trial share, female, juvenile and foreign shares, number of establishments, official capacity and occupancy, each with the date the Brief gives; the 2000 and 2010 figures from its trend tables; and the ministry, prison administration, address and head of administration it lists. The Brief lists England and Wales, Scotland and Northern Ireland separately, and the two entities of Bosnia and Herzegovina; the map adds them together for the country figure and shows each below it. Dates differ by country, and some national figures leave out police cells or particular kinds of detention; the Brief's own page for each country says which.</p>
+<p><a href="https://www.prisonstudies.org/" target="_blank" rel="noopener">World Prison Brief</a>, Institute for Crime and Justice Policy Research, Birkbeck, University of London, read in December 2026, with the date the Brief gives for each figure. The Brief lists England and Wales, Scotland and Northern Ireland separately, and the two entities of Bosnia and Herzegovina. The map adds them together and shows each below the country figure. Some countries leave police cells or particular kinds of detention out of their numbers, and the Brief's page for each country says which.</p>
 <h2>Death penalty</h2>
-<p>Amnesty International, <a href="https://www.amnesty.org/en/wp-content/uploads/2026/05/ACT5007782026ENGLISH.pdf" target="_blank" rel="noopener">Death Sentences and Executions 2025</a>: the status of each country at 31 December 2025 (Annex II) and the executions and death sentences recorded in 2025 (Annex I). A plus sign in the report means Amnesty confirmed that number and believes there were more; the map says "at least".</p>
+<p>Amnesty International, <a href="https://www.amnesty.org/en/wp-content/uploads/2026/05/ACT5007782026ENGLISH.pdf" target="_blank" rel="noopener">Death Sentences and Executions 2025</a>: the legal position of each country at 31 December 2025, and the sentences and executions recorded during the year. Where the report prints a plus sign, Amnesty confirmed that number and believes there were more, and the map says "at least".</p>
 <h2>Court scores</h2>
-<p>World Justice Project, Rule of Law Index 2025, factors 7 (civil justice) and 8 (criminal justice) with their sub-factors, for %d countries, taken from the World Bank's Data360 service. Scores run from 0 to 1 and come from household and expert surveys. They measure how the system is experienced, which is different from what the law says.</p>
-<h2>Hand-researched entries</h2>
-<p>Each lists its own sources. The main ones are Human Rights Watch's World Report 2026 country chapters; the US Sentencing Commission, Bureau of Justice Statistics and Pew Research Center; The Sentencing Project, the Prison Policy Initiative, the ACLU, the Brennan Center, In the Public Interest, Worth Rises and the Death Penalty Information Center; the Inter-American Court of Human Rights; the German Bundestag; B'Tselem and HaMoked; Fair Trials; Harm Reduction International; and UNODC. %d entries, in %d countries, cite a Wikipedia article for a figure that the article itself sources; they say so.</p>
+<p>World Justice Project, Rule of Law Index 2025, for %d countries, taken from the World Bank's Data360 service. The scores come from surveys of households and legal experts, so they measure how the system is experienced, which can be different from what the law says.</p>
+<h2>Write-ups researched by hand</h2>
+<p>The main sources are Human Rights Watch's World Report 2026; the US Sentencing Commission, Bureau of Justice Statistics and Pew Research Center; The Sentencing Project, the Prison Policy Initiative, the ACLU, the Brennan Center, Worth Rises and the Death Penalty Information Center; the Equal Justice Initiative; B'Tselem and HaMoked; Fair Trials; the Committee to Protect Journalists; and UNODC. %d of them, in %d countries, use a Wikipedia article for a figure that the article itself sources. Cases that were still moving were checked again in December 2026.</p>
 <h2>Addresses</h2>
-<p>Prison administrations are pinned at the address the World Prison Brief gives, placed with OpenStreetMap's geocoder. Where the address could not be placed on a street, or the Brief gives none, the point sits in the city or capital and its card says so. Company addresses are from US Securities and Exchange Commission filings where the company files there.</p>
+<p>Prison administrations are pinned at the address the World Prison Brief gives, placed with OpenStreetMap's geocoder. Where no street could be found, the point sits in the city or the capital and its card says so.</p>
 <h2>Basemaps</h2>
 <p>The same five basemaps as the other maps in this series.</p>
-""" % (len(C.MECHS), len(C.FAMS), len(WRITE), nhandE, len(HAND), NGEN, len(CULP), len(RINGS), NWJP, NWIKI, NWIKIC)
+""" % (len(C.MECHS), len(WRITE), nhandE, len(HAND), NGEN, len(CULP), NWJP, NWIKI, NWIKIC)
 COMPLETE = """<h1>How complete is this map?</h1>
-<p>Every country with published prison figures has a panel, so counting countries would say little. What matters is depth.</p>
-<table class='kv cmp'><tr><th>Question</th><td>Depth</td><td>Measured against</td></tr>
-<tr><th>Measured outcomes</th><td>%d</td><td>Prison systems with World Prison Brief figures, out of %d the Brief lists. Death penalty status for 199 countries; court scores for %d.</td></tr>
-<tr><th>Rules written from data</th><td>%d</td><td>Country entries generated from a published figure: pre-trial share, overcrowding, death penalty, and the two World Justice Project corruption and influence scores.</td></tr>
-<tr><th>Rules researched by hand</th><td>%d</td><td>Entries in %d countries. The United States has the most (%d), because the section this map goes with is about it. Most countries have none yet, and for them the panel shows figures only.</td></tr>
-<tr><th>Who runs it</th><td>%d</td><td>Prison administrations with a published name, of which %d are pinned at a street address and the rest in the right city. %d companies.</td></tr></table>
-<p>An empty list of rules for a country means nothing has been written up yet. It does not mean nothing operates there. Not yet covered at all: court fees and legal aid, forensic evidence, parole and probation, police powers (which have their own map), and sentencing for particular offences country by country.</p>""" % (
-    sum(1 for i in IND if 'wpb' in IND[i]), NJ, NWJP, NGEN, nhandE, len(HAND), sum(len(v) for v in HAND.get('USA', {}).values()),
-    sum(1 for c in CULP if c['k'] == 'gov'), sum(1 for c in CULP if c['k'] == 'gov' and not c['ad'].startswith('city-level')), sum(1 for c in CULP if c['k'] == 'corp'))
+<p>Roughly 5 to 10 per cent of the whole subject. Here is how that is worked out.</p>
+<p>Think of a grid with every practice down the side and every country across the top. With %d practices and %d countries and territories it has about %s squares. So far %d of them have been researched by hand, which is about %.1f per cent. Another %d are filled from published figures, which brings the total to about %d per cent, but those are thinner, because a figure tells you how bad something is and not how the local law does it.</p>
+<p>The list of practices is itself incomplete. These %d are not covered anywhere on the map yet: %s. Counting them, the map covers about %d in every 100 of the practices it ought to.</p>
+<table class='kv cmp'><tr><th>What</th><td>How many</td><td>What is missing</td></tr>
+<tr><th>Prison figures</th><td>%d</td><td>Countries and territories with World Prison Brief figures, which is nearly all of them. It has none for North Korea or Eritrea, for example.</td></tr>
+<tr><th>Court scores</th><td>%d</td><td>Countries the World Justice Project surveys. It does not cover the rest.</td></tr>
+<tr><th>Researched by hand</th><td>%d</td><td>Write-ups in %d countries. The United States has %d of them, because this map started from a section about it. Most countries have none yet.</td></tr>
+<tr><th>Prison offices</th><td>%d</td><td>%d at a street address, the rest in the right city.</td></tr></table>
+<p>If a country has a short list, it means the research has not been done. It does not mean the country has few problems.</p>""" % (
+    len(C.MECHS), len(WRITE), num(round(NCELL, -2)), len(handcells), PH, NGEN, round(PG), NGAP, ', '.join(C.GAPS[:-1]) + ' and ' + C.GAPS[-1], round(PT),
+    sum(1 for i in IND if 'wpb' in IND[i]), NWJP, nhandE, len(HAND), sum(len(v) for v in HAND.get('USA', {}).values()),
+    len(CULP), sum(1 for c in CULP if not c['ad'].startswith('city-level')))
 
 # ---------------------------------------------------------------- emit
 J = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
 STATS = dict(NJ=NJ, NRATE=NRATE, NPRE=NPRE, NOCC=NOCC, NOVER=NOVER, MEDRATE=MEDRATE, MEDPRE=MEDPRE, NWJP=NWJP, nhand=nhandE, ngen=NGEN, nhandc=len(HAND))
 data = '\n'.join([
  'var CNAME=' + J({i: CNAME[i] for i in sorted(CNAME)}) + ';',
+ 'var PNAME=' + J({i: pname(i) for i in sorted(CNAME) if pname(i) != CNAME[i]}) + ';',
  'var IND=' + J(IND) + ';',
  'var TREND=' + J(TREND) + ';',
  'var WRITE=' + J(WRITE) + ';',
  'var GWRITE=' + J(GW) + ';',
  'var CULP=' + J(CULP) + ';',
  'var RINGS=' + J(RINGS) + ';',
- 'var FAMS=' + J(C.FAMS) + ';',
- 'var GROUPS=' + J(C.GROUPS) + ';',
- 'var MECHS=' + J([dict(id=m[0], f=m[1], n=m[2]) for m in C.MECHS]) + ';',
+ 'var MECHS=' + J([dict(id=m[0], n=m[1]) for m in C.MECHS]) + ';',
  'var MCOUNT=' + J(MCOUNT) + ';',
  'var GLOSS=' + J(C.GLOSS) + ';',
  'var GLAUTORAW=' + J(C.GLAUTO) + ';',

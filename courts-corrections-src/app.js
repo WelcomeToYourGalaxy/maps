@@ -28,19 +28,12 @@ PAL.hell.fo={F:"#f5ece6",I:"#d2bba3",S:"#adc2cf",R:"#e3c2bd",U:"#b0a5a3"};
 PAL.outlines.fo={F:"#e9e5dd",I:"#c7b39c",S:"#a3b8ca",R:"#d0aeae",U:"#a3a7ab"};
 /* Built to Convict: application. Layout and behaviour follow inequality.html. */
 var curBase="satellite",P=PAL.satellite;
-var GOF={};GROUPS.forEach(function(g){g[2].forEach(function(f,i){GOF[f]=[g[0],i,g[2].length]})});
-var CKIND={gov:"Prison administration",corp:"Company paid to run prisons"};
-var CORDER=["gov","corp"];
-var CROLE={benefits:["Is paid for it","Earns its income from contracts to hold people in prison or detention."],
-  enables:["Runs it","The public body that holds the prisoners and answers for how they are held."]};
-var RKIND={X:["Executions carried out, 2025","Executions Amnesty International recorded in the country in 2025"],
-  S:["Death sentences passed, 2025","Death sentences Amnesty International recorded in the country in 2025"]};
-var RORDER=["X","S"];
+var CKIND={gov:"Prison administration"};
 var DPLAB={A:"Abolished for all crimes",O:"Abolished except for exceptional crimes",P:"In law, no execution for ten years or more",R:"In use"};
+var CAPT="https://welcometoyourgalaxy.github.io/maps/prison_industry_world.html";
 var CU={};CULP.forEach(function(c){CU[c.id]=c});
-var RG={};RINGS.forEach(function(r){RG[r.id]=r});
+var RG={};RINGS.forEach(function(r){RG[r.iso]=r});
 var MC={};MECHS.forEach(function(m){MC[m.id]=m});
-var FAM={};FAMS.forEach(function(f){FAM[f[0]]={k:f[0],n:f[1],d:f[2]}});
 
 /* ---------- measures for the shading ---------- */
 function W(i){return (IND[i]||{}).wpb||{}}
@@ -51,37 +44,37 @@ function wj(i,k){var x=(IND[i]||{}).wjp;return x&&x[k]!=null?x[k]:null}
 var SHADE=[
  {k:"none",n:"No shading",def:"Countries are left unshaded. Click any of them to read what is recorded there.",get:function(){return null}},
  {k:"rate",n:"People in prison per 100,000 residents",unit:"",dp:0,yrs:true,get:function(d,i){return tv(i,"rate")},
-  def:"What it is: the number of people in prison for every 100,000 people living in the country. It lets a small country be compared with a large one.",
+  def:"The number of people in prison for every 100,000 people living in the country. It lets a small country be compared with a large one.",
   note:"World Prison Brief, latest figure for each country; 2000 and 2010 from the Brief's trend tables. Counting rules differ: some countries leave out police cells or pre-trial facilities run by another ministry."},
  {k:"drate",n:"Change in the prison rate since 2000",unit:"%",dp:0,get:function(d,i){return tchg(i)},
-  def:"What it is: how much the number of prisoners per 100,000 residents has risen (or fallen, if negative) between 2000 and the latest figure, in per cent.",
+  def:"How much the number of prisoners per 100,000 residents has risen (or fallen, if negative) between 2000 and the latest figure, in per cent.",
   note:"World Prison Brief trend tables. Darker means the rate rose more."},
  {k:"pre",n:"Prisoners not yet tried or sentenced",unit:"%",dp:1,yrs:true,get:function(d,i){return tv(i,"pre")},
-  def:"What it is: out of everyone in prison, the percentage who are waiting for a trial or a final sentence. No court has finished deciding their case.",
+  def:"Out of everyone in prison, the percentage who are waiting for a trial or a final sentence. No court has finished deciding their case.",
   note:"World Prison Brief. 2000 and 2010 from its pre-trial trend tables, where it publishes them."},
  {k:"occ",n:"How full the prisons are",unit:"%",dp:0,get:function(d,i){return wv(i,"occ")},
-  def:"What it is: the prison population as a percentage of the number of places the government says the prisons have. Over 100 means more prisoners than places.",
+  def:"The prison population as a percentage of the number of places the government says the prisons have. Over 100 means more prisoners than places.",
   note:"World Prison Brief occupancy level, based on each country's official capacity. Capacity is defined by the country itself, so a system can look less crowded simply by allowing less space per person."},
  {k:"dp",n:"Death penalty",cat:{A:0,O:1,P:2,R:4},get:function(d){return d.dp||null},
-  def:"What it is: whether the state may execute people. Amnesty International's four groups, as of 31 December 2025.",
+  def:"Whether the state may execute people. Amnesty International's four groups, as of 31 December 2025.",
   note:"Amnesty International, Death Sentences and Executions 2025, Annex II."},
  {k:"w8",n:"Criminal justice score",unit:"",dp:2,rev:true,get:function(d,i){return wj(i,"8")},
-  def:"What it is: a score from 0 to 1 for how well the criminal justice system works and how fairly, built from surveys of households and legal experts. Higher is better.",
+  def:"A score from 0 to 1 for how well the criminal justice system works and how fairly, built from surveys of households and legal experts. Higher is better.",
   note:"World Justice Project Rule of Law Index 2025, factor 8. This scale runs the other way: darker is a lower score."},
  {k:"w85",n:"Criminal courts free of corruption",unit:"",dp:2,rev:true,get:function(d,i){return wj(i,"8.5")},
-  def:"What it is: a score from 0 to 1 for whether police, prosecutors and judges in criminal cases are free of bribery and improper influence. 1 is clean.",
+  def:"A score from 0 to 1 for whether police, prosecutors and judges in criminal cases are free of bribery and improper influence. 1 is clean.",
   note:"World Justice Project 2025, sub-factor 8.5. Darker is a lower score, meaning more reported corruption."},
  {k:"w86",n:"Criminal courts free of government pressure",unit:"",dp:2,rev:true,get:function(d,i){return wj(i,"8.6")},
-  def:"What it is: a score from 0 to 1 for whether the criminal courts decide cases without improper influence from the government. 1 is free.",
+  def:"A score from 0 to 1 for whether the criminal courts decide cases without improper influence from the government. 1 is free.",
   note:"World Justice Project 2025, sub-factor 8.6. Darker is a lower score."},
  {k:"w87",n:"Due process and rights of the accused",unit:"",dp:2,rev:true,get:function(d,i){return wj(i,"8.7")},
-  def:"What it is: a score from 0 to 1 for whether suspects are presumed innocent, can see a lawyer, are not held or abused unlawfully, and get a fair hearing.",
+  def:"A score from 0 to 1 for whether suspects are presumed innocent, can see a lawyer, are not held or abused unlawfully, and get a fair hearing.",
   note:"World Justice Project 2025, sub-factor 8.7. Darker is a lower score."},
  {k:"w83",n:"Prisons that reduce reoffending",unit:"",dp:2,rev:true,get:function(d,i){return wj(i,"8.3")},
-  def:"What it is: a score from 0 to 1 for whether the correctional system is effective in reducing criminal behaviour, in the World Justice Project's wording.",
+  def:"A score from 0 to 1 for whether the correctional system is effective in reducing criminal behaviour, in the World Justice Project's wording.",
   note:"World Justice Project 2025, sub-factor 8.3. Darker is a lower score."},
- {k:"count",n:"Number of rules recorded here",unit:"",dp:0,get:function(d,i){return MCOUNT[i]||null},
-  def:"What it is: a count of how many separate rules and practices this map records for each country. It measures how much has been written up, not how unjust the country is.",
+ {k:"count",n:"Number of practices recorded here",unit:"",dp:0,get:function(d,i){return MCOUNT[i]||null},
+  def:"A count of how many practices this map has written up for each country. It shows how much research has been done, and a high number does not mean the country is worse than its neighbours.",
   note:"Highest where the most research has been done so far."}
 ];
 var SH={};SHADE.forEach(function(s){SH[s.k]=s});
@@ -109,13 +102,13 @@ var GLALIAS={};Object.keys(GLALIASRAW).forEach(function(k){GLALIAS[k.toLowerCase
 var GLAUTO=GLAUTORAW.slice();
 
 /* ---------- state ---------- */
-var S={yr:"now",shade:"rate",q:"",sel:null,light:false,ck:{gov:true,corp:true},rk:{X:true,S:true}};
+var S={yr:"now",shade:"rate",q:"",sel:null,light:false,ck:{gov:true},rk:{X:true,S:true},names:true};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function fcol(k){var g=GOF[k];if(!g||!P.g||!P.g[g[0]])return "#9aa3ad";var a=P.g[g[0]];return a[Math.min(g[1],a.length-1)]}
 function cname(i){return CNAME[i]||i}
 function nf(v,dp){if(v==null)return "";return Number(v).toLocaleString("en-GB",{minimumFractionDigits:dp||0,maximumFractionDigits:dp||0})}
 function dim(on){var d=document.getElementById("det");if(d)d.classList.toggle("dim",!!on)}
 function placeCard(el,evt){
+  document.getElementById("ttip").style.display="none";
   var w=330,h=Math.min(el.offsetHeight||300,innerHeight-40);
   var x=evt?evt.clientX+16:innerWidth-w-16,y=evt?evt.clientY+10:80;
   el.style.left=Math.max(10,Math.min(x,innerWidth-w-10))+"px";
@@ -157,11 +150,17 @@ var BM=CulpritsBasemaps.create("map",{initial:"satellite",projection:"globe",pla
     rs.setProperty("--accent",P.ui[0]);rs.setProperty("--accent-hi",P.ui[1]);
     rs.setProperty("--bg",P.ui[2]);rs.setProperty("--card",P.card);rs.setProperty("--line",P.edge);
     document.body.classList.toggle("lightbase",S.light);
+    if(ready&&!S.names)hideNames();
     if(ready){paintCountries();drawKey();drawLeg();drawBase();if(S.sel)openCountry(S.sel,true)}
   },
   onReady:function(){init()}});
 map=window.btcMap=BM.maplibre;
-map.addControl(new maplibregl.NavigationControl({showCompass:false}),"top-right");
+/* place names: every name layer that belongs to the basemap */
+function isName(l){return l.id==="labels"||(l.type==="symbol")||l.id.indexOf("outline-places-")===0}
+function hideNames(){var st=map.getStyle();if(!st)return;st.layers.forEach(function(l){if(isName(l))map.setLayoutProperty(l.id,"visibility","none")})}
+function setNames(on){S.names=on;if(!on){hideNames();return}
+  ["outline-places-dot","outline-places-name"].forEach(function(id){if(map.getLayer(id))map.setLayoutProperty(id,"visibility","visible")});
+  BM.set(BM.current())}
 var CSRC="https://welcometoyourgalaxy.github.io/culprits/data/boundaries.geojson";
 
 function colorExpr(){
@@ -206,16 +205,21 @@ function init(){
   map.addLayer({id:"c-sel",type:"line",source:"countries",filter:["==",["get","iso3"],"__none__"],
     paint:{"line-color":P.ring,"line-width":1.9,"line-opacity":.95}});
 
+  var onRing=false,tt0=document.getElementById("ttip");
+  /* the death penalty: an open ring for the people sentenced in 2025, a shaded disc inside it for the people executed */
   map.addSource("rings",{type:"geojson",data:ringGeo()});
-  map.addLayer({id:"ring-ln",type:"circle",source:"rings",
-    paint:{"circle-radius":ringRadExpr(),"circle-color":"rgba(0,0,0,0)","circle-stroke-color":ringColorExpr(),"circle-stroke-width":1.4,"circle-stroke-opacity":.92}});
+  map.addLayer({id:"ring-case",type:"circle",source:"rings",paint:{"circle-radius":ringRadExpr(),"circle-color":"rgba(0,0,0,0)","circle-stroke-color":"#05090b","circle-stroke-width":3.4,"circle-stroke-opacity":.42}});
+  ["S","X"].forEach(function(k){
+    map.addLayer({id:"ring-"+k,type:"circle",source:"rings",filter:["==",["get","k"],k],
+      paint:{"circle-radius":ringRadExpr(),"circle-color":k==="X"?rCol("X"):"rgba(0,0,0,0)","circle-opacity":k==="X"?.45:1,"circle-stroke-color":rCol(k),"circle-stroke-width":k==="X"?1.5:1.9,"circle-stroke-opacity":.94}});
+  });
   map.on("mousemove",function(ev){
     if(map.queryRenderedFeatures(ev.point,{layers:["culp-pt"]}).length)return;
-    var ids=ringAt(ev.point);if(!ids.length)return;
-    var e=RG[ids[0]];
+    var ids=ringAt(ev.point);
+    if(!ids.length){if(onRing){onRing=false;if(!hoverIso){tt0.style.display="none";map.getCanvas().style.cursor=""}}return}
+    onRing=true;var e=RG[ids[0]];
     map.getCanvas().style.cursor="pointer";
-    tipAt(ids.length>1?"<b>"+esc(cname(e.iso))+"</b><span class='tm'>"+ids.map(function(id){return esc(RG[id].lab)}).join(" &middot; ")+" in 2025</span>":
-      "<b>"+esc(cname(e.iso))+"</b><span class='tm'>"+esc(e.lab)+" in 2025</span>",ev);
+    tipAt("<b>"+esc(cname(e.iso))+", 2025</b><span class='tm'>Sentenced to death: "+esc(dpN(e.S))+"<br>Executed: "+esc(dpN(e.X))+"</span>",ev);
   });
   map.on("click",function(ev){
     if(map.queryRenderedFeatures(ev.point,{layers:["culp-pt"]}).length)return;
@@ -263,7 +267,7 @@ function init(){
     if(ringAt(ev.point).length)return;
     map.getCanvas().style.cursor="pointer";
     var n=MCOUNT[iso]||0,sh=shadeOf(iso),s=SH[S.shade];
-    var sub=WRITE[iso]?(n?n+" rule"+(n===1?"":"s")+" recorded":"figures only"):"nothing published";
+    var sub=WRITE[iso]?(n?n+" practice"+(n===1?"":"s")+" written up":"figures only"):"nothing published";
     if(sh&&s.k!=="count")sub+=" &middot; "+esc(s.n)+": "+esc(shadeText(s,sh));
     tipAt("<b>"+esc(cname(iso))+"</b><span class='tm'>"+sub+"</span>",ev);
   });
@@ -282,15 +286,12 @@ function init(){
 
   ready=true;
   try{map.setMinZoom(0.25)}catch(e){}
-  try{var _nv=document.querySelector(".maplibregl-ctrl-top-right .maplibregl-ctrl-group"),_br=document.querySelector("#rcol .btnrow");
-    if(_nv&&_br)_br.insertBefore(_nv,_br.firstChild)}catch(e){}
   try{map.setRenderWorldCopies(false);
     map.setTransformConstrain(function(ll,z){return {center:new maplibregl.LngLat(
       Math.max(-180,Math.min(180,ll.lng)),Math.max(-85,Math.min(85,ll.lat))),zoom:z}})}catch(e){}
   paintCountries();drawKey();drawLeg();drawBase();sizeBoxes();
-  document.getElementById("lede2").innerHTML=MECHS.length+" rules and practices in "+FAMS.length+" families &middot; "+
-    Object.keys(WRITE).length+" countries and territories &middot; "+STATS.nhand+" researched entries &middot; "+STATS.ngen+" from data &middot; "+
-    CULP.length+" mapped bodies &middot; <span class='cmpl' id='cmplBtn' role='button' tabindex='0' title='What this map covers, and what it leaves out'>how complete</span>";
+  document.getElementById("lede2").innerHTML=MECHS.length+" practices &middot; "+Object.keys(WRITE).length+" countries and territories &middot; "+
+    STATS.nhand+" write-ups researched one at a time &middot; "+STATS.ngen+" written from published figures &middot; <span class='cmpl' id='cmplBtn' role='button' tabindex='0' title='What this map covers, and what it leaves out'>how complete</span>";
 }
 
 /* ---------- country panel ---------- */
@@ -309,9 +310,8 @@ function indTable(iso){
   if(w.fem)add("Women",null,fg(w.fem,1,"%")+" of prisoners",w.fem.y);
   if(w.juv)add("Children and young people",null,fg(w.juv,1,"%")+" of prisoners",w.juv.y);
   if(w["for"])add("Foreign nationals",null,fg(w["for"],1,"%")+" of prisoners",w["for"].y);
-  if(d.dp)add("Death penalty",d.dp==="R"?"retentionist":(d.dp==="P"?"abolitionist in practice":null),DPLAB[d.dp],"end of 2025");
-  if(d.ex)add("Executions recorded",null,d.ex.n==null?(d.ex.t?"thousands; the figure is a state secret":"some; no reliable figure"):(d.ex.p?"at least ":"")+nf(d.ex.n,0),"2025");
-  if(d.ds)add("Death sentences recorded",null,d.ds.n==null?(d.ds.t?"thousands; the figure is a state secret":"some; no reliable figure"):(d.ds.p?"at least ":"")+nf(d.ds.n,0),"2025");
+  if(d.dp)add("The death penalty in 2025",d.dp==="R"?"retentionist":(d.dp==="P"?"abolitionist in practice":null),DPLAB[d.dp]+
+    (d.ds||d.ex?"<div class='dp2'><div><b>"+esc(dpN(d.ds))+"</b><span>sentenced to death by a court</span></div><div><b>"+esc(dpN(d.ex))+"</b><span>executed by the state</span></div></div>":""));
   if(x){
     function sc(k,rk){return x[k]==null?null:x[k].toFixed(2)+" out of 1"+(rk?", "+ord(x[rk])+" of "+STATS.NWJP:"")}
     add("Criminal justice score",null,sc("8","r8"),"2025");
@@ -329,13 +329,15 @@ function indTable(iso){
     ", with the date it gives for each. Death penalty: Amnesty International, Death Sentences and Executions 2025. Scores: World Justice Project Rule of Law Index 2025, where 1 is best"+(x?"":"; it does not cover this country")+".</p>";
   return h;
 }
+/* one figure of the pair: people sentenced, or people executed */
+function dpN(x){if(!x)return "none recorded";if(x.n==null)return x.t?"thousands (kept secret)":"some (number unknown)";return (x.p?"at least ":"")+nf(x.n,0)}
 function ord(n){var s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}
 
 function culpGeo(){
   return {type:"FeatureCollection",features:CULP.filter(function(c){return S.ck[c.k]}).map(function(c){
     return {type:"Feature",properties:{id:c.id,k:c.k},geometry:{type:"Point",coordinates:[c.lon,c.lat]}}})};
 }
-function culpColorExpr(){var cc=P.cul||PAL.satellite.cul;return ["match",["get","k"],"gov",cc.gov,"corp",cc.corp,"#cccccc"]}
+function culpColorExpr(){var cc=P.cul||PAL.satellite.cul;return ["match",["get","k"],"gov",cc.gov,"#cccccc"]}
 function paintCulprits(){
   if(!map.getLayer("culp-pt"))return;
   map.setPaintProperty("culp-pt","circle-color",culpColorExpr());
@@ -343,7 +345,7 @@ function paintCulprits(){
   map.setPaintProperty("culp-halo","circle-color",P.halo);
   if(map.getLayer("culp-sel-ring")){map.setPaintProperty("culp-sel-ring","circle-stroke-color",P.ring);map.setPaintProperty("culp-sel-pulse","circle-stroke-color",P.ring);
     map.setPaintProperty("culp-sel-pt","circle-color",culpColorExpr());map.setPaintProperty("culp-sel-pt","circle-stroke-color",P.stroke)}
-  if(map.getLayer("ring-ln"))map.setPaintProperty("ring-ln","circle-stroke-color",ringColorExpr());
+  if(map.getLayer("ring-X")){map.setPaintProperty("ring-X","circle-color",rCol("X"));["S","X"].forEach(function(k){map.setPaintProperty("ring-"+k,"circle-stroke-color",rCol(k))})}
 }
 function culpRad(){var z=Math.max(1,Math.min(6,map.getZoom()));return 2.9+(z-1)*0.54}
 function culpAt(pt){
@@ -361,8 +363,8 @@ function culpAt(pt){
 function showCulpList(ids,evt){
   var card=document.getElementById("ecard"),c0=CU[ids[0]];
   var h="<p class='ek'>"+ids.length+" bodies at this location</p><p class='er'>Their markers overlap at this zoom. Choose one, or zoom in to separate them.</p><div class='culist'>";
-  CORDER.forEach(function(k){ids.forEach(function(id){var c=CU[id];if(c.k!==k)return;
-    h+="<div class='cuitem' data-c='"+c.id+"'>"+culpDot(c)+"<span class='cun'>"+esc(c.n)+"</span><span class='cuk'>"+esc(CKIND[c.k])+" &middot; "+esc(c.pl)+"</span></div>"})});
+  ids.forEach(function(id){var c=CU[id];
+    h+="<div class='cuitem' data-c='"+c.id+"'>"+culpDot(c)+"<span class='cun'>"+esc(c.n)+"</span><span class='cuk'>"+esc(CKIND[c.k])+" &middot; "+esc(c.pl)+"</span></div>"});
   h+="</div><div class='ea'><span class='cfly' data-zoomin='"+c0.lon+","+c0.lat+"'>Zoom in here</span></div>";
   document.getElementById("ecardBody").innerHTML=h;
   card.classList.add("open");placeCard(card,evt);dim(true);
@@ -370,111 +372,79 @@ function showCulpList(ids,evt){
 function refreshCulpSource(){var src=map.getSource("culp");if(src)src.setData(culpGeo())}
 function culpByCountry(iso){return CULP.filter(function(c){return c.iso===iso})}
 function culpDot(c){return "<span class='cdot' style='background:"+((P.cul||PAL.satellite.cul)[c.k])+"'></span>"}
-function linkCulprits(html,list,used){
-  list.forEach(function(c){
-    if(used[c.id]||c.k==="gov")return;
-    (c.m||[]).some(function(name){
-      var pat=new RegExp("(^|[\\s(,;])("+name.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")(?=[\\s.,;:)'])");
-      if(pat.test(html)){html=html.replace(pat,"$1<span class='ent' data-c='"+c.id+"'>$2</span>");used[c.id]=1;return true}
-      return false;
-    });
-  });
-  return html;
+/* text: glossary terms underlined, and the companion map linked */
+function txt(t){return gl(esc(t)).replace(/The Captive Market/g,"<a class='mapl' href='"+CAPT+"' target='_blank' rel='noopener'>The Captive Market</a>")}
+function introHTML(w){return "<div class='ess wu'>"+w.i.map(function(p){return "<p class='essp'>"+txt(p)+"</p>"}).join("")+"</div>"}
+function practicesHTML(w){
+  if(!w.s.length)return "<p class='essp'>Nothing has been written up for this country yet. That means the research has not been done. It does not mean there is nothing to find.</p>";
+  return "<div class='ess wu'><div class='hp-h'>How people end up inside, and what happens there</div>"+w.s.map(function(sec){
+    return "<details class='wsec'><summary><span class='wst'>"+esc(sec.h)+"</span></summary><div class='wsb'>"+
+      sec.p.map(function(p){return "<p class='essp'>"+txt(p)+"</p>"}).join("")+srcList(sec.src,"Sources")+"</div></details>"}).join("")+"</div>";
 }
-function writeupHTML(w,clist,opt){
-  clist=clist||[];opt=opt||{};var used={};
-  function P_(t){return gl(linkCulprits(esc(t),clist,used))}
-  var h="<div class='ess wu'>";
-  h+="<h2 class='wut'>"+esc(w.t)+"</h2>";
-  h+="<div class='wulab'>"+(opt.ilab||"Overview")+"</div>";
-  w.i.forEach(function(p,i){h+="<p class='"+(i===0?"essp esso0":"essp")+"'>"+P_(p)+"</p>"});
-  if(w.s.length){
-    h+="<div class='wulab wulab-m'>"+(opt.slab||"The rules and practices recorded here")+"<span class='wuhint'>open a section for the record"+(opt.nocul?"":", what it means for a person, and the sources")+"</span></div>";
-    if(opt.note)h+="<p class='hint wumorenote'>"+opt.note+"</p>";
-  }else if(opt.empty){h+="<div class='wulab wulab-m'>The rules and practices recorded here</div><p class='hint wumorenote'>"+opt.empty+"</p>"}
-  w.s.forEach(function(sec,i){
-    var n=(sec.cul||[]).filter(function(x){return CU[x[0]]}).length;
-    var col=sec.f?fcol(sec.f):null;
-    h+="<details class='wsec'><summary><span class='essn'"+(col?" style='border-color:"+col+";color:"+col+"'":"")+">"+(i+1)+"</span><span class='wst'>"+esc(sec.h)+
-      (sec.g?" <span class='gen' title='Written from a published figure for this country rather than researched by hand'>from data</span>":"")+"</span>"+
-      (n?"<span class='wsc'>"+n+" named</span>":"")+"</summary><div class='wsb'>";
-    if(sec.f&&FAM[sec.f])h+="<p class='mdef'><span class='sw' style='background:"+col+";margin-right:6px;vertical-align:-1px'></span>"+esc(FAM[sec.f].n)+"</p>";
-    if(sec.d)h+="<p class='mdef'>"+gl(esc(sec.d))+"</p>";
-    sec.p.forEach(function(p){h+="<p class='essp'>"+P_(p)+"</p>"});
-    if(sec.how)h+="<div class='essw'><span class='esswh'>What this means for a person</span><p>"+P_(sec.how)+"</p></div>";
-    if(n){
-      h+="<div class='secul'><span class='esswh'>Who is paid for it</span><div class='culist'>";
-      sec.cul.forEach(function(x){var c=CU[x[0]];if(!c)return;var r=CROLE[c.role]||[""];
-        h+="<div class='cuitem' data-c='"+c.id+"'>"+culpDot(c)+"<span class='cun'>"+esc(c.n)+"</span><span class='cuk'>"+esc(CKIND[c.k])+" &middot; "+esc(c.pl)+" &middot; <i>"+esc(r[0].toLowerCase())+"</i></span><span class='cur'>"+x[1].map(esc).join(" &middot; ")+"</span></div>"});
-      h+="</div></div>";
-    }
-    if(sec.src&&sec.src.length)h+="<details class='wusrc'><summary>Sources ("+sec.src.length+")</summary><ol>"+sec.src.map(function(x){return "<li><a href='"+esc(x[1])+"' target='_blank' rel='noopener'>"+esc(x[0])+"</a></li>"}).join("")+"</ol></details>";
-    h+="</div></details>";
-  });
-  if(w.c&&w.c.length){
-    h+="<h4 class='essh essh-c'>"+(opt.clab||"How it fits together")+"</h4>";
-    w.c.forEach(function(p){h+="<p class='essp'>"+P_(p)+"</p>"});
-  }
-  return h+"</div>";
-}
-function sourcesHTML(w){
-  if(!w.src||!w.src.length)return "";
-  return "<details class='wusrc'><summary>Sources for the figures ("+w.src.length+")</summary><ol>"+w.src.map(function(x){
-    return "<li><a href='"+esc(x[1])+"' target='_blank' rel='noopener'>"+esc(x[0])+"</a></li>"}).join("")+"</ol></details>";
+function srcList(src,lab){
+  if(!src||!src.length)return "";
+  return "<details class='wusrc'><summary>"+lab+" ("+src.length+")</summary><ol>"+src.map(function(x){return "<li><a href='"+esc(x[1])+"' target='_blank' rel='noopener'>"+esc(x[0])+"</a></li>"}).join("")+"</ol></details>";
 }
 function culpListHTML(iso){
   var list=culpByCountry(iso);
   if(!list.length)return "";
-  var h="<div class='hp-h'>Who runs it</div><p class='refnote'>The body that runs this country's prisons, with the head of administration and address the World Prison Brief lists, and any company named above. Each is pinned on the map; click a name for the record.</p><div class='culist'>";
-  CORDER.forEach(function(k){
-    list.filter(function(c){return c.k===k}).forEach(function(c){
-      h+="<div class='cuitem' data-c='"+c.id+"'>"+culpDot(c)+"<span class='cun'>"+esc(c.n)+"</span><span class='cuk'>"+esc(CKIND[c.k])+" &middot; "+esc(c.pl)+"</span><span class='cur'>"+c.up.map(esc).join(" &middot; ")+"</span></div>";
-    });
-  });
-  return h+"</div>";
+  return "<div class='hp-h'>Where to write</div><p class='essp'>"+(list.length>1?"These are the offices that run the prisons here.":"This is the office that runs the prisons here.")+" Click for the address and who is in charge, as the World Prison Brief lists them.</p><div class='culist'>"+
+    list.map(function(c){return "<div class='cuitem' data-c='"+c.id+"'>"+culpDot(c)+"<span class='cun'>"+esc(c.n)+"</span><span class='cuk'>"+esc(c.pl)+"</span></div>"}).join("")+"</div>";
 }
 
-/* ---------- rings: executions and death sentences recorded in 2025 ---------- */
+/* ---------- the death penalty in 2025: people sentenced, and people executed ---------- */
 function rCol(k){var f=P.fo||PAL.satellite.fo;return k==="X"?f.R:f.S}
-function rRing(k){return "<span class='fring' style='border-color:"+rCol(k)+"'></span>"}
-function rN(e){return e.n!=null?e.n:(e.t?1500:4)}
-function ringGeo(){return {type:"FeatureCollection",features:RINGS.filter(function(e){return S.rk[e.k]}).map(function(e){
-  return {type:"Feature",properties:{id:e.id,k:e.k,nw:rN(e)},geometry:{type:"Point",coordinates:[e.lon,e.lat]}}})}}
-function ringColorExpr(){return ["match",["get","k"],"X",rCol("X"),rCol("S")]}
+function rRing(k){return k==="X"?"<span class='fring fdisc' style='border-color:"+rCol(k)+";--fd:"+rCol(k)+"'></span>":"<span class='fring' style='border-color:"+rCol(k)+"'></span>"}
+function rN(x){return x?(x.n!=null?x.n:(x.t?1500:4)):0}
+function ringGeo(){var f=[];RINGS.forEach(function(e){["S","X"].forEach(function(k){
+  if(!S.rk[k]||!e[k])return;
+  f.push({type:"Feature",properties:{iso:e.iso,k:k,nw:rN(e[k])},geometry:{type:"Point",coordinates:[e.lon,e.lat]}})})});
+  return {type:"FeatureCollection",features:f}}
 function ringRadExpr(){return ["interpolate",["linear"],["zoom"],1,["+",2.5,["*",0.42,["sqrt",["get","nw"]]]],6,["+",5,["*",0.8,["sqrt",["get","nw"]]]]]}
 function ringRad(nw){var z=Math.max(1,Math.min(6,map.getZoom())),u=(z-1)/5;return (2.5+2.5*u)+(0.42+0.38*u)*Math.sqrt(nw||0)}
 function refreshRingSource(){var src=map.getSource("rings");if(src)src.setData(ringGeo())}
 function ringAt(pt){
-  if(!map.getLayer("ring-ln"))return [];
-  var out=[];
+  if(!map.getLayer("ring-S"))return [];
+  var out=[],vis={};
+  map.queryRenderedFeatures([[pt.x-4,pt.y-4],[pt.x+4,pt.y+4]],{layers:["ring-S","ring-X"]}).forEach(function(f){vis[f.properties.iso]=1});   /* leaves out the far side of the globe */
   RINGS.forEach(function(e){
-    if(!S.rk[e.k])return;
+    if(!vis[e.iso])return;
     var p=map.project([e.lon,e.lat]),dx=p.x-pt.x,dy=p.y-pt.y;
     if(Math.abs(dx)>70||Math.abs(dy)>70)return;
-    var d=Math.sqrt(dx*dx+dy*dy),r=ringRad(rN(e));
-    if(Math.abs(d-r)<=3.5||d<=Math.min(4,r))out.push(e.id);
+    var d=Math.sqrt(dx*dx+dy*dy),hit=false;
+    ["S","X"].forEach(function(k){if(!S.rk[k]||!e[k])return;var r=ringRad(rN(e[k]));
+      if(Math.abs(d-r)<=3.5||d<=Math.min(4,r)||(k==="X"&&d<=r))hit=true});
+    if(hit)out.push(e.iso);
   });
-  return out.sort(function(a,b){return rN(RG[b])-rN(RG[a])});
+  return out.sort(function(a,b){return rN(RG[b].X)+rN(RG[b].S)-rN(RG[a].X)-rN(RG[a].S)});
 }
-function ringItem(e){return "<div class='cuitem' data-rg='"+e.id+"'>"+rRing(e.k)+"<span class='cun'>"+esc(cname(e.iso))+"</span><span class='cuk'>"+esc(e.lab)+" &middot; <i>2025</i></span></div>"}
 function showRingList(ids,evt){
   var card=document.getElementById("ecard");
-  document.getElementById("ecardBody").innerHTML="<p class='ek'>"+ids.length+" rings at this location</p><p class='er'>They overlap at this zoom. Choose one.</p><div class='culist'>"+ids.map(function(id){return ringItem(RG[id])}).join("")+"</div>";
+  document.getElementById("ecardBody").innerHTML="<p class='en'>"+ids.length+" countries overlap here at this zoom</p><div class='culist'>"+ids.map(function(id){var e=RG[id];
+    return "<div class='cuitem' data-rg='"+id+"'>"+rRing(e.X?"X":"S")+"<span class='cun'>"+esc(cname(id))+"</span><span class='cuk'>sentenced: "+esc(dpN(e.S))+" &middot; executed: "+esc(dpN(e.X))+"</span></div>"}).join("")+"</div>";
   card.classList.add("open");placeCard(card,evt);dim(true);
+}
+function dpStory(e){
+  var s=e.S,x=e.X,t=[];
+  if(s&&x)t.push("A death sentence is a judge's order that somebody be killed. An execution is the state carrying that order out. Years can pass between the two, so the people executed in 2025 are often not the ones who were sentenced that year.");
+  else if(s)t.push("These people were sentenced to death by a court in 2025. Amnesty International recorded nobody being executed here that year. A sentence like this stays open until a court or the government cancels it.");
+  else t.push("Amnesty International recorded no new death sentences here in 2025. The people who were executed had been sentenced before.");
+  if((s&&s.t)||(x&&x.t))t.push("The government keeps the numbers secret. Amnesty believes they run into the thousands, and the circle is drawn at a nominal size.");
+  else if((s&&s.n==null)||(x&&x.n==null))t.push("Where it says the number is unknown, Amnesty confirmed that it happened and could not establish how often. The circle is drawn at a small nominal size.");
+  if((s&&s.p&&s.n!=null)||(x&&x.p&&x.n!=null))t.push("\"At least\" means Amnesty confirmed that many and believes there were more.");
+  return t.join(" ");
 }
 function showRing(id,evt){
   var e=RG[id];if(!e)return;
-  var card=document.getElementById("ecard"),d=IND[e.iso]||{};
+  var card=document.getElementById("ecard");
   document.getElementById("ecardBody").innerHTML=
-    "<p class='ek'>"+rRing(e.k)+esc(RKIND[e.k][0])+"</p><p class='en'>"+esc(cname(e.iso))+"</p>"+
-    "<p class='ewh'>Recorded by Amnesty International</p><p class='er'><b>"+esc(e.lab)+"</b></p>"+
-    (e.p&&e.n!=null?"<p class='er'>Amnesty confirmed this number and believes the true figure is higher.</p>":"")+
-    (e.n==null?"<p class='er'>"+(e.t?"The state classifies the number as a secret. Amnesty believes it runs into the thousands and publishes no figure; the ring is drawn at a nominal size.":"Amnesty confirmed that there were some but could not establish a minimum figure; the ring is drawn at a nominal size.")+"</p>":"")+
-    (d.dp?"<p class='ewh'>Status of the death penalty</p><p class='er'>"+esc(DPLAB[d.dp])+"</p>":"")+
-    "<p class='ewh'>Source</p><ul class='csrc'><li><a href='https://www.amnesty.org/en/wp-content/uploads/2026/05/ACT5007782026ENGLISH.pdf' target='_blank' rel='noopener'>Amnesty International, Death Sentences and Executions 2025, Annex I</a></li></ul>"+
-    "<div class='ea'>The ring sits inside the country; it does not mark a place of execution.<br><span class='cfly' data-open='"+e.iso+"'>Open "+esc(cname(e.iso))+"</span></div>";
+    "<p class='en'>The death penalty in "+esc(pnm(e.iso))+", 2025</p>"+
+    "<div class='dp2 dpc'><div>"+rRing("S")+"<b>"+esc(dpN(e.S))+"</b><span>sentenced to death by a court</span></div><div>"+rRing("X")+"<b>"+esc(dpN(e.X))+"</b><span>executed by the state</span></div></div>"+
+    "<p class='er'>"+esc(dpStory(e))+"</p>"+
+    "<div class='ea'>Source: <a class='mapl' href='https://www.amnesty.org/en/wp-content/uploads/2026/05/ACT5007782026ENGLISH.pdf' target='_blank' rel='noopener'>Amnesty International, Death Sentences and Executions 2025</a>. The circle sits in the middle of the country and does not mark a place.<br><span class='cfly' data-open='"+e.iso+"'>Open "+esc(pnm(e.iso))+"</span></div>";
   card.classList.add("open");placeCard(card,evt);dim(true);
 }
+function pnm(i){var n=cname(i);return PNAME[i]||n}
 
 /* the body whose card is open: drawn on top, ringed, and pulsed once it is in view */
 var SELC=null,PULSE=null;
@@ -500,14 +470,12 @@ function selCulp(id,quiet){
 }
 function showCulprit(id,evt,fly){
   var c=CU[id];if(!c)return;
-  var card=document.getElementById("ecard"),r=CROLE[c.role]||["",""],city=/^city-level/.test(c.ad);
+  var card=document.getElementById("ecard"),city=/^city-level/.test(c.ad);
   document.getElementById("ecardBody").innerHTML=
-    "<p class='ek'>"+culpDot(c)+esc(CKIND[c.k])+" &middot; "+esc(cname(c.iso))+"</p><p class='en'>"+esc(c.n)+"</p>"+
-    "<p class='ewh'>What it does</p><div class='refrow'>"+c.up.map(function(x){return "<span class='refchip'>"+esc(x)+"</span>"}).join("")+"</div>"+
-    "<p class='ewh'>Role</p><p class='er'><b class='crole'>"+esc(r[0])+".</b> "+esc(r[1])+"</p>"+
-    "<p class='ewh'>Record</p><p class='er'>"+gl(esc(c.txt)).replace(/(https?:\/\/[^\s<]+)/g,"<a href='$1' target='_blank' rel='noopener' style='color:inherit'>$1</a>")+"</p>"+
-    "<p class='ewh'>Sources</p><ul class='csrc'>"+c.src.map(function(x){return "<li><a href='"+esc(x[1])+"' target='_blank' rel='noopener'>"+esc(x[0])+"</a></li>"}).join("")+"</ul>"+
-    "<div class='ea'>"+(city?esc(c.ad.replace(/^city-level:\s*/,"").replace(/^./,function(m){return m.toUpperCase()}))+"<br>The marker is placed in the city, not at a street address.":esc(c.ad))+"<br>"+esc(c.pl)+"<br><span class='cfly' data-fly='"+c.id+"'>Show on map</span></div>";
+    "<p class='ek'>"+culpDot(c)+esc(cname(c.iso))+"</p><p class='en'>"+esc(c.n)+"</p>"+
+    "<p class='er'>"+esc(c.txt).replace(/(https?:\/\/[^\s<]+)/g,"<a class='mapl' href='$1' target='_blank' rel='noopener'>$1</a>")+"</p>"+
+    "<p class='er'>"+(city?esc(c.ad.replace(/^city-level:\s*/,"").replace(/^./,function(m){return m.toUpperCase()}))+". The marker is in the right city, not at the exact street address.":"Address: "+esc(c.ad)+".")+"</p>"+
+    "<div class='ea'>Source: "+c.src.map(function(x){return "<a class='mapl' href='"+esc(x[1])+"' target='_blank' rel='noopener'>"+esc(x[0])+"</a>"}).join(", ")+"<br><span class='cfly' data-fly='"+c.id+"'>Show on map</span></div>";
   card.classList.add("open");placeCard(card,evt);dim(true);
   if(fly){if(!CPREV)CPREV={center:map.getCenter(),zoom:map.getZoom()};
     document.getElementById("det").classList.add("peek");flyCulprit(id)}
@@ -525,11 +493,7 @@ function openWorld(key){
   var w=GWRITE[key];if(!w)return;
   fadeCountries(false);
   var det=document.getElementById("det"),body=document.getElementById("detBody");
-  var h="<div class='hp-k'>"+(key==="world"?"The whole world, in summary":"The international level")+"</div>";
-  h+="<p class='refnote wunote'>"+(key==="world"
-    ?"The patterns that recur across most countries, written for readers new to the subject. Each country's own panel gives its figures and the specific rules recorded there."
-    :"What moves between countries: a way of getting convictions without trials, companies that run prisons under contract, and the death penalty for drugs.")+"</p>";
-  h+=writeupHTML(w,key==="intl"?CULP.filter(function(c){return c.k==="corp"}):[],key==="world"?{slab:"The patterns",nocul:true}:{slab:"What crosses borders"})+sourcesHTML(w);
+  var h="<h3>"+esc(w.t)+"</h3><div class='ess wu'>"+w.p.map(function(p){return "<p class='essp'>"+txt(p)+"</p>"}).join("")+"</div>"+srcList(w.src,"Sources");
   body.innerHTML=h;
   det.classList.add("open");
   if(S.sel){map.setFeatureState({source:"countries",id:S.sel},{sel:false});map.setFilter("c-sel",["==",["get","iso3"],"__none__"]);S.sel=null;drawKey()}
@@ -551,11 +515,9 @@ function trendHTML(iso){
 function openCountry(iso,keep){
   fadeCountries(false);
   var det=document.getElementById("det"),body=document.getElementById("detBody");
-  var h="<div class='hp-k'>Country</div><h3>"+esc(cname(iso))+"</h3>";
+  var h="<h3>"+esc(cname(iso))+"</h3>";
   if(WRITE[iso]){
-    h+="<div class='hp-h'>Measured outcomes</div>"+indTable(iso)+trendHTML(iso)+
-      writeupHTML(WRITE[iso],culpByCountry(iso),{empty:"Nothing has been written up for this country yet beyond the figures. That means the research has not been done, not that nothing operates here."})+
-      culpListHTML(iso)+sourcesHTML(WRITE[iso]);
+    h+=introHTML(WRITE[iso])+"<div class='hp-h'>The figures</div>"+indTable(iso)+trendHTML(iso)+practicesHTML(WRITE[iso])+culpListHTML(iso)+srcList(WRITE[iso].src,"Sources for the figures");
   }else{
     h+="<p class='mctry'>The World Prison Brief, Amnesty International and the World Justice Project publish nothing for this territory, and nothing has been written up for it yet.</p>";
   }
@@ -569,18 +531,15 @@ function openCountry(iso,keep){
 /* ---------- left panel ---------- */
 function drawKey(){
   var k=document.getElementById("keyBody"),h="";
-  h+="<div class='psec'>Who runs it</div>";
-  CORDER.forEach(function(kk){
-    var n=CULP.filter(function(c){return c.k===kk}).length;if(!n)return;
-    h+="<div class='row"+(S.ck[kk]?"":" off")+"' data-ck='"+kk+"'><span class='cdot' style='background:"+((P.cul||PAL.satellite.cul)[kk])+"'></span>"+esc(CKIND[kk])+"<span class='n'>"+n+"</span></div>";
+  h+="<div class='psec'>Who runs the prisons</div>";
+  h+="<div class='row"+(S.ck.gov?"":" off")+"' data-ck='gov'><span class='cdot' style='background:"+((P.cul||PAL.satellite.cul).gov)+"'></span>Prison administrations<span class='n'>"+CULP.length+"</span></div>";
+  h+="<p class='cunote'>The office that runs each country's prisons, at the address it publishes. Click one for the details.</p>";
+  h+="<div class='psec'>The death penalty in 2025</div>";
+  [["S","Sentenced to death by a court"],["X","Executed by the state"]].forEach(function(k){
+    var n=RINGS.filter(function(e){return e[k[0]]}).length;
+    h+="<div class='row"+(S.rk[k[0]]?"":" off")+"' data-rk='"+k[0]+"'>"+rRing(k[0])+k[1]+"<span class='n'>"+n+" countries</span></div>";
   });
-  h+="<p class='cunote'>Points: the body that runs each country's prisons, at the address the World Prison Brief publishes for it, and the companies paid to run prisons that the write-ups name. Click one for its record.</p>";
-  h+="<div class='psec'>Killed by court order</div>";
-  RORDER.forEach(function(kk){
-    var n=RINGS.filter(function(e){return e.k===kk}).length;if(!n)return;
-    h+="<div class='row"+(S.rk[kk]?"":" off")+"' data-rk='"+kk+"' title='"+esc(RKIND[kk][1])+"'>"+rRing(kk)+esc(RKIND[kk][0])+"<span class='n'>"+n+"</span></div>";
-  });
-  h+="<p class='cunote'>Rings, sized by the number: every country where Amnesty International recorded an execution or a death sentence in 2025.</p>";
+  h+="<p class='cunote'>A sentence is a judge ordering that somebody be killed. An execution is the state doing it, sometimes decades later, and some sentences are never carried out. Bigger circles mean more people.</p>";
   h+="<div class='psec'>Shading</div><select id='shadeSel' class='inp'>"+
      SHADE.map(function(s){return "<option value='"+s.k+"'"+(s.k===S.shade?" selected":"")+">"+esc(s.n)+"</option>"}).join("")+"</select>";
   var sy=SH[S.shade];
@@ -602,7 +561,7 @@ function drawList(){
   el.innerHTML=list.slice(0,260).map(function(i){
     var n=MCOUNT[i]||0;
     return "<div class='fi' data-i='"+i+"'><span class='sw' style='background:"+((shadeOf(i)||{}).c||P.nod)+"'></span><span>"+
-      esc(cname(i))+"<span class='fm'>"+(n?n+" rule"+(n===1?"":"s")+" recorded":"figures only")+"</span></span></div>";
+      esc(cname(i))+"<span class='fm'>"+(n?n+" practice"+(n===1?"":"s")+" written up":"figures only")+"</span></span></div>";
   }).join("")||"<p class='hint'>No country of that name.</p>";
   Array.prototype.forEach.call(el.querySelectorAll(".fi"),function(r){
     r.onclick=function(){var i=r.getAttribute("data-i");openCountry(i);zoomTo(i)};
@@ -654,6 +613,8 @@ function drawBase(){
     return "<label><input type='radio' name='bm' value='"+b[0]+"'"+(BM.current()===b[0]?" checked":"")+"> "+esc(b[1])+"</label>";
   }).join("");
   Array.prototype.forEach.call(el.querySelectorAll("input"),function(r){r.onchange=function(){BM.set(r.value)}});
+  var nt=document.getElementById("namesTog");nt.checked=S.names;nt.onchange=function(){setNames(nt.checked)};
+  drawProj();
 }
 
 /* ---------- panels, toggles, events ---------- */
@@ -747,12 +708,12 @@ function setProj(p){
   proj=p;
   try{map.setProjection({type:p})}catch(e){}
   try{map.setRenderWorldCopies(false);map.setMaxBounds(null);map.setMinZoom(p==="globe"?0.25:0)}catch(e){}
-  var b=document.getElementById("flatBtn");
-  b.textContent=(p==="globe")?"Flat map":"Globe";
-  b.title=(p==="globe")?"Switch to a flat map":"Switch back to the globe";
+  drawProj();
   map.flyTo({center:map.getCenter(),zoom:p==="globe"?Math.max(map.getZoom(),1.4):Math.max(map.getZoom(),1.1),duration:700});
 }
-document.getElementById("flatBtn").onclick=function(){setProj(proj==="globe"?"mercator":"globe")};
+function drawProj(){Array.prototype.forEach.call(document.querySelectorAll("#projRow button"),function(b){var on=b.getAttribute("data-proj")===proj;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.onclick=function(){if(proj!==b.getAttribute("data-proj"))setProj(b.getAttribute("data-proj"))}})}
+document.getElementById("zIn").onclick=function(){map.zoomIn()};
+document.getElementById("zOut").onclick=function(){map.zoomOut()};
 
 /* drag the detail panel by its grip */
 (function(){

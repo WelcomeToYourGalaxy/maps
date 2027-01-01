@@ -71,374 +71,454 @@ SRC = {
  "unodc":  ["UNODC, Global prison population and trends (data brief, 2024)", "https://www.unodc.org/documents/data-and-analysis/briefs/Prison_brief_2024.pdf"],
  "reuters":["Reuters, The Teflon Robe: Thousands of U.S. judges who broke laws or oaths remained on the bench (30 June 2020)", "https://www.reuters.com/investigates/special-report/usa-judges-misconduct/"],
  "cpr":    ["Center for Prison Reform, Minimum Sentencing in America (2015), section on foreign countries", "https://centerforprisonreform.org/wp-content/uploads/2015/09/Minimum-Sentencing-in-America-2015_06_09.pdf"],
+ "hrwph":  ["Human Rights Watch, World Report 2026: Philippines", "https://www.hrw.org/world-report/2026/country-chapters/philippines"],
+ "cpj":    ["Committee to Protect Journalists, CPJ condemns 'absurd' prison sentence of up to 18 years for Philippine journalist Frenchie Mae Cumpio (22 January 2026)", "https://cpj.org/2026/01/cpj-condemns-absurd-prison-sentence-of-up-to-18-years-for-philippine-journalist-frenchie-mae-cumpio/"],
+ "manorama":["Onmanorama, SC denies bail to Umar Khalid, Sharjeel Imam in Delhi riots case; grants relief to 5 others (5 January 2026)", "https://www.onmanorama.com/news/india/2026/01/05/umar-khalid-bail-denied-delhi-riots-case.html"],
+ "iccpr":  ["International Covenant on Civil and Political Rights, articles 9 and 14 (University of Minnesota Human Rights Library)", "http://hrlibrary.umn.edu/instree/b3ccpr.htm"],
+ "mandela":["UNODC, The United Nations Standard Minimum Rules for the Treatment of Prisoners (the Nelson Mandela Rules)", "https://www.unodc.org/documents/justice-and-prison-reform/Nelson_Mandela_Rules-E-ebook.pdf"],
+ "un1988": ["United Nations Convention against Illicit Traffic in Narcotic Drugs and Psychotropic Substances, 1988, article 3(2)", "https://www.unodc.org/pdf/convention_1988_en.pdf"],
+ "hrwcecot":["Human Rights Watch and Cristosal, US/El Salvador: Torture of Venezuelan Deportees (12 November 2025)", "https://www.hrw.org/news/2025/11/12/us/el-salvador-torture-of-venezuelan-deportees"],
+ "euobs":  ["EUobserver, Sweden begins shipping off prisoners to rented Estonian cells (2026)", "https://euobserver.com/237669/sweden-begins-shipping-off-prisoners-to-rented-estonian-cells/"],
+ "tovima": ["To Vima, Europe Is Looking to Rent Out Prison Cells Abroad (2026)", "https://www.tovima.com/world/europe-is-looking-to-rent-out-prison-cells-abroad/"],
+ "dardel": ["de Dardel and Soderstrom, The Rise and Fall of Supermax: How the US Prison Model Travelled to Colombia (University of Neuchatel, 2015)", "https://libra.unine.ch/bitstreams/cfe4de62-5d59-4704-8c5f-9e9d1402bef9/download"],
+ "eji":    ["Equal Justice Initiative, America Is Exporting its Extreme Prison System Across the Globe (2 June 2017, reporting a BuzzFeed News investigation)", "https://eji.org/news/america-exporting-abusive-prison-system-across-globe/"],
+ "disclose":["Disclose, Revelations on the misuse of Interpol by the world's most repressive regimes (January 2026)", "https://disclose.ngo/en/article/revelations-on-the-misuse-of-interpol-by-the-worlds-most-repressive-regimes"],
+ "osji":   ["Open Society Justice Initiative, Globalizing Torture: CIA Secret Detention and Extraordinary Rendition (2013)", "https://www.justiceinitiative.org/publications/globalizing-torture-cia-secret-detention-and-extraordinary-rendition"],
  "wpb":    ["World Prison Brief, Institute for Crime and Justice Policy Research, Birkbeck, University of London", "https://www.prisonstudies.org/"],
  "wjp":    ["World Justice Project, Rule of Law Index 2025 (via World Bank Data360)", "https://worldjusticeproject.org/rule-of-law-index/"],
- "sec_geo":["US Securities and Exchange Commission, EDGAR company record: GEO Group Inc", "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000923796"],
- "sec_cxw":["US Securities and Exchange Commission, EDGAR company record: CoreCivic, Inc.", "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001070985"],
 }
 
-# ------------------------------------------------------------------ families and mechanisms
-FAMS = [
- ["sent", "What the law punishes, and for how long", "Statutes that fix the sentence before a judge has seen the case, that set no release date, or that end a life."],
- ["pre",  "Locked up before any verdict", "Rules that hold people who have not been convicted: prison before trial, release sold for cash, and detention with no charge at all."],
- ["conv", "How convictions are produced", "Procedures that deliver a guilty finding without a contested public trial, or with a trial whose result is known in advance."],
- ["bench","Who the judges answer to", "How judges get and keep their posts, who can reach them, and who checks them."],
- ["fees", "Charging the accused", "Fines, fees and bills that turn a conviction into a debt, and the jail that follows when it goes unpaid."],
- ["profit","Prisons as a business", "Contracts and labour arrangements under which a full prison earns money for someone."],
- ["cond", "Conditions inside", "What a sentence consists of in practice once the door closes."],
- ["who",  "Who is taken", "The groups a system holds far out of proportion to their share of the population, and the rights taken from them."],
-]
-GROUPS = [
- ["prop", "Law and procedure", ["sent", "pre", "conv"]],
- ["work", "Judges, and who is taken", ["bench", "who"]],
- ["fisc", "Money", ["fees", "profit"]],
- ["rule", "Inside the walls", ["cond"]],
-]
-
+# ------------------------------------------------------------------ the practices (id, heading)
 MECHS = [
- # id, family, name, definition, plain-language "what it means for a person"
- ["mand_min", "sent", "Sentences fixed in advance by the legislature",
-  "A mandatory minimum is a floor written into the statute. Once a person is convicted of the offence, the judge must impose at least that term whatever the circumstances. Because the charge now decides the sentence, the power to set it moves from the judge, who sits in open court and gives reasons, to the prosecutor, who picks the charge in private.",
-  "The judge is not allowed to decide that the usual sentence is too harsh for what you did. The prosecutor chooses which charge to file, and the charge arrives with the sentence attached. That gives the prosecutor something to bargain with: plead guilty to a lesser charge today, or go to trial and risk the fixed term."],
- ["life_nopar", "sent", "Sentences with no end date",
-  "Life imprisonment, life without parole, and open-ended sentences where release depends on a board or minister deciding the person is no longer a danger. The person is sentenced without being given a date on which the sentence ends, and in the case of life without parole the law rules out release altogether.",
-  "You are not told when you will get out, or you are told you never will. Good behaviour, age and illness change nothing in law. Prisons fill with old and sick people who are costly to hold and who studies show rarely reoffend."],
- ["death", "sent", "The death penalty",
-  "A sentence of death passed by a court and carried out by the state. Amnesty International sorts countries into four groups: abolished for all crimes, abolished except for exceptional crimes such as those under military law, kept in law but with no execution in at least ten years, and retentionist.",
-  "A court can order you killed. A wrongful conviction cannot be corrected afterwards, and in several countries the number of people executed is itself a state secret."],
- ["status_crimes", "sent", "Prison for what a person said",
-  "Offences defined by speech rather than by harm to anyone: insulting a monarch or head of state, writing or repeating a banned fact, giving legal help to a banned organisation. Sentences are often stacked count by count, so several messages become several decades.",
-  "You can go to prison for a sentence you typed. Because each post is charged separately, a handful of them can add up to more years than a killing carries."],
- ["pretrial", "pre", "Prison before trial",
-  "Pre-trial detention, also called remand, is the holding of a person who has been accused but not convicted, or convicted but not yet sentenced. International standards treat it as a last resort. The World Prison Brief publishes, for each country, the share of all prisoners who are in this position.",
-  "You are in a cell and no court has found you guilty of anything. You may lose your job and home while you wait. People held this way plead guilty more often, because a plea is frequently the fastest way out."],
- ["money_bail", "pre", "Freedom priced in cash",
-  "Release before trial made to depend on paying a sum of money. Where a commercial bail industry exists, a private company posts the sum for a fee of around a tenth, which the accused never gets back even if the case is dropped.",
-  "Two people face the same charge. The one with money goes home the same day. The one without stays in jail, or pays a company a fee that is never returned."],
- ["auto_remand", "pre", "Detention ordered by the charge, not by a judge",
-  "Automatic or mandatory pre-trial detention: the law lists offences for which anyone accused must be jailed until trial. The judge is not permitted to ask whether this person is likely to flee or to harm anyone, which is the test human rights law requires.",
-  "If the prosecutor writes one of the listed offences on the charge sheet, you are jailed until the trial ends, however long that takes. No judge is allowed to consider letting you wait at home."],
- ["admin_det", "pre", "Detention without charge or trial",
-  "Administrative or preventive detention: a person is held on the order of a minister, a military commander or a security agency, not after a criminal conviction. The evidence is commonly withheld from the detainee, and the order can be renewed.",
-  "Nobody accuses you of a specific crime, so there is nothing to defend yourself against. You are not shown the evidence. The order runs for months and can be renewed when it expires."],
- ["incommunicado", "pre", "Interrogation in custody without a lawyer",
-  "Rules that let police hold and question a suspect for weeks before any charge, with no lawyer in the room, and that let the clock be restarted by arresting the same person again on a related allegation.",
-  "You are questioned for hours a day, for weeks, with no lawyer beside you. Bail is refused while you stay silent or deny the allegation. The quickest way out is to confess."],
- ["plea", "conv", "Convictions by deal instead of trial",
-  "Plea bargaining and other trial waiver systems: the accused gives up the right to a trial in return for a lower charge or a shorter sentence. The evidence is never tested in open court. The larger the gap between the offer and the sentence threatened after trial, the stronger the pressure to accept, whether or not the person did it.",
-  "You are offered two years if you plead guilty today, and warned of ten if you insist on a trial and lose. Innocent people take that offer. No witness is questioned and no judge weighs the evidence."],
- ["conv_rate", "conv", "Courts that almost never acquit",
-  "A conviction rate at or near 100 per cent of the cases that reach trial. It means the decision that matters is the prosecutor's decision to charge, and the trial confirms it.",
-  "Once you are charged, the result is settled. Your trial is the step where the sentence is announced."],
- ["special_courts", "conv", "Mass trials and military courts for civilians",
-  "Trials of dozens or hundreds of defendants at once, trials held in secret or inside prisons, and trials of civilians by military officers. In each the court cannot, or does not, examine the evidence against one person at a time.",
-  "You stand trial with hundreds of strangers, or in front of soldiers, or behind closed doors. Your lawyer gets minutes. The court never looks at what you personally are supposed to have done."],
- ["wrongful", "conv", "Wrongful convictions",
-  "People convicted of crimes they did not commit. The count can only be made where there are bodies that reopen cases and records that are public, so the known number is a floor.",
-  "Courts convict innocent people, and the ones who are found out are the ones who had someone outside fighting for years to reopen the case."],
- ["jud_elect", "bench", "Judges who run for office",
-  "Judges chosen or kept in office by popular vote. Candidates need campaign money, and the people and groups with most reason to give it are those who expect to appear in front of the winner.",
-  "The judge hearing your case had to raise money to get the job, and will have to again. Some of it came from companies and interest groups that bring cases to that court."],
- ["jud_capture", "bench", "Judges under government pressure",
-  "Dismissal, transfer, discipline or prosecution of judges by the government, and appointment systems the government controls. The World Justice Project asks experts and households in each country whether the criminal courts are free of improper government influence, and scores the answer from 0 to 1.",
-  "A judge who rules against the government can be moved, sacked or charged. The others notice. If you are on the wrong side of the people in power, the court is not neutral."],
- ["jud_bribe", "bench", "Corruption in the criminal courts",
-  "Bribes and improper payments to police, prosecutors and judges to change what happens to a case. The World Justice Project scores each country from 0 to 1 on whether its criminal justice system is free of corruption, from surveys of legal experts and households.",
-  "What happens to your case can depend on who pays. A person with money can buy delay, bail or an acquittal, and a person without it cannot."],
- ["jud_immunity", "bench", "Judges who judge themselves",
-  "Rules that shield judges from being sued for what they do on the bench and that leave complaints against them to be handled, usually in private, by other judges.",
-  "If a judge treats you unlawfully you cannot sue. You can complain, and the complaint goes to the judge's colleagues, who usually decide it without telling the public."],
- ["fines_jail", "fees", "Jail for an unpaid fine",
-  "Laws that convert an unpaid fine or court debt into days in prison. The person was not sentenced to custody; they are locked up for failing to pay.",
-  "You were fined, which means the court decided you should not go to prison. You could not pay. Now you are in prison."],
- ["pay_stay", "fees", "Billing prisoners for their imprisonment",
-  "Pay-to-stay: charging incarcerated people a daily rate for their cell, and suing them or their families for the total after release.",
-  "You leave prison owing the state for every night you spent there. The state can sue you for it, and take wages, savings or an inheritance."],
- ["private_prisons", "profit", "Prisons run for profit",
-  "Prisons built or operated by companies under contract to the government, paid per prisoner per day. Many contracts add an occupancy guarantee: the government promises to keep the prison, say, 90 per cent full, or to pay for the empty beds.",
-  "A company is paid for every night you are held, and the contract can require the government to keep the cells filled. The firm's income falls if fewer people are locked up."],
- ["prison_labour", "profit", "Prison labour",
-  "Work done by prisoners for the prison, the state or private firms, for wages far below the legal minimum or for nothing, often under threat of punishment for refusing.",
-  "You work a full day for cents an hour, or for nothing. Refuse and you can be put in solitary or lose visits. Most of what you do earn can be taken back for fees."],
- ["overcrowd", "cond", "More prisoners than places",
-  "Occupancy above 100 per cent means a prison system holds more people than the number its own government says it was built for. The World Prison Brief publishes the figure for each country.",
-  "Cells built for one hold two or three. People sleep in shifts or on the floor. Disease spreads, food and water run short, and staff lose control of the wings."],
- ["solitary", "cond", "Solitary confinement",
-  "Confinement alone in a cell for 22 hours a day or more. The UN's Nelson Mandela Rules prohibit more than 15 days of it in a row.",
-  "You are alone in a small cell for 22 hours or more every day, for weeks, months or years."],
- ["deaths", "cond", "Deaths in custody",
-  "People who die while held by the state, from violence, untreated illness, hunger or suicide. Most countries publish no reliable count, so the figures come from human rights monitors.",
-  "People go into custody alive and come out dead, and nobody is held responsible."],
- ["sexual", "cond", "Sexual violence in custody",
-  "Rape and sexual abuse of prisoners by staff or by other prisoners. Official figures count only what is reported and then upheld by the prison's own investigation.",
-  "You can be raped in prison by staff or by other prisoners. If you report it, the prison investigates itself."],
- ["corporal", "cond", "Flogging and caning as a sentence",
-  "Beating ordered by a court as a criminal punishment, usually in addition to a prison term.",
-  "On top of the prison term, the court orders you beaten with a cane."],
- ["race", "who", "Who fills the cells",
-  "Imprisonment of a racial, ethnic or Indigenous group at a rate several times its share of the population.",
-  "Your chance of going to prison depends heavily on the group you were born into, for the same conduct."],
- ["children", "who", "Children in the adult system",
-  "Low ages of criminal responsibility, adult sentences for children, and children held in adult prisons. The UN Committee on the Rights of the Child recommends a minimum age of criminal responsibility of at least 14.",
-  "A ten-year-old can be arrested, tried and locked up. A teenager can be given an adult's sentence or put in an adult prison."],
- ["disenfranch", "who", "Losing the vote",
-  "Laws that take away the right to vote because of a criminal conviction, in some places for life.",
-  "After a conviction you cannot vote, in some places even after the sentence is finished. The people the system affects most have the least say over it."],
- ["migrants", "who", "Immigration detention without a time limit",
-  "Detention of migrants, refugees and asylum seekers on administrative grounds, without a criminal charge, a judge's order or a fixed release date.",
-  "You have not been accused of a crime. You are held because of your papers, with no court order and no release date."],
+ ["mand_min", "Sentences the judge is not allowed to lower"],
+ ["life_nopar", "Prison with no release date"],
+ ["death", "The death penalty"],
+ ["status_crimes", "Prison for something you said"],
+ ["pretrial", "Jailed before any verdict"],
+ ["money_bail", "Bail, and what it costs to wait at home"],
+ ["auto_remand", "Jailed automatically by the charge"],
+ ["admin_det", "Locked up without a charge"],
+ ["incommunicado", "Questioned for weeks without a lawyer"],
+ ["plea", "Guilty by agreement, without a trial"],
+ ["conv_rate", "Courts that almost never acquit"],
+ ["special_courts", "Mass trials and military trials"],
+ ["wrongful", "Innocent people sentenced to death"],
+ ["jud_elect", "Judges who have to win elections"],
+ ["jud_capture", "Government pressure on the courts"],
+ ["jud_bribe", "Bribery in the criminal courts"],
+ ["jud_immunity", "Who disciplines the judges"],
+ ["fines_jail", "Jailed for an unpaid fine"],
+ ["pay_stay", "Billed for your own cell"],
+ ["private_prisons", "Private prisons and the promise to keep them full"],
+ ["prison_labour", "Prison work for cents, or for nothing"],
+ ["overcrowd", "More prisoners than places"],
+ ["solitary", "Solitary confinement"],
+ ["deaths", "Deaths in custody"],
+ ["sexual", "Sexual violence in custody"],
+ ["corporal", "Caning ordered by a court"],
+ ["race", "Who gets locked up"],
+ ["children", "Children in the prison system"],
+ ["disenfranch", "Losing the vote"],
+ ["migrants", "Immigration detention with no time limit"],
 ]
 
 # ------------------------------------------------------------------ hand entries
-# each: mechanism id, ISO3, text, sources (keys), checks [(source key, string that must be on the page)], via
+# practice, ISO3, [paragraphs], [source keys], [(source key, string that must be on the page)], via
 E = []
-def e(mid, iso, txt, src, chk, via="fetch", how=None):
-    E.append(dict(m=mid, iso=iso, t=txt, src=src, chk=chk, via=via, how=how))
+def e(mid, iso, paras, src, chk, via="fetch"):
+    E.append(dict(m=mid, iso=iso, t=paras, src=src, chk=chk, via=via))
 
-# ---- United States
-e("mand_min", "USA",
-  "In the federal courts, 24.3 per cent of all cases sentenced in fiscal year 2024 carried a mandatory minimum penalty, and 69.4 per cent of those were drug trafficking cases, on the US Sentencing Commission's count. The prosecutor decides whether to file the charge that triggers the fixed term, so the choice that sets the sentence is made before the case reaches a judge.",
-  ["ussc"], [("ussc", "24.3%"), ("ussc", "69.4%")])
-e("plea", "USA",
-  "Of the 71,954 defendants in federal criminal cases in fiscal year 2022, 89.5 per cent pleaded guilty and another 8.2 per cent had their case dismissed. Only 290 people, about 0.4 per cent, went to trial and were acquitted. A federal trial is now the exception: nine in ten federal convictions are obtained without any evidence being tested in court.",
-  ["pew23"], [("pew23", "71,954"), ("pew23", "89.5%"), ("pew23", "290")])
-e("life_nopar", "USA",
-  "One in seven people in US prisons is serving a life sentence: life without parole, life with parole, or a term of 50 years or more. That was 203,865 people at The Sentencing Project's 2020 census. The number serving life without parole, who can never be released, had risen 66 per cent since the group's first count in 2003.",
-  ["splife"], [("splife", "203,865"), ("splife", "66% increase")])
-e("wrongful", "USA",
-  "Since 1973, at least 204 people who had been wrongly convicted and sentenced to death in the United States have been exonerated, on the Death Penalty Information Center's database. That is one person cleared for every eight executed. These are only the capital cases, which get far more legal attention than ordinary ones.",
-  ["dpic"], [("dpic", "204"), ("dpic", "For every 8 people executed")])
-e("jud_elect", "USA",
-  "In the 2021 to 2022 cycle of US state supreme court elections, candidates, interest groups and political parties spent 100.8 million dollars, the Brennan Center found, nearly twice any earlier midterm cycle after inflation. Outside interest groups, which do not have to be the candidates' own campaigns, accounted for 45.7 million dollars of it, or 45.3 per cent.",
-  ["brennan"], [("brennan", "$100.8 million"), ("brennan", "$45.7 million"), ("brennan", "45.3 percent")])
-e("private_prisons", "USA",
-  "Twenty-seven states and the federal government held 90,873 people in private prisons in 2022, 8 per cent of all state and federal prisoners. When In the Public Interest obtained and read private prison contracts, 65 per cent of them contained an occupancy guarantee: a promise by the government to keep the prison between 80 and 100 per cent full, most often 90 per cent, or to pay for the empty beds. Three Arizona contracts set the quota at 100 per cent.",
-  ["sppriv", "itpi"], [("sppriv", "90,873"), ("itpi", "65 percent"), ("itpi", "between 80% and 100%"), ("itpi", "100% quota")])
-e("prison_labour", "USA",
-  "About 65 per cent of people in US prisons work, roughly 800,000 people. Seven states (Alabama, Arkansas, Florida, Georgia, Mississippi, South Carolina and Texas) pay nothing for most prison jobs, and other states pay on average between 15 and 52 cents an hour for non-industry work. Up to 80 per cent of a wage can be withheld for taxes, room and board, and court costs. Three in four workers surveyed said refusing work brings punishment such as solitary confinement or loss of family visits. Incarcerated workers produce at least 2 billion dollars in goods and 9 billion dollars in prison maintenance services a year. Worth Rises puts the wages withheld from them and their families at as much as 18 billion dollars a year.",
-  ["aclu", "wr"], [("aclu", "800,000"), ("aclu", "between 15 and 52 cents"), ("aclu", "$9 billion"), ("aclu", "76 percent"), ("wr", "$18 billion")])
-e("pay_stay", "USA",
-  "US states bill incarcerated people for the cost of holding them, and a Rutgers University study documented how states then sue those people in civil court to recover the money after release.",
-  ["rutgers"], [("rutgers", "sue incarcerated people in civil court")])
-e("solitary", "USA",
-  "At least 122,840 people are held in solitary confinement in US prisons and jails on a given day, locked in a cell for 22 hours or more. That is 6.08 per cent of everyone in prison or jail, and the authors of the count say it is an undercount.",
-  ["solitary"], [("solitary", "122,840"), ("solitary", "6.08 percent")])
-e("sexual", "USA",
-  "Correctional administrators reported 36,264 allegations of sexual victimisation in adult prisons, jails and other facilities in 2020. The figure counts only what was reported to the authorities running the facility, who also decide whether each allegation is upheld.",
-  ["bjs"], [("bjs", "36,264")])
-e("money_bail", "USA",
-  "People went to jail more than 7 million times in the United States in 2022. Some post bail within hours; many others stay in jail until their case ends because they cannot afford it. The United States is one of only two countries with a commercial bail industry, in which a private company posts the sum for a fee. The other is the Philippines.",
-  ["pie", "hrwus", "bailwiki"], [("pie", "more than 7 million times"), ("pie", "too poor to make bail"), ("hrwus", "unable to afford bail"), ("bailwiki", "Only the Philippines")])
-e("race", "USA",
-  "Black Americans are held in state prisons at nearly five times the rate of white Americans. One in 81 Black adults in the country is serving time in a state prison.",
-  ["color"], [("color", "nearly 5 times the rate"), ("color", "one in 81")])
-e("children", "USA",
-  "Until the Supreme Court's 2012 ruling in Miller v. Alabama, 28 states and the federal government had laws making life without parole mandatory for some crimes committed by children. The Court has since held that such a sentence may still be imposed on a child, and in 2021 that no finding of permanent incorrigibility is needed first.",
-  ["jlwop"], [("jlwop", "28 states"), ("jlwop", "permanent incorrigibility")])
-e("disenfranch", "USA",
-  "Forty-eight US states ban people with felony convictions from voting. An estimated 4 million Americans, 1.7 per cent of the voting-age population, could not vote in the 2024 election for that reason. A joint study by Human Rights Watch, The Sentencing Project and the ACLU describes the country as an outlier among nations in stripping the vote on the basis of a conviction alone.",
-  ["locked", "outstep"], [("locked", "4 million"), ("locked", "1.7%"), ("locked", "48 U.S. states"), ("outstep", "outlier nation")])
+# =========================================================== United States
+e("mand_min", "USA", [
+ "You would expect the judge to decide the sentence. For a long list of federal crimes the judge cannot. Congress wrote a minimum number of years into the statute, and once you are convicted of that charge the judge has to give you at least that much, even after saying out loud in court that it is too long for what you did.",
+ "So look at who does decide. The prosecutor picks the charge, and the charge carries the years. The same bag of drugs can be written up under a section with a five-year floor or under one with no floor at all, and that choice is made in an office, with no hearing and no written reasons. In fiscal year 2024, 24.3 per cent of everyone sentenced in federal court had been convicted of an offence carrying a mandatory minimum, and 69.4 per cent of those cases were drug trafficking. People held to the minimum got an average of 157 months, which is thirteen years. People whose charge carried no minimum got an average of 31 months.",
+ "There is a way under the floor, and much of it runs through the prosecutor too, for people who give evidence against somebody else. It is not spread evenly. Of those facing a minimum, 52.9 per cent of Hispanic defendants got relief from it and 23.4 per cent of Black defendants did. If you are ever in this position, the number to ask your lawyer about first is the minimum attached to the charge, because every offer you hear afterwards is measured against it."],
+ ["ussc"], [("ussc", "24.3%"), ("ussc", "69.4%"), ("ussc", "157 months"), ("ussc", "31 months for individuals"), ("ussc", "52.9%"), ("ussc", "23.4%")])
 
-e("jud_immunity", "USA",
-  "No government agency tracks misconduct by US judges nationally. Reuters assembled the record itself: 1,509 cases from 2008 through 2019 in which state or local judges resigned, retired or were publicly disciplined after accusations of misconduct, and a further 3,613 cases from 2008 through 2018 in which states disciplined judges but kept their names and the details of what they did from the public. Nine of every ten judges sanctioned were allowed to return to the bench.",
-  ["reuters"], [], via="search")
+e("plea", "USA", [
+ "The trial you have seen in films, with a jury and witnesses, almost never happens. Of the 71,954 people who were defendants in federal criminal cases in fiscal year 2022, 89.5 per cent pleaded guilty. Another 8.2 per cent had the case dropped. Only 290 people in the entire country, four in every thousand, went to trial and were found not guilty.",
+ "Here is how it works from the inside. The prosecutor offers you a deal: admit to a lesser charge and take, for example, two years. If you refuse and lose at trial, the original charges stand, and they might carry ten. Your lawyer has dozens of other cases. If you could not pay bail you are hearing this offer in jail, and saying yes may be the quickest way home. An innocent person can look at those numbers and sensibly say yes, and some do.",
+ "What is lost is the checking. In a trial somebody has to prove it: the officer is questioned, the lab result is explained, the witness can be caught in a lie. In a plea none of that takes place. The judge asks whether you are pleading of your own free will, you say you are, and it is over in minutes. You then have a criminal record for life that rests on your own signature, which is very hard to challenge later even if the evidence turns out to have been rotten."],
+ ["pew23"], [("pew23", "71,954"), ("pew23", "89.5%"), ("pew23", "8.2%"), ("pew23", "290")])
 
-# ---- El Salvador
-e("special_courts", "SLV",
-  "Since early 2026, Salvadoran courts have been convicting people detained under the state of emergency in mass trials of hundreds of defendants at a time. Human Rights Watch reviewed four indictments that together covered more than 600 defendants and one decision sentencing more than 120 people. Defence lawyers told it that public defenders were given a few minutes to represent dozens, sometimes hundreds, of people, and that prosecutors relied on police reports and classed defendants as gang 'collaborators' or 'lookouts' without saying what each had done.",
-  ["hrwsvmass"], [("hrwsvmass", "four indictments covering over 600 defendants"), ("hrwsvmass", "over 120 people")])
-e("admin_det", "SLV",
-  "Under a state of exception declared in March 2022 and renewed ever since, police arrest people without a warrant. More than 90,000 people had been detained under it by July 2026 and at least 470 had died in state custody, Amnesty International reported. Human Rights Watch puts the prison population at an estimated 118,000, more than double the system's capacity, and 1.9 per cent of the country's entire population.",
-  ["amnsv", "hrwsv"], [("hrwsv", "118,000"), ("hrwsv", "1.9 percent")], via="fetch+search")
-e("children", "SLV",
-  "In February 2025 lawmakers amended the Juvenile Criminal Law to allow children detained for 'organized crime offenses' to be moved to separate pavilions inside adult prisons.",
-  ["hrwsv"], [("hrwsv", "Juvenile Criminal Law"), ("hrwsv", "adult prisons")])
+e("money_bail", "USA", [
+ "After an arrest, a judge can let you go home until your case is heard. In much of the United States the price of going home is cash. The typical bail for a felony is 10,000 dollars, which is about eight months' income for the typical person who stays in jail because they cannot pay it. You have not been convicted of anything at this stage.",
+ "If you do not have 10,000 dollars, a bail bond company will put it up for you in return for a fee, generally a tenth. You do not get the fee back, even if the charges are dropped the next morning. Only one other country, the Philippines, has a commercial bail industry built this way. Four states, Illinois, Kentucky, Oregon and Wisconsin, have outlawed it, so it is a choice and it can be undone by an ordinary state law.",
+ "People go to jail more than 7 million times a year in the United States. Some are out within hours because they could pay. The rest sit there, and a few days is enough to lose a job, miss the rent or have your children placed with somebody else. It also changes the case itself. Two people can face the same charge on the same evidence, and the one who is at home can find witnesses, keep working and turn down a bad offer. The one in the cell is asked to plead guilty and be released that day."],
+ ["pie", "bailwiki"], [("pie", "more than 7 million times"), ("pie", "($10,000)"), ("pie", "8 months"), ("bailwiki", "Only the Philippines"), ("bailwiki", "generally charge a fee of 10%"), ("bailwiki", "Illinois , Kentucky , Oregon , and Wisconsin")])
 
-# ---- Mexico
-e("auto_remand", "MEX",
-  "Mexico's Constitution lists offences for which anyone charged must be jailed until trial (prision preventiva oficiosa). In January 2023 the Inter-American Court of Human Rights ruled on the case of Daniel Garcia Rodriguez and Reyes Alpizar Ortiz, who were kept in pre-trial detention for more than 17 years, and found that automatic detention breaches the American Convention on Human Rights. Congress has since gone the other way: it has passed a series of laws, the most recent in April 2025, to expand mandatory pre-trial detention.",
-  ["iachr", "hrwmx"], [("iachr", "más de 17 años"), ("hrwmx", "expand mandatory pretrial detention")])
-e("jud_elect", "MEX",
-  "A constitutional amendment passed in September 2024 requires every state and federal judge, including the justices of the Supreme Court and the Electoral Tribunal, to step down and be replaced by popular election in 2025 and 2027. The first vote, in June 2025, filled half the judiciary, including 881 federal judgeships and the Supreme Court, on a low turnout. The amendment also created a Judicial Disciplinary Tribunal with broad powers to sanction or remove judges.",
-  ["hrwmx"], [("hrwmx", "881 federal judges"), ("hrwmx", "Judicial Disciplinary Tribunal")])
+e("life_nopar", "USA", [
+ "One in seven people in American prisons is serving life. That is 203,865 people, counting those sentenced to life without parole, life with the possibility of parole, and terms of 50 years or more that come to the same thing. More than 55,000 of them are serving life without parole, which means the law has already decided they will never be let out, whatever they do in the next forty years. That group grew by 66 per cent between 2003 and 2020.",
+ "Parole is a hearing at which a board looks at who you are now and decides whether you can finish your sentence outside. Life without parole removes the hearing. Nobody is ever required to look at you again. Three in ten people serving life are 55 or older, so a good deal of what these sentences pay for is wheelchairs, dialysis and dementia care behind razor wire.",
+ "Race runs all the way through it. One in five Black men in prison is serving a life sentence, and two thirds of everyone serving life are people of colour. The thing to know if you want to change it is that these sentences come from state law in most cases. State legislatures wrote them, and a state legislature can write a parole hearing back in, including for people who are already inside."],
+ ["splife"], [("splife", "203,865"), ("splife", "66% increase"), ("splife", "55,000 people"), ("splife", "30% of the life-sentenced population is 55 or older"), ("splife", "One in 5 Black men in prison"), ("splife", "two thirds of all people serving life are people of color")])
 
-# ---- Japan
-e("incommunicado", "JPN",
-  "Japan's Code of Criminal Procedure lets a suspect be held for up to 23 days before indictment. Police and prosecutors extend that by arresting the same person again on a related allegation, which starts a new period. Suspects who stay silent or deny the allegation are refused bail, a practice known as 'hostage justice'. In March 2025 four former detainees filed the first lawsuit of its kind in the Tokyo District Court, arguing that the laws allowing it violate the Constitution.",
-  ["hrwjp23", "hrwjp"], [("hrwjp23", "23 days"), ("hrwjp", "hostage justice"), ("hrwjp", "four former detainees")])
-e("conv_rate", "JPN",
-  "Japan convicts in 99.8 per cent of the cases that go to trial, according to 2021 Supreme Court statistics cited by Human Rights Watch. The prosecutor's decision to indict is in practice the verdict.",
-  ["hrwjp23"], [("hrwjp23", "99.8 percent conviction rate")])
-e("death", "JPN",
-  "People on Japan's death row are told of their execution only on the day it takes place. One person was executed in 2025, and 105 remained on death row.",
-  ["hrwjp"], [("hrwjp", "only on the day it takes place"), ("hrwjp", "105 people remained on death row")])
+e("death", "USA", [
+ "Whether you can be executed in the United States depends on where you are standing when the crime happens and, in practice, on which prosecutor's office handles it. For 17 years running, the United States has been the only country in the Americas to execute anyone.",
+ "Close to half of the 47 people put to death in 2025 were killed by one state, Florida. That tells you something about how the punishment works: what gets a person executed is partly the crime and partly which governor signs the papers. Many years usually pass between the sentence and the execution, and that gap is where mistakes get found. The section on innocent people sentenced to death, in this same panel, shows how often."],
+ ["amn"], [("amn", "For the 17th consecutive year, the USA was the only country in the region to execute people"), ("amn", "close to half of all executions were carried out in Florida")])
 
-# ---- China
-e("conv_rate", "CHN",
-  "China's conviction rate reached 99.975 per cent in 2022, according to an analysis by the group Safeguard Defenders of reports from the Supreme People's Court and Supreme People's Procuratorate. In 2013, 825 people were acquitted out of 1.16 million put on trial.",
-  ["convwiki"], [("convwiki", "99.975%"), ("convwiki", "825 people acquitted")])
-e("death", "CHN",
-  "Amnesty International believes China carries out thousands of executions a year, more than any other country. The number is classified as a state secret, so Amnesty publishes no figure for it.",
-  ["amn"], [("amn", "classified as a state secret")])
+e("wrongful", "USA", [
+ "Since 1973 at least 204 people who were sentenced to death in the United States have been cleared. They had been through a trial, a jury and at least one appeal, with the whole system paying closer attention than it does to any other kind of case, and it still got them wrong. Set beside the number of people actually put to death, it works out at one person cleared for every eight executed.",
+ "The usual causes are ordinary ones: a police officer or prosecutor who kept back evidence, a witness who was mistaken or was offered something, a forensic test that did not show what the jury was told it showed. What gets people out is somebody on the outside who will not stop. DNA helps only where there was something to test and it was kept.",
+ "Now think about everyone else. A person wrongly convicted of burglary and given six years has no team of lawyers reopening the file and no group counting the case. Most of them pleaded guilty, so there was never a trial to re-examine. The 204 tell you the error rate where people look hardest. Nobody knows the rate in the places where nobody looks."],
+ ["dpic"], [("dpic", "at least 204 people"), ("dpic", "For every 8 people executed")])
 
-# ---- Russia, Georgia
-e("plea", "RUS",
-  "The share of Russian criminal cases resolved through plea deals rose from 37 per cent in 2008 to 64 per cent in 2014, according to Fair Trials' study of trial waiver systems in 90 countries.",
-  ["ft"], [], via="search")
-e("plea", "GEO",
-  "In Georgia 12.7 per cent of criminal cases were resolved through plea bargaining in 2005. By 2012 it was 87.8 per cent. Fair Trials uses the country to show how fast a trial waiver system takes over once it is introduced.",
-  ["ft"], [], via="search")
-e("status_crimes", "RUS",
-  "In May 2025 a military court sentenced Sergei Veselov to 13 years in prison for writing, on the wall of a bus stop shelter, the approximate number of Russian soldiers killed in Ukraine. In January 2025 a court in Vladimir region sent three lawyers to prison for between three and a half and five and a half years for providing legal services to Alexei Navalny.",
-  ["hrwru"], [("hrwru", "13 years in prison"), ("hrwru", "three lawyers")])
+e("jud_elect", "USA", [
+ "In 38 American states the judges on the highest court are chosen or kept on by popular vote. That sounds democratic until you follow the money. Somebody has to pay for the advertisements, and most voters have never heard of the candidates.",
+ "In the 2021 and 2022 elections for state supreme courts, 100.8 million dollars was spent, close to double any earlier midterm cycle after inflation. Interest groups with no formal tie to a candidate put in 45.7 million of that, 45.3 per cent of the total and the largest share on record. Two seats in Illinois cost about 14 million dollars each. A good part of this money cannot be traced back to whoever gave it.",
+ "These courts have the last word on state law: whether your employer pays when you are injured, how electoral districts are drawn, whether an abortion is legal, whether a polluter has to clean up. The people who spend millions on the election are often people with cases coming. Judges facing another campaign also know how a single lenient sentence looks in an attack advertisement. Before you vote in one of these races, look up who paid for the advertising. The state's campaign finance website is the place to start, and the Brennan Center publishes the tally after each cycle."],
+ ["brennan"], [("brennan", "$100.8 million"), ("brennan", "$45.7 million"), ("brennan", "45.3 percent"), ("brennan", "38 states that use elections"), ("brennan", "$14.7 million and $14 million")])
 
-# ---- Germany
-e("fines_jail", "DEU",
-  "German law converts an unpaid fine into prison days (Ersatzfreiheitsstrafe, section 43 of the Criminal Code). On 31 December 2022, 4,679 people were in prison for that reason alone; 4,332 a year later; 2,969 at the end of 2024; and 2,353 at the end of 2025. These are one-day counts. The government says it cannot state how many people are sent to prison this way over a full year. Since 1 February 2024 two daily units of a fine convert into one day in prison, which halves the time served.",
-  ["bt"], [("bt", "4.679"), ("bt", "2.353"), ("bt", "1. Februar 2024")])
+e("jud_immunity", "USA", [
+ "If a judge treats you unlawfully you cannot sue the judge over it. American courts gave themselves that protection, and it covers decisions made in bad faith. What you can do is file a complaint with a state commission, and then you run into the next problem, which is that the commission usually works behind closed doors.",
+ "No government agency keeps a national count, so the news agency Reuters built one. Between 2008 and 2019 it found 1,509 cases in which state or local judges resigned, retired or were publicly disciplined after accusations of misconduct. It found another 3,613 cases, from 2008 to 2018, where the state did discipline the judge but kept the name and what the judge had done from the public. Nine out of ten judges who were sanctioned went back to work on the bench.",
+ "So you can be standing in front of a judge who has been punished for mistreating people in exactly your position, and the court is under no obligation to tell you. It is worth searching your state judicial conduct commission's website for the judge's name before a hearing. It is also worth filing the complaint even when you expect nothing, because a pattern of complaints is what reporters and appeal lawyers go looking for."],
+ ["reuters"], [], via="search")
 
-# ---- Australia
-e("private_prisons", "AUS",
-  "Australia holds a larger share of its prisoners in private prisons than any other country: 19 per cent of 28,711 prisoners in 2011, on The Sentencing Project's comparison. The privately held population grew 95 per cent between 1998 and 2011, against 50 per cent for the publicly held. Its immigration detention system is run entirely by private contractors.",
-  ["igt"], [("igt", "19 percent"), ("igt", "wholly private"), ("igt", "95 percent increase")])
-e("children", "AUS",
-  "The age of criminal responsibility in most Australian jurisdictions is 10. About 700 children aged 10 to 17 are locked up, and more than 60 per cent of them are First Nations children. In Western Australia the authorities have held children in a cellblock of an adult men's prison.",
-  ["hrwau"], [("hrwau", "About 700 children"), ("hrwau", "over 60 percent"), ("hrwau", "adult men")])
-e("mand_min", "AUS",
-  "Western Australia introduced a mandatory 12-month sentence for a third burglary offence in 1996. The Northern Territory followed in 1997 with mandatory 'three strikes' terms for property offences, which raised the incarceration rate of Indigenous women by 223 per cent.",
-  ["mandwiki"], [("mandwiki", "223%"), ("mandwiki", "Western Australia")])
+e("private_prisons", "USA", [
+ "Twenty-seven states and the federal government pay companies to run prisons for them. In 2022 those prisons held 90,873 people, about 8 per cent of everyone in state and federal prison. The company is paid a daily rate for each person, so an empty bed is lost income.",
+ "The part to read is the contract. When the research group In the Public Interest got hold of private prison contracts and went through them, 65 per cent contained a promise by the government to keep the place between 80 and 100 per cent full, or pay for the empty beds anyway. Three in Arizona promised 100 per cent. In Colorado crime had fallen by a third over ten years, which should have saved money, and instead taxpayers paid an extra 2 million dollars because an occupancy promise covering three private prisons still had to be met.",
+ "Think about what that does to a legislature considering shorter sentences. Every reform that keeps people out of prison now comes with a bill for the beds they are not sleeping in. These contracts are public documents. If your state uses private prisons you can request the contract from the department of corrections and look for the words occupancy guarantee or minimum payment. Who owns these companies, and what else they sell, is mapped separately in The Captive Market."],
+ ["sppriv", "itpi"], [("sppriv", "90,873"), ("itpi", "65 percent"), ("itpi", "between 80% and 100%"), ("itpi", "100% quota"), ("itpi", "additional $2 million"), ("itpi", "dropped by a third")])
 
-# ---- United Kingdom
-e("private_prisons", "GBR",
-  "England and Wales had 14 private prisons by 2012: six run by G4S, five by Serco and four by Sodexo. Together they held roughly 14 per cent of the prison population, up from 8 per cent in 2000. In Scotland 17 per cent of prisoners were held privately in 2011, against 9 per cent in 2000. Across the United Kingdom, 73 per cent of immigration detainees were held by private companies.",
-  ["igt"], [("igt", "roughly 14 percent"), ("igt", "73 percent"), ("igt", "17 percent of Scotland")])
+e("prison_labour", "USA", [
+ "The Thirteenth Amendment ended slavery in the United States with one exception, written into the sentence itself: punishment for a crime. Around 800,000 people in prison work, about two in every three. They cook, clean, do the laundry and repair the building, and the prison could not open in the morning without them. That work is worth more than 9 billion dollars a year to the prison system.",
+ "In most states they are paid between 15 and 52 cents an hour for it. In Alabama, Arkansas, Florida, Georgia, Mississippi, South Carolina and Texas, most prison jobs pay nothing at all. The prison can then take up to 80 per cent of the wage for court costs, taxes and room and board. Put that next to a prison shop price, a few dollars for soap or a phone call home, and a person can work a full week and not be able to ring their children.",
+ "It is not really a job you can turn down. Three in four of those surveyed said that refusing to work, or being unable to, gets you punished: solitary confinement, a longer time inside, or no family visits. They are also shut out of the minimum wage, the right to form a union and most workplace safety law, often while doing dangerous work with little training. When a sentence ends, they leave with almost nothing saved. Worth Rises puts the wages kept from them and their families at up to 18 billion dollars a year."],
+ ["aclu", "wr"], [("aclu", "800,000"), ("aclu", "between 15 and 52 cents"), ("aclu", "$9 billion"), ("aclu", "76 percent"), ("aclu", "unable to unionize"), ("wr", "$18 billion")])
 
-# ---- Israel / occupied Palestinian territory
-e("admin_det", "ISR",
-  "At the end of June 2026 the Israel Prison Service was holding 3,198 Palestinians in administrative detention, with no charge and no trial, B'Tselem reports. HaMoked's December 2026 figures give 2,987 administrative detainees and a further 1,458 people held as 'unlawful combatants'. Human Rights Watch notes that the detention orders rest largely on secret evidence.",
-  ["btselem", "hamoked", "hrwil"], [("btselem", "3,198"), ("hamoked", "2,987 administrative detainees"), ("hrwil", "secret evidence")])
-e("special_courts", "ISR",
-  "In the occupied West Bank, Israeli authorities apply Israeli civil law to settlers and military law to Palestinians, who are tried in military courts.",
-  ["hrwil"], [("hrwil", "try them in military courts")])
-e("deaths", "ISR",
-  "At least 75 Palestinians have died in Israeli detention since 7 October 2023, Human Rights Watch reports, and the authorities have often withheld the bodies.",
-  ["hrwil"], [("hrwil", "At least 75 Palestinians have died in detention")])
+e("pay_stay", "USA", [
+ "Many American states charge prisoners rent. It is called pay-to-stay, and the rate runs from 20 to 80 dollars a day. Nobody in prison earns that, so it builds up as a debt, and after a few years it can pass 100,000 dollars.",
+ "Then the state collects. It sues the person in civil court, where there is no right to a free lawyer, and takes what it can find: wages, a pension, a tax refund, benefits. The bill often lands just as somebody has got a job and a room and is trying to stand up straight. There are people who did their time decades ago and are still paying for the bed.",
+ "It makes very little sense even as bookkeeping, since the state has already paid for the prison and most of these debts can never be paid. What it does reliably is follow people out of the gate. If you or a relative is leaving prison in the United States, ask in writing whether a pay-to-stay bill exists and how much it is, because people regularly find out only when the lawsuit arrives."],
+ ["rutgers"], [("rutgers", "sue incarcerated people in civil court"), ("rutgers", "$20 to $80 a day"), ("rutgers", "$100,000"), ("rutgers", "tax refunds")])
 
-# ---- Turkey
-e("jud_capture", "TUR",
-  "On 16 July 2016, the day after a failed coup attempt, Turkey's Supreme Board of Judges and Prosecutors removed 2,745 judges from duty and ordered them detained.",
-  ["trwiki"], [("trwiki", "2,745")])
+e("solitary", "USA", [
+ "Solitary confinement means a cell about the size of a parking space, for 22 hours or more a day, with nobody to talk to. On any given day at least 122,840 people in American prisons and jails are living like that, roughly one in every sixteen prisoners. The people who did the counting say it is too low, because it leaves out lockdowns and the many units that do the same thing under another name.",
+ "It does real injury. The evidence points to lasting psychological, neurological and physical harm and much higher rates of suicide, and it does not make prisons less violent. The United Nations standard for prisons says nobody should be held this way for more than 15 days in a row.",
+ "You do not need to have attacked anybody to end up there. In most prisons it is ordered by staff after an internal hearing, with no judge and no lawyer, for breaking a prison rule, and sometimes for what is described as your own protection. Most people held in solitary will one day be released, some of them straight from that cell to the street."],
+ ["solitary", "mandela"], [("solitary", "122,840"), ("solitary", "6.08 percent"), ("solitary", "increases suicide rates"), ("mandela", "15 consecutive days")])
 
-# ---- Singapore, Thailand
-e("corporal", "SGP",
-  "Singapore's courts sentence men under 50 to caning for a wide range of offences, up to 24 strokes per trial, always on top of a prison term. Caning is mandatory for certain offences, including rape, drug trafficking, illegal moneylending, and for foreigners who overstay by more than 90 days.",
-  ["sgwiki"], [("sgwiki", "24 strokes"), ("sgwiki", "overstay by more than 90 days")])
-e("death", "SGP",
-  "Fifteen of the 17 people Singapore executed in 2025 had been convicted of drug offences, on Amnesty International's count.",
-  ["amnff", "amn"], [("amn", "Singapore 17")], via="fetch+search")
-e("status_crimes", "THA",
-  "Section 112 of Thailand's Criminal Code punishes insulting the monarchy with three to fifteen years in prison for each count. In January 2024 the Chiang Rai Provincial Court sentenced the activist Mongkhon Thirakot to 50 years for online posts, the longest sentence yet imposed under the law.",
-  ["thwiki"], [("thwiki", "three to fifteen years"), ("thwiki", "50 years")])
+e("sexual", "USA", [
+ "In 2020 there were 36,264 reports of sexual abuse or harassment in American prisons and jails. Of those, 8,628 were reports of sexual misconduct by staff, who hold the keys and can write the disciplinary charge, and whose consent law treats as meaningless for exactly that reason: a prisoner cannot freely say yes to a guard.",
+ "The prison investigates itself. Its own staff decide whether your report is upheld. Notice how the abuse comes to light. When one prisoner abuses another, the victim reports it in nearly 82 per cent of cases. When it is a member of staff, the victim reports it in only 38 per cent. People work out quickly what it costs to accuse the person who controls your food, your phone calls and your release date.",
+ "So read the official number as the count of people who believed reporting was worth the risk. A federal law, the Prison Rape Elimination Act, requires facilities to publish audits, and they are usually on the prison system's website. They are worth reading if somebody you love is being sent there."],
+ ["bjs"], [("bjs", "36,264"), ("bjs", "8,628 of staff sexual misconduct"), ("bjs", "nearly 82%"), ("bjs", "38% of staff-on-inmate")])
 
-# ---- Iran, Saudi Arabia
-e("death", "IRN",
-  "Iran carried out at least 2,159 executions in 2025, the most Amnesty International has recorded there since 1981 and about four in five of all executions it recorded worldwide. Amnesty counted 998 of them as being for drug offences. Scores of people remain on death row for crimes committed as children.",
-  ["amnff", "amn", "hrwir"], [("amn", "Iran 2,159+"), ("hrwir", "crimes committed as children")], via="fetch+search")
-e("death", "SAU",
-  "Saudi Arabia carried out at least 356 executions in 2025. Amnesty International counted 240 of them, about two in three, as being for drug offences.",
-  ["amnff", "amn"], [("amn", "Saudi Arabia 356+")], via="fetch+search")
+e("race", "USA", [
+ "Black Americans are held in state prisons at nearly five times the rate of white Americans. One in every 81 Black adults in the country is in a state prison tonight. In Wisconsin it is one in 36. In twelve states more than half the prison population is Black.",
+ "It is easy to hear that as a statement about who commits crime, so it helps to walk through the stages. Police decide which streets to patrol. Prosecutors decide whether the same conduct is charged as a felony. A judge decides who waits in jail, and money decides who gets out. Legislatures decided that some drugs carry far longer terms than others. A small tilt at each stage multiplies through to the last one, and nobody along the way needs to think of themselves as prejudiced for it to come out like this.",
+ "The gap is much wider in some states than in others. Seven, including California, Connecticut and New Jersey, hold Black residents at more than nine times the white rate. That variation tells you law and policy are doing a lot of the work. Nine states have also cut their prison population by 30 per cent or more in recent years, which shows the numbers move when somebody decides to move them."],
+ ["color"], [("color", "nearly 5 times the rate"), ("color", "one in 81"), ("color", "one of every 36"), ("color", "larger than 9 to 1"), ("color", "In 12 states, more than half"), ("color", "by 30% or more")])
 
-# ---- Philippines
-e("money_bail", "PHL",
-  "The Philippines is the only country other than the United States with a commercial surety bail system, in which a private company posts bail for a fee.",
-  ["bailwiki"], [("bailwiki", "Only the Philippines")])
-e("pretrial", "PHL",
-  "The community journalist Frenchie Mae Cumpio was still in pre-trial detention five years after her arrest on firearms and terrorism-financing charges.",
-  ["hrwph"], [("hrwph", "five years after police arrested")])
-SRC["hrwph"] = ["Human Rights Watch, World Report 2026: Philippines", "https://www.hrw.org/world-report/2026/country-chapters/philippines"]
+e("children", "USA", [
+ "A child in the United States can be tried as an adult, sentenced as an adult and, in some states, told they will die in prison. Until 2012, 28 states and the federal government had laws under which that last sentence was automatic for certain crimes. The judge was not permitted to take the child's age into account.",
+ "The Supreme Court stopped the automatic version in a case called Miller v. Alabama, on the ground that children are different: more impulsive, easier to push into things, and more able to change. It did not ban the sentence. A judge may still choose it, and in 2021 the Court ruled that the judge does not first have to find that the child is beyond rehabilitation.",
+ "The children who get these sentences were very often being hurt at home before they ever hurt anybody. If this matters to you, the decision sits with your state legislature. A state can abolish life without parole for children with a single ordinary statute, and many already have."],
+ ["jlwop"], [("jlwop", "28 states"), ("jlwop", "permanent incorrigibility"), ("jlwop", "victims of abuse themselves")])
 
-# ---- Haiti, Brazil, Egypt, Bangladesh
-e("pretrial", "HTI",
-  "As of September 2025 Haiti's prisons held 7,274 people, 81 per cent of them awaiting trial. At least 139 died in detention during the year, most from diseases linked to malnutrition.",
-  ["hrwht"], [("hrwht", "7,274"), ("hrwht", "At least 139 died")])
-e("overcrowd", "BRA",
-  "More than 674,500 people were incarcerated in Brazil as of December 2024, 35 per cent more than the facilities were built to hold.",
-  ["hrwbr"], [("hrwbr", "674,500"), ("hrwbr", "35 percent")])
-e("pretrial", "EGY",
-  "Egyptian authorities renew pre-trial detention by video link, without bringing the detainee before a judge, and bring new charges identical to earlier ones in order to keep critics in detention.",
-  ["hrweg"], [("hrweg", "video conference"), ("hrweg", "in order to keep critics in detention")])
-e("deaths", "EGY",
-  "As of September, 44 detainees had died in custody in Egypt in 2025, according to the Committee for Justice.",
-  ["hrweg"], [("hrweg", "44 detainees had died in custody")])
-e("pretrial", "BGD",
-  "Hundreds of Awami League leaders, members and supporters are in custody as murder suspects, held without trial and routinely denied bail. The practice of adding hundreds of unnamed individuals as suspects to a single criminal complaint has continued under the interim government.",
-  ["hrwbd"], [("hrwbd", "routinely denied bail"), ("hrwbd", "hundreds of unnamed individuals")])
+e("disenfranch", "USA", [
+ "Forty-eight American states take away your vote after a felony conviction, for some period. In the 2024 election about 4 million people could not vote for that reason. Seven in ten of them were not in prison. They were living at home, working and paying tax.",
+ "Florida is the place to study. In 2018 its voters approved a constitutional amendment giving the vote back to most people who had finished their sentences. The next year the legislature passed a law saying a sentence is not finished until every court fee and fine is paid. More than 961,000 Floridians are still barred, and about 730,000 of them have completed their sentences. In Florida and Tennessee one adult in every 17 cannot vote.",
+ "This is unusual. Of 138 countries whose laws were compared by Human Rights Watch, The Sentencing Project and the ACLU, 73 never or rarely take away the vote because of a conviction. The practical effect is that the people who know most about police, courts and prisons have no say in electing the sheriff, the prosecutor, the judge or the legislators who write the sentences. If you have a conviction, do not assume you are barred. The rules differ in every state, and many people who could vote have been told they cannot."],
+ ["locked", "outstep"], [("locked", "4 million"), ("locked", "48 U.S. states"), ("locked", "Seven out of 10"), ("locked", "730,000 Floridians"), ("locked", "over 961,000"), ("locked", "one of every 17 adults"), ("outstep", "73 of the 138")])
 
-# ---- military and mass trials
-e("special_courts", "PAK",
-  "In May 2025 Pakistan's Supreme Court ruled that military courts could try civilians over the protests of 9 May 2023. The hearings were held in secret, and the courts announced verdicts for 85 civilians already in custody.",
-  ["hrwpk"], [("hrwpk", "military courts could try civilians"), ("hrwpk", "85 civilians")])
-e("special_courts", "UGA",
-  "On 31 January 2025 Uganda's Supreme Court ruled military trials of civilians unconstitutional and banned them. The government then reinstated them. Military courts have been used against President Museveni's political opponents, including the former presidential candidate Kizza Besigye, and one sentenced his lawyer, Eron Kiiza, to nine months for contempt.",
-  ["hrwug"], [("hrwug", "the Supreme Court banned military trials of civilians"), ("hrwug", "reinstated the trial of civilians before military tribunals")])
-e("special_courts", "TUN",
-  "In the 'Conspiracy Case' a Tunisian court sentenced opponents of President Kais Saied on state security and terrorism charges in a mass trial that lasted three sessions, without giving the defendants an adequate chance to present a defence.",
-  ["hrwtn"], [("hrwtn", "mass trial after just three sessions")])
-e("special_courts", "MMR",
-  "Myanmar's junta tries politically sensitive cases in special closed courts inside prisons, and uses closed military tribunals in townships under martial law.",
-  ["hrwmm"], [("hrwmm", "special closed courts inside prisons")])
+# =========================================================== El Salvador
+e("admin_det", "SLV", [
+ "In March 2022, after a weekend of gang killings, El Salvador's government declared a state of exception. It was meant to last thirty days and has been renewed every month since. Under it the police can arrest you without a warrant, and the ordinary protections that start at the moment of arrest are suspended.",
+ "Security forces have now detained more than 93,000 people, including more than 3,000 children. About 120,000 people are in prison, in a country of six million. Before the emergency the figure was about a third of that. Hundreds have died in custody; Amnesty International had counted at least 470 by July 2026.",
+ "The murder rate has fallen a long way, and many Salvadorans who lived under the gangs support what was done. Hold that next to what it takes to be arrested. Police officers told Human Rights Watch that many of their reports rest on things like anonymous calls, and that they had arrest quotas to fill. Once the rules that make police explain an arrest are gone, they are gone for everybody, and the person who was never in a gang has no way to prove it."],
+ ["hrwsvmass", "hrwsv", "amnsv"], [("hrwsvmass", "over 93,000 people"), ("hrwsvmass", "3,000 children"), ("hrwsvmass", "120,000 people"), ("hrwsvmass", "tripling the prison population"), ("hrwsvmass", "arrest quota"), ("hrwsvmass", "anonymous calls")], via="fetch+search")
 
-# ---- migrants
-e("migrants", "MYS",
-  "Malaysia was holding about 18,000 migrants, refugees and asylum seekers in immigration detention centres as of July 2025, without judicial oversight and with no limit on how long. The government has denied the UN refugee agency access to the centres since 2019.",
-  ["hrwmy"], [("hrwmy", "18,000"), ("hrwmy", "indefinite detention")])
-e("migrants", "CAN",
-  "Canada sets no time limit on immigration detention; people can be held for months or years, including in solitary confinement. In September 2025 Ontario became the last province to stop the border agency from holding migrants in provincial jails. In July the agency began holding them at a federal prison in Sainte-Anne-des-Plaines, Quebec.",
-  ["hrwca"], [("hrwca", "no time limits on immigration detention"), ("hrwca", "Sainte-Anne-des-Plaines")])
+e("special_courts", "SLV", [
+ "Since early 2026 El Salvador has been trying the people it swept up, hundreds at a time. Human Rights Watch read four indictments that between them accused more than 600 people, and one ruling that sentenced more than 120 at once.",
+ "A criminal trial is supposed to answer one question, which is whether this person did this thing. You cannot answer that for 300 people in one sitting. Lawyers described public defenders being given a few minutes for dozens of clients, and prosecutors reading from police reports that called people collaborators or lookouts without saying what each of them had done. The judges' names are kept secret, even from the defence. One judge opened a mass hearing by announcing that they were there to convict all members of the gang.",
+ "If you are one of the people on that screen, and you were selling fruit on the wrong corner on the wrong afternoon, there is no moment in the day when anybody asks you about it. You are convicted as part of a list. A guilty person is convicted the same way, which means the families of the gangs' victims do not learn who killed their relatives either."],
+ ["hrwsvmass"], [("hrwsvmass", "four indictments covering over 600 defendants"), ("hrwsvmass", "over 120 people"), ("hrwsvmass", "We are here to convict all MS-13 members"), ("hrwsvmass", "has not been disclosed")])
 
-# ---- other
-e("children", "ECU",
-  "In 2025 Ecuador's National Assembly amended the Child and Adolescent Code to raise the maximum sentence for children convicted of crimes tied to the declared 'internal armed conflict' from 8 to 15 years, and to bar any measure other than incarceration for children sentenced to five years or more.",
-  ["hrwec"], [("hrwec", "from 8 to 15 years")])
-e("deaths", "NIC",
-  "At least six political prisoners have died in custody in Nicaragua since 2019. In August 2025 the lawyer Carlos Cardenas and the opposition figure Mauricio Alonso died in custody after weeks in which the authorities would not say where they were.",
-  ["hrwni"], [("hrwni", "At least six political prisoners have died in custody since 2019")])
-e("deaths", "TJK",
-  "Five ethnic Pamiri activists died in custody in Tajikistan in the first half of 2025.",
-  ["hrwtj"], [("hrwtj", "five ethnic Pamiri activists died")])
-e("jud_capture", "GTM",
-  "Human Rights Watch reports that opaque selection of justice officials, political pressure and corruption continue to undermine the independence of Guatemala's judges.",
-  ["hrwgt"], [("hrwgt", "Opaque selection processes for justice officials")])
-e("admin_det", "IND",
-  "Activists, students among them, are held in Indian jails without charge under the country's counterterrorism law.",
-  ["hrwin"], [("hrwin", "without charge under India")])
+e("jud_capture", "SLV", [
+ "To see how the mass trials became possible, go back to 2021. In May of that year a new pro-government majority in the legislature removed all five judges of the Constitutional Chamber, the court that can strike down a law, along with the attorney general, and put in replacements. In September it passed laws letting the Supreme Court and the attorney general dismiss any judge or prosecutor aged 60 or over and transfer others to new posts.",
+ "On paper the country still has courts. What changed is what happens to a judge who says no. Since then, independent judges have been retired or moved, and those who remain have seen it. When the emergency was declared the following year, the one court that could have asked whether it was lawful had already been replaced."],
+ ["hrwsv"], [("hrwsv", "all five judges"), ("hrwsv", "aged 60 or older"), ("hrwsv", "dismiss or reassign independent judges")])
 
-# hand overview paragraphs (shown after the data paragraph)
+e("children", "SLV", [
+ "In February 2025 El Salvador changed its juvenile law so that children held for organised crime offences can be moved into adult prisons, in a separate wing. More than 3,000 children have been detained under the state of emergency.",
+ "International rules say children must be kept apart from adults in custody, and the reason is practical. A 15-year-old in an adult prison has no school and nobody trained to deal with children, and depends for safety on the gate between two wings staying shut. The prisons they are being moved into hold more than twice the number of people they were built for."],
+ ["hrwsv", "hrwsvmass"], [("hrwsv", "Juvenile Criminal Law"), ("hrwsv", "adult prisons"), ("hrwsvmass", "3,000 children"), ("hrwsv", "more than double the country")])
+
+# =========================================================== Mexico
+e("auto_remand", "MEX", [
+ "Normally, before you are jailed to await trial, a judge has to ask whether you are likely to run or to hurt somebody. Mexico's Constitution contains a list of crimes for which the judge may not ask. If the prosecutor accuses you of something on the list, you go to jail until the trial is over. It is called prision preventiva oficiosa, automatic pre-trial detention, and it means the accusation itself puts you inside.",
+ "Daniel Garcia Rodriguez and Reyes Alpizar Ortiz were held that way for more than 17 years before a verdict. The Inter-American Court of Human Rights, whose rulings Mexico has agreed to obey, took their case and ruled in January 2023 that automatic detention breaks the American Convention on Human Rights. It has now told Mexico twice to get rid of it.",
+ "Mexico's Congress has gone the other way. It has passed a series of laws making the list longer, the latest in April 2025, and in September 2025 it made it harder to ask a court to order somebody's release. About four in ten people in Mexican prisons have not been sentenced. If you are poor and someone with influence accuses you of the right crime, the case against you never has to be good enough to win. It only has to be filed."],
+ ["iachr", "hrwmx"], [("iachr", "más de 17 años"), ("hrwmx", "expand mandatory pretrial detention"), ("hrwmx", "twice ordered Mexico"), ("hrwmx", "harder for people to request injunctions"), ("hrwmx", "Around 40 percent")])
+
+e("jud_elect", "MEX", [
+ "Mexico is replacing every judge in the country by popular vote. A constitutional amendment passed in September 2024 ordered all of them, from local courts up to the Supreme Court, to step down and run for election or leave. The first round in June 2025 filled half the judiciary, 881 federal judgeships and the whole Supreme Court among them. The rest follow in 2027.",
+ "People had real complaints about the old courts. Try, though, to picture the ballot. Voters were asked to choose among long lists of names most had never heard of, for jobs most could not describe, and turnout was low. A judge who needs votes also needs money and protection to campaign, and in a country with armed criminal groups there are people ready to offer both.",
+ "The amendment also set up a new Judicial Disciplinary Tribunal with broad power to punish or remove judges. If your case is against the government, or against somebody the government likes, the person hearing it now has two things to worry about: the next election and that tribunal."],
+ ["hrwmx"], [("hrwmx", "881 federal judges"), ("hrwmx", "Judicial Disciplinary Tribunal"), ("hrwmx", "low turnout"), ("hrwmx", "popular elections in 2025 and 2027")])
+
+# =========================================================== Japan
+e("incommunicado", "JPN", [
+ "In Japan the police can hold and question you for up to 23 days before anybody has to charge you with a crime, and your lawyer is not allowed in the room. When the 23 days are up they can arrest you again on a related accusation and start a fresh 23. You are usually held at the police station itself, by the people who are questioning you.",
+ "If you stay silent, or say you did not do it, you are likely to be refused bail after you are charged as well, because the court treats denial as a sign you might tamper with the evidence. Admit it, and bail becomes possible. Japanese lawyers call this hostage justice: you are the hostage, and the confession is what buys your release. Human Rights Watch recorded one parent, held for about nine months after a baby's death, who was told by prosecutors that the other parent would be charged if there was no confession.",
+ "Imagine losing your job in week two and your flat in month three, seeing your family through glass or not at all, and being told every day that this stops when you sign. People sign. In March 2025 four people who had been through it took the government to court in Tokyo, the first case of its kind, arguing that the law allowing it breaks the Constitution."],
+ ["hrwjp23", "hrwjp"], [("hrwjp23", "23 days"), ("hrwjp", "hostage justice"), ("hrwjp", "four former detainees"), ("hrwjp23", "approximately nine months")])
+
+e("conv_rate", "JPN", [
+ "If your case goes to trial in Japan, the chance of conviction is 99.8 per cent. Japanese prosecutors explain that they are careful and only charge cases they are sure of, and there is some truth in that, because they drop a great many.",
+ "Look at what follows from it. If nearly everyone charged is convicted, the real decision is the one the prosecutor makes alone, in an office, with no defence lawyer present and nothing published. The trial that comes afterwards confirms it. It also puts a judge in an odd position: acquitting somebody means telling the prosecution service it made the kind of mistake it says it does not make.",
+ "Put the number next to how the evidence is gathered. Many of these cases rest on a confession obtained during weeks of questioning without a lawyer. A very high conviction rate can mean the police always find the right person. It can also mean the system has no working way of noticing when they have not."],
+ ["hrwjp23"], [("hrwjp23", "99.8 percent conviction rate"), ("hrwjp23", "question them without a lawyer")])
+
+e("death", "JPN", [
+ "People on death row in Japan are not told the date. They find out on the morning it happens, hours before. Their families and lawyers are told afterwards. There were 105 people living that way at the last count, and one was executed in 2025.",
+ "In daily terms it means that for years, in some cases decades, every set of footsteps in the corridor in the morning might be for you. The government says advance notice would distress prisoners. The secrecy also means no lawyer can go to a court that morning to ask for a stay."],
+ ["hrwjp"], [("hrwjp", "only on the day it takes place"), ("hrwjp", "105 people remained on death row")])
+
+# =========================================================== China
+e("conv_rate", "CHN", [
+ "In 2022 Chinese courts convicted 99.975 per cent of the people put on trial, by the count of the group Safeguard Defenders, working from the courts' own annual reports. In other words, of every 4,000 people who stood trial, one was found not guilty. In 2013 it was 825 acquittals out of 1.16 million defendants, and it has become rarer since.",
+ "A Chinese criminal court does not work as a contest in which two sides argue and the judge decides. Police, prosecutors and courts answer to the same Communist Party committees, and by the time a case reaches a judge the important people have already agreed on it. An acquittal would mean that the police, the prosecutor and the officials above them had all been wrong.",
+ "For the person in the dock, what there is to fight over is the length of the sentence. Lawyers know it, and often advise pleading guilty and showing remorse. Anyone who insists on innocence gets the same verdict and risks a longer term for a bad attitude."],
+ ["convwiki"], [("convwiki", "99.975%"), ("convwiki", "825 people acquitted")])
+
+e("death", "CHN", [
+ "China is believed to execute more people than any other country, and it will not say how many. The number is a state secret by law. Amnesty International stopped publishing an estimate years ago and says only that it believes the figure runs into the thousands each year. So whenever you read a world total for executions, including the one on this map, remember that the largest number in it is missing.",
+ "Secrecy does a job here. Without a count nobody can ask whether executions are going up or down, whether they fall mostly on the poor or on a particular province, or how many were mistakes."],
+ ["amn"], [("amn", "classified as a state secret")])
+
+# =========================================================== Russia, Georgia
+e("plea", "RUS", [
+ "In 2008, 37 per cent of Russian criminal cases were settled through a guilty plea in exchange for a lighter sentence. Six years later it was 64 per cent. By then nearly two thirds of cases were going through a procedure where the evidence is not examined in court.",
+ "The offer is simple. Agree to what the investigator has written and the law caps your sentence at a fraction of the maximum. Refuse, and you face the full range in courts that almost never acquit. When losing is nearly certain, a discount is hard to turn down, whether or not you did it. And for the investigator the deal has an extra attraction: nobody will ever look closely at how the case was put together, or at how the confession was obtained."],
+ ["ft"], [], via="search")
+e("plea", "GEO", [
+ "Georgia is the clearest example of how quickly a country can stop holding trials. In 2005 12.7 per cent of criminal cases ended that way. By 2012 it was 87.8 per cent.",
+ "It was introduced as a cure for corrupt and slow courts, and it did clear the backlog. It also changed what an arrest means. Once nearly nine cases in ten end in a deal, being arrested and being convicted are close to the same thing, and the only thing left to talk about is the price. If you want to know what happens when a government promises to speed up justice by letting people plead out, these seven years in Georgia are the place to look."],
+ ["ft"], [], via="search")
+e("status_crimes", "RUS", [
+ "In May 2025 a Russian military court gave Sergei Veselov 13 years in prison. Veselov had written on the wall of a bus shelter roughly how many Russian soldiers had been killed in Ukraine. That is the whole offence: a number, on a wall, that the government did not want written down.",
+ "Two kinds of law do most of this work. One makes it a crime to spread what the authorities call false information about the army. The other punishes any dealings with an organisation they have labelled extremist, and it reaches a long way. In April 2025 four journalists got five and a half years each for allegedly producing material for Alexei Navalny's anti-corruption foundation. In January three of Navalny's lawyers were jailed for acting as his lawyers.",
+ "You can see how it spreads. First the person who speaks goes to prison, then the reporter who covers it, then the lawyer who turns up in court. After that there are not many people left who will take the phone call."],
+ ["hrwru"], [("hrwru", "13 years in prison"), ("hrwru", "three lawyers"), ("hrwru", "four journalists to five-and-a-half years")])
+
+# =========================================================== Germany
+e("fines_jail", "DEU", [
+ "Get caught on a German tram without a ticket a few times and a court can fine you. If you cannot pay the fine, you go to prison. The law is section 43 of the Criminal Code and the German word is Ersatzfreiheitsstrafe, substitute imprisonment. The court looked at your case and decided you did not deserve prison. Your bank balance then reversed the decision.",
+ "At the end of 2022 there were 4,679 people in German prisons for that reason alone on a single day. The law was softened from February 2024, so that two days' worth of fine now costs one day in prison where it used to cost one for one, and by the end of 2025 the number had dropped to 2,353. That shows how directly the figure follows the rule. Those are one-day snapshots, and because most of these stays are short, far more people pass through in a year. The government told parliament it cannot say how many.",
+ "The people this catches are mostly those who do not open their post: people who are homeless, addicted, ill or drowning in other debts. Anyone in this position can usually ask to pay in instalments or work the fine off, and local advice centres will help with the letter, but somebody has to ask before the police come."],
+ ["bt"], [("bt", "4.679"), ("bt", "2.353"), ("bt", "1. Februar 2024")])
+
+# =========================================================== Australia
+e("children", "AUS", [
+ "In most of Australia a child can be arrested, charged and locked up at the age of ten. That is year four or five of primary school. About 700 children aged 10 to 17 are behind bars, and more than six in ten of them are First Nations children, who make up a small share of Australia's children overall.",
+ "Some states have been making it tougher. Queensland runs what it calls adult crime, adult time: children convicted of certain offences get adult penalties, up to life, and in May 2025 it added 20 more offences to the list. In Tasmania children have been held in police watch houses where they cannot be properly kept apart from adults, and in Western Australia the authorities put children in a cellblock of an adult men's prison.",
+ "The United Nations committee on children's rights tells countries that nobody under 14 should be treated as a criminal. The reasons are practical. A ten-year-old does not weigh up consequences the way an adult does, and a spell in a cell gives that child a record, a lost school year and a set of older friends."],
+ ["hrwau"], [("hrwau", "About 700 children"), ("hrwau", "over 60 percent"), ("hrwau", "adult men"), ("hrwau", "subjecting them to harsher penalties including life sentences"), ("hrwau", "adding 20 new offenses"), ("hrwau", "at least 14"), ("hrwau", "cannot be adequately separated from adults")])
+e("mand_min", "AUS", [
+ "In 1996 Western Australia passed a law that a third burglary meant at least twelve months in prison, no matter what was taken. The Northern Territory followed in 1997 with fixed terms for property crime, rising each time. The court was not allowed to ask whether the thing taken was a car or a packet of biscuits.",
+ "The rule said nothing about race. What it did was fix a penalty for the kinds of offence that poor people in remote towns were most often charged with, and in the Northern Territory the imprisonment of Indigenous women rose by 223 per cent. That is how a law with no mention of a group in it can land almost entirely on that group. When a politician offers a fixed sentence for a named crime, the useful question is who gets arrested for that crime now."],
+ ["mandwiki"], [("mandwiki", "223%"), ("mandwiki", "Western Australia")])
+e("private_prisons", "AUS", [
+ "Australia keeps a bigger share of its prisoners in private hands than any other country. In 2011 it was 19 per cent, close to one in five, and that group had been growing almost twice as fast as the publicly run one. Every one of its immigration detention centres is run by a contractor.",
+ "Governments like these contracts because the company pays to build the prison and the cost is spread over decades. The other side of it is that the staff work for the company, the incident reports are written by the company, and much of the contract can be withheld as commercially confidential. If something goes wrong inside, a family asking questions is sent from the department to the contractor and back. The firms involved are mapped in The Captive Market."],
+ ["igt"], [("igt", "19 percent"), ("igt", "wholly private"), ("igt", "95 percent increase")])
+
+# =========================================================== United Kingdom
+e("private_prisons", "GBR", [
+ "By 2012 England and Wales had 14 private prisons holding roughly 14 per cent of all prisoners, up from 8 per cent in 2000. Scotland held 17 per cent privately. Immigration detention went further: 73 per cent of the people held for their papers were held by a company.",
+ "The argument was that business would do it cheaper and better. The research collected by The Sentencing Project finds no reliable saving and no better results, and the reason is not mysterious. Most of the cost of a prison is wages. If you are paid a fixed price per prisoner, the way to make money is fewer officers, paid less, who leave sooner. For the person in the cell that means more hours locked in, because there is nobody to unlock the door, and less chance that somebody notices when they are in trouble. Which firms hold the contracts is mapped in The Captive Market."],
+ ["igt"], [("igt", "roughly 14 percent"), ("igt", "73 percent"), ("igt", "17 percent of Scotland"), ("igt", "perform no better")])
+
+# =========================================================== Israel
+e("admin_det", "ISR", [
+ "Administrative detention means a military commander signs an order and you go to prison. There is no charge and no trial. You and your lawyer are told there is secret evidence that you are a danger, and you are not told what it is. The order lasts up to six months, and when it runs out it can be renewed, again and again.",
+ "At the end of June 2026 Israel was holding 3,198 Palestinians this way. At the start of 2021 it was 486. The December 2026 count is 2,987, and a further group from Gaza is held under a separate law for what it calls unlawful combatants, which gives even fewer protections. Add the people awaiting trial, and far more Palestinians are in Israeli prisons without a conviction than with one.",
+ "Think through how you would defend yourself. You cannot offer an alibi, because you have not been told what you are supposed to have done or when. You cannot question the informer. Your family cannot count the days, because there is no date. The law of war does allow detention without trial in rare cases and for a short time. Here it is used on thousands of people as a matter of routine."],
+ ["btselem", "hamoked", "hrwil"], [("btselem", "3,198"), ("btselem", "486 (485)"), ("hamoked", "2,987 administrative detainees"), ("hamoked", "1,549 sentenced prisoners"), ("hrwil", "secret evidence")])
+e("special_courts", "ISR", [
+ "Two people can be arrested on the same road in the West Bank for the same act and be taken to two different legal systems. An Israeli settler goes before a civilian court in Israel, with the protections Israeli citizens have. A Palestinian goes before a military court, where the judge and the prosecutor are both army officers.",
+ "It touches ordinary things: how long you can be held before seeing a judge, when a child may be questioned and who may be present, what counts as an offence. Joining a banned organisation or holding an unlicensed protest can be a crime under military orders that an Israeli neighbour is not subject to. Human Rights Watch describes the treatment of Palestinians as amounting to the crime of apartheid."],
+ ["hrwil"], [("hrwil", "try them in military courts"), ("hrwil", "apartheid")])
+e("deaths", "ISR", [
+ "At least 75 Palestinians have died in Israeli custody since 7 October 2023, and in many cases the authorities have kept the body. Without a body there can be no independent examination, so the family is left with the prison's word for what happened.",
+ "Human Rights Watch reports torture, sexual violence, and food and medical care being withheld. On 1 October 2025 more than 11,000 Palestinians were being held, most of them without a conviction. So a large number of the people exposed to these conditions had not been found guilty of anything."],
+ ["hrwil"], [("hrwil", "At least 75 Palestinians have died in detention"), ("hrwil", "more than 11,000 Palestinians"), ("hrwil", "denied adequate food and medical care")])
+
+# =========================================================== Turkey
+e("jud_capture", "TUR", [
+ "On 15 July 2016 part of the Turkish army tried to overthrow the government and failed. By the next day the board that appoints judges had suspended 2,745 of them and ordered their arrest. A list that long takes longer than a night to draw up.",
+ "Losing that many judges in a day does more than empty courtrooms. Every judge left behind, and every new one hired in a hurry, learned what happens to a judge who is thought to be on the wrong side. The accusation was a supposed link to the movement the government blamed for the coup. Afterwards it was these same courts that tried the journalists, teachers and opposition politicians arrested in the same wave."],
+ ["trwiki"], [("trwiki", "2,745")])
+
+# =========================================================== Singapore, Thailand
+e("corporal", "SGP", [
+ "Courts in Singapore can order a man under 50 to be beaten with a rattan cane, up to 24 strokes in one trial, always on top of a prison term. It is done inside the prison, out of public view, by officers trained for it, with a doctor standing by to certify that the prisoner can take it. The cane is long and thick, and the strokes are given to the bare buttocks.",
+ "For some offences the judge has no choice. The list includes rape and drug trafficking, but also unlicensed moneylending and, for foreigners, staying in the country more than 90 days past the end of a visa. So a migrant worker whose permit ran out can be caned for it. Women are exempt, and so are men over 50, which tells you the law itself recognises how severe it is. The prisoner is not told the date in advance. Singapore inherited the punishment from British colonial rule and has widened it since."],
+ ["sgwiki"], [("sgwiki", "24 strokes"), ("sgwiki", "overstay by more than 90 days"), ("sgwiki", "Always ordered in addition to a prison sentence")])
+e("death", "SGP", [
+ "Singapore hanged 17 people in 2025, and 15 of them were convicted over drugs. The law sets a weight, and if you are caught carrying more than that weight you are presumed to be trafficking. It is then up to you to prove otherwise, which turns the usual rule upside down.",
+ "The people caught with the bag are often couriers, who were paid to carry it. Those who organise the trade do not carry bags. In at least three of the 2025 cases the judge found that the person was only a courier, and they were hanged anyway, because under the law the way out needs a certificate from the prosecutor saying the courier gave useful help. The courier who knows least has the least to trade."],
+ ["amnff", "amn"], [("amn", "Singapore 17"), ("amn", "At least three men had been found by the judge to have been")], via="fetch+search")
+e("status_crimes", "THA", [
+ "Section 112 of Thailand's Criminal Code makes it a crime to insult the king, the queen or the heir. Each insult carries three to fifteen years, and each post counts separately. That is how Mongkhon Thirakot, an activist who shared messages on Facebook, was sentenced in January 2024 to 50 years.",
+ "Anybody can file the complaint. It does not have to come from the palace, so the law works as a weapon between neighbours, colleagues and political rivals. Once you are charged, bail is usually refused, and you wait in jail for months. You cannot easily defend yourself by arguing that what you wrote was true, or even repeat it in open court, since repeating it may be another offence. Most people plead guilty because it halves the sentence. Everybody else learns what not to type."],
+ ["thwiki"], [("thwiki", "three to fifteen years"), ("thwiki", "50 years"), ("thwiki", "routinely deny bail")])
+
+# =========================================================== Iran, Saudi Arabia
+e("death", "IRN", [
+ "Iran executed at least 2,159 people in 2025, an average of about six a day. It is the highest number Amnesty International has recorded there since 1981, and it accounts for roughly four in every five executions recorded anywhere that year. At least 998 were for drug offences.",
+ "The trials can be extraordinarily short. Zahra Shahbaz Tabari, sentenced to death in October 2025 for belonging to a banned opposition group, wrote from prison that the trial took ten minutes. Armed rebellion and enmity against God, two charges used against political opponents, are so loosely worded that they can cover almost any contact with the wrong people. Scores of people are on death row for things they did as children.",
+ "So the number tells you about more than crime. A court that can hang somebody after ten minutes, on a charge that can be stretched to fit, is a tool for frightening everyone else, and the count is this high partly because nobody in the process is in a position to slow it down."],
+ ["amnff", "amn", "hrwir"], [("amn", "Iran 2,159+"), ("hrwir", "crimes committed as children"), ("hrwir", "no more than ten minutes")], via="fetch+search")
+e("death", "SAU", [
+ "Saudi Arabia executed at least 356 people in 2025, and 240 of them, two in every three, were convicted of drug offences. Of those 240 people, 188 were foreign nationals, which is 78 per cent. International law keeps the death penalty, where it exists at all, for intentional killing, and carrying drugs is not that.",
+ "Essam Ahmed was an Egyptian fisherman, arrested on his boat in 2021 and executed in December 2025. He said a man with a gun had forced him to carry the drugs, and that he was tortured after his arrest. Think about what being a foreigner means at each step of a case like that. The questioning and the trial are in a language you may not read. Your family is in another country and may not know you have been arrested. In 2023 there were only two executions for drugs in Saudi Arabia. By 2025 there were 240. No new crime was invented in between. The policy changed, and it can change back."],
+ ["amnff", "amn"], [("amn", "Saudi Arabia 356+"), ("amn", "foreign nationals (188, or 78%"), ("amn", "only two in 2023"), ("amn", "Egyptian fisherman Essam Ahmed")], via="fetch+search")
+e("special_courts", "IRN", [
+ "Iran has a separate set of courts, the Revolutionary Courts, for anything the state considers a threat to its security, which in practice includes protest, journalism and belonging to the wrong religion. They are kept apart from the ordinary courts, and the charges they try are the vaguest in the law.",
+ "In October 2025 one of these courts sentenced Zahra Shahbaz Tabari to death on a charge of armed rebellion. Tabari's letter from prison says the hearing lasted no more than ten minutes. That is roughly the time it takes to read out the charge."],
+ ["hrwir"], [("hrwir", "Revolutionary Court sentenced Zahra Shahbaz Tabari"), ("hrwir", "no more than ten minutes")])
+
+# =========================================================== Philippines
+e("money_bail", "PHL", [
+ "The Philippines took its bail system from the United States during American rule, and apart from the United States it is the only country where a private company will put up your bail for a fee. The Constitution promises that bail will not be excessive. In practice a sum that is small change to one person is several months' wages to another, and the one who cannot pay goes into some of the most crowded jails in the world to wait for a court that may be years behind.",
+ "This is a large part of why so many people in Philippine jails have not been convicted. They were offered release, at a price they did not have."],
+ ["bailwiki"], [("bailwiki", "Only the Philippines")])
+e("pretrial", "PHL", [
+ "One case shows how long it can last, and how it can end. Police arrested Frenchie Mae Cumpio, a young community journalist, in February 2020 and charged her with having illegal guns and explosives. A charge of financing terrorism was added the following year. Possession of firearms is not bailable, so she waited in jail for nearly six years.",
+ "In January 2026 the court finally ruled. It acquitted her of the weapons charge, the one that had kept her inside, and convicted her of financing terrorism, with a sentence of 12 to 18 years. So for six years she was held on an accusation that turned out not to stand up, and nobody gives those years back or even says sorry for them. Press freedom groups have condemned the conviction, and her lawyers said they would appeal."],
+ ["hrwph", "cpj"], [("hrwph", "five years after police arrested"), ("cpj", "12 years and five months"), ("cpj", "acquitted Cumpio on a separate charge")])
+
+# =========================================================== Haiti, Brazil, Egypt, Bangladesh, India
+e("pretrial", "HTI", [
+ "In September 2025 Haiti's prisons held 7,274 people, and 81 per cent of them were still waiting for a trial. Gangs control most of the capital, and much of the justice system there cannot work. The cases stop, and the people attached to them stay where they are.",
+ "At least 139 of them died during the year, most from illnesses that come from not having enough to eat. Someone arrested over a stolen phone can die of hunger before a court has opened the file."],
+ ["hrwht"], [("hrwht", "7,274"), ("hrwht", "At least 139 died")])
+e("overcrowd", "BRA", [
+ "Brazil has one of the largest prison populations in the world. Human Rights Watch counted more than 674,500 people in its cells in December 2024, 35 per cent over what the buildings were made for. The World Prison Brief's larger total for the country includes people serving sentences at home.",
+ "Overcrowding here has a particular consequence. When there are too few guards to run a wing, somebody else runs it. Brazil's biggest criminal organisations began inside its prisons, and they still recruit there, because a new prisoner needs a bed, food and protection on the first night, and the gang can provide them. In return it expects loyalty after release. So each additional person sent to an overfull prison for a small drug offence is, in practice, handed to an organisation that is glad to have them."],
+ ["hrwbr"], [("hrwbr", "674,500"), ("hrwbr", "35 percent")])
+e("pretrial", "EGY", [
+ "Egypt's law sets a limit on how long you can be held before trial. The authorities have found a way round it, which Egyptian lawyers call rotation. As the limit approaches, prosecutors open a new case against you with the same accusations, often for things you are supposed to have done while you were already in prison, and the clock goes back to zero.",
+ "The hearings that renew your detention are held by video. You sit in a prison room looking at a screen, often with a guard beside you, which makes it hard to tell the judge that you have been beaten. Houda Abdel Moneim, a lawyer who once sat on the country's own human rights council, finished a five-year sentence in October 2023 and was still in custody two years later. With that available, the state has no need to prove anything. It only has to keep opening files."],
+ ["hrweg"], [("hrweg", "video conference"), ("hrweg", "in order to keep critics in detention"), ("hrweg", "having completed an unjust five-year sentence in October 2023")])
+e("deaths", "EGY", [
+ "By September, 44 people had died in Egyptian custody in 2025, on the count of the Committee for Justice. One recurring cause is being refused medical care. Nobody has to order a death for it to happen. It is enough to leave a sick person without treatment.",
+ "In one prison, Badr 3, several political prisoners reportedly tried to kill themselves over the conditions. What decides whether a sick prisoner lives is often whether the officer on duty lets the doctor in."],
+ ["hrweg"], [("hrweg", "44 detainees had died in custody"), ("hrweg", "attempted suicide in Badr 3")])
+e("pretrial", "BGD", [
+ "In Bangladesh a criminal complaint can name ten people and add three hundred unknown others. Those unnamed places stay open. The police can later decide that you were one of the three hundred, arrest you and refuse to let you go. It gives an officer something to threaten you with, and something to sell.",
+ "The party that ran the country until 2024 used this against its opponents. Since it fell, the same device has been turned on its own members: hundreds of Awami League supporters are being held as murder suspects, without trial and routinely without bail. Changing who is in power changed who is in the cells. The rule that lets it happen was left alone."],
+ ["hrwbd"], [("hrwbd", "routinely denied bail"), ("hrwbd", "hundreds of unnamed individuals")])
+e("pretrial", "IND", [
+ "For some people the wait is deliberate. India's main anti-terrorism law, the Unlawful Activities (Prevention) Act, tells judges to refuse bail if the police version looks true on its face, and the police write that version. Umar Khalid, a former student arrested in September 2020 after protests against a citizenship law, had been in prison for more than five years without a trial when the Supreme Court decided his case and six others in January 2026. It released five of them on strict conditions. It kept Khalid and another activist, Sharjeel Imam, inside.",
+ "The five who were released had also lost more than five years, and there had still been no trial to say whether any of them had done anything. Every other student at a meeting learns from that what it can cost to speak."],
+ ["hrwin", "manorama"], [("hrwin", "over five years in prison without trial"), ("manorama", "denied bail to activists Umar Khalid and Sharjeel Imam")])
+e("deaths", "IND", [
+ "In the first eight months of 2025 India's own National Human Rights Commission registered 1,535 deaths in prisons and 113 in police custody. That is about six prison deaths a day.",
+ "Separate the two figures, because they mean different things. Most deaths in prison are from illness, in crowded buildings where most of the people inside have not been convicted. Deaths in police custody happen in the first hours or days, when a suspect is being questioned. The law requires an inquiry by a magistrate each time, but the officers involved are rarely prosecuted, since that normally needs the government's permission."],
+ ["hrwin"], [("hrwin", "113 deaths in police custody"), ("hrwin", "1,535 deaths in judicial custody")])
+
+# =========================================================== military and mass trials
+e("special_courts", "PAK", [
+ "After supporters of the former prime minister Imran Khan attacked army buildings on 9 May 2023, Pakistan handed civilians over to be tried by the army. In May 2025 the Supreme Court ruled that this was lawful. The hearings were secret, and the verdicts covered 85 civilians.",
+ "Look at who is who in that courtroom. The army is the institution that says it was attacked. The prosecutor is an officer, the judges are officers, and their promotions depend on other officers. Your family cannot come in and the press cannot report it, and the reasons for the verdict are not published. Whatever you did or did not do on that day, the people deciding it work for the other side."],
+ ["hrwpk"], [("hrwpk", "military courts could try civilians"), ("hrwpk", "85 civilians"), ("hrwpk", "held in secret")])
+e("special_courts", "UGA", [
+ "On 31 January 2025 Uganda's Supreme Court said that soldiers may not try civilians, and that it breaks the Constitution. The government's answer was to pass a new law allowing it again.",
+ "The use of these courts is not hard to follow. Kizza Besigye, a former presidential candidate and opponent of President Yoweri Museveni, was brought before one on weapons charges in November 2024. When Besigye's lawyer Eron Kiiza came to the court to represent him, the same court jailed the lawyer for nine months for contempt. At least 44 other civilians, mostly opposition supporters from around the 2021 election, have been imprisoned by military judges. If you are thinking of standing for office, or of defending someone who did, that is the message."],
+ ["hrwug"], [("hrwug", "the Supreme Court banned military trials of civilians"), ("hrwug", "reinstated the trial of civilians before military tribunals"), ("hrwug", "At least 44 other civilians"), ("hrwug", "nine months imprisonment")])
+e("status_crimes", "UGA", [
+ "In August 2025 a Ugandan student, Elson Tumwine, was sentenced to two months in prison over a TikTok video criticising President Museveni and the speaker of parliament. Later the same month Juma Musuuza got twelve months for what the court called hate speech and malicious information about the president and his son.",
+ "The law used is the Computer Misuse Act, which reads as though it were about hacking. Laws on cybercrime have been passed in many countries with that label on the front. It is always worth looking for the clause that covers insulting or malicious messages, because that is the one that gets used on people with a phone and an opinion."],
+ ["hrwug"], [("hrwug", "Elson Tumwine"), ("hrwug", "12 months imprisonment"), ("hrwug", "Computer Misuse Act")])
+e("special_courts", "TUN", [
+ "On 19 April 2025 a court in Tunis sentenced 37 people to between 4 and 66 years in prison. They were opposition politicians, lawyers, activists, researchers and business people, tried together for conspiracy against the state. The whole trial took three sessions, and the defendants never got a proper chance to answer the case against them. On appeal in November, 34 of the sentences were upheld at between 5 and 45 years.",
+ "Two days after the verdict, police arrested one of the defence lawyers, Ahmed Souab, for remarks questioning whether the judges were independent. He was given five years. Tunisia had been the one country to come out of the 2011 uprisings with working elections and a court system people were starting to trust. It took a few years to take that apart, and it was done largely through the courts."],
+ ["hrwtn"], [("hrwtn", "mass trial after just three sessions"), ("hrwtn", "between 4 and 66 years"), ("hrwtn", "34 of the 37"), ("hrwtn", "sentenced him to five years in prison")])
+e("special_courts", "MMR", [
+ "Since the army seized power in Myanmar in 2021 it has arrested more than 30,000 people, among them 625 children. Political cases are heard in special courts inside the prisons, closed to the public, and in townships under martial law by military tribunals.",
+ "Being tried inside the prison means you never leave the custody of the people who arrested you, and there is nobody in the room who does not work for them. Than Htike Myint, a journalist, was beaten during questioning and then sentenced to five years on terrorism charges for having the wrong contacts saved in a phone. The army also arrests parents, partners and children to make a wanted person give themselves up."],
+ ["hrwmm"], [("hrwmm", "special closed courts inside prisons"), ("hrwmm", "more than 30,000 people"), ("hrwmm", "625 children"), ("hrwmm", "Than Htike Myint")])
+
+# =========================================================== migrants
+e("migrants", "MYS", [
+ "Malaysia was holding about 18,000 migrants, refugees and asylum seekers in July 2025, and one in ten was a child. No judge had looked at whether they should be there, and there is no limit on how long it can go on.",
+ "Malaysian law does not recognise refugees at all. Somebody who escaped a massacre in Myanmar is, on paper, the same as somebody who overstayed a holiday. Normally the United Nations refugee agency would go in, find the people who cannot safely be sent home and get them out. Malaysia has not let it into the centres since 2019. A person with nowhere to be deported to can therefore stay in detention for years, for an offence that amounts to having the wrong papers."],
+ ["hrwmy"], [("hrwmy", "18,000"), ("hrwmy", "indefinite detention"), ("hrwmy", "10 percent of detainees were children"), ("hrwmy", "Since 2019")])
+e("migrants", "CAN", [
+ "Canada has no time limit on immigration detention. A person who has not been accused of any crime can be held for months or years while officials try to confirm who they are or arrange a flight, and some have spent part of it in solitary confinement. Many other countries set a limit in law.",
+ "For years the border agency also rented space in provincial jails, so people held over paperwork were locked up beside people awaiting trial for violence. Campaigners took this on one province at a time, and by September 2025 every province had pulled out. In July, though, the agency had opened its own unit inside a federal prison at Sainte-Anne-des-Plaines, Quebec. The campaign is a good example of what works, and the new unit is a good example of why it needs to be followed up."],
+ ["hrwca"], [("hrwca", "no time limits on immigration detention"), ("hrwca", "Sainte-Anne-des-Plaines"), ("hrwca", "solitary confinement")])
+
+# =========================================================== other countries
+e("children", "ECU", [
+ "Ecuador has declared itself to be in an internal armed conflict with its drug gangs, and in 2025 it changed its law on children to match. The longest sentence for a child convicted of a crime linked to that conflict went from 8 years to 15, and for anyone given five years or more the court may no longer choose anything except a locked institution.",
+ "The gangs recruit children on purpose, by threat and with money, since a child is cheap and replaceable. Fifteen years handed to a 14-year-old takes them to 29, in a prison system where the same gangs recruit."],
+ ["hrwec"], [("hrwec", "from 8 to 15 years")])
+e("deaths", "ECU", [
+ "Since January 2024 the army has been in charge of several of Ecuador's prisons. It was sent in after years of massacres between rival gangs. More than 500 prisoners have been killed inside since 2021. Independent monitors now report beatings, prisoners cut off from contact with anyone, and soldiers getting in the way of medical care.",
+ "Meanwhile tuberculosis killed dozens of prisoners in 2025, with an outbreak in Guayaquil. Tuberculosis is curable with ordinary antibiotics. It spreads where people are packed together without air, and it kills where they are not given the pills."],
+ ["hrwec"], [("hrwec", "tuberculosis killed dozens of detainees"), ("hrwec", "obstruction of medical care"), ("hrwec", "the military has overseen several prisons"), ("hrwec", "More than 500 detainees have been killed")])
+e("deaths", "NIC", [
+ "At least six political prisoners have died in custody in Nicaragua since 2019. In August 2025 it happened twice in one month. Carlos Cardenas, a lawyer, and Mauricio Alonso, an opposition figure, were taken away, and for weeks the authorities would not say where they were. Then it emerged that they were dead.",
+ "This is why the law in most countries insists that an arrest be recorded and the family told at once. When nobody will admit to holding you, nobody is responsible for keeping you alive."],
+ ["hrwni"], [("hrwni", "At least six political prisoners have died in custody since 2019"), ("hrwni", "following weeks of enforced disappearance")])
+e("deaths", "TJK", [
+ "Five activists from the Pamiri minority died in prison in Tajikistan in the first half of 2025. The Pamiris live in the mountains of the east, speak their own languages and follow a different branch of Islam, and the government crushed their protests in 2021 and 2022 and then jailed the people it saw as leaders.",
+ "Five deaths in six months is a great many for a group that small. At least six more Pamiri activists are still inside, serving up to 21 years. In March 2025 the president freed 897 prisoners in an amnesty. None of the journalists, activists or opposition politicians was on the list."],
+ ["hrwtj"], [("hrwtj", "five ethnic Pamiri activists died"), ("hrwtj", "897 prisoners"), ("hrwtj", "sentenced to 21 years")])
+e("jud_capture", "GTM", [
+ "Guatemala is an example of courts being turned on the people who tried to clean them up. Ten years ago its prosecutors, working with a United Nations commission, brought down a president and vice president who went to jail for corruption. Since then more than 50 judges, prosecutors and other justice officials have had to flee the country, many facing charges brought by the office they used to work for.",
+ "The lever is the appointment process. Senior judges and the attorney general are picked through committees that the United Nations expert on judges describes as open to interference by corrupt actors. Whoever shapes the committee shapes who gets investigated for the next several years. Jose Ruben Zamora, a newspaper founder whose paper exposed corruption, was sent back to prison in March 2025; a United Nations panel has found the detention arbitrary."],
+ ["hrwgt"], [("hrwgt", "Opaque selection processes for justice officials"), ("hrwgt", "over 50 justice system officials remain in exile"), ("hrwgt", "vulnerable to interference by corrupt actors"), ("hrwgt", "Zamora has been arbitrarily detained")])
+
+# ------------------------------------------------------------------ opening paragraph added for some countries
 OVER = {
- "USA": dict(t="Mass incarceration in the United States costs governments and the families of the people caught up in it at least 182 billion dollars a year, the Prison Policy Initiative calculates. The country has thousands of separate federal, state, local and tribal systems, which together hold nearly 2 million people. The entries below follow a case in order: what the statute fixes in advance, how release before trial is priced, how nine in ten convictions are obtained without a trial, how judges are chosen, and who earns money once the cell door closes.",
+ "USA": dict(t="Nearly 2 million people are locked up in the United States tonight, spread over thousands of separate federal, state, county and tribal systems that each have their own rules. It costs governments and families at least 182 billion dollars a year. Most of what follows can be read as one person's path through it: what the statute has already decided, what it costs to go home after the arrest, why almost nobody has a trial, who the judge owes, and what happens to your wages, your vote and your debts after that.",
             src=["money", "pie"], chk=[("money", "$182 billion"), ("pie", "nearly 2 million people")]),
 }
 
-# ------------------------------------------------------------------ culprits researched by hand
-# prison administrations for every country come from the World Prison Brief in build.py
-CULP_HAND = [
- dict(id="us_geo", n="The GEO Group", k="corp", iso="USA", ad="4955 Technology Way, Boca Raton, FL 33431", pl="Boca Raton, Florida, United States",
-      q="4955 Technology Way, Boca Raton, FL", role="benefits", up=["Private prisons", "Private immigration detention"], m=["GEO Group"],
-      txt="One of the companies that 27 US states and the federal government pay to run prisons. Outside the United States the private prison market is dominated by GEO and two British firms, G4S and Serco; 14 per cent of GEO's revenue came from international services in fiscal year 2012.",
-      src=["sppriv", "igt", "sec_geo"], chk=[("sppriv", "GEO Group"), ("igt", "14 percent of the revenue")]),
- dict(id="us_cxw", n="CoreCivic", k="corp", iso="USA", ad="5501 Virginia Way, Brentwood, TN 37027", pl="Brentwood, Tennessee, United States",
-      q="5501 Virginia Way, Brentwood, TN", role="benefits", up=["Private prisons", "Occupancy guarantees"], m=["CoreCivic", "Core Civic"],
-      txt="Formerly Corrections Corporation of America. One of the companies that 27 US states and the federal government pay to run prisons.",
-      src=["sppriv", "sec_cxw"], chk=[("sppriv", "Core Civic")]),
- dict(id="gb_serco", n="Serco", k="corp", iso="GBR", ad="city-level: head office in Hook, Hampshire", pl="Hook, Hampshire, United Kingdom",
-      q="Hook, Hampshire, United Kingdom", role="benefits", up=["Private prisons", "Private immigration detention"], m=["Serco"],
-      txt="Managed five of the 14 private prisons in England and Wales by 2012 and operates HMP Kilmarnock in Scotland. With G4S and The GEO Group it dominates the private prison market outside the United States.",
-      src=["igt"], chk=[("igt", "Serco manages five"), ("igt", "operated by Serco")]),
- dict(id="fr_sodexo", n="Sodexo", k="corp", iso="FRA", ad="city-level: head office in Issy-les-Moulineaux", pl="Issy-les-Moulineaux, France",
-      q="Issy-les-Moulineaux, France", role="benefits", up=["Private prisons"], m=["Sodexo"],
-      txt="Operated four of the 14 private prisons in England and Wales by 2012, and Addiewell Prison in Scotland.",
-      src=["igt"], chk=[("igt", "Sodexo operates four"), ("igt", "Addiewell")]),
-]
+# practices that belong on this map and are not covered yet (listed in "how complete")
+GAPS = ["legal aid and defence lawyers", "confessions obtained by torture", "unreliable forensic evidence", "jury selection", "parole and probation being revoked", "court fees",
+ "what phone calls and food cost in prison", "medical care inside", "sentences for drug possession", "limits on appeals", "secret evidence", "trials held without the accused",
+ "blasphemy and apostasy laws", "laws against homosexuality", "jail for debt and for vagrancy", "prosecutions for abortion and miscarriage", "property seized without a conviction",
+ "detention in psychiatric hospitals", "people kept in after their sentence ends", "punishment boards inside prisons", "mothers and babies in prison", "conditions on death row",
+ "strip searches", "prisoners held far from their families", "transgender prisoners", "disabled prisoners", "elderly prisoners", "extradition", "courts for the military and the security services trying their own", "compensation for wrongful imprisonment"]
+
+# ------------------------------------------------------------------ the two essays. {..} values are filled by build.py
+WORLD = dict(title="Courts and prisons, worldwide", p=[
+ "About 11.5 million people are in prison somewhere in the world. Around 3.5 million of them, close to one in three, have not been convicted of the thing they are in there for. They were arrested, a file was opened, and they are waiting. That share has barely moved in ten years. In {npre50} of the {npre} prison systems that publish the figure, people still waiting are at least half of everyone inside, and among systems holding at least 1,000 people the worst are {toppre}. In other words, in a large part of the world the typical prisoner is somebody no court has found guilty.",
+ "Waiting would matter less if a trial came at the end of it, and more and more often it does not. Fair Trials and a London law firm looked at 90 countries and found that 66 now have some formal way of getting people to admit guilt and give up their trial in return for a lighter sentence. In 1990 it was 19. Once a country starts, it tends to go all the way: in Georgia the share of cases ending in a deal went from 12.7 per cent to 87.8 per cent in seven years, and in the United States federal courts only four defendants in a thousand are acquitted at a trial. Look at the two facts together. First you are jailed without a verdict, and then you are offered release if you will supply the verdict yourself. A person who did nothing wrong has every reason to accept.",
+ "The same thing has happened to sentences. A review in 2015 counted 137 countries, about four in five, with at least some crimes where the law fixes a minimum and the judge may not go below it. That sounds like a limit on soft judges. What it does is hand the decision to the prosecutor, because whoever chooses the charge has chosen the years. It also gives the prosecutor the long sentence to threaten you with when the offer is on the table.",
+ "So the cells fill. {nover} of the {nocc} prison systems with a published figure hold more people than they were built for, led by {topocc}. Governments define capacity themselves, so the real position is often worse. For the person inside it comes down to taking turns to lie down, a queue for one toilet, and tuberculosis. And since so many of those people are awaiting trial, a good deal of the overcrowding would vanish if courts released the ones who are neither dangerous nor likely to run. So the place to start is usually the remand law, which gets far less attention than the building of new prisons.",
+ "All of this assumes an honest judge. The World Justice Project asks ordinary households and lawyers in {nwjp} countries how their criminal courts actually behave, including whether you can buy a result and whether the government can order one. The lowest scores go to {lowwj}. Where the score is low, people are telling the surveyors that the written law is not what decides a case. It is decided by who you know, what you can pay and whether anybody powerful is interested in you.",
+ "At the far end is the death penalty, and here the direction is mostly good. By the end of 2025, 113 countries had abolished it completely and 145 no longer used it. What remains is concentrated. Amnesty International recorded at least {extot} executions in 2025, the most since 1981, in 17 countries, and one country, Iran, carried out four out of every five. China is not in that figure, because it keeps its number secret, and Amnesty believes it is in the thousands. A death sentence is a judge's order and an execution is the act, and there can be decades between them, so the two are counted separately here.",
+ "Very little of this is inevitable. Japan has {jprate} people in prison for every 100,000 who live there. The highest figure among the {nrate} systems is {toprate}. Crime does not vary by anything like that much. A good part of what separates countries is law: who may be held before trial, for how long, what the minimum is, whether a fine you cannot pay becomes a cell. Each of those was passed by somebody, on a date, and each can be looked up and changed."],
+ src=["unodc", "wpb", "ft", "pew23", "cpr", "wjp", "amn", "amnff"],
+ chk=[("unodc", "11.5 million"), ("unodc", "pre-trial detention")])
+
+INTL = dict(title="What happens between countries", p=[
+ "Criminal law stops at the border. No world body can arrest you for shoplifting or run a prison you would be sent to. So it is easy to think of this subject as two hundred separate national ones. There is a layer above them, though, and it does four things: it sets rules that nobody enforces, it makes some conduct a crime almost everywhere, it moves prisoners from one country to another for money, and it carries one country's way of running prisons to others.",
+ "Start with the rules, because your own government has probably signed them. The International Covenant on Civil and Political Rights, the main treaty on this, says that jailing people while they wait for trial must not be the general rule, and that anyone arrested is entitled to a trial within a reasonable time or to be let go. It says you are presumed innocent and cannot be made to testify against yourself. The Nelson Mandela Rules, which the United Nations adopted in 2015, say that nobody may be kept in solitary confinement for more than 15 days in a row. Hold those sentences up against the country panels on this map and you will see how often they are broken. The Covenant has a committee that reads reports and writes recommendations. The Mandela Rules are not a treaty at all. Neither has a police force.",
+ "Regional courts come closest to having teeth, and Mexico shows how far that goes. The Inter-American Court of Human Rights can hear a case from one prisoner and order a state to change its law. In 2023 it ruled, in the case of two people held for more than 17 years before a verdict, that Mexico must abolish automatic pre-trial detention. Mexico's Congress answered by adding more crimes to the list. A ruling like that still matters, because a lawyer in any Mexican courtroom can now cite it, but it has to be picked up and used by people inside the country.",
+ "On drugs the traffic runs the other way, and the treaty tells states what they must punish. The United Nations drug convention of 1988 asks every country that joins to make it a criminal offence to possess, buy or grow drugs for your own use, as far as its constitution allows. Nearly every country has joined. That one article is a large part of why a small amount of something in a pocket leads to a police station in places with nothing else in common, and why a government that wants to stop jailing users has to explain itself abroad as well as at home.",
+ "Then there is the traffic in prisoners. Sweden has doubled its prison population in ten years and has run out of cells, so it is renting them in Estonia: up to 600 places in the city of Tartu, at 30.6 million euros a year for the first 300 and 8,500 euros a month for each person after that. Keeping them at home would cost up to 11,500. Denmark has agreed to pay Kosovo about 21 million euros a year for 300 places. Belgium and Norway both did the same with the Netherlands. A prisoner sent abroad serves a Swedish sentence in an Estonian building, a sea away from any visitor, and if something goes wrong there are two governments who can each say it was the other's job.",
+ "The United States has gone a step further and sent people who were not serving any sentence. In March and April 2025 it flew 252 Venezuelans to El Salvador and had them locked in CECOT, that country's largest prison, and reportedly paid at least 4.7 million dollars. About half had no criminal history. No judge in either country had sentenced them to it. Human Rights Watch and the Salvadoran group Cristosal found that they were tortured, and that it was systematic. After four months they were released in an exchange of prisoners. The United States has since sent people to several other countries they had no connection with, among them Eswatini, Rwanda and South Sudan. The lesson other governments can take from it is that a person can be put beyond the reach of a court by being put on a plane. It has been done before: after 2001 the CIA held or moved at least 136 people in secret, and 54 governments helped.",
+ "You can also be jailed abroad because of a message. Interpol is a noticeboard that links the police of its member countries. A red notice asks all of them to find you and hold you. About 86,000 are in circulation, and fewer than one in ten are public, so most people learn they are on the list when a border officer stops them. Governments use it to reach critics who got away. When Interpol's own review body went through 194 files connected to Russia in 2024, close to half failed to meet its rules. If you are a dissident with an old case at home, you can ask that body, the Commission for the Control of Interpol's Files, whether there is a notice against you, and it costs nothing to ask. Do it before you travel.",
+ "Last, models travel. Starting in 2000, American officials went into Colombia's prison service and rebuilt it on the lines of the United States system. Sixteen new prisons went up, raising capacity by almost 70 per cent, with at least a thousand punishment cells for holding people in isolation. Overcrowding went up afterwards, and some of the officers trained by the Americans have been accused of abuses. The same State Department office has trained around 50,000 prison officers from five continents, and by 2017 was working in the prisons of 38 countries. Some of that training is sensible. But a country that is given American blueprints and American manuals gets the American idea that the answer to a full prison is another one. When a government near you announces a modern new prison, ask who designed it and who is paying, because the answer is often in another country.",
+ "The private companies that run prisons in several countries at once belong in this story too. They have a map of their own, The Captive Market, so they are left out here."],
+ src=["iccpr", "mandela", "iachr", "hrwmx", "un1988", "euobs", "tovima", "hrwcecot", "hrwus", "osji", "disclose", "dardel", "eji"],
+ chk=[("iccpr", "It shall not be the general rule that persons awaiting trial shall be detained in custody"), ("iccpr", "presumed innocent"), ("mandela", "15 consecutive days"),
+      ("iachr", "más de 17 años"), ("hrwmx", "expand mandatory pretrial detention"), ("un1988", "for personal consumption"),
+      ("euobs", "30.6m annually"), ("euobs", "8,500"), ("euobs", "doubled between 2015-25"), ("tovima", "21 million a year"), ("tovima", "Belgium became the first EU country"), ("tovima", "Norway also transferred 650 prisoners"),
+      ("hrwcecot", "252 Venezuelans"), ("hrwcecot", "4.7 million"), ("hrwcecot", "no criminal history"), ("hrwcecot", "systematic violations"), ("hrwus", "South Sudan, Eswatini, and Rwanda"),
+      ("osji", "136 known victims"), ("osji", "54 foreign governments"), ("disclose", "86,000 red notices"), ("disclose", "194 files"), ("disclose", "close to 50% failed"),
+      ("dardel", "16 new prisons"), ("dardel", "almost 70%"), ("dardel", "1,000 to 1,500"), ("eji", "50,000"), ("eji", "38 countries"), ("eji", "overcrowding has increased")])
 
 # ------------------------------------------------------------------ glossary (plain language)
 GLOSS = {
