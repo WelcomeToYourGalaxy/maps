@@ -1,6 +1,8 @@
 import json,re,time,gzip,urllib.request as ur,urllib.parse as up
 UA='legislature-list-reader/1.0 (weekly public map build)'; D={'ent':{},'txt':{},'find':{},'tpl':{},'page':{},'ql':{}}; N=json.load(open('probe/need.json'))
+T0=time.time()
 def raw(u,data=None,acc='application/json,text/html,*/*',limit=60):
+    if time.time()-T0>2400: raise TimeoutError('out of time')
     for i in range(4):
         try:
             t=time.time(); r=ur.urlopen(ur.Request(u,data=data,headers={'User-Agent':UA,'Accept':acc}),timeout=40); b=b''
@@ -44,20 +46,28 @@ def links():
             if k=='enwiki' and k in v['s']: pass
     return by
 for l,t in links().items(): text(l,t); print(l,len(t),len(D['txt']),flush=True)
-# offices with no item: one search each
+def save(): gzip.open('probe/heads.json.gz','wt').write(json.dumps(D,ensure_ascii=False))
+save()
+# offices with no item: exact titles, and the links of the lists that name them
+T=[]
 for i,k,iso,c,n,q in N:
     if not q:
-        r=api('en.wikipedia.org',action='query',list='search',srsearch='%s %s'%(re.sub(r' \(.*?\)','',n),c if c.lower() not in n.lower() else ''),srlimit=4,srprop='')
-        D['find'][str(i)]=[x['title'] for x in r.get('query',{}).get('search',[])]
-text('en',[t for v in D['find'].values() for t in v[:3]]); print('found',len(D['find']),len(D['txt']),flush=True)
+        m=re.sub(r' \(.*?\)','',n); t=[m,'%s of %s'%(m,c),'%s of the %s'%(m,c),'%s (%s)'%(m,c),'%s %s'%(c,m)]
+        if k=='audit': t+=['Auditor General of '+c,'Auditor-General of '+c,'Court of Audit ('+c+')','Comptroller General of '+c]
+        if k=='election': t+=['Election Commission of '+c,'Electoral Commission of '+c,'Electoral Commission ('+c+')','Election Commission ('+c+')','Central Election Commission ('+c+')','National Electoral Commission ('+c+')','Independent Electoral Commission ('+c+')','Independent National Electoral Commission ('+c+')','Central Election Commission of '+c]
+        D['find'][str(i)]=t; T+=t
+for c in sorted({n[3] for n in N}): T+=[x%c for x in('Chief Justice of %s','Chief Justice of the %s','President of the Supreme Court of %s','President of the Constitutional Court of %s','Auditor General of %s','Auditor-General of %s','Comptroller General of %s','Supreme Court of %s','Constitutional Court of %s','List of chief justices of %s')]
+text('en',T); print('titles',len(T),len(D['txt']),flush=True); save()
 # articles on the posts themselves, which carry the sitting holder
+time.sleep(20)
 for s in ('"chief justice"','"president of the supreme court"','"president of the constitutional court"','"auditor general"','comptroller','"court of audit"','"election commissioner"','"electoral commission"','"election commission"','"chief electoral officer"','ombudsman','"president of the court"','"court of cassation"','"chairman of the constitutional court"','"prosecutor"'):
     T=[]
     for off in (0,100,200):
+        time.sleep(12)
         r=api('en.wikipedia.org',action='query',list='search',srsearch='hastemplate:"Infobox official post" intitle:%s'%s,srlimit=100,sroffset=off,srprop='').get('query',{}).get('search',[]); T+=[x['title'] for x in r]
         if len(r)<100: break
     D['tpl'][s]=T; print(s,len(T),flush=True)
-text('en',[t for v in D['tpl'].values() for t in v])
+text('en',[t for v in D['tpl'].values() for t in v]); save()
 text('en',['Chief justice','Lists of supreme court justices','Auditor general','Comptroller','European Organization of Supreme Audit Institutions','Association of World Election Bodies','List of current Indian chief justices','Supreme audit institution'])
 # who holds the posts, from Wikidata, with the dates
 pos=[x[0]['id'] for v in D['ent'].values() for x in v['c'].get('P2388',[]) if isinstance(x[0],dict) and x[0].get('id')]+[D['txt'][k]['q'] for k in D['txt'] if k.startswith('en|') and any(k[3:] in v for v in D['tpl'].values())]
@@ -67,7 +77,7 @@ for i in range(0,len(pos),150):
     try:
         r=json.loads(raw('https://qlever.dev/api/wikidata?'+up.urlencode({'query':q}),acc='application/sparql-results+json'))['results']['bindings']
         for b in r: D['ql'].setdefault(b['pos']['value'].split('/')[-1],[]).append([b[k]['value'].split('/')[-1] if k in b and k=='h' else b[k]['value'][:60] if k in b else '' for k in('h','l','a','b','d')])
-        print('ql',i,len(r),flush=True)
+        print('ql',i,len(r),flush=True); save()
     except Exception as e: print('ql',str(e)[:120],flush=True)
     time.sleep(10)
 hq=[x[0]['id'] for v in D['ent'].values() for p in('P488','P1037','P1308') for x in v['c'].get(p,[]) if isinstance(x[0],dict) and x[0].get('id')]; D['hol']={}
