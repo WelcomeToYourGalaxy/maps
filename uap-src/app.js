@@ -14,7 +14,7 @@ const shape = (x) => x.t === "sec" ? "hidden" : x.t === "old" || x.z || x.u ? "c
 const age = (x) => x.a == null || x.u ? null : (x.z == null ? NOW : x.z) - x.a;
 const yrs = (n) => n < 1 ? "under 1 year" : n + (n === 1 ? " year" : " years");
 const span = (x) => x.a == null ? (x.z ? "Ended " + x.z : "Dates not found") : x.u ? "From " + x.a + ", end not found" : x.a + (x.z == null ? " to now" : x.z === x.a ? "" : " to " + x.z);
-const S = { off: {}, role: null, ufo: "all", pre: true, now: false, size: false, sel: null };
+const S = { off: {}, role: null, ufo: "all", pre: true, now: true, size: false, sel: null };
 const sw = (t) => mark(FAM[t], shape({ t: t }));
 
 /* ---------- map ---------- */
@@ -22,10 +22,12 @@ const PAL = { atlas: ["#ff6a52", "#f6ecd4", "#0a0e14"], satellite: ["#ff7a62", "
 let P = PAL.atlas, map, ready = false;
 const UFO_AT = "https://welcometoyourgalaxy.github.io/culprits-tiles-more/", UFN = ["coalesce", ["get", "n"], 1];
 const UFO = [["u0", "ufo_sightings", 0, 2], ["u2", "ufo_sightings_z2", 2, 4], ["u4", "ufo_sightings_z4", 4, 6], ["u6", "ufo_sightings_z6", 6, 24]];
+// a report whose town name exists in several places is drawn as a ring
+const UNS = (v) => ["case", ["has", "unsure"], 0, v];
 const FC = (f) => ({ type: "FeatureCollection", features: f }), pt = (a, b, p) => ({ type: "Feature", properties: p, geometry: { type: "Point", coordinates: [a, b] } });
 // entries close together are fanned out in a small fixed spiral
 const POS = {}, near = [];
-E.forEach((x) => { let g = near.find((n) => Math.hypot(n.lat - x.lat, (n.lng - x.lng) * Math.cos(x.lat * Math.PI / 180)) < 0.35); if (!g) near.push(g = { lat: x.lat, lng: x.lng, n: 0 });
+E.forEach((x) => { let g = near.find((n) => Math.hypot(n.lat - x.lat, (n.lng - x.lng) * Math.cos(x.lat * Math.PI / 180)) < 0.35); if (!g) near.push(g = { lat: x.lat, lng: x.lng, n: 0, k: [] }); g.k.push(x.k);
   const i = g.n++, r = i ? 0.09 * Math.sqrt(i) : 0, th = i * 2.39996; POS[x.k] = [g.lng + r * Math.cos(th) / Math.cos(g.lat * Math.PI / 180), g.lat + r * Math.sin(th)]; });
 const shown = (x) => S.role ? x.role.includes(S.role) : !S.off[x.t];
 const rad = (x) => S.size ? (x.ppl ? 3.6 + 3.8 * Math.log10(x.ppl + 1) : 2.8) : 5.5;
@@ -37,7 +39,7 @@ const Z = (a, b, c, d) => ["interpolate", ["linear"], ["zoom"], 0, a, 3, b, 6, c
 function init() {
   try { const pr = new pmtiles.Protocol(); maplibregl.addProtocol("pmtiles", pr.tile);
     UFO.forEach(([id, f, z0, z1]) => { map.addSource(id, { type: "vector", url: "pmtiles://" + UFO_AT + "tiles/" + f + ".pmtiles", attribution: 'Sightings: <a href="https://ufosint.com/" target="_blank" rel="noopener">UFOSINT</a>' });
-      const l = ["log10", UFN]; map.addLayer({ id: id, type: "circle", source: id, "source-layer": "ufo_sightings", ...(z0 ? { minzoom: z0 } : {}), maxzoom: z1, paint: { "circle-radius": Z(["+", .9, ["*", .55, l]], ["+", 1.1, ["*", .8, l]], ["+", 1.6, ["*", 1.2, l]], ["+", 2.8, ["*", 1.8, l]]), "circle-color": P[0], "circle-opacity": Z(.75, .62, .68, .8), "circle-pitch-alignment": "map" } }); });
+      const l = ["log10", UFN]; map.addLayer({ id: id, type: "circle", source: id, "source-layer": "ufo_sightings", ...(z0 ? { minzoom: z0 } : {}), maxzoom: z1, paint: { "circle-radius": Z(["+", .9, ["*", .55, l]], ["+", 1.1, ["*", .8, l]], ["+", 1.6, ["*", 1.2, l]], ["+", 2.8, ["*", 1.8, l]]), "circle-color": P[0], "circle-opacity": Z(.75, .62, UNS(.68), UNS(.8)), "circle-stroke-width": ["case", ["has", "unsure"], 1, 0], "circle-stroke-color": P[0], "circle-pitch-alignment": "map" } }); });
   } catch (e) { console.warn("sightings unavailable", e); }
   map.addSource("now", { type: "geojson", data: FC(D.official.map((c) => ({ type: "Feature", properties: { c: c[0] }, geometry: { type: "MultiPolygon", coordinates: c[1] } }))) });
   map.addLayer({ id: "now", type: "fill", source: "now", paint: { "fill-color": "#a9c9e6", "fill-opacity": .3 } });
@@ -56,31 +58,32 @@ function init() {
   map.addLayer({ id: "e-lab", type: "symbol", source: "e", minzoom: 5, layout: { "text-field": ["get", "n"], "text-font": ["Jost-Regular"], "text-size": 11.5, "text-offset": [0, 1.1], "text-anchor": "top", "text-max-width": 11, "text-optional": true }, paint: { "text-color": "#fff", "text-halo-color": "#0c1012", "text-halo-width": 1.5 } });
   ready = true; paint();
 }
-// Reports without coordinates, placed by the town they name, and the reports from April 2023 on. Packed by build.py from data/towns.json and data/recent.json.
+// The reports from April 2023 on. Packed by build.py from data/recent.json.
 const LATE = {}, unpack = async (b) => JSON.parse(await new Response(new Blob([Uint8Array.from(atob(b), (c) => c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
-async function towns() { const j = await unpack(window.TOWNS), q = await unpack(window.LATE); q.forEach((t) => t[2].forEach((r) => LATE[r[0]] = r));
-  map.addSource("town", { type: "geojson", data: FC(j.map((t) => { let p = 0; return pt(t[1], t[0], { n: t[2].length, ids: t[2].map((d) => p += d).join() }); }).concat(q.map((t) => pt(t[1], t[0], { n: t[2].length, ids: t[2].map((r) => r[0]).join() })))) });
+async function towns() { const q = await unpack(window.LATE); q.forEach((t) => t[2].forEach((r) => LATE[r[0]] = r));
+  map.addSource("town", { type: "geojson", data: FC(q.map((t) => pt(t[1], t[0], { n: t[2].length, ids: t[2].map((r) => r[0]).join() }))) });
   const l = ["log10", UFN]; map.addLayer({ id: "town", type: "circle", source: "town", paint: { "circle-radius": Z(["+", .7, ["*", .5, l]], ["+", .9, ["*", .8, l]], ["+", 1.6, ["*", 1.2, l]], ["+", 2.8, ["*", 1.8, l]]), "circle-color": P[0], "circle-opacity": Z(.6, .55, .68, .8), "circle-pitch-alignment": "map" } }); if (ready) paint(); }
 function paint() {
   if (map.getLayer("town")) { map.setPaintProperty("town", "circle-color", P[0]); map.setLayoutProperty("town", "visibility", S.ufo === "all" ? "visible" : "none"); }
-  UFO.forEach((u) => { if (map.getLayer(u[0])) { map.setPaintProperty(u[0], "circle-color", P[0]); map.setLayoutProperty(u[0], "visibility", S.ufo === "all" ? "visible" : "none"); } });
+  UFO.forEach((u) => { if (map.getLayer(u[0])) { map.setPaintProperty(u[0], "circle-color", P[0]); map.setPaintProperty(u[0], "circle-stroke-color", P[0]); map.setLayoutProperty(u[0], "visibility", S.ufo === "all" ? "visible" : "none"); } });
   map.setPaintProperty("pre", "circle-color", P[1]); map.setPaintProperty("pre", "circle-stroke-color", P[2]); map.setLayoutProperty("pre", "visibility", S.pre ? "visible" : "none");
   rates();
   ["now", "now-line"].forEach((id) => { map.setLayoutProperty(id, "visibility", S.now ? "visible" : "none"); map.moveLayer(id); });
-  map.setPaintProperty("now", "fill-opacity", S.ufo === "pop" || S.ufo === "tech" ? 0 : .34);
+  map.setPaintProperty("now", "fill-opacity", isRate() ? 0 : .34);
   [...UFO.map((u) => u[0]), "town"].forEach((id) => { if (map.getLayer(id)) map.moveLayer(id); });
   ["pre", "e-hit", "e-sel", "e-mark", "e-lab"].forEach((id) => map.moveLayer(id)); draw();
 }
 /* Sightings against people or ships. Six corners and four numbers for each hexagon, packed by build.py. */
-const RC = ["#2f6fb0", "#5f8cb4", "#8b929b", "#c79a5a", "#e08a3c", "#f2643d"], RB = [.1, .5, 2, 5, 15]; let Q = null, QP = null;
+const RC = ["#2f6fb0", "#5f8cb4", "#8b929b", "#c79a5a", "#e08a3c", "#f2643d"], RB = [.1, .5, 2, 5, 15]; const RH = [.33, .67, 1.5, 2.5, 4]; let Q = null, QP = null;
+const isRate = () => S.ufo === "pop" || S.ufo === "tech" || S.ufo === "home", home = (i) => (Q.o[i] + 3) / (Q.h[i] + 3);
 const rate = (i, tech) => (Q.o[i] + 1) / ((Q.k[i] ? Q.s[i] : tech ? Q.c[i] * Q.perM[1] / 1e6 : Q.p[i] * Q.perM[0] / 1e6) + 1);
 function loadRates() { return QP || (QP = (async () => { const un = (b, T) => new T(Uint8Array.from(atob(b), (c) => c.charCodeAt(0)).buffer);
   const j = JSON.parse(await new Response(new Blob([un(window.RATES, Uint8Array)]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
-  Q = { ...j, k: un(j.k, Uint8Array), o: un(j.o, Int32Array), p: un(j.p, Int32Array), c: un(j.c, Int32Array), s: un(j.s, Float32Array) }; const xy = un(j.xy, Int16Array);
-  map.addSource("rate", { type: "geojson", data: FC([...Q.k].map((k, i) => { const c = []; for (let v = 0; v < 6; v++) c.push([xy[i * 12 + v * 2 + 1] / 90, xy[i * 12 + v * 2] / 180]); c.push(c[0]); return { type: "Feature", properties: { i: i, a: rate(i, false), b: rate(i, true) }, geometry: { type: "Polygon", coordinates: [c] } }; })) });
+  Q = { ...j, k: un(j.k, Uint8Array), o: un(j.o, Int32Array), p: un(j.p, Int32Array), c: un(j.c, Int32Array), s: un(j.s, Float32Array), h: un(j.h, Float32Array) }; const xy = un(j.xy, Int16Array);
+  map.addSource("rate", { type: "geojson", data: FC([...Q.k].map((k, i) => { const c = []; for (let v = 0; v < 6; v++) c.push([xy[i * 12 + v * 2 + 1] / 90, xy[i * 12 + v * 2] / 180]); c.push(c[0]); return { type: "Feature", properties: { i: i, a: rate(i, false), b: rate(i, true), c: k || Q.h[i] < 0 ? -1 : home(i) }, geometry: { type: "Polygon", coordinates: [c] } }; })) });
   map.addLayer({ id: "rate", type: "fill", source: "rate", paint: { "fill-opacity": .78, "fill-antialias": false } }); })()); }
-function rates() { const on = S.ufo === "pop" || S.ufo === "tech"; if (on && !Q) { loadRates().then(paint).catch((e) => console.warn("rates unavailable", e)); return; } if (!Q) return;
-  map.setLayoutProperty("rate", "visibility", on ? "visible" : "none"); if (on) { map.setPaintProperty("rate", "fill-color", ["step", ["get", S.ufo === "tech" ? "b" : "a"], RC[0], ...RB.flatMap((b, i) => [b, RC[i + 1]])]); map.moveLayer("rate"); } }
+function rates() { const on = isRate(); if (on && !Q) { loadRates().then(paint).catch((e) => console.warn("rates unavailable", e)); return; } if (!Q) return;
+  map.setLayoutProperty("rate", "visibility", on ? "visible" : "none"); if (on) { const h = S.ufo === "home"; map.setFilter("rate", h ? [">=", ["get", "c"], 0] : null); map.setPaintProperty("rate", "fill-color", ["step", ["get", h ? "c" : S.ufo === "tech" ? "b" : "a"], RC[0], ...(h ? RH : RB).flatMap((b, i) => [b, RC[i + 1]])]); map.moveLayer("rate"); } }
 const draw = () => { if (ready) map.getSource("e").setData(feats()); };
 
 /* ---------- hover and click ---------- */
@@ -91,11 +94,12 @@ const LAY = () => ["e-hit", "pre", "rate", "town", ...UFO.map((u) => u[0]), "now
 const pick = (p) => map.queryRenderedFeatures([[p.x - 3, p.y - 3], [p.x + 3, p.y + 3]], { layers: LAY() });
 const yearOf = (y) => y < 0 ? "about " + nf(-y) + " BCE" : "year " + y;
 const big = (n) => n >= 1e6 ? (n / 1e6).toFixed(1) + " million" : nf(Number(Number(n).toPrecision(2)));
-function rateTip(i) { const t = S.ufo === "tech", v = rate(i, t), sea = Q.k[i], x = v >= 10 ? Math.round(v) : v >= 1 ? v.toFixed(1) : v.toFixed(2);
+const mult = (v) => v >= 10 ? Math.round(v) : v >= 1 ? v.toFixed(1) : v.toFixed(2);
+function rateTip(i) { if (S.ufo === "home") return "<b>" + mult(home(i)) + " times</b> what the rest of its country would predict<br><span class=\"mute\">" + nf(Q.o[i]) + (Q.o[i] === 1 ? " report" : " reports") + " here and in the areas touching it, where " + (Q.h[i] < 10 ? Q.h[i].toFixed(1) : nf(Math.round(Q.h[i]))) + " were expected</span>"; const t = S.ufo === "tech", v = rate(i, t), sea = Q.k[i], x = mult(v);
   return "<b>" + x + " times</b> the " + (sea ? "rate for all seas" : "world rate") + '<br><span class="mute">' + nf(Q.o[i]) + (Q.o[i] === 1 ? " report" : " reports") + " here and in the areas touching it, " + (sea ? (Q.s[i] < .05 ? "where almost no ship traffic was measured" : "where ship traffic would predict " + (Q.s[i] < 10 ? Q.s[i].toFixed(1) : Math.round(Q.s[i]))) : "where " + big(t ? Q.c[i] : Q.p[i]) + (t ? " connected" : "") + " people live") + "</span>"; }
 const isU = (f) => f.layer.id === "town" || UFO.some((u) => u[0] === f.layer.id);
-const uniq = (a) => [...new Set(a)];
-function sum(fs) { let n = 0; const ids = [], seen = new Set(); fs.filter(isU).forEach((f) => { const p = f.properties, k = p.y + "|" + (p.ids || f.geometry.coordinates.map((c) => c.toFixed(2)).join()); if (seen.has(k)) return; seen.add(k); n += +p.n || 1; if (p.ids) ids.push(...String(p.ids).split(",").filter(Boolean)); }); return { n: n, ids: uniq(ids) }; }
+const UNK = new Set(), uniq = (a) => [...new Set(a)];
+function sum(fs) { let n = 0; const ids = [], seen = new Set(); UNK.clear(); fs.filter(isU).forEach((f) => { const p = f.properties, k = p.y + "|" + (p.ids || f.geometry.coordinates.map((c) => c.toFixed(2)).join()); if (seen.has(k)) return; seen.add(k); n += +p.n || 1; if (p.ids) { const a = String(p.ids).split(",").filter(Boolean); ids.push(...a); if (p.unsure) a.forEach((i) => UNK.add(i)); } }); return { n: n, ids: uniq(ids) }; }
 map.on("mousemove", (e) => { if (!ready) return; const f = pick(e.point); map.getCanvas().style.cursor = f.length ? "pointer" : ""; if (!f.length) return hideTip();
   const g = f.filter((x) => x.layer.id === "e-hit"), p = f.filter((x) => x.layer.id === "pre"); let h;
   if (g.length) { const ks = uniq(g.map((x) => x.properties.k)); h = ks.slice(0, 5).map((k) => esc(BY[k].n)).join("<br>") + (ks.length > 5 ? '<br><span class="mute">and ' + (ks.length - 5) + " more</span>" : "") + '<br><span class="mute">' + (ks.length > 1 ? "Click to choose" : esc(KN[BY[ks[0]].t]) + " · " + span(BY[ks[0]])) + "</span>"; }
@@ -108,17 +112,21 @@ map.on("mouseout", hideTip);
 map.on("click", (e) => { if (!ready) return; hideTip(); const f = pick(e.point); if (!f.length) return;
   const ks = uniq(f.filter((x) => x.layer.id === "e-hit").map((x) => x.properties.k)), p = f.find((x) => x.layer.id === "pre");
   if (ks.length === 1) return open(ks[0]);
-  if (ks.length) return det('<div class="kick">' + ks.length + " at this spot</div><h2>" + esc(BY[ks[0]].city) + "</h2>" + rows(ks.map((k) => BY[k])));
+  if (ks.length) return openSpot(ks);
   if (p) return openPre(p.properties.i);
   if (!f.some(isU) && !f.some((x) => x.layer.id === "rate")) return open(E.find((x) => x.t === "gov" && x.c === f[0].properties.c).k);
   if (f.some((x) => x.layer.id === "rate")) return showTip(rateTip(f.find((x) => x.layer.id === "rate").properties.i), e.originalEvent.clientX, e.originalEvent.clientY);
-  const u = sum(f); if (u.ids.length) openUfo(u.ids, 0); else map.easeTo({ center: e.lngLat, zoom: map.getZoom() + 2 }); });
+  const u = sum(f); if (u.ids.length) { SPOTS = spots(e.point, u.ids); openUfo(u.ids, 0, 0); } else map.easeTo({ center: e.lngLat, zoom: map.getZoom() + 2 }); });
 
 /* ---------- details ---------- */
-function det(h) { const d = $("#det"); d.innerHTML = '<button class="x" type="button" aria-label="Close">×</button>' + h; d.classList.add("open"); document.body.classList.add("det"); if (innerWidth < 1000) fold(true); $(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show"); d.scrollTop = 0; d.querySelector(".x").onclick = closeDet; bind(d); }
+/* Every box has previous and next buttons. They walk the list the box was opened from, or else everything of the same sort. */
+const walk = (i, n, go, what) => n < 2 ? null : { i: i, n: n, go: (j) => go((j + n) % n), what: what };
+const steps = (w) => w ? '<div class="step"><button type="button" data-step="-1" aria-label="Previous ' + w.what + '">← Previous</button><span>' + nf(w.i + 1) + " of " + nf(w.n) + '</span><button type="button" data-step="1" aria-label="Next ' + w.what + '">Next →</button></div>' : "";
+const wire = (r, w) => w && r.querySelectorAll("[data-step]").forEach((b) => b.onclick = () => w.go(w.i + +b.dataset.step));
+function det(h, w) { const d = $("#det"); d.innerHTML = '<button class="x" type="button" aria-label="Close">×</button>' + steps(w) + h; wire(d, w); d.classList.add("open"); document.body.classList.add("det"); if (innerWidth < 1000) fold(true); $(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show"); d.scrollTop = 0; d.querySelector(".x").onclick = closeDet; bind(d); }
 function closeDet() { $("#det").classList.remove("open"); document.body.classList.remove("det"); S.sel = null; draw(); }
-function bind(r) { r.querySelectorAll("[data-k]").forEach((b) => b.onclick = () => { narrow(); open(b.dataset.k, true); }); }
-const rows = (a) => a.map((x) => '<button class="fc" type="button" data-k="' + x.k + '">' + swx(x) + "<span>" + esc(x.n) + '</span><span class="n">' + (x.a || "") + "</span></button>").join("");
+function bind(r) { r.querySelectorAll("[data-k]").forEach((b) => b.onclick = () => { const a = uniq([...r.querySelectorAll("[data-k][data-l]")].map((q) => q.dataset.k)); narrow(); open(b.dataset.k, true, "l" in b.dataset ? a : null); }); }
+const rows = (a) => a.map((x) => '<button class="fc" type="button" data-l data-k="' + x.k + '">' + swx(x) + "<span>" + esc(x.n) + '</span><span class="n">' + (x.a || "") + "</span></button>").join("");
 const swx = (x) => mark(FAM[x.t], shape(x));
 const links = (a) => '<div class="links">' + a.map((l) => '<a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + "</a>").join("") + "</div>";
 const upOf = (x) => (x.up || []).map((u) => u[1] ? '<button type="button" data-k="' + u[1] + '">' + esc(u[0]) + "</button>" : esc(u[0])).join('<span class="mute"> › </span>');
@@ -128,35 +136,42 @@ const strip = (on, c) => '<div class="yrs" style="--c:' + c + '">' + Array.from(
 const axis = () => '<div class="ax">' + [1940, 1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020].map((y) => '<span style="left:' + (y - T0) / TN * 100 + '%">' + y + "</span>").join("") + "</div>";
 const ran = (x) => (y) => x.a != null && y >= x.a && y <= (x.u ? x.a : x.z == null ? NOW : x.z);
 const line = (x) => x.a == null || x.t === "per" ? "" : '<div class="tl"><div class="h"><span>' + span(x) + "</span><span>" + (x.u ? "" : yrs(age(x))) + "</span></div>" + strip(ran(x), COL[FAM[x.t]]) + axis() + "</div>";
-function open(k, fly) { const x = BY[k]; S.sel = k; if (!shown(x)) { S.role = null; S.off[x.t] = false; panel(); } draw(); const per = x.t === "per";
-  det('<div class="kick">' + swx(x) + esc(KN[x.t]) + "</div><h2>" + esc(x.n) + '</h2><div class="sub">' + esc(x.city === x.c ? x.c : x.city + ", " + x.c) + (!per && x.a == null ? " · " + (x.z ? "ended " + x.z + ", start not found" : "dates not found") : "") + "</div><p>" + esc(x.d) + "</p>" + line(x) +
-    '<div class="spec">' + x.role.map((r) => "<p><b>" + esc(RN[r]) + ".</b> " + esc(x.why[r]) + "</p>").join("") +
-    (per ? "" : "<p><b>Falls under.</b> " + upOf(x) + '<span class="mute"> › </span>' + esc(x.c) + "</p><p><b>People.</b> " + esc(x.pt) + "</p>") + (x.cases ? "<p><b>Scale.</b> " + esc(x.cases) + "</p>" : "") + "<p><b>Money.</b> " + esc(x.money) + "</p></div>" +
+const ORDER = D.kinds.flatMap((t) => E.filter((x) => x.t === t[0]).sort((a, b) => a.c.localeCompare(b.c) || a.n.localeCompare(b.n))).map((x) => x.k);
+function open(k, fly, list) { const x = BY[k]; S.sel = k; if (!shown(x)) { S.role = null; S.off[x.t] = false; panel(); } draw(); const per = x.t === "per"; if (!list || !list.includes(k)) list = ORDER.filter((q) => shown(BY[q]));
+  det('<div class="kick">' + swx(x) + esc(KN[x.t]) + "</div><h2>" + esc(x.n) + '</h2><div class="sub">' + esc(x.city === x.c ? x.c : x.city + ", " + x.c) + (!per && x.a == null ? " · " + (x.z ? "ended " + x.z + ", start not found" : "dates not found") : "") + "</div><p>" + esc(x.tx || x.d) + "</p>" + line(x) +
     (per ? "" : '<div class="sec">Released files</div>' + (x.files.length ? links(x.files) : '<div class="note">No page of released files was found.</div>')) +
-    '<div class="sec">Sources</div>' + links(x.src.concat(x.site ? [["Website", x.site]] : [])) + (x.pn ? '<div class="note">' + esc(x.pn) + "</div>" : ""));
+    '<div class="sec">Sources</div>' + links(x.src.concat(x.site ? [["Website", x.site]] : [])) + (x.pn ? '<div class="note">' + esc(x.pn) + "</div>" : ""), walk(list.indexOf(k), list.length, (j) => open(list[j], true, list), "entry"));
   if (fly) map.flyTo({ center: POS[k], zoom: Math.max(map.getZoom(), 5.5), duration: 1100 }); }
+const PREO = D.pre.map((p, i) => i).sort((a, b) => D.pre[a][2] - D.pre[b][2]);
 const ALT = ["", "very unlikely", "unlikely", "possible", "likely", "very likely"], TRU = ["", "highly dubious", "questionable", "uncertain", "credible", "well documented"];
-function openPre(i) { const p = D.pre[i]; S.sel = null; draw(); det('<div class="kick">Account from before 1900</div><h2>' + esc(p[3]) + '</h2><div class="sub">' + yearOf(p[2]) + " · " + (p[8] ? "first-hand account" : "later retelling") + "</div><div>" + esc(p[4]) + '</div><div class="sec">Possible ordinary explanation</div><div>' + esc(p[5]) + '</div><div class="note">Rated ' + ALT[p[6]] + ". Source rated " + TRU[p[7]] + '.</div><div class="sec">Sources</div>' + links(p[9].map((u) => [u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0], u]))); }
+// several entries at one place, and the next place that has several
+function openSpot(ks, fly) { const G = near.map((g) => g.k.filter((k) => shown(BY[k]))).filter((g) => g.length > 1), at = G.findIndex((g) => g.includes(ks[0])); S.sel = null; draw();
+  det('<div class="kick">' + ks.length + " at this spot</div><h2>" + esc(BY[ks[0]].city) + "</h2>" + rows(ks.map((k) => BY[k])), at < 0 ? null : walk(at, G.length, (j) => openSpot(G[j], true), "place")); if (fly) map.flyTo({ center: POS[ks[0]], zoom: Math.max(map.getZoom(), 5.5), duration: 1100 }); }
+function openPre(i, fly) { const at = PREO.indexOf(i), p = D.pre[i]; S.sel = null; draw(); det('<div class="kick">Account from before 1900</div><h2>' + esc(p[3]) + '</h2><div class="sub">' + yearOf(p[2]) + " · " + (p[8] ? "first-hand account" : "later retelling") + "</div><div>" + esc(p[4]) + '</div><div class="sec">Possible ordinary explanation</div><div>' + esc(p[5]) + '</div><div class="note">Rated ' + ALT[p[6]] + ". Source rated " + TRU[p[7]] + '.</div><div class="sec">Sources</div>' + links(p[9].map((u) => [u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0], u])), walk(at, PREO.length, (j) => openPre(PREO[j], true), "account")); if (fly) map.flyTo({ center: [p[0], p[1]], zoom: Math.max(map.getZoom(), 4), duration: 1100 }); }
 const PC = {};
 // a report from data/recent.json, in the shape of a UFOSINT record
 const late = (r) => ({ date_event: r[1], location_raw_text: r[2], shape: r[3], said: r[4], source_database: r[0][0] === "n" ? "National UFO Reporting Center" : "GEIPAN, " + r[0].slice(1), url: r[0][0] === "n" ? "https://nuforc.org/sighting/?id=" + r[0].slice(1) : "https://geipan.fr/en/search/cas" });
 function piece(id) { let x = 0x811C9DC5; for (const c of new TextEncoder().encode(String(id))) x = Math.imul(x ^ c, 0x01000193) >>> 0; const h = (x % 256).toString(16).padStart(2, "0");
   if (!PC[h]) PC[h] = fetch(UFO_AT + "ufosint/pieces/" + h + ".json.gz").then((r) => { if (!r.ok) throw new Error(r.status); return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json(); }).catch((e) => { delete PC[h]; throw e; });
   return PC[h].then((o) => (o[id] || {}).properties); }
-let UT = 0;
-function openUfo(ids, from) { const t = ++UT, end = Math.min(ids.length, from + 5), head = '<div class="kick">Sighting reports</div><h2>' + nf(ids.length) + (ids.length === 1 ? " report" : " reports") + " at this spot</h2>"; S.sel = null; draw(); det(head + '<div class="note">Reading the records.</div>');
-  Promise.all(ids.slice(from, end).map((i) => LATE[i] ? late(LATE[i]) : piece(i).catch(() => null))).then((rs) => { if (t !== UT || !$("#det").classList.contains("open")) return; const ok = rs.filter(Boolean);
-    det(head + (ok.length ? '<div class="note">Unverified. The same event can be listed more than once.</div>' : "<div>The records could not be read just now.</div>") + ok.map((r) => '<div class="sec">' + esc(String(r.date_event || r.date_event_raw || "No date").replace("T", ", ")) + "</div><div>" + esc(r.location_raw_text || r.location_city || "Place not named") + "<br>" + [["Shape", r.standardized_shape || r.shape], ["Colour", r.color], ["Duration", r.duration_seconds ? (r.duration_seconds >= 120 ? Math.round(r.duration_seconds / 60) + " minutes" : r.duration_seconds + " seconds") : ""], ["Judged", r.said], ["Listed by", [r.source_database, r.upstream_source].filter(Boolean).join(", from ")]].filter((q) => q[1]).map((q) => '<span class="mute">' + q[0] + ":</span> " + esc(q[1])).join("<br>") + "</div>" + (r.url ? links([[r.url.includes("nuforc") ? "Read the report" : "GEIPAN case search", r.url]]) : "")).join("") +
-      (ids.length > 5 ? '<p class="btns">' + (from ? '<button class="btn" id="pv" type="button">Previous</button>' : "") + (end < ids.length ? '<button class="btn" id="nx" type="button">Next</button>' : "") + '</p><div class="note">' + (from + 1) + " to " + end + " of " + nf(ids.length) + "</div>" : ""));
-    if ($("#pv")) $("#pv").onclick = () => openUfo(ids, Math.max(0, from - 5)); if ($("#nx")) $("#nx").onclick = () => openUfo(ids, end); }); }
+let UT = 0, SPOTS = [];
+// the sighting spots in view, nearest to the click first, for the previous and next buttons
+function spots(p, ids) { const o = [{ ids: ids, un: [...UNK] }], had = new Set(ids), m = new Map(); map.queryRenderedFeatures({ layers: ["town", ...UFO.map((u) => u[0])].filter((l) => map.getLayer(l)) }).forEach((f) => { const q = f.properties; if (!q.ids) return; const c = f.geometry.coordinates, k = c.map((v) => v.toFixed(3)).join(); let g = m.get(k); if (!g) { const z = map.project(c); m.set(k, g = { at: c, ids: new Set(), un: new Set(), d: Math.hypot(z.x - p.x, z.y - p.y) }); } String(q.ids).split(",").forEach((i) => { g.ids.add(i); if (q.unsure) g.un.add(i); }); });
+  [...m.values()].sort((a, b) => a.d - b.d).forEach((g) => { const a = [...g.ids].filter((i) => !had.has(i)); if (a.length && o.length < 300) o.push({ at: g.at, ids: a, un: [...g.un] }); }); return o; }
+function stepUfo(j) { const g = SPOTS[j]; UNK.clear(); g.un.forEach((i) => UNK.add(i)); openUfo(g.ids, 0, j); if (g.at) map.easeTo({ center: g.at, duration: 700 }); }
+function openUfo(ids, from, at) { const t = ++UT, unk = from && openUfo.u || new Set(UNK), end = Math.min(ids.length, from + 5), head = '<div class="kick">Sighting reports</div><h2>' + nf(ids.length) + (ids.length === 1 ? " report" : " reports") + " at this spot</h2>"; openUfo.u = unk; S.sel = null; draw(); const w = walk(at, SPOTS.length, stepUfo, "spot"); det(head + '<div class="note">Reading the records.</div>', w);
+  Promise.all(ids.slice(from, end).map((i) => LATE[i] ? late(LATE[i]) : piece(i).catch(() => null))).then((rs) => { rs.forEach((r, i) => { if (r && unk.has(String(ids[from + i]))) r = rs[i] = { ...r, vague: 1 }; }); if (t !== UT || !$("#det").classList.contains("open")) return; const ok = rs.filter(Boolean);
+    det(head + (ok.length ? '<div class="note">Unverified. The same event can be listed more than once.</div>' : "<div>The records could not be read just now.</div>") + ok.map((r) => '<div class="sec">' + esc(String(r.date_event || r.date_event_raw || "No date").replace("T", ", ")) + "</div><div>" + esc(r.location_raw_text || r.location_city || "Place not named") + (r.vague ? '<br><span class="mute">Several towns have this name. It is shown at the likeliest one.</span>' : "") + "<br>" + [["Shape", r.standardized_shape || r.shape], ["Colour", r.color], ["Duration", r.duration_seconds ? (r.duration_seconds >= 120 ? Math.round(r.duration_seconds / 60) + " minutes" : r.duration_seconds + " seconds") : ""], ["Judged", r.said], ["Listed by", [r.source_database, r.upstream_source].filter(Boolean).join(", from ")]].filter((q) => q[1]).map((q) => '<span class="mute">' + q[0] + ":</span> " + esc(q[1])).join("<br>") + "</div>" + (r.url ? links([[r.url.includes("nuforc") ? "Read the report" : "GEIPAN case search", r.url]]) : "")).join("") +
+      (ids.length > 5 ? '<p class="btns">' + (from ? '<button class="btn" id="pv" type="button">Earlier in this list</button>' : "") + (end < ids.length ? '<button class="btn" id="nx" type="button">More from this spot</button>' : "") + '</p><div class="note">' + (from + 1) + " to " + end + " of " + nf(ids.length) + "</div>" : ""), w);
+    if ($("#pv")) $("#pv").onclick = () => openUfo(ids, Math.max(0, from - 5), at); if ($("#nx")) $("#nx").onclick = () => openUfo(ids, end, at); }); }
 
 /* ---------- left panel ---------- */
 function panel() { const c = {}; E.forEach((x) => c[x.t] = (c[x.t] || 0) + 1); const s = D.stats;
-  const ra = (v, l, n) => '<label class="chk"><input type="radio" name="uf" value="' + v + '"' + (S.ufo === v ? " checked" : "") + ">" + l + (n ? '<span class="n">' + n + "</span>" : "") + "</label>", on = S.ufo === "pop" || S.ufo === "tech";
+  const ra = (v, l, n) => '<label class="chk"><input type="radio" name="uf" value="' + v + '"' + (S.ufo === v ? " checked" : "") + ">" + l + (n ? '<span class="n">' + n + "</span>" : "") + "</label>", on = isRate(), hm = S.ufo === "home";
   $("#body").innerHTML = '<div class="led"><div>Sighting reports on record<b>' + nf(s.entries) + "</b></div><div>Age of government research<b>" + (NOW - START) + " years</b></div><div>Countries with official work now<b>" + s.open + "</b></div><div>People doing it in those " + s.open + ' countries<b>100+</b></div></div><div class="note">Five of the ten publish a figure, between 2015 and 2025: the United States 40, France 23, Uruguay 23, Peru 12 and Argentina 12. Volunteers and advisers are counted. Brazil, Chile, China, Italy and Japan publish none.</div>' +
     '<input id="q" type="search" placeholder="Find a name, country or city" aria-label="Find an entry"><div id="hits"></div>' +
-    '<div class="sec">Sightings</div>' + ra("all", '<span class="sw dot" style="--c:' + P[0] + '"></span>Every report with a position', nf(s.mapped)) + ra("pop", "Rate per person") + ra("tech", "Rate per connected person") + ra("none", "Off") +
-    (on ? '<div class="ramp">' + RC.map((c) => '<i style="background:' + c + '"></i>').join("") + '</div><div class="rl">' + ["&lt; 0.1", "", "average", "", "", "&gt; 15"].map((t) => "<span>" + t + "</span>").join("") + '</div><div class="note">Reports in each area of about ' + nf(s.area) + " km², as a multiple of the world rate. Land is measured against " + (S.ufo === "tech" ? "people weighted by internet use and mobile phone subscriptions" : "the people living there") + ". The seas are measured against ship traffic.</div>" : "") +
+    '<div class="sec">Sightings</div>' + ra("all", '<span class="sw dot" style="--c:' + P[0] + '"></span>Every report with a position', nf(s.mapped)) + (S.ufo === "all" ? '<div class="note">A ring is a report whose town name exists in several places, set at the likeliest one.</div>' : "") + ra("pop", "Rate per person") + ra("tech", "Rate per connected person") + ra("home", "Compared with the rest of its country") + ra("none", "Off") +
+    (on ? '<div class="ramp">' + RC.map((c) => '<i style="background:' + c + '"></i>').join("") + '</div><div class="rl">' + (hm ? ["&lt; 0.3", "", "expected", "", "", "&gt; 4"] : ["&lt; 0.1", "", "average", "", "", "&gt; 15"]).map((t) => "<span>" + t + "</span>").join("") + '</div><div class="note">' + (hm ? "Each area of about " + nf(s.area) + " km² is compared with what its own country's reports would predict for the people living there. This removes most of the difference between countries that collect reports and countries that do not. Blank land is in countries with too few reports to judge." : "Reports in each area of about " + nf(s.area) + " km², as a multiple of the world rate. Land is measured against " + (S.ufo === "tech" ? "people weighted by internet use and mobile phone subscriptions" : "the people living there") + ". The seas are measured against ship traffic.") + "</div>" : "") +
     '<label class="chk" style="margin-top:4px"><input type="checkbox" id="cP"' + (S.pre ? " checked" : "") + '><span class="sw dot" style="--c:#f6ecd4"></span>Researched accounts before 1900<span class="n">' + D.pre.length + "</span></label>" +
     '<div class="sec">Infrastructure</div><label class="chk"><input type="checkbox" id="cN"' + (S.now ? " checked" : "") + '><span class="sw land"></span>Countries with official work now<span class="n">' + s.open + "</span></label>" + D.kinds.map((k) => '<button class="fc' + (S.off[k[0]] || S.role ? " off" : "") + '" type="button" data-t="' + k[0] + '" title="' + esc(k[2]) + '" aria-pressed="' + !S.off[k[0]] + '">' + sw(k[0]) + esc(k[1]) + '<span class="n">' + c[k[0]] + "</span></button>").join("") +
     '<div class="note">Squares are government, circles are volunteers and scientists, and diamonds are companies and people. An outline has closed. An outline with a centre was secret.</div><label class="chk"><input type="checkbox" id="cS"' + (S.size ? " checked" : "") + ">Size by number of people</label>" +
@@ -165,12 +180,12 @@ function panel() { const c = {}; E.forEach((x) => c[x.t] = (c[x.t] || 0) + 1); c
   $$("#body [data-t]").forEach((b) => b.onclick = () => { if (S.role) S.role = null; else S.off[b.dataset.t] = !S.off[b.dataset.t]; panel(); draw(); });
   $$("#body [data-r]").forEach((b) => b.onclick = () => { const r = b.dataset.r; S.role = S.role === r ? null : r; panel(); draw(); if (S.role) roleList(r); else closeDet(); });
   $("#q").oninput = (e) => { const v = e.target.value.trim().toLowerCase(); $("#hits").innerHTML = v.length < 2 ? "" : E.filter((x) => (x.n + " " + x.c + " " + x.city).toLowerCase().includes(v)).slice(0, 12).map((x) => '<button type="button" data-k="' + x.k + '">' + esc(x.n) + '<span class="mute">' + esc(x.c) + "</span></button>").join("") || '<div class="note">Nothing found.</div>'; bind($("#hits")); }; }
-function roleList(r) { const d = D.roles.find((x) => x[0] === r); det('<div class="kick">Who is behind it</div><h2>' + esc(d[1]) + '</h2><div class="note">' + esc(d[2]) + " The list is grouped by kind and is not a ranking.</div>" + ["mil", "per", "biz", "vol", "sci", "gov", "old", "sec"].flatMap((t) => E.filter((x) => x.t === t && x.role.includes(r))).map((x) => '<p class="run"><button type="button" data-k="' + x.k + '">' + esc(x.n) + ".</button> " + esc(x.why[r]) + "</p>").join("")); }
+function roleList(r) { const d = D.roles.find((x) => x[0] === r); det('<div class="kick">Who is behind it</div><h2>' + esc(d[1]) + '</h2><div class="note">' + esc(d[2]) + " The list is grouped by kind and is not a ranking.</div>" + ["mil", "per", "biz", "vol", "sci", "gov", "old", "sec"].flatMap((t) => E.filter((x) => x.t === t && x.role.includes(r))).map((x) => '<p class="run"><button type="button" data-l data-k="' + x.k + '">' + esc(x.n) + ".</button> " + esc(x.why[r]) + "</p>").join(""), walk(D.roles.indexOf(d), D.roles.length, (j) => { S.role = D.roles[j][0]; panel(); draw(); roleList(S.role); }, "list")); }
 
 /* ---------- full views ---------- */
 const money = (v) => v >= 1e9 ? "$" + (v / 1e9).toFixed(1) + " billion" : v >= 1e6 ? "$" + (v / 1e6).toFixed(1).replace(/\.0$/, "") + " million" : "$" + nf(v);
 const KC = { uap: COL.gov, biz: COL.biz, cmp: "#8d968b" };
-function wide(k) { const w = $("#wide"); w.innerHTML = '<button class="x" type="button" aria-label="Close">×</button>' + VIEW[k](); w.classList.add("open"); document.body.classList.add("full"); w.scrollTop = 0; w.querySelector(".x").onclick = narrow; bind(w);
+function wide(k) { const w = $("#wide"), vs = Object.keys(VIEW), wv = walk(vs.indexOf(k), vs.length, (j) => wide(vs[j]), "page"); w.innerHTML = '<button class="x" type="button" aria-label="Close">×</button>' + steps(wv) + VIEW[k](); wire(w, wv); w.classList.add("open"); document.body.classList.add("full"); w.scrollTop = 0; w.querySelector(".x").onclick = narrow; bind(w);
   w.querySelectorAll("[data-tip]").forEach((r) => { r.onmousemove = (e) => showTip(r.dataset.tip, e.clientX, e.clientY); r.onmouseleave = hideTip; });
   w.querySelectorAll("[data-s]").forEach((b) => b.onclick = () => { SORT = [b.dataset.s, SORT[0] === b.dataset.s ? -SORT[1] : (b.dataset.s === "n" || b.dataset.s === "t" || b.dataset.s === "c" || b.dataset.s === "up" ? 1 : -1)]; wide("table"); }); }
 function narrow() { $("#wide").classList.remove("open"); document.body.classList.remove("full"); hideTip(); }
@@ -180,7 +195,7 @@ const VIEW = {
   table() { const val = (x) => SORT[0] === "age" ? age(x) : SORT[0] === "t" ? D.kinds.findIndex((k) => k[0] === x.t)   : SORT[0] === "up" ? [...x.up].reverse().map((u) => u[0]).join(" ") : x[SORT[0]]; const a = E.filter((x) => x.t !== "per").sort((p, q) => { const u = val(p), v = val(q); if (u == null) return 1; if (v == null) return -1; return (typeof u === "string" ? u.localeCompare(v) : u - v) * SORT[1]; });
     const h = (k, l) => '<th><button type="button" data-s="' + k + '">' + l + (SORT[0] === k ? (SORT[1] > 0 ? " ↑" : " ↓") : "") + "</button></th>";
     return '<h2>Every organisation and programme</h2><p class="note">Click a heading to sort. For closed bodies, age is how long they ran. Falls under lists the office, agency or owner above each entry, nearest first, up to its country.</p><div class="tw"><table><tr>' + h("n", "Name") + h("t", "Kind") + h("up", "Falls under") + h("c", "Country") + h("a", "Years") + h("age", "Age") + h("ppl", "People") + "<th>Money</th><th>Released files</th></tr>" +
-      a.map((x) => '<tr><td><button type="button" data-k="' + x.k + '">' + esc(x.n) + "</button></td><td>" + esc(KN[x.t]) + '</td><td class="up">' + upOf(x) + "</td><td>" + esc(x.c) + '</td><td class="num">' + span(x) + '</td><td class="num">' + (age(x) == null ? "" : age(x) < 1 ? "under 1" : age(x)) + "</td><td>" + esc(x.pt) + "</td><td>" + esc(x.money) + "</td><td>" + x.files.map((f) => '<a href="' + esc(f[1]) + '" target="_blank" rel="noopener">' + esc(f[0]) + "</a>").join("<br>") + "</td></tr>").join("") + "</table></div>"; },
+      a.map((x) => '<tr><td><button type="button" data-l data-k="' + x.k + '">' + esc(x.n) + "</button></td><td>" + esc(KN[x.t]) + '</td><td class="up">' + upOf(x) + "</td><td>" + esc(x.c) + '</td><td class="num">' + span(x) + '</td><td class="num">' + (age(x) == null ? "" : age(x) < 1 ? "under 1" : age(x)) + "</td><td>" + esc(x.pt) + "</td><td>" + esc(x.money) + "</td><td>" + x.files.map((f) => '<a href="' + esc(f[1]) + '" target="_blank" rel="noopener">' + esc(f[0]) + "</a>").join("<br>") + "</td></tr>").join("") + "</table></div>"; },
   ages() { const row = (x) => '<div class="r" data-tip="' + esc(x.n + ": " + span(x) + (x.u ? "" : ", " + yrs(age(x)))) + '"><button type="button" data-k="' + x.k + '">' + esc(x.n) + "</button>" + strip(ran(x), COL[FAM[x.t]]) + "</div>", ax = '<div class="r"><span></span>' + axis() + "</div>";
     const g = (t, ks) => "<h3>" + t + '</h3><div class="plot">' + ax + E.filter((x) => ks.includes(x.t) && x.a != null).sort((p, q) => p.a - q.a).map(row).join("") + "</div>";
     const R = E.filter((x) => (x.t === "gov" || x.t === "old" || D.study.includes(x.k)) && x.a != null), cs = uniq(R.map((x) => x.c)).map((c) => { const a = R.filter((x) => x.c === c).sort((p, q) => p.a - q.a), on = (y) => a.some((x) => ran(x)(y)); let n = 0; for (let y = T0; y <= NOW; y++) n += on(y); return { c: c, a: a, on: on, n: n, f: a[0].a, now: a.some((x) => x.t === "gov" && x.z == null) }; }).sort((p, q) => p.f - q.f);
