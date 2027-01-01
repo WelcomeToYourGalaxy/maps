@@ -7,6 +7,7 @@ Rebuild: `python3 build.py`, which writes `../uap.html`.
 - `entries.py`, `entries_more.py`: every organisation, programme, company and person, and the money and headcount comparisons, each with its sources. `entries_base.py` describes the form of an entry
 - `prose.py`: the text shown in each entry's box. Change it together with the facts in the entry
 - `locate.py`, `regions.py`: work out where each UFOSINT report happened. Writes `data/places.json` (counts), `data/located.json` (not kept in git) and `ufosint/corrections.json` for the culprits-tiles-more repo, which draws the circles. Run it again for each UFOSINT release
+- `second.py`: a second round for the reports `locate.py` left uncertain or unplaced. Run it straight after. It needs GeoNames (the full list, as SQLite) and OurAirports; paths are at the top of the script
 - `recent.py`, `data/recent.json`: reports from April 2023 on, from a public copy of NUFORC's index and GEIPAN's export. Run it before `rates.py`
 - `method.html`: the Method text
 - `page.html`, `app.js`: layout and behaviour
