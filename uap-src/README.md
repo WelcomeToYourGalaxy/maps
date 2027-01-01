@@ -15,6 +15,7 @@ Rebuild: `python3 build.py`, which writes `../uap.html`.
 - `rates.py`, `data/rates.json`: `data/border.json`: the three weighted sightings layers, reports against people, against connected people and against the rest of the same country, with ship traffic at sea, and the figures on each side of the United States borders. Run `locate.py` first. Sources are listed at the top of the script
 - `parents.py`: what each entry falls under
 - `official.py`, `data/official.json`: outlines of the countries with official work now. Run it again when a country is added
+- `wargov.py`, `data/wargov.json`: cases in the files published at war.gov from May 2026, written and placed by hand. The command is at the top of the script
 - `data/pre1900.json`: the accounts from before 1900, from `../site/site_ufo_pre1900.html`
 - `make_plate.py`, `plate.webp`, `cinzel.ttf`: the title plate for the Atlas basemap
 

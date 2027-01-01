@@ -14,7 +14,8 @@ const shape = (x) => x.t === "sec" ? "hidden" : x.t === "old" || x.z || x.u ? "c
 const age = (x) => x.a == null || x.u ? null : (x.z == null ? NOW : x.z) - x.a;
 const yrs = (n) => n < 1 ? "under 1 year" : n + (n === 1 ? " year" : " years");
 const span = (x) => x.a == null ? (x.z ? "Ended " + x.z : "Dates not found") : x.u ? "From " + x.a + ", end not found" : x.a + (x.z == null ? " to now" : x.z === x.a ? "" : " to " + x.z);
-const S = { off: {}, role: null, ufo: "home", pre: true, now: true, size: false, sel: null };
+const WAR = "#7fe0bf";
+const S = { off: {}, role: null, ufo: "home", pre: true, war: true, now: true, size: false, sel: null };
 const sw = (t) => mark(FAM[t], shape({ t: t }));
 
 /* ---------- map ---------- */
@@ -48,6 +49,8 @@ function init() {
   towns().catch((e) => console.warn("town reports unavailable", e));
   map.addSource("pre", { type: "geojson", data: FC(D.pre.map((p, i) => pt(p[0], p[1], { i: i }))) });
   map.addLayer({ id: "pre", type: "circle", source: "pre", paint: { "circle-radius": Z(1.7, 2.4, 3.6, 5), "circle-color": P[1], "circle-stroke-color": P[2], "circle-stroke-width": 1 } });
+  map.addSource("war", { type: "geojson", data: FC(D.war.at.map((p, i) => pt(p[1], p[0], { i: i }))) });
+  map.addLayer({ id: "war", type: "circle", source: "war", paint: { "circle-radius": Z(1.9, 2.7, 4, 5.5), "circle-color": WAR, "circle-stroke-color": P[2], "circle-stroke-width": 1 } });
   map.addSource("e", { type: "geojson", data: feats() });
   for (const f in MARK) for (const q of ["open", "closed", "hidden"]) { const c = document.createElement("canvas"), k = 4; c.width = c.height = 16 * k; const g = c.getContext("2d"), m = new Path2D(MARK[f]); g.scale(k, k); g.lineJoin = "miter";
     g.strokeStyle = "rgba(4,7,11,.9)"; g.lineWidth = 2.9; g.stroke(m); g.fillStyle = q === "open" ? COL[f] : "rgba(4,7,11,.88)"; g.fill(m); g.strokeStyle = COL[f]; g.lineWidth = 1.1; g.stroke(m); if (q === "hidden") { g.fillStyle = COL[f]; g.fill(new Path2D(CORE.gov)); }
@@ -70,11 +73,12 @@ function paint() {
   if (map.getLayer("town")) { map.setPaintProperty("town", "circle-color", P[0]); map.setLayoutProperty("town", "visibility", S.ufo === "all" ? "visible" : "none"); }
   UFO.forEach((u) => { if (map.getLayer(u[0])) { map.setPaintProperty(u[0], "circle-color", P[0]); map.setPaintProperty(u[0], "circle-stroke-color", P[0]); map.setLayoutProperty(u[0], "visibility", S.ufo === "all" ? "visible" : "none"); } });
   map.setPaintProperty("pre", "circle-color", P[1]); map.setPaintProperty("pre", "circle-stroke-color", P[2]); map.setLayoutProperty("pre", "visibility", S.pre ? "visible" : "none");
+  map.setPaintProperty("war", "circle-stroke-color", P[2]); map.setLayoutProperty("war", "visibility", S.war ? "visible" : "none");
   rates();
   ["now", "now-line"].forEach((id) => { map.setLayoutProperty(id, "visibility", S.now ? "visible" : "none"); map.moveLayer(id); });
   map.setPaintProperty("now", "fill-opacity", isRate() ? 0 : .34);
   [...UFO.map((u) => u[0]), "town"].forEach((id) => { if (map.getLayer(id)) map.moveLayer(id); });
-  ["pre", "e-hit", "e-sel", "e-mark", "e-lab", "e-num"].forEach((id) => map.moveLayer(id)); draw();
+  ["pre", "war", "e-hit", "e-sel", "e-mark", "e-lab", "e-num"].forEach((id) => map.moveLayer(id)); draw();
 }
 /* Sightings against people or ships. Six corners and four numbers for each hexagon, packed by build.py. */
 const RC = ["#2f6fb0", "#5f8cb4", "#8b929b", "#c79a5a", "#e08a3c", "#f2643d"], RB = [.1, .5, 2, 5, 15]; const RH = [.33, .67, 1.5, 2.5, 4]; let Q = null, QP = null;
@@ -93,7 +97,7 @@ const draw = () => { if (ready) map.getSource("e").setData(feats()); };
 const tip = $("#tip");
 function showTip(h, x, y) { tip.innerHTML = h; tip.style.display = "block"; const r = tip.getBoundingClientRect(); tip.style.left = Math.min(x + 14, innerWidth - r.width - 8) + "px"; tip.style.top = Math.min(y + 14, innerHeight - r.height - 8) + "px"; }
 const hideTip = () => { tip.style.display = "none"; };
-const LAY = () => ["e-hit", "pre", "rate", "town", ...UFO.map((u) => u[0]), "now"].filter((l) => map.getLayer(l));
+const LAY = () => ["e-hit", "war", "pre", "rate", "town", ...UFO.map((u) => u[0]), "now"].filter((l) => map.getLayer(l));
 const pick = (p) => map.queryRenderedFeatures([[p.x - 3, p.y - 3], [p.x + 3, p.y + 3]], { layers: LAY() });
 const yearOf = (y) => y < 0 ? "about " + nf(-y) + " BCE" : "year " + y;
 const big = (n) => n >= 1e6 ? (n / 1e6).toFixed(1) + " million" : nf(Number(Number(n).toPrecision(2)));
@@ -101,11 +105,13 @@ const mult = (v) => v >= 10 ? Math.round(v) : v >= 1 ? v.toFixed(1) : v.toFixed(
 function rateTip(i) { if (S.ufo === "home") return "<b>" + mult(home(i)) + " times</b> what the rest of its country would predict<br><span class=\"mute\">" + nf(Q.o[i]) + (Q.o[i] === 1 ? " report" : " reports") + " here and in the areas touching it, where " + (Q.h[i] < 10 ? Q.h[i].toFixed(1) : nf(Math.round(Q.h[i]))) + " were expected</span>"; const t = S.ufo === "tech", v = rate(i, t), sea = Q.k[i], x = mult(v);
   return "<b>" + x + " times</b> the " + (sea ? "rate for all seas" : "world rate") + '<br><span class="mute">' + nf(Q.o[i]) + (Q.o[i] === 1 ? " report" : " reports") + " here and in the areas touching it, " + (sea ? (Q.s[i] < .05 ? "where almost no ship traffic was measured" : "where ship traffic would predict " + (Q.s[i] < 10 ? Q.s[i].toFixed(1) : Math.round(Q.s[i]))) : "where " + big(t ? Q.c[i] : Q.p[i]) + (t ? " connected" : "") + " people live") + "</span>"; }
 const isU = (f) => f.layer.id === "town" || UFO.some((u) => u[0] === f.layer.id);
+const warAt = (f) => uniq(f.filter((x) => x.layer.id === "war").map((x) => x.properties.i)).sort((a, b) => a - b);
 const UNK = new Set(), uniq = (a) => [...new Set(a)];
 function sum(fs) { let n = 0; const ids = [], seen = new Set(); UNK.clear(); fs.filter(isU).forEach((f) => { const p = f.properties, k = p.y + "|" + (p.ids || f.geometry.coordinates.map((c) => c.toFixed(2)).join()); if (seen.has(k)) return; seen.add(k); n += +p.n || 1; if (p.ids) { const a = String(p.ids).split(",").filter(Boolean); ids.push(...a); if (p.unsure) a.forEach((i) => UNK.add(i)); } }); return { n: n, ids: uniq(ids) }; }
 map.on("mousemove", (e) => { if (!ready) return; const f = pick(e.point); map.getCanvas().style.cursor = f.length ? "pointer" : ""; if (!f.length) return hideTip();
-  const g = f.filter((x) => x.layer.id === "e-hit"), p = f.filter((x) => x.layer.id === "pre"); let h;
-  if (g.length) { const ks = uniq(g.flatMap((x) => x.properties.ks.split(","))); h = ks.slice(0, 5).map((k) => esc(BY[k].n)).join("<br>") + (ks.length > 5 ? '<br><span class="mute">and ' + (ks.length - 5) + " more</span>" : "") + '<br><span class="mute">' + (ks.length > 1 ? "Click to choose" : esc(KN[BY[ks[0]].t]) + " · " + span(BY[ks[0]]) + ({ c: "<br>Only the city is known", n: "<br>Only the country is known" }[BY[ks[0]].at] || "")) + "</span>"; }
+  const g = f.filter((x) => x.layer.id === "e-hit"), p = f.filter((x) => x.layer.id === "pre"), w = warAt(f); let h;
+  if (g.length) { const ks = uniq(g.flatMap((x) => x.properties.ks.split(","))); h = ks.slice(0, 5).map((k) => esc(BY[k].n)).join("<br>") + (ks.length > 5 ? '<br><span class="mute">and ' + (ks.length - 5) + " more</span>" : "") + '<br><span class="mute">' + (w.length ? w.length + (w.length > 1 ? " cases" : " case") + " in the 2026 government files<br>" : "") + (ks.length + w.length > 1 ? "Click to choose" : esc(KN[BY[ks[0]].t]) + " · " + span(BY[ks[0]]) + ({ c: "<br>Only the city is known", n: "<br>Only the country is known" }[BY[ks[0]].at] || "")) + "</span>"; }
+  else if (w.length) { const q = D.war.at[w[0]]; h = esc(q[3]) + "<br>" + esc(q[2]) + '<br><span class="mute">' + (w.length > 1 ? "and " + (w.length - 1) + " more here. Click to choose" : "Case in the 2026 government files") + "</span>"; }
   else if (p.length) { const q = D.pre[p[0].properties.i]; h = esc(q[3]) + '<br><span class="mute">Account from ' + yearOf(q[2]) + "</span>"; }
   else if (f.some((x) => x.layer.id === "rate")) h = rateTip(f.find((x) => x.layer.id === "rate").properties.i) + f.filter((x) => x.layer.id === "now").slice(0, 1).map((x) => '<br><span class="mute">Click for the official UFO work of ' + the(x.properties.c) + "</span>").join("");
   else if (!f.some(isU)) { const c = f[0].properties.c; h = "<b>" + esc(c) + '</b><br><span class="mute">Official UFO work: ' + esc(official(c).n) + "</span>"; }
@@ -113,9 +119,11 @@ map.on("mousemove", (e) => { if (!ready) return; const f = pick(e.point); map.ge
   showTip(h, e.originalEvent.clientX, e.originalEvent.clientY); });
 map.on("mouseout", hideTip);
 map.on("click", (e) => { if (!ready) return; hideTip(); const f = pick(e.point); if (!f.length) return;
-  const ks = uniq(f.filter((x) => x.layer.id === "e-hit").flatMap((x) => x.properties.ks.split(","))), p = f.find((x) => x.layer.id === "pre");
+  const ks = uniq(f.filter((x) => x.layer.id === "e-hit").flatMap((x) => x.properties.ks.split(","))), p = f.find((x) => x.layer.id === "pre"), w = warAt(f);
+  if (w.length && w.length + ks.length > 1) return openWars(w, ks);
   if (ks.length === 1) return open(ks[0]);
   if (ks.length) return openSpot(ks);
+  if (w.length) return openWar(w[0]);
   if (p) return openPre(p.properties.i);
   const land = f.find((x) => x.layer.id === "now"), cell = f.find((x) => x.layer.id === "rate");
   if (land && !f.some(isU)) return open(official(land.properties.c).k);
@@ -131,7 +139,7 @@ const steps = () => '<div class="step"><button type="button" data-step="-1"' + (
 const wire = (r) => r.querySelectorAll("[data-step]").forEach((b) => b.onclick = () => retrace(+b.dataset.step));
 function det(h) { const d = $("#det"); d.innerHTML = '<button class="x" type="button" aria-label="Close">×</button>' + steps() + h; wire(d); d.classList.add("open"); document.body.classList.add("det"); if (innerWidth < 1000) fold(true); $(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show"); d.scrollTop = 0; d.querySelector(".x").onclick = closeDet; bind(d); }
 function closeDet() { $("#det").classList.remove("open"); document.body.classList.remove("det"); S.sel = null; draw(); }
-function bind(r) { r.querySelectorAll("[data-k]").forEach((b) => b.onclick = () => { narrow(); open(b.dataset.k, true); }); }
+function bind(r) { r.querySelectorAll("[data-w]").forEach((b) => b.onclick = () => { narrow(); openWar(+b.dataset.w, true); }); r.querySelectorAll("[data-k]").forEach((b) => b.onclick = () => { narrow(); open(b.dataset.k, true); }); }
 const rows = (a) => a.map((x) => '<button class="fc" type="button" data-k="' + x.k + '">' + swx(x) + "<span>" + esc(x.n) + '</span><span class="n">' + (x.a || "") + "</span></button>").join("");
 const swx = (x) => mark(FAM[x.t], shape(x));
 const links = (a) => '<div class="links">' + a.map((l) => '<a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + "</a>").join("") + "</div>";
@@ -152,6 +160,10 @@ const ALT = ["", "very unlikely", "unlikely", "possible", "likely", "very likely
 function openSpot(ks) { visit("s" + ks.join(), () => { openSpot(ks); map.flyTo({ center: POS[ks[0]], zoom: Math.max(map.getZoom(), 4), duration: 1100 }); }); S.sel = null; draw(); const a = ks.map((k) => BY[k]), cs = uniq(a.map((x) => x.city)), same = a.every((x) => Math.hypot(x.lat - a[0].lat, x.lng - a[0].lng) < .002), B = a.reduce((b, x) => b.extend([x.lng, x.lat]), new maplibregl.LngLatBounds());
   det('<div class="kick">' + ks.length + (same ? " at this spot" : " close together") + "</div><h2>" + esc(cs.length > 1 ? cs.slice(0, 2).join(", ") + (cs.length > 2 ? " and " + (cs.length - 2) + " more" : "") : cs[0]) + "</h2>" + (same ? "" : '<p class="btns"><button class="btn" id="zs" type="button">Zoom in to separate them</button></p>') + rows(a)); if ($("#zs")) $("#zs").onclick = () => map.fitBounds(B, { padding: 120, maxZoom: 15, duration: 1100 }); }
 function openPre(i, fly) { const p = D.pre[i]; visit("p" + i, () => openPre(i, true)); S.sel = null; draw(); det('<div class="kick">Account from before 1900</div><h2>' + esc(p[3]) + '</h2><div class="sub">' + yearOf(p[2]) + " · " + (p[8] ? "first-hand account" : "later retelling") + "</div><div>" + esc(p[4]) + '</div><div class="sec">Possible ordinary explanation</div><div>' + esc(p[5]) + '</div><div class="note">Rated ' + ALT[p[6]] + ". Source rated " + TRU[p[7]] + '.</div><div class="sec">Sources</div>' + links(p[9].map((u) => [u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0], u]))); if (fly) map.flyTo({ center: [p[0], p[1]], zoom: Math.max(map.getZoom(), 4), duration: 1100 }); }
+// a case in the files published at war.gov from May 2026
+function openWar(i, fly) { const p = D.war.at[i]; visit("w" + i, () => openWar(i, true)); S.sel = null; draw(); det('<div class="kick">Case in the 2026 government files</div><h2>' + esc(p[3]) + '</h2><div class="sub">' + esc(p[2]) + "</div><div>" + esc(p[4]) + "</div>" + (p[5] ? '<div class="sec">What the file concludes</div><div>' + esc(p[5]) + "</div>" : "") + '<div class="sec">Released files</div>' + links(p[7]) + '<div class="note">' + esc(p[6]) + "</div>"); if (fly) map.flyTo({ center: [p[1], p[0]], zoom: Math.max(map.getZoom(), 6), duration: 1100 }); }
+function openWars(w, ks) { visit("v" + w.join() + "|" + ks.join(), () => { openWars(w, ks); const p = D.war.at[w[0]]; map.flyTo({ center: [p[1], p[0]], zoom: Math.max(map.getZoom(), 6), duration: 1100 }); }); S.sel = null; draw(); const a = w.map((i) => [i, D.war.at[i]]), one = uniq(a.map((x) => x[1][3]));
+  det('<div class="kick">' + (w.length + ks.length) + " close together</div><h2>" + esc(one[0]) + '</h2><div class="sec">Cases in the 2026 government files</div>' + a.map((x) => '<button class="fc" type="button" data-w="' + x[0] + '"><span class="sw dot" style="--c:' + WAR + '"></span><span>' + esc(one.length > 1 ? x[1][3] : x[1][2]) + '</span><span class="n">' + (one.length > 1 ? esc(x[1][2]) : "") + "</span></button>").join("") + (ks.length ? '<div class="sec">Infrastructure</div>' + rows(ks.map((k) => BY[k])) : "")); }
 const PC = {};
 // a report from data/recent.json, in the shape of a UFOSINT record
 const official = (c) => E.find((x) => x.t === "gov" && x.c === c), the = (c) => (/^(United|Netherlands|Philippines)/.test(c) ? "the " : "") + esc(c);
@@ -178,14 +190,15 @@ function panel() { const c = {}; E.forEach((x) => c[x.t] = (c[x.t] || 0) + 1); c
     '<div class="sec">Sightings</div>' + ra("all", '<span class="sw dot" style="--c:' + P[0] + '"></span>Every report with a position', nf(s.mapped)) + (S.ufo === "all" ? '<div class="note">A ring is a report whose town name exists in several places, set at the likeliest one.</div>' : "") + ra("pop", "Rate per person") + ra("tech", "Rate per connected person") + ra("home", "Compared with the rest of its country") + ra("none", "Off") +
     (on ? '<div class="ramp">' + RC.map((c) => '<i style="background:' + c + '"></i>').join("") + '</div><div class="rl">' + (hm ? ["&lt; 0.3", "", "expected", "", "", "&gt; 4"] : ["&lt; 0.1", "", "average", "", "", "&gt; 15"]).map((t) => "<span>" + t + "</span>").join("") + '</div><div class="note">' + (hm ? "Each area of about " + nf(s.area) + " km² is compared with what its own country's reports would predict for the people living there. This removes most of the difference between countries that collect reports and countries that do not. Blank land is in countries with too few reports to judge." : "Reports in each area of about " + nf(s.area) + " km², as a multiple of the world rate. Land is measured against " + (S.ufo === "tech" ? "people weighted by internet use and mobile phone subscriptions" : "the people living there") + ". The seas are measured against ship traffic.") + "</div>" : "") +
     '<label class="chk" style="margin-top:4px"><input type="checkbox" id="cP"' + (S.pre ? " checked" : "") + '><span class="sw dot" style="--c:#f6ecd4"></span>Researched accounts before 1900<span class="n">' + D.pre.length + "</span></label>" +
+    '<label class="chk"><input type="checkbox" id="cW"' + (S.war ? " checked" : "") + '><span class="sw dot" style="--c:' + WAR + '"></span>Cases in the 2026 government files<span class="n">' + D.war.n + "</span></label>" +
     '<div class="sec">Infrastructure</div><label class="chk"><input type="checkbox" id="cN"' + (S.now ? " checked" : "") + '><span class="sw land"></span>Countries with official work now<span class="n">' + s.open + "</span></label>" + D.kinds.map((k) => '<button class="fc' + (S.off[k[0]] || S.role ? " off" : "") + '" type="button" data-t="' + k[0] + '" title="' + esc(k[2]) + '" aria-pressed="' + !S.off[k[0]] + '">' + sw(k[0]) + esc(k[1]) + '<span class="n">' + c[k[0]] + "</span></button>").join("") +
     '<div class="note">Squares are government, circles are volunteers and scientists, and diamonds are companies and people. An outline has closed. An outline with a centre was secret.</div><label class="chk"><input type="checkbox" id="cS"' + (S.size ? " checked" : "") + ">Size by number of people</label>" +
     '<div class="sec">Who is behind it</div>' + D.roles.map((r) => '<button class="fc' + (S.role && S.role !== r[0] ? " off" : "") + '" type="button" data-r="' + r[0] + '" aria-pressed="' + (S.role === r[0]) + '">' + esc(r[1]) + '<span class="n">' + E.filter((x) => x.role.includes(r[0])).length + "</span></button>").join("");
   $$("#body [data-about]").forEach((l) => { const at = () => { const r = l.getBoundingClientRect(); showTip(ABOUT[l.dataset.about], r.left + 6, r.bottom - 8); }; l.onmouseenter = at; l.onmouseleave = hideTip; l.querySelector("input").onfocus = (e) => { if (e.target.matches(":focus-visible")) at(); }; l.querySelector("input").onblur = hideTip; });
-  $$("[name=uf]").forEach((b) => b.onchange = () => { S.ufo = b.value; panel(); if (ready) paint(); }); $("#cN").onchange = (e) => { S.now = e.target.checked; if (ready) paint(); }; $("#cP").onchange = (e) => { S.pre = e.target.checked; paint(); }; $("#cS").onchange = (e) => { S.size = e.target.checked; draw(); };
+  $$("[name=uf]").forEach((b) => b.onchange = () => { S.ufo = b.value; panel(); if (ready) paint(); }); $("#cN").onchange = (e) => { S.now = e.target.checked; if (ready) paint(); }; $("#cP").onchange = (e) => { S.pre = e.target.checked; paint(); }; $("#cW").onchange = (e) => { S.war = e.target.checked; paint(); }; $("#cS").onchange = (e) => { S.size = e.target.checked; draw(); };
   $$("#body [data-t]").forEach((b) => b.onclick = () => { if (S.role) S.role = null; else S.off[b.dataset.t] = !S.off[b.dataset.t]; panel(); draw(); });
   $$("#body [data-r]").forEach((b) => b.onclick = () => { const r = b.dataset.r; S.role = S.role === r ? null : r; panel(); draw(); if (S.role) roleList(r); else closeDet(); });
-  $("#q").oninput = (e) => { const v = e.target.value.trim().toLowerCase(); $("#hits").innerHTML = v.length < 2 ? "" : E.filter((x) => (x.n + " " + x.c + " " + x.city).toLowerCase().includes(v)).slice(0, 12).map((x) => '<button type="button" data-k="' + x.k + '">' + esc(x.n) + '<span class="mute">' + esc(x.c) + "</span></button>").join("") || '<div class="note">Nothing found.</div>'; bind($("#hits")); }; }
+  $("#q").oninput = (e) => { const v = e.target.value.trim().toLowerCase(); $("#hits").innerHTML = v.length < 2 ? "" : E.filter((x) => (x.n + " " + x.c + " " + x.city).toLowerCase().includes(v)).slice(0, 12).map((x) => '<button type="button" data-k="' + x.k + '">' + esc(x.n) + '<span class="mute">' + esc(x.c) + "</span></button>").join("") + D.war.at.map((p, i) => [p, i]).filter((q) => q[0].slice(2, 5).join(" ").toLowerCase().includes(v)).slice(0, 8).map((q) => '<button type="button" data-w="' + q[1] + '">' + esc(q[0][3]) + '<span class="mute">' + esc(q[0][2]) + "</span></button>").join("") || '<div class="note">Nothing found.</div>'; bind($("#hits")); }; }
 function roleList(r) { visit("r" + r, () => { S.role = r; panel(); draw(); roleList(r); }); const d = D.roles.find((x) => x[0] === r); det('<div class="kick">Who is behind it</div><h2>' + esc(d[1]) + '</h2><div class="note">' + esc(d[2]) + " The list is grouped by kind and is not a ranking.</div>" + ["mil", "per", "biz", "vol", "sci", "gov", "old", "sec"].flatMap((t) => E.filter((x) => x.t === t && x.role.includes(r))).map((x) => '<p class="run"><button type="button" data-k="' + x.k + '">' + esc(x.n) + ".</button> " + esc(x.why[r]) + "</p>").join("")); }
 
 /* ---------- full views ---------- */
