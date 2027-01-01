@@ -527,12 +527,26 @@ if os.path.exists(RAW + '/office_lists.json'):
     # the independent body before the ministry; a ministry is added only where nothing else runs elections
     for o in sorted(OL['rows'], key=lambda o: bool(o.get('gov'))):
         iso = o['iso']
+        if o['k'] == 'intl':
+            had = [e for e in E if e['k'] == 'intl' and (e.get('q') and e.get('q') == o.get('q') or norm(e['n']) == norm(o['n']))]
+            for e in had[:1]:
+                e['n'] = o['n']; e['web'] = e['web'] or o['web']
+                if not e['ll'] and o.get('ll'): e['ll'], e['how'] = o['ll'], 'seat'
+            if not had:
+                E.append({'k': 'intl', 'n': o['n'], 'iso': '', 'll': o.get('ll'), 'how': 'seat' if o.get('ll') else '', 'sub': '', 'head': '', 'seats': None, 'web': o['web'], 'q': o.get('q', ''), 'local': '', 'inc': '', 'so': o['src'], 'su': o['srcu'], 'read': o['read']}); OFFICES['intl'] += 1
+            continue
         if iso not in C: continue
         same = [e for e in E if e['k'] == o['k'] and e['iso'] == iso]
         a = words(o['n']) - words(C[iso]['n'])
         hit = [e for e in same if host(o['web']) and host(e['web']) == host(o['web'])] or [e for e in same if a and len(a & (words(e['n']) - words(C[iso]['n']))) >= .7 * len(a | (words(e['n']) - words(C[iso]['n'])))]
         nat = [e for e in same if e.get('lvl') == 'n']
-        if not hit and o['k'] != 'ombudsman' and nat and (o['k'] == 'audit' or o.get('gov') or any(e.get('q') for e in nat)): continue
+        if o['k'] == 'court':
+            t = office_lists.court_sort(o['n']); hit = [e for e in nat if t and office_lists.court_sort(e['n']) == t] or [e for e in hit if e in nat]
+        elif o['k'] == 'research': hit = [e for e in (nat if o['lvl'] == 'n' else same) if office_lists.same_research(e['n'], o['n']) and (o['lvl'] == 'n' or e in hit)] or [e for e in hit if e in nat and not office_lists.research_sort(o['n'])[0]]
+        elif o['k'] == 'anticorruption': hit = [e for e in hit if e in nat]
+        if o.get('q') and o['k'] in ('research', 'anticorruption'): hit = [e for e in hit if not e.get('q')]      # another Wikidata item is another office
+        if o.get('q'): hit = [e for e in E if e.get('q') == o['q']] or hit
+        if not hit and o['k'] != 'ombudsman' and nat and (o['k'] == 'audit' or o['k'] == 'election' and (o.get('gov') or any(e.get('q') for e in nat))): continue
         if not hit and o['k'] == 'ombudsman' and o['lvl'] == 'n':      # the same office under another name: one general ombudsman, one rights commission
             t = office_lists.sort_of(o['n'])
             hit = [e for e in nat if t and office_lists.sort_of(e['n']) == t and (o['list'] == 'ganhri' or not e.get('so'))]
@@ -542,15 +556,15 @@ if os.path.exists(RAW + '/office_lists.json'):
             e['web'] = e['web'] or o['web']
             if o['lvl'] == 'n' and e.get('lvl') == 's' and o['k'] == 'ombudsman': e['lvl'] = 'n'; e['sub'] = ''
             continue
-        ll, how, sub = (C[iso].get('ll') or house.get(iso), 'capital', '')
+        ll, how, sub = (o['ll'], 'own', '') if o.get('ll') else (house.get(iso), 'parliament', '') if o['k'] == 'research' and house.get(iso) else (C[iso].get('ll') or house.get(iso), 'capital', '')
         if o['lvl'] == 's':
             st = max((s for s in states[iso] if len(s[0]) > 3 and s[0] in norm(o['n']).replace(' ', '')), key=lambda s: len(s[0]), default=None)
             t = town(iso, o.get('adr') or []) or town(iso, [o['n']])
             if st and t and max(abs(t[0] - st[1]['ll'][0]), abs(t[1] - st[1]['ll'][1])) > 4: t = None      # a town of the same name in another state
             ll, how, sub = (t or (st and st[1]['ll']) or None, 'place', st[1]['sub'] if st else '')
-        E.append({'k': o['k'], 'n': o['n'] + (' (runs the elections)' if o.get('gov') else ''), 'iso': iso, 'll': list(ll) if ll else None, 'how': how, 'sub': sub, 'head': o.get('head', ''), 'seats': None, 'web': o['web'], 'q': '', 'local': o.get('local', ''), 'inc': '', 'lvl': o['lvl'], 'so': o['src'], 'su': o['srcu'], 'read': o['read']})
+        E.append({'k': o['k'], 'n': o['n'] + (' (runs the elections)' if o.get('gov') else ''), 'iso': iso, 'll': list(ll) if ll else None, 'how': how, 'sub': sub, 'head': o.get('head', ''), 'seats': None, 'web': o['web'], 'q': o.get('q', ''), 'local': o.get('local', ''), 'inc': '', 'lvl': o['lvl'], 'so': o['src'], 'su': o['srcu'], 'read': o['read']})
         OFFICES[o['k'] + ' ' + o['lvl']] += 1
-print('offices added from lists:', dict(OFFICES), {k: len({e['iso'] for e in E if e['k'] == k and e.get('lvl') == 'n'}) for k in ('audit', 'ombudsman', 'election')}, 'countries with a national one')
+print('offices added from lists:', dict(OFFICES), {k: len({e['iso'] for e in E if e['k'] == k and e.get('lvl') == 'n'}) for k in ('audit', 'ombudsman', 'election', 'court', 'anticorruption', 'research')}, 'countries with a national one')
 
 # Wikidata's record of who chairs or heads a body carries no end date in most cases, so a person who left years ago still
 # reads as the head. Those names are not shown. Heads are kept only where IPU Parline gives them.

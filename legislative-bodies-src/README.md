@@ -78,12 +78,22 @@ No chair to be had: pages of Trinidad, Vanuatu, Lebanon, Cuba, Oman, Bosnia, Per
 Paraguay's robots.txt says no; Iceland's and Chile's sites answer 403 (Iceland's open data has it); Tanzania's certificate fails.
 Not written yet: Norway, Croatia, Israel, Chile (Chamber).
 
-## Audit offices, ombudsmen and election bodies
-`tools/office_lists.py` reads lists that name one office per country into `data/office_lists.json`: the International Ombudsman
-Institute's directory (a PDF, with incumbents and addresses), GANHRI's members, Wikipedia's list of supreme audit institutions,
-and International IDEA's 215 country pages (every 28 days). INTOSAI's own list is closed to automated readers. `assemble.py` adds an
-office only where the country has none at that level, and gives an office already on the map the head the directory names.
-`tidy()` in the same file drops private groups and closed offices Wikidata has in these classes and corrects national/regional.
+## Audit offices, ombudsmen, election bodies, courts, anti-corruption agencies, libraries and budget offices
+`tools/office_lists.py` reads lists that name one office per country into `data/office_lists.json`:
+- ombudsman: the International Ombudsman Institute's directory (a PDF, with incumbents and addresses) and GANHRI's members
+- audit: Wikipedia's list of supreme audit institutions. election: International IDEA's 215 country pages (every 28 days)
+- court: Wikipedia's "List of national supreme courts" and "Constitutional court", with Wikidata's website and location
+- anticorruption: Wikipedia's "Anti-corruption agency", then `tools/offices.json`
+- research: the front page of every national parliament (a link to its library, budget office or research service, every 28 days),
+  the World Directory of Library and Research Services for Parliaments at bcn.cl (slow, every 28 days), the EU fiscal institutions' network
+- intl: `tools/offices.json`
+
+`tools/offices.json` holds offices no list names, each confirmed by hand with the page that says so. Those with a Wikidata number are
+read there again each week and leave the map once Wikidata marks them ended; the others have to be looked at by a person.
+Closed to automated readers, do not retry: INTOSAI, Council of Europe, IMF, OECD, iaaca.net. UNODC's agency directory is gone and its
+GlobE network names no members in public. `assemble.py` adds an office only where the country has none of that sort at that level, and
+gives an office already on the map the head the directory names. `tidy()` in the same file drops private groups and closed offices
+Wikidata has in these classes and corrects national/regional.
 
 ## State and provincial assemblies from the law
 `tools/first_level.py` has one row per country whose law gives every province, region or county an assembly (`LAWS`: the
@@ -150,12 +160,15 @@ so `fetch_wikidata.py` asks for one class at a time and then reads properties 25
 | Sitting members | 42,402 (41,014 of 46,012 seats named) | seats in sitting parliaments; houses Parline marks suspended or replaced are not counted | read the lists still missing; reread the lists not from OpenSanctions |
 | Committees | about 3,600 | 4,124 standing committees reported to Parline by sitting houses; counting no country above what it reports, 2,739 (66%) are on the map | more rows in `committee_pages.py`; Mexico's Senate, Austria, Eswatini, Liberia and Bangladesh are the largest gaps |
 | Party groups | about 6,000 with seats in about 947 legislatures, in the card of each house; 854 more with a point | Parline's per-house counts (1,478 groups in 198 national houses) | houses whose fact box has no list |
-| Officers below the speaker | about 2,500 from the fact boxes, about 1,900 committee chairs, 752 others (668 of them Spain) | every committee chair, whip and deputy | chairs for the lists named above as not written; deputy chairs |
+| Officers below the speaker | about 2,500 from the fact boxes, about 2,180 committee chairs, 752 others (668 of them Spain) | every committee chair, whip and deputy | chairs for the lists named above as not written; deputy chairs |
 | Staff offices | 107 | unknown | Wikidata only |
 | State and provincial legislatures | about 2,270 | every unit in the 64 countries of `first_level.py` (1,385), and Wikidata's own list for the federations | the countries listed as left out above; seats and websites |
 | Local councils | about 137,800 in 84 countries by law, plus Wikidata's own | 191,524 municipalities on Wikidata | laws not read yet: China, Iraq, Vietnam, Switzerland, much of Africa and Asia; United States cities and towns; Thailand (1,868 of 7,850), Senegal, Malta and Mozambique are part-read; Turkey's 388 small towns; Philippine barangays (4,670 of 42,000); Russia's rural settlements |
-| Audit offices, ombudsmen, election bodies | a national audit office in 185 countries, an election body in 202, an ombudsman or rights commission in 163 | about 195 countries each | anti-corruption agencies, courts, parliamentary libraries and budget offices are still only what Wikidata has |
-| Assemblies above the country | 32 | IPU's list of parliamentary assemblies | read the list |
+| Audit offices, ombudsmen, election bodies | a national audit office in 185 countries, an election body in 202, an ombudsman or rights commission in 163 | about 195 countries each | who heads the audit offices and election bodies |
+| Highest courts | 206 countries and territories, every one of the 193 with a parliament | 193 | the presidents of the courts |
+| Anti-corruption agencies | 133 countries | not every country has one; in some the ombudsman, the police or a prosecutor does the work | the 66 with a parliament and none on the map, to check one by one |
+| Libraries, research and budget offices | 85 countries | nearly every parliament has a library | 110 parliaments; 83 front pages refused the reader, timed out or failed on their certificate |
+| Assemblies above the country | 57 bodies | no full list exists | seats of those without a fixed one; check against the IPU list of parliamentary assemblies |
 
 ## Commit routine
 Add `legislative-bodies-src`, `legislative-bodies`, `legislative_bodies.html` and the workflow, commit as
