@@ -17,7 +17,7 @@ B = {  # own building. None keeps the position given in the entry
  "bennewitz": None, "afosi": None, "cia": (38.9517, -77.1467), "robertson": (38.9517, -77.1467), "dia": None, "fbi": (38.8947, -77.0250), "doe": (38.8867, -77.0254), "norad": None,
  "congress": CAPI, "mexcong": (19.4302, -99.1174), "skycan": (45.4205, -75.7018), "un": None, "nicap": (38.9108, -77.0437), "galileo": None,
  "baass": (36.2116, -115.1650), "lockheed": (39.0246, -77.1290), "gaia": (39.9868, -105.1460), "skinwalker": None, "roswellmus": (33.3936, -104.5231),
- "belaf": None, "romania": (44.4277, 26.0778), "kgb": None, "citefa": None, "pagasa": (14.6442, 121.0442), "stork": (39.9890, -83.0190), "battelle": (39.9890, -83.0190),
+ "belaf": None, "romania": (44.4277, 26.0778), "kgb": None, "citefa": None, "pagasa": (14.6442, 121.0442), "atic": None, "plpetition": None, "dhs": None, "stork": (39.9890, -83.0190), "battelle": (39.9890, -83.0190),
  "odni": (38.9324, -77.2052), "nsa": None, "nro": None, "nga": None, "faa": (38.8869, -77.0229), "nara": None, "taskforce": (38.8867, -77.0105), "cadors": (45.4199, -75.7047),
  "japleague": (35.6759, 139.7449), "euparl": (50.8388, 4.3749), "frassem": (48.8618, 2.3179), "sobeps": None, "hessdalen": None, "ifex": None, "kyivobs": None, "uapx": None,
  "nj_uap": None, "vt_uap": None, "ct_uap": None, "ssci": None, "hpsci": CAPI, "sasc": None,
@@ -55,6 +55,8 @@ AREA = {"mufon": ((39.1033, -84.4186), "Its office is near Lunken Airport, where
         "capilla": (None, "It is a yearly event. The marker is at the centre of the town."), "roswellfest": (None, "It is a yearly event. The marker is at the centre of the town."), "exeter": (None, "It is a yearly event. The marker is at the centre of the town."),
         "p1947": (None, "No public office was found, so the marker is at the town."), "figu": (None, "The marker is at the village."),
         "fate": (None, "The marker is at the centre of Chicago, where it was founded."),
+        "igap": (None, "The marker is at the village near which Adamski lived and worked."), "cuco": (None, "The marker is at Santander, where the foundation that took it over was based."),
+        "ufoil": (None, "The marker is at the town of the post box it used in 1990."), "onapos": (None, "No public office was found, so the marker is at the centre of the city."),
         "heaven": (None, "The marker is at the centre of the town.")}
 def add(E, centres):
     """centres: data/centres.json, entry key to the centre of its town, from GeoNames (made by centres())"""

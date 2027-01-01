@@ -6,10 +6,10 @@ LEVELS = [["int", "International", "Made up of several countries, or with member
           ["sub", "State or regional", "Works for one state, province or region."], ["loc", "Local", "Belongs to one town, valley or site."]]
 L = {
  "int": """un icer euparl norad euroufo mufon uapcheck contactint afrinews uforia tokun uapafrique sse sufs rael aether rahma ashtar cseti exoinst
-           p_gairy p_vorilhon p_daniken mufonmaroc ufodap""",
- "sub": """nj_uap vt_uap ct_uap nvhwy aqu ufobc uforq vufors tufoic nufon belmeld prcufo phenom""",
+           p_gairy p_vorilhon p_daniken mufonmaroc ufodap igap icis inexplicata apec""",
+ "sub": """nj_uap vt_uap ct_uap nvhwy aqu ufobc uforq vufors tufoic nufon belmeld prcufo phenom uform ufornsw ufoprsa oufoil mora prrg ncas""",
  "loc": """stpaul ares chateau varginha hakui sanclem lajas denver capilla roswellfest exeter emilcin angelholm mysterypark roswellmus skinwalker mcmen istmus iino hessdalen
-           aufosg dalian chengdu beijing vision giantrock storm51 iufoc citd kaokala csiny csila hkufo anomarch chentao""",
+           aufosg dalian chengdu beijing vision giantrock storm51 iufoc citd kaokala csiny csila hkufo anomarch chentao eceti""",
 }
 def add(E):
     K = {q["k"] for q in E}; at = {}
