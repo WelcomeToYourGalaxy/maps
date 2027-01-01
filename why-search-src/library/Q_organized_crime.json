@@ -1765,6 +1765,25 @@
        "source_url": "https://www.euda.europa.eu/publications/european-drug-report/2025/new-psychoactive-substances_de",
        "source_type": "government",
        "accessed": "2027-01-01"
+      },
+      {
+       "name": "Japan's shops selling uncontrolled drugs",
+       "year": 2018,
+       "country": "JPN",
+       "place": "Japan",
+       "lat": 36.5748,
+       "lon": 139.2394,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "shops and websites selling new drugs",
+       "what_happened": "Researchers said new drugs were sold in Japanese stores and online because there were no clear rules about selling them. Their chemical make-up was changed slightly to get round drug laws. Japan brought in a broader ban in 2013 and increased shop inspections and orders to stop sales.",
+       "outcome": "study published; it says the outlets selling these drugs had been completely eradicated by July 2015",
+       "flows": [],
+       "source_title": "The influence of tightening regulations on patients with new psychoactive substance-related disorders in Japan",
+       "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7292308",
+       "source_type": "study",
+       "accessed": "2027-01-01"
       }
      ],
      "signs": [
@@ -1840,6 +1859,44 @@
        "source_title": "Our 'psycho' psychoactive substances legislation (NZ Drug Foundation)",
        "source_url": "https://drugfoundation.org.nz/news-and-reports/our-psycho-psychoactive-legislation",
        "source_type": "news report",
+       "accessed": "2027-01-01"
+      },
+      {
+       "name": "China bans the whole nitazene family",
+       "year": 2025,
+       "country": "CHN",
+       "place": "China",
+       "lat": 34.5412,
+       "lon": 108.9237,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "national narcotics control commission",
+       "what_happened": "China put all nitazene-related substances and 12 other new substances on its controlled list. An official said this came after new substitutes were detected for the substances controlled a year earlier, when 46 were added. China had already controlled whole families of fentanyl-type drugs in 2019 and synthetic cannabinoids in 2021.",
+       "outcome": "controls announced in June 2025, to start on July 1",
+       "flows": [],
+       "source_title": "China Daily report on new controls for nitazene-related substances, 19 June 2025",
+       "source_url": "https://www.chinadaily.com.cn/a/202506/19/WS6853bcd3a310a04af22c747e.html",
+       "source_type": "news report",
+       "accessed": "2027-01-01"
+      },
+      {
+       "name": "UK review of its blanket ban on legal highs",
+       "year": 2018,
+       "country": "GBR",
+       "place": "United Kingdom",
+       "lat": 54.7024,
+       "lon": -3.2766,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "executive",
+       "actor_type": "interior ministry",
+       "what_happened": "One aim of the 2016 Act was to end a game of 'cat and mouse', where new drugs differed only slightly from banned ones. The review counted 31 head shops shut down and 332 retailers no longer selling these products. It also found that new substances kept emerging in the UK, and quoted research saying street dealers now commonly sold them, mainly spice.",
+       "outcome": "government review published; it found prices rose and availability fell, but new substances had not stopped appearing",
+       "flows": [],
+       "source_title": "Review of the Psychoactive Substances Act 2016 (Home Office)",
+       "source_url": "https://assets.publishing.service.gov.uk/media/5beec777e5274a2b0fd695db/Review_of_the_Psychoactive_Substances_Act__2016___web_.pdf",
+       "source_type": "government",
        "accessed": "2027-01-01"
       }
      ],
@@ -1971,6 +2028,44 @@
       "Local opioid problems began with prescription pills",
       "Court records show payments to doctors for prescribing",
       "A company kept selling to clinics it had been warned about"
+     ],
+     "rules_out": []
+    },
+    {
+     "id": "Q268-r10",
+     "short": "Online dealers earning from lab-made drugs",
+     "band": 4,
+     "tone": "negative",
+     "legality": "illegal",
+     "legality_by_country": [],
+     "reason": "Illegal online sellers offer lab-made drugs because they can make money from buyers in many places by post.",
+     "how_it_works": "A seller with a website does not need a street network, because orders arrive online and go out by post. One seller's site shipped at least 44,000 orders between 2015 and 2022, and the seller had to forfeit more than $28 million in cryptocurrency. US agents caught the seller by placing orders themselves.",
+     "cases": [
+      {
+       "name": "United States v. Matthew Grimm",
+       "year": 2025,
+       "country": "USA",
+       "place": "Gainesville, Florida",
+       "lat": 29.652,
+       "lon": -82.325,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "judicial",
+       "actor_type": "online drug seller",
+       "what_happened": "Grimm, a UK citizen, ran a website from 2015 to November 2022 that sold synthetic cannabinoids, synthetic cathinones and other lab-made drugs. Records showed at least 44,000 orders, paid for in cryptocurrency. US drug agents in Gainesville placed orders themselves, and he was later extradited from the UK.",
+       "outcome": "pleaded guilty to drug importation and money laundering conspiracy charges; sentenced to nine years in prison and must forfeit cryptocurrency worth more than $28 million",
+       "flows": [],
+       "source_title": "Illegal online drug market dismantled and more than $28 million in cryptocurrency forfeited (US Attorney, Northern District of Florida)",
+       "source_url": "https://www.justice.gov/usao-ndfl/pr/illegal-online-drug-market-dismantled-and-more-28-million-cryptocurrency-forfeited",
+       "source_type": "government",
+       "accessed": "2027-01-01"
+      }
+     ],
+     "signs": [
+      "Court reports mention websites, parcels and cryptocurrency",
+      "Health warnings say pills sold under a known name contain a different drug",
+      "Police describe one seller reaching buyers in several towns or countries",
+      "Prosecutors ask for large sums of cryptocurrency to be forfeited"
      ],
      "rules_out": []
     },
@@ -7620,6 +7715,25 @@
        "source_url": "https://www.audit.gov.ie/en/find-report/publications/2022/12-financial-impact-of-cyber-security-attack.pdf",
        "source_type": "government",
        "accessed": "2027-01-01"
+      },
+      {
+       "name": "Dutch study of 481 ransomware attacks",
+       "year": 2024,
+       "country": "NLD",
+       "place": "Netherlands",
+       "lat": 52.2499,
+       "lon": 5.5416,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "police-prosecution",
+       "actor_type": "university researchers and national police",
+       "what_happened": "Researchers used records from the Dutch police and a firm that helps victims. Victims with backups they could restore were up to 27.4 times less likely to pay. Insured victims did not pay more often, but the ransoms they paid were up to 2.8 times higher.",
+       "outcome": "study presented at a 2023 conference; the university published the results in January 2024",
+       "flows": [],
+       "source_title": "UT maps decision-making processes of victims of ransomware (University of Twente)",
+       "source_url": "https://www.utwente.nl/en/news/2024/1/1318314/ut-maps-decision-making-processes-of-victims-of-ransomware",
+       "source_type": "study",
+       "accessed": "2027-01-01"
       }
      ],
      "signs": [
@@ -7787,6 +7901,44 @@
        "source_url": "https://www.justice.gov/archives/opa/pr/sodinokibirevil-affiliate-sentenced-role-700m-ransomware-scheme",
        "source_type": "government",
        "accessed": "2027-01-01"
+      },
+      {
+       "name": "Two LockBit members plead guilty",
+       "year": 2024,
+       "country": "USA",
+       "place": "District of New Jersey",
+       "lat": 40.0757,
+       "lon": -74.4042,
+       "place_precision": "region",
+       "level": "national",
+       "branch": "judicial",
+       "actor_type": "ransomware group members",
+       "what_happened": "Ruslan Astamirov, from Russia, and Mikhail Vasiliev, from Canada, each attacked at least 12 victims. Astamirov's victims included businesses in Japan, France, Scotland and Kenya, and he extorted about $1.9 million. Vasiliev's victims included a school in England and a school in Switzerland.",
+       "outcome": "both pleaded guilty; no sentencing date had been set when the source was published",
+       "flows": [],
+       "source_title": "Two Foreign Nationals Plead Guilty to Participating in LockBit Ransomware Group (US Department of Justice)",
+       "source_url": "https://www.justice.gov/opa/pr/two-foreign-nationals-plead-guilty-participating-lockbit-ransomware-group",
+       "source_type": "government",
+       "accessed": "2027-01-01"
+      },
+      {
+       "name": "Blackmail over Finnish therapy records",
+       "year": 2026,
+       "country": "FIN",
+       "place": "Helsinki, Finland",
+       "lat": 60.1666,
+       "lon": 24.9435,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "judicial",
+       "actor_type": "hacker",
+       "what_happened": "About 33,000 patients' data was taken from the Vastaamo therapy company in 2018. In 2020 Aleksanteri Kivimäki tried to get money from the company and from its patients.",
+       "outcome": "Helsinki Court of Appeal sentenced him to six years and 11 months in February 2026; the Supreme Court refused leave to appeal in July",
+       "flows": [],
+       "source_title": "Yle News report on the wanted notice for Aleksanteri Kivimäki",
+       "source_url": "https://yle.fi/a/74-20236176",
+       "source_type": "news report",
+       "accessed": "2027-01-01"
       }
      ],
      "signs": [
@@ -7867,6 +8019,63 @@
       "Many workers sit in one building sending messages to strangers",
       "A job advert offers good pay but is vague about the work",
       "New workers are told to use a fake name or nationality"
+     ],
+     "rules_out": []
+    },
+    {
+     "id": "Q278-r12",
+     "short": "Stealing digital money straight from accounts",
+     "band": 4,
+     "tone": "negative",
+     "legality": "illegal",
+     "legality_by_country": [],
+     "reason": "Some hacking groups break into companies so they can reach people's cryptocurrency and take it.",
+     "how_it_works": "Members of a group known as Scattered Spider tricked company workers into giving away their logins. They used that access to find people who owned cryptocurrency and take it. Tyler Buchanan's case involved at least $11.6 million in stolen cryptocurrency. This needs no ransom demand, because the thieves take the money themselves. Five people in the US case were sentenced to prison.",
+     "cases": [
+      {
+       "name": "Scottish member of Scattered Spider sentenced",
+       "year": 2026,
+       "country": "USA",
+       "place": "United States",
+       "lat": 39.7837,
+       "lon": -100.4459,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "judicial",
+       "actor_type": "hacking group member",
+       "what_happened": "Tyler Buchanan, from Dundee, was arrested in Spain in May 2024 and later held in the US. The group sent false text messages to workers at telecom, technology, gaming and cryptocurrency companies between 2021 and 2023.",
+       "outcome": "pleaded guilty in April 2026 to conspiracy to commit wire fraud and aggravated identity theft; sentenced to six years in prison",
+       "flows": [],
+       "source_title": "Last of Five Defendants Sentenced in US Scattered Spider Hacking Case (SecurityWeek)",
+       "source_url": "https://securityweek.com/last-of-five-defendants-sentenced-in-us-scattered-spider-hacking-case",
+       "source_type": "news report",
+       "accessed": "2027-01-01"
+      },
+      {
+       "name": "Florida man aged 20 sentenced to 10 years",
+       "year": 2025,
+       "country": "USA",
+       "place": "Florida",
+       "lat": 27.7568,
+       "lon": -81.464,
+       "place_precision": "region",
+       "level": "national",
+       "branch": "judicial",
+       "actor_type": "hacking group member",
+       "what_happened": "Noah Urban, from Palm Coast, faced federal cases in Florida and California. In the Florida case, prosecutors said he and others took at least $800,000 in cryptocurrency from five victims. The prison term was two years longer than prosecutors had asked for.",
+       "outcome": "pleaded guilty to conspiracy, wire fraud and aggravated identity theft charges; sentenced to 10 years and ordered to pay $13 million to victims",
+       "flows": [],
+       "source_title": "Scattered Spider member Noah Urban sentenced to 10 years (CyberScoop)",
+       "source_url": "https://cyberscoop.com/scattered-spider-noah-urban-sentence-10-years/",
+       "source_type": "news report",
+       "accessed": "2027-01-01"
+      }
+     ],
+     "signs": [
+      "Money disappears from an account with no ransom note",
+      "A text message pretends to come from an employer and asks for a login",
+      "A phone suddenly loses service before an account is emptied",
+      "Victims are known to own cryptocurrency"
      ],
      "rules_out": []
     },
@@ -8029,6 +8238,66 @@
       "Would confirm it: messages or statements in court where a hacker says fame was the goal.",
       "Would count against it: evidence that the boasting was only a way to push victims to pay.",
       "Boasting after a crime does not prove why it was done."
+     ]
+    },
+    {
+     "id": "Q278-r13",
+     "short": "Shaking a country's government (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Leaders of a country under attack have claimed that the hackers wanted to weaken its government as well as get paid.",
+     "how_it_works": "The Conti group hit Costa Rica's government in April 2022, between an election and the arrival of a new president. The outgoing president said the aim was to threaten the country's stability. The group later wrote that it was 'determined to overthrow the government'. It also raised its demand to $20 million. Brett Callow, an analyst at the security firm Emsisoft, called it 'simply a for-profit cyber attack. Nothing more.'",
+     "cases": [
+      {
+       "name": "Costa Rica's outgoing president on the Conti attack",
+       "year": 2022,
+       "country": "CRI",
+       "place": "Costa Rica",
+       "lat": 10.2736,
+       "lon": -84.0739,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "executive",
+       "actor_type": "ransomware group",
+       "what_happened": "The attack disrupted the Finance Ministry's customs and tax systems. President Carlos Alvarado said it was meant to 'threaten the stability of the country in a transition situation'. He said the country would not pay.",
+       "outcome": "the president's claim about motive; no court finding in this source",
+       "flows": [],
+       "source_title": "Conti ransomware attack was aimed at destabilizing government transition, Costa Rican president says (The Record)",
+       "source_url": "https://therecord.media/conti-ransomware-attack-was-aimed-at-destabilizing-government-transition-costa-rican-president-says/",
+       "source_type": "news report",
+       "accessed": "2027-01-01"
+      },
+      {
+       "name": "Conti's threat to overthrow the new government",
+       "year": 2022,
+       "country": "CRI",
+       "place": "Costa Rica",
+       "lat": 10.2736,
+       "lon": -84.0739,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "executive",
+       "actor_type": "ransomware group",
+       "what_happened": "New president Rodrigo Chaves declared a state of emergency and said 27 government institutions were affected. He said the attackers had helpers inside the country. Conti urged people in Costa Rica to press the government to pay.",
+       "outcome": "claims by the group and the president; experts in the report said overthrowing the government was unlikely to be the real goal",
+       "flows": [],
+       "source_title": "Ransomware Gang Threatens to Overthrow Costa Rica Government (Associated Press, in SecurityWeek)",
+       "source_url": "https://www.securityweek.com/ransomware-gang-threatens-overthrow-costa-rica-government/",
+       "source_type": "news report",
+       "accessed": "2027-01-01"
+      }
+     ],
+     "signs": [
+      "The attack comes during an election or a change of leaders",
+      "The attackers' messages talk about politics",
+      "Many government offices are hit at once"
+     ],
+     "rules_out": [
+      "Would confirm it: messages or court evidence showing that the group planned the attack for a political goal.",
+      "Would count against it: evidence that the political threats were only a way to get the ransom paid.",
+      "The group kept asking for money, which fits an ordinary ransom attack."
      ]
     }
    ],
@@ -8722,11 +8991,49 @@
        "branch": "executive",
        "actor_type": "former security minister",
        "what_happened": "García Luna was Mexico's Secretary of Public Security from 2006 to 2012 and controlled the Federal Police. US prosecutors said he protected the Sinaloa Cartel and leaked sensitive information to it in return for millions of dollars in bribes. Some of the money was handed over in Mexico City.",
-       "outcome": "convicted by a US federal jury in February 2023; sentenced in October 2024 to 460 months in prison and a $2 million fine",
+       "outcome": "convicted by a US federal jury in February 2023; sentenced in October 2024 to 460 months in prison and a $2 million fine; the appeals court in New York unanimously upheld the conviction on 7 December 2026 (Publimetro)",
        "flows": [],
        "source_title": "Ex-Mexican Secretary of Public Security Genaro Garcia Luna Sentenced to Over 38 Years",
        "source_url": "https://www.justice.gov/usao-edny/pr/ex-mexican-secretary-public-security-genaro-garcia-luna-sentenced-over-38-years",
        "source_type": "government",
+       "accessed": "2027-01-01"
+      },
+      {
+       "name": "Rotterdam customs officer Gerrit G.",
+       "year": 2017,
+       "country": "NLD",
+       "place": "Rotterdam, Netherlands",
+       "lat": 51.9244,
+       "lon": 4.4778,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "judicial",
+       "actor_type": "customs officer",
+       "what_happened": "Gerrit G. worked in the team that chose which containers to check at Rotterdam port. He let cocaine shipments through unchecked and was paid 7.5% of the value of the drugs. He earned at least €3.5 million. His lawyer said he was forced into it and was 'partially a victim'.",
+       "outcome": "found guilty and sentenced to 14 years in prison by the Rotterdam district court in July 2017; his lawyer said he would appeal, and the sources opened do not give the result",
+       "flows": [],
+       "source_title": "Corrupt customs officer jailed for 14 years for pivotal role in Rotterdam drugs route (DutchNews.nl)",
+       "source_url": "https://www.dutchnews.nl/2017/07/corrupt-customs-officer-jailed-for-14-years-for-pivotal-role-in-rotterdam-drugs-route/",
+       "source_type": "news report",
+       "accessed": "2027-01-01"
+      },
+      {
+       "name": "Ecuador's Metástasis case",
+       "year": 2024,
+       "country": "ECU",
+       "place": "Ecuador",
+       "lat": -1.3398,
+       "lon": -79.3667,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "judicial",
+       "actor_type": "judicial and prison officials",
+       "what_happened": "The court said officials and lawyers helped the drug trafficker Leandro Norero get illegal court and prison benefits. Those convicted included Wilman Terán, who had led the body that oversees judges, and Pablo Ramírez, a former prisons chief. The court mentioned the payment of bribes. A former cellmate of Norero testified that Ramírez asked for $200,000.",
+       "outcome": "20 people found guilty of organised crime by the National Court of Justice in November 2024, and one prosecutor found innocent; defence lawyers said they would appeal",
+       "flows": [],
+       "source_title": "Estas son las sentencias para Wilman Terán, Pablo Ramírez y 18 personas más por el Caso Metástasis (Primicias)",
+       "source_url": "https://primicias.ec/seguridad/caso-metastasis-ecuador-sentencia-corrupcion-justicia-wilman-teran-84004",
+       "source_type": "news report",
        "accessed": "2027-01-01"
       }
      ],
@@ -8825,6 +9132,25 @@
        "source_title": "Corte Suprema de Justicia, Sala de Casación Penal, case 27.918 (copy published by Equipo Nizkor)",
        "source_url": "https://derechos.org/nizkor/colombia/doc/mariou1.html",
        "source_type": "court",
+       "accessed": "2027-01-01"
+      },
+      {
+       "name": "Former Calabrian regional councillor Ottavio Tesoriere",
+       "year": 2025,
+       "country": "ITA",
+       "place": "Isola di Capo Rizzuto, Calabria, Italy",
+       "lat": 38.96,
+       "lon": 17.0933,
+       "place_precision": "city",
+       "level": "state-province",
+       "branch": "judicial",
+       "actor_type": "regional election candidate",
+       "what_happened": "Tesoriere, a former regional councillor, ran in Calabria's 2021 regional election. Prosecutors said the Pullano family, linked to local mafia clans, backed him. In return, they said, he promised to help a family member's son get a disability pension. He received 1,104 votes and was not elected.",
+       "outcome": "sentenced in 2025 to five years and five months in prison for political-mafia vote trading; this was a first-level ruling",
+       "flows": [],
+       "source_title": "Voto di scambio politico-mafioso in Calabria, 5 anni e 5 mesi all'ex consigliere regionale (Il Fatto Quotidiano)",
+       "source_url": "https://www.ilfattoquotidiano.it/2025/05/08/voto-di-scambio-politico-mafioso-in-calabria-5-anni-e-5-mesi-allex-consigliere-regionale-che-sosteneva-occhiuto/7980047/",
+       "source_type": "news report",
        "accessed": "2027-01-01"
       }
      ],
@@ -8926,6 +9252,25 @@
        "source_url": "https://www.factcheck.org/2025/12/examining-trumps-pardon-of-former-honduran-president-convicted-of-trafficking-drugs-to-u-s/",
        "source_type": "fact check",
        "accessed": "2027-01-01"
+      },
+      {
+       "name": "Northumbria Police officer Gary Christie",
+       "year": 2017,
+       "country": "GBR",
+       "place": "Sunderland, England",
+       "lat": 54.9059,
+       "lon": -1.3829,
+       "place_precision": "city",
+       "level": "county-district",
+       "branch": "judicial",
+       "actor_type": "police officer",
+       "what_happened": "Christie was friends with Asa Dobbing, who ran a drugs operation in Sunderland. After one of Dobbing's couriers was arrested, Christie searched the police intelligence system for the courier's name. The judge told him: 'you put your loyalty to your friend Asa Dobbing above that of your duty as a serving police officer.'",
+       "outcome": "convicted of misconduct in public office and jailed for two years; acquitted of conspiracy to supply class A drugs",
+       "flows": [],
+       "source_title": "Officer jailed after putting childhood friend before the force (Police Professional)",
+       "source_url": "https://policeprofessional.com/?p=116004",
+       "source_type": "news report",
+       "accessed": "2027-01-01"
       }
      ],
      "signs": [
@@ -8995,6 +9340,67 @@
       "A signed agreement, recorded orders or a court finding would support this idea.",
       "In the Italian case, the top court cleared the officers, so it should not be told as a proven deal.",
       "Arrests, rival groups making peace or new policies can also explain a drop in violence."
+     ]
+    },
+    {
+     "id": "Q280-r10",
+     "short": "Cash gifts for family and side businesses (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Witnesses have claimed that a senior police officer took cash for personal plans, such as a family party or a small business.",
+     "how_it_works": "South Africa's Madlanga Commission is looking into claims that criminal groups had help inside the police. One witness said that senior officer Shadrack Sibiya received R2 million in cash to buy a bed-and-breakfast, and R300,000 towards his son's engagement. Sibiya denied every allegation. The commission asked for a criminal investigation of him, which is not a finding that he is guilty.",
+     "cases": [
+      {
+       "name": "Madlanga Commission evidence about Shadrack Sibiya",
+       "year": 2026,
+       "country": "ZAF",
+       "place": "Pretoria, South Africa",
+       "lat": -25.7459,
+       "lon": 28.1879,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "police-prosecution",
+       "actor_type": "senior police officer",
+       "what_happened": "An unnamed witness told the inquiry about cash payments to Sibiya, including money left in a dustbin outside his Pretoria office. Sibiya admitted that he knew a businessman named Matlala, who is accused of leading a cartel, and had invited him to his son's engagement party. He said he had never been corrupt and was the target of a campaign within the police.",
+       "outcome": "the commission's second interim report recommended disciplinary action and a criminal investigation, with charges only where the evidence supports them",
+       "flows": [],
+       "source_title": "Has the Madlanga Commission vindicated Mkhwanazi? The case against Shadrack Sibiya (Daily Maverick)",
+       "source_url": "https://www.dailymaverick.co.za/article/2026-08-07-has-the-madlanga-commission-vindicated-mkhwanazi-the-case-against-shadrack-sibiya/",
+       "source_type": "news report",
+       "accessed": "2027-01-01"
+      },
+      {
+       "name": "Task team cases after the Madlanga Commission",
+       "year": 2026,
+       "country": "ZAF",
+       "place": "South Africa",
+       "lat": -28.8166,
+       "lon": 24.9916,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "police-prosecution",
+       "actor_type": "prosecutors and police task team",
+       "what_happened": "A task team is following up the commission's recommendations. Prosecutors said the charges include fraud, corruption, murder and defeating the ends of justice. Sibiya resigned in October 2026 during disciplinary proceedings and has denied receiving money or gifts from Matlala.",
+       "outcome": "19 people face criminal charges in 11 cases, with no convictions by December 14, 2026; the commission's final report is due by January 25, 2027",
+       "flows": [],
+       "source_title": "Madlanga Commission: 19 people face criminal charges (Daily News, IOL)",
+       "source_url": "https://iol.co.za/dailynews/news/2026-12-22-madlanga-commission-19-people-face-criminal-charges-as-task-team-pursues-recommendations/",
+       "source_type": "news report",
+       "accessed": "2027-01-01"
+      }
+     ],
+     "signs": [
+      "An official's family event or new business costs more than the salary could cover",
+      "Officials and people under investigation attend each other's parties",
+      "An inquiry hears the same claim from several witnesses"
+     ],
+     "rules_out": [
+      "Would confirm it: bank records or a court conviction showing that the cash was paid in return for help.",
+      "Would count against it: records showing that the money came from a lawful source, or a court clearing the officer.",
+      "Going to the same party or knowing someone does not prove corruption.",
+      "A recommendation to investigate is not a finding of guilt."
      ]
     }
    ],

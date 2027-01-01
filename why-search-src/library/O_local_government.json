@@ -2514,6 +2514,25 @@
         }
        ],
        "accessed": "2026-12-31"
+      },
+      {
+       "name": "Taketomi town refuses the civics textbook chosen for its district",
+       "year": 2014,
+       "country": "JPN",
+       "place": "Taketomi, Okinawa",
+       "lat": 24.3299,
+       "lon": 124.088,
+       "place_precision": "city",
+       "level": "city-municipal",
+       "branch": "executive",
+       "actor_type": "town board of education and national education minister",
+       "what_happened": "In 2011 a district council picked a conservative civics textbook for three Okinawa municipalities. Ishigaki and Yonaguni used it. Taketomi's board said the book did not say enough about the burden Okinawa carries from US bases, chose another publisher's book and paid for copies with donations. The minister said schools in one district must by law use the same textbooks.",
+       "outcome": "the education minister ordered the town's board to use the district's textbook, the first such order from the central government to a municipality; the law has no penalty for refusing",
+       "source_title": "School board told to use conservative textbook (The Japan Times)",
+       "source_url": "https://www.japantimes.co.jp/news/2014/03/14/national/school-board-told-to-use-conservative-textbook/",
+       "source_type": "news report",
+       "flows": [],
+       "accessed": "2027-01-01"
       }
      ],
      "signs": [
@@ -2750,6 +2769,86 @@
       "The school offers to show the real lesson materials and the claims do not match them",
       "Many protesters do not have children at the school",
       "Protests use loudspeakers near classrooms during the school day"
+     ]
+    },
+    {
+     "id": "O241-r10",
+     "short": "Blocking lessons some people see as immoral",
+     "band": 4,
+     "tone": "negative",
+     "legality": "illegal",
+     "legality_by_country": [],
+     "reason": "Some officials block lessons or books because they, or parents they listen to, think the topic is immoral, and courts in Canada and Brazil found bans like this broke the law.",
+     "how_it_works": "People in charge of a school or town can use their vote to keep a whole topic out of class, not just let some families opt out. In Surrey, Canada, the board refused three picture books in 1997 after many parents objected on religious grounds; a teacher sued and won 7-2 in the Supreme Court. In Novo Gama, Brazil, a 2015 town law banned materials on gender diversity until prosecutors challenged it and the top court struck it down. In Birmingham, England, a 2014 council review said some governors pressed heads for changes that denied pupils sex and relationship lessons; the lawbreaking it named was about school assemblies.",
+     "cases": [
+      {
+       "name": "Chamberlain v. Surrey School District: board refuses three picture books",
+       "year": 2002,
+       "country": "CAN",
+       "place": "Surrey, British Columbia",
+       "lat": 49.1913,
+       "lon": -122.8491,
+       "place_precision": "city",
+       "level": "school-special district",
+       "branch": "judicial",
+       "actor_type": "elected school board",
+       "what_happened": "In 1997 the Surrey school board refused to approve three books showing same-sex parents for kindergarten and Grade 1. It said the books were unsuitable for five- and six-year-olds and that many parents objected because they saw homosexuality as a sin. Teacher James Chamberlain took the board to court.",
+       "outcome": "the Supreme Court of Canada ruled 7-2 that the board should not have banned the books, because it broke a provincial law requiring secular public schools, and told it to reconsider",
+       "source_title": "Supreme Court says B.C. school board wrong to ban same-sex books (CBC News)",
+       "source_url": "https://www.cbc.ca/news/canada/supreme-court-says-b-c-school-board-wrong-to-ban-same-sex-books-1.331975",
+       "source_type": "news report",
+       "flows": [],
+       "accessed": "2027-01-01"
+      },
+      {
+       "name": "Brazil's top court strikes down Novo Gama's ban on gender diversity materials",
+       "year": 2020,
+       "country": "BRA",
+       "place": "Novo Gama, Goiás",
+       "lat": -16.1241,
+       "lon": -48.0769,
+       "place_precision": "city",
+       "level": "city-municipal",
+       "branch": "judicial",
+       "actor_type": "municipal government",
+       "what_happened": "A 2015 municipal law, Lei 1.516/2015, banned teaching materials with content on gender diversity in schools. It was aimed at what opponents of such lessons call 'gender ideology'. Brazil's federal prosecutor general challenged it. The report does not quote the town's own reasons.",
+       "outcome": "the Supreme Federal Court unanimously declared the law unconstitutional in April 2020, finding that only the national government can set education guidelines and that the law conflicted with gender equality, secular government and the freedom to learn and teach",
+       "source_title": "IBDFAM news report on the ADPF 457 ruling (Brazilian Institute of Family Law)",
+       "source_url": "https://ibdfam.org.br/noticias/7233",
+       "source_type": "news report",
+       "flows": [],
+       "accessed": "2027-01-01"
+      },
+      {
+       "name": "Kershaw review of governors at Birmingham schools",
+       "year": 2014,
+       "country": "GBR",
+       "place": "Birmingham, England",
+       "lat": 52.4949,
+       "lon": -1.8518,
+       "place_precision": "city",
+       "level": "city-municipal",
+       "branch": "executive",
+       "actor_type": "school governors",
+       "what_happened": "Birmingham City Council ordered a review after the letter known as 'Trojan Horse'. The review said some activist governors pressed head teachers to change the curriculum, denying pupils 'the right to sex and relationship education'. It said these groups often had a genuine wish to improve schooling for Muslim pupils but used unacceptable methods.",
+       "outcome": "the review found that holding Islamic assemblies without the required approval meant some heads and governors were breaking the law; it found no evidence of a conspiracy to promote violent extremism or radicalisation",
+       "source_title": "Ian Kershaw, Trojan Horse investigation report for Birmingham City Council (July 14, 2014)",
+       "source_url": "https://www.birmingham.gov.uk/download/downloads/id/29431/ian_kershaw_trojan_horse_investigation.pdf",
+       "source_type": "government",
+       "flows": [],
+       "accessed": "2027-01-01"
+      }
+     ],
+     "signs": [
+      "A book or topic is banned for every student, not only for families who object",
+      "Officials point to religious or moral objections instead of how useful the lesson is",
+      "The ban covers one kind of family or one group of people",
+      "Teachers or head teachers say they were pressed to drop a topic",
+      "A teacher, parent or prosecutor asks a court to check the ban"
+     ],
+     "rules_out": [
+      "Points away from it: the book was turned down under the same written rules used for every other book",
+      "Points away from it: families can opt out but the lesson stays for everyone else"
      ]
     },
     {
@@ -4065,6 +4164,25 @@
        "source_type": "government",
        "flows": [],
        "accessed": "2026-12-31"
+      },
+      {
+       "name": "Neuer Wall business improvement district",
+       "year": 2005,
+       "country": "DEU",
+       "place": "Neuer Wall, Hamburg",
+       "lat": 53.5523,
+       "lon": 9.992,
+       "place_precision": "address",
+       "level": "city-municipal",
+       "branch": "executive",
+       "actor_type": "property owners on a shopping street",
+       "what_happened": "A business improvement district was formed for Neuer Wall, a luxury shopping street in Hamburg, in 2005. Property owners there pay private levies. The district's website says the redesign and upkeep of the street strengthened its image as the city's most exclusive shopping street.",
+       "outcome": "district formed in 2005; the source is the district's own website (no legal action)",
+       "flows": [],
+       "source_title": "BID Project (Neuer Wall Hamburg)",
+       "source_url": "https://neuerwall-hamburg.de/en/bid-project",
+       "source_type": "company filing",
+       "accessed": "2027-01-01"
       }
      ],
      "signs": [
@@ -4072,6 +4190,43 @@
       "Shops in one area share festivals, lights or marketing",
       "Local businesses were asked to vote on a levy",
       "The district lists a five-year plan and a renewal ballot"
+     ]
+    },
+    {
+     "id": "O244-r9",
+     "short": "Paying for what the council cannot afford",
+     "band": 1,
+     "tone": "positive",
+     "legality": "legal",
+     "legality_by_country": [],
+     "reason": "Property owners face a local problem that the council says it has no money to fix, so they ask for an extra charge on their own area to pay for it.",
+     "how_it_works": "Owners in the area apply, and the council adds a surcharge to their normal property rates. In St Francis Bay, South Africa, the municipality said it lacked the funds to protect a shrinking strip of beach sand that shielded homes. Most affected ratepayers backed a special rating area. From July 2018 they paid 25 percent on top of the normal rate.",
+     "cases": [
+      {
+       "name": "Kouga Local Municipality v St Francis Bay residents' association",
+       "year": 2023,
+       "country": "ZAF",
+       "place": "St Francis Bay, Eastern Cape",
+       "lat": -34.1717,
+       "lon": 24.8329,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "judicial",
+       "actor_type": "property owners' association and local municipality",
+       "what_happened": "Many owners worried that losing the beach spit would expose their homes to flooding. In 2018 the municipality approved their application for a special rating area, which would also pay for better road maintenance and security cameras. A residents' association went to court, saying the municipality had unlawfully handed its duties to the property owners' bodies.",
+       "outcome": "the Supreme Court of Appeal upheld the municipality's appeal, set aside the High Court's order and dismissed the residents' application",
+       "flows": [],
+       "source_title": "Kouga Local Municipality v St Francis Bay (Ward 12) Concerned Residents Association and Others [2023] ZASCA 168",
+       "source_url": "https://lawlibrary.org.za/akn/za/judgment/zasca/2023/168/eng@2023-12-01/source.pdf",
+       "source_type": "court",
+       "accessed": "2027-01-01"
+      }
+     ],
+     "signs": [
+      "Owners in one area pay a surcharge on top of the normal property rate",
+      "The council has said it has no money for the repair or service",
+      "A property owners' group applied for the district and helps run it",
+      "The plan names one clear local problem, such as erosion, bad roads or crime"
      ]
     },
     {
@@ -4302,6 +4457,25 @@
        "source_type": "government",
        "flows": [],
        "accessed": "2026-12-31"
+      },
+      {
+       "name": "Missouri audit of the Black Mountain Community Improvement District",
+       "year": 2019,
+       "country": "USA",
+       "place": "Van Buren, Missouri",
+       "lat": 36.9956,
+       "lon": -91.0146,
+       "place_precision": "city",
+       "level": "state-province",
+       "branch": "agency-regulator",
+       "actor_type": "state auditor and district board members",
+       "what_happened": "The city of Van Buren approved the district in 2010 so a sales tax could pay for public improvements within its 17 acres. The state auditor found $296,937 was spent on purposes state law does not allow. That included $125,972 for work on a convenience store owned by board members, such as fuel pumps and a walk-in 'beer cave'.",
+       "outcome": "audit gave a 'poor' rating and the findings were sent to state and federal law enforcement; the current board said it has carried out or will carry out the recommendations",
+       "flows": [],
+       "source_title": "Auditor Galloway finds nearly $300,000 meant for public infrastructure spent unlawfully by former board of Black Mountain CID in Van Buren (Missouri State Auditor)",
+       "source_url": "https://auditor.mo.gov/content/auditor-galloway-finds-nearly-300000-meant-public-infrastructure-spent-unlawfully-former",
+       "source_type": "government",
+       "accessed": "2027-01-01"
       }
      ],
      "signs": [
@@ -4347,6 +4521,49 @@
       "The district lobbies the city for rules on sitting, sleeping or vending",
       "Homeless people or street sellers are moved along more in the district than outside it",
       "The district's budget lists security as a top cost"
+     ]
+    },
+    {
+     "id": "O244-r10",
+     "short": "Raising a tax without a public vote",
+     "band": 4,
+     "tone": "negative",
+     "legality": "illegal",
+     "legality_by_country": [
+      {
+       "country": "USA",
+       "status": "illegal in this San Diego, California case: the appeal court held that hotel owners and lessees were not the 'qualified electors' that the state constitution and city charter require to approve a special tax",
+       "source_url": "https://law.justia.com/cases/california/court-of-appeal/2014/d063997.html"
+      }
+     ],
+     "reason": "City leaders expect to lose a public vote on a new tax, so they set up a district where only a small group gets to vote.",
+     "how_it_works": "California's constitution and San Diego's charter say a special tax needs approval from the city's voters. San Diego set up a hotel tax district and let only hotel property owners and lessees vote. Voice of San Diego reported that the city avoided a public vote partly because the plan 'would have struggled at the ballot'. A trial court approved the tax, but the appeal court reversed that and ruled against the city.",
+     "cases": [
+      {
+       "name": "City of San Diego v. Shapiro (convention center hotel tax)",
+       "year": 2014,
+       "country": "USA",
+       "place": "San Diego, California",
+       "lat": 32.7157,
+       "lon": -117.1638,
+       "place_precision": "city",
+       "level": "state-province",
+       "branch": "judicial",
+       "actor_type": "city government and hotel owners",
+       "what_happened": "San Diego planned an extra charge of 1 to 3 percent on hotel bills to help pay for a $520 million convention center expansion. Only hotel owners voted on it. Voice of San Diego reported that the city skipped a public vote partly because the plan would have struggled at the ballot.",
+       "outcome": "an appellate court ruled that the hotel-room tax approach was not legal",
+       "flows": [],
+       "source_title": "Turns Out That Convention Center Tax May Really Be a Tax (Voice of San Diego)",
+       "source_url": "https://www.voiceofsandiego.org/2014/08/01/turns-out-that-convention-center-tax-may-really-be-a-tax/",
+       "source_type": "news report",
+       "accessed": "2027-01-01"
+      }
+     ],
+     "signs": [
+      "Only property or business owners get a ballot, but customers or residents end up paying",
+      "Officials call the charge an 'assessment' and avoid the word 'tax'",
+      "The district covers a whole city but only one industry votes",
+      "Officials ask a court to approve the tax before collecting it"
      ]
     },
     {
@@ -6042,6 +6259,63 @@
        "source_url": "https://www.cliffedekkerhofmeyr.com/en/news/publications/2017/dispute/dispute-resolution-and-real-estate-alert-30-august-historical-debts-are-just-that-historical.html",
        "source_type": "law firm summary",
        "accessed": "2026-12-31"
+      },
+      {
+       "name": "Cebu City auction of tax-delinquent properties",
+       "year": 2026,
+       "country": "PHL",
+       "place": "Cebu City, Philippines",
+       "lat": 10.2935,
+       "lon": 123.9018,
+       "place_precision": "city",
+       "level": "city-municipal",
+       "branch": "executive",
+       "actor_type": "city treasurer's office",
+       "what_happened": "The city treasurer's office listed 206 properties with unpaid property taxes for auction on 30 October 2026 under the Local Government Code. Owners could stop a sale by paying the taxes, interest, penalties and costs, or buy the property back within one year after it. If nobody bid enough, the city could take the property.",
+       "outcome": "auction announced; the article was published before the sale and gives no results",
+       "flows": [],
+       "source_title": "Over 200 properties for auction (The Freeman / Philstar)",
+       "source_url": "https://www.philstar.com/cebu-news/2026/10/28/2566288/over-200-properties-auction",
+       "source_type": "news report",
+       "accessed": "2027-01-01"
+      },
+      {
+       "name": "Nagpur Municipal Corporation auctions properties for tax arrears",
+       "year": 2025,
+       "country": "IND",
+       "place": "Nagpur, Maharashtra, India",
+       "lat": 21.1498,
+       "lon": 79.0821,
+       "place_precision": "city",
+       "level": "city-municipal",
+       "branch": "executive",
+       "actor_type": "city corporation tax department",
+       "what_happened": "The city listed about 19 properties after owners ignored repeated warnings about unpaid property tax. It auctioned five, mostly vacant plots, and raised Rs 166 lakh (16.6 million rupees) to set against the tax owed. Five other owners paid part of their dues at the auction to stop it.",
+       "outcome": "five properties auctioned; 14 other owners were given until 10 October to pay or face auction",
+       "flows": [],
+       "source_title": "NMC auctions properties to recover tax dues, realises Rs 166 lakh (The Hitavada)",
+       "source_url": "https://www.thehitavada.com/Encyc/2025/10/4/nmc-auctions-.html",
+       "source_type": "news report",
+       "accessed": "2027-01-01"
+      },
+      {
+       "name": "Bengaluru North City Corporation takes over 51 properties",
+       "year": 2026,
+       "country": "IND",
+       "place": "Bengaluru, Karnataka, India",
+       "lat": 12.9768,
+       "lon": 77.5901,
+       "place_precision": "city",
+       "level": "city-municipal",
+       "branch": "executive",
+       "actor_type": "city corporation",
+       "what_happened": "The corporation said it sent notices, text messages and posted warnings to owners who together owed Rs 1.3 crore (13 million rupees) in property tax. Several auctions drew no bidders, so it decided to take ownership itself. It said it would take the tax, penalties, interest and costs out of each property's official value and send any balance to the owner.",
+       "outcome": "the corporation decided to take ownership of the 51 properties; no court case is reported",
+       "flows": [],
+       "source_title": "Bengaluru North Corporation to take over 51 properties with Rs 1.3 cr tax dues (Deccan Herald)",
+       "source_url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-north-corporation-to-take-over-51-properties-with-rs-13-cr-tax-dues-3944860",
+       "source_type": "news report",
+       "accessed": "2027-01-01"
       }
      ],
      "signs": [
@@ -6307,7 +6581,7 @@
      "tone": "negative",
      "legality": "illegal",
      "legality_by_country": [],
-     "reason": "The auction was fixed so that chosen buyers won the debts at the highest interest rate, with an official rewarding campaign donors or bidders secretly agreeing not to compete.",
+     "reason": "The auction was fixed so that chosen buyers won the debts at the highest interest rate or the lowest price, with an official rewarding campaign donors or bidders secretly agreeing not to compete.",
      "how_it_works": "At these auctions bidders are meant to compete by offering a lower interest rate, from 18% down to zero, and the owner pays whatever rate wins. In Madison County, Illinois, the treasurer set up the sales so buyers bid only the 18% maximum and his largest campaign donors were picked as winners; in 2007, 2,549 of 2,574 liens went at 18%. In New Jersey, investors agreed in advance who would bid on which lien. Federal agents and antitrust prosecutors caught both, and the near-total lack of lower bids was part of the evidence in Madison County.",
      "cases": [
       {
@@ -6347,6 +6621,25 @@
        "source_url": "https://www.justice.gov/archives/opa/pr/three-new-jersey-investors-plead-guilty-bid-rigging-municipal-tax-lien-auctions",
        "source_type": "government",
        "accessed": "2026-12-31"
+      },
+      {
+       "name": "Baltimore attorney Harvey Nusbaum and Maryland tax lien auctions",
+       "year": 2010,
+       "country": "USA",
+       "place": "Baltimore, Maryland",
+       "lat": 39.2909,
+       "lon": -76.6108,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "judicial",
+       "actor_type": "tax lien investor and attorney",
+       "what_happened": "From about spring 2002 until at least August 2007, bidders split up the liens among themselves so they would not compete at auctions run by Baltimore City and five Maryland counties. This let them win more liens for less money. The Justice Department said tens of millions of dollars in lien purchases were affected.",
+       "outcome": "pleaded guilty on 23 February 2010 to one count of conspiring to submit non-competitive, collusive bids; sentenced on 4 May 2010 to one year and one day in jail and an $800,000 criminal fine",
+       "flows": [],
+       "source_title": "Baltimore Attorney Sentenced to One Year in Jail for Bid Rigging at Maryland Tax Lien Auctions (FBI Baltimore)",
+       "source_url": "https://www.fbi.gov/baltimore/press-releases/2010/ba050410.htm",
+       "source_type": "government",
+       "accessed": "2027-01-01"
       }
      ],
      "signs": [
@@ -6355,6 +6648,62 @@
       "Winning buyers are also donors to the official who runs the sale",
       "Bidders seem to take turns and do not bid against each other",
       "The auction rules were changed in ways that stop open bidding"
+     ]
+    },
+    {
+     "id": "O248-r9",
+     "short": "Officials skipped steps that protect the owner",
+     "band": 4,
+     "tone": "negative",
+     "legality": "illegal",
+     "legality_by_country": [],
+     "reason": "The home is being sold because the officials or court collecting the debt went ahead without properly warning the owner or trying a milder way to get the money.",
+     "how_it_works": "Before a home is sold for a local debt, the owner should get a proper warning, and other ways of collecting may have to be looked at first. In Antipolo, Philippines, the city sent its notices to a former owner, not to the company named on the land titles. In Litija, Slovenia, a home worth 140,000 euros was sold for 70,000 over a 124-euro water bill, while requests to take the money from the owner's pay and bank account were still waiting. Both owners went to court and won.",
+     "cases": [
+      {
+       "name": "Antipolo City v. Transmix Builders & Construction",
+       "year": 2023,
+       "country": "PHL",
+       "place": "Antipolo, Philippines",
+       "lat": 14.5872,
+       "lon": 121.1759,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "judicial",
+       "actor_type": "city treasurer",
+       "what_happened": "Antipolo put three lots up for auction in December 2005 over unpaid property tax. Nobody bid, so the city took them. The treasurer had sent the notices to the former owner named on the tax records, not to Transmix, the company named on the land titles.",
+       "outcome": "the Supreme Court denied the city's petition and held the levy, sale and forfeiture void for lack of due process; the lots must go back to the company",
+       "flows": [],
+       "source_title": "Notice to owners registered on certificates of land title required in levy, sale, forfeiture of real property for non-payment of taxes - SC (Manila Bulletin)",
+       "source_url": "https://mb.com.ph/2023/9/15/notice-to-owners-registered-on-certificates-of-land-title-required-in-levy-sale-forfeiture-of-real-property-for-non-payment-of-taxes-sc",
+       "source_type": "news report",
+       "accessed": "2027-01-01"
+      },
+      {
+       "name": "Vaskrsić v. Slovenia",
+       "year": 2017,
+       "country": "SVN",
+       "place": "Litija, Slovenia",
+       "lat": 46.0497,
+       "lon": 14.9911,
+       "place_precision": "city",
+       "level": "international",
+       "branch": "judicial",
+       "actor_type": "court enforcing a public water company's bill",
+       "what_happened": "A public water company was owed 124 euros, about 500 euros with interest and costs. A court sold the owner's home at auction in 2010 for 70,000 euros, half its market value. Requests to take the money from the owner's pay and bank account were granted only after the home was sold.",
+       "outcome": "the European Court of Human Rights found a violation of the right to property because 'the State failed to strike a fair balance'; it awarded 77,000 euros for financial loss, 3,000 for non-financial harm and 5,000 for costs",
+       "flows": [],
+       "source_title": "Vaskrsić v. Slovenia, no. 31371/12, 25 April 2017 (European Court of Human Rights, text at lagen.nu)",
+       "source_url": "https://lagen.nu/dom/echr/001-173102",
+       "source_type": "court",
+       "accessed": "2027-01-01"
+      }
+     ],
+     "signs": [
+      "Notices went to an old address or a previous owner",
+      "The debt is tiny compared with the value of the home",
+      "The owner has pay or savings that could have covered the bill",
+      "The owner first hears about the sale after it has happened"
      ]
     },
     {
