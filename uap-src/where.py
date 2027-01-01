@@ -20,6 +20,7 @@ B = {  # own building. None keeps the position given in the entry
  "belaf": None, "romania": (44.4277, 26.0778), "kgb": None, "citefa": None, "pagasa": (14.6442, 121.0442), "stork": (39.9890, -83.0190), "battelle": (39.9890, -83.0190),
  "odni": (38.9324, -77.2052), "nsa": None, "nro": None, "nga": None, "faa": (38.8869, -77.0229), "nara": None, "taskforce": (38.8867, -77.0105), "cadors": (45.4199, -75.7047),
  "japleague": (35.6759, 139.7449), "euparl": (50.8388, 4.3749), "frassem": (48.8618, 2.3179), "sobeps": None, "hessdalen": None, "ifex": None, "kyivobs": None, "uapx": None,
+ "nj_uap": None, "vt_uap": None, "ct_uap": None, "ssci": None, "hpsci": CAPI, "sasc": None,
  "mitre": None, "northrop": None, "rtx": None, "aether": (51.4747, -0.2057), "unarius": (32.7940, -116.9621), "giantrock": None, "sedena": None, "iino": None,
 }
 H = {  # the body it belonged to
@@ -41,12 +42,19 @@ H = {  # the body it belonged to
 }
 V = {k: CAPI for k in "p_rogers p_turner p_elizondo p_grusch p_graves p_schumer p_rounds p_reid p_luna p_burchett p_burlison".split()}
 V.update({"p_hamada": (35.6759, 139.7449), "p_doty": (35.0402, -106.5490), "p_loeb": None, "p_nolan": None, "p_vallee": None, "p_rock": None, "p_lazar": None, "sol": None, "ukdg": None, "kaokala": None, "uapafrique": None, "uforia": None})
+V.update({k: None for k in "p_hynek p_keyhoe p_ruppelt p_mcdonald p_menzel p_pope p_kean p_hellyer p_benitez p_gillibrand p_kirkpatrick p_adamski".split()})
 AREA = {"mufon": ((39.1033, -84.4186), "Its office is near Lunken Airport, where the marker is. The street address was not found."),
         "nufohrc": ((35.2334, -106.6645), "It is at Martin Luther King Jr. Elementary School in Rio Rancho. The marker is at the centre of the town."),
         "nuforc": (None, "It works from a bunker at a former missile site about 50 miles west of Spokane. The marker is at the centre of Davenport."),
         "tufos": (None, "The society meets at a telescope shop in Taipei. The marker is at the centre of the city."),
         "istmus": (None, "The museum was in Beyoğlu and has closed. The marker is at the centre of the district."),
         "iufoc": (None, "It is an event and has no office. The marker is at the centre of the city."), "citd": (None, "It is an event and has no office. The marker is at the centre of the town."),
+        "nvhwy": (None, "The marker is at Rachel, the only settlement on the road."), "sanclem": (None, "The marker is at the centre of the town. The trail runs into the mountains east of it."),
+        "emilcin": (None, "The marker is at the centre of the village."), "ummo": (None, "The marker is at the centre of Madrid, where the first letters appeared."),
+        "ashtar": (None, "The marker is at Landers, beside Giant Rock."), "storm51": (None, "The marker is at Rachel, where the music festival was held."),
+        "capilla": (None, "It is a yearly event. The marker is at the centre of the town."), "roswellfest": (None, "It is a yearly event. The marker is at the centre of the town."), "exeter": (None, "It is a yearly event. The marker is at the centre of the town."),
+        "p1947": (None, "No public office was found, so the marker is at the town."), "figu": (None, "The marker is at the village."),
+        "fate": (None, "The marker is at the centre of Chicago, where it was founded."),
         "heaven": (None, "The marker is at the centre of the town.")}
 def add(E, centres):
     """centres: data/centres.json, entry key to the centre of its town, from GeoNames (made by centres())"""
