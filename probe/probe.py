@@ -23,7 +23,7 @@ def rob(u):
     return lambda x: R.can_fetch(UA,x)
 
 
-J=json.load(open('probe/jobs.json')); D={}
+J=json.load(open("probe/jobs.json")); D={}
 KW={'court':r'supreme court|chief justice|constitutional c|cour (supr|constit|de cass)|conseil (d.état|constitut)|corte (supr|constit)|tribunal (supr|const|super)|верховн\w* суд|конституц\w* суд|المحكمة|مجلس الدولة|court of (appeal|cass)|high court|cassation|supreme judicial|hooggerecht|high court',
 'audit':r'audit|cour des comptes|comptroller|contralor|tribunal de contas|счетн\w* палат|ديوان|accounts chamber|inspection générale',
 'election':r'elect\w* (comm|counc|auth|comit|trib)|commission[^.]{0,20}élect|ceni\b|cne\b|supervisor of elections|electoral|избират|الانتخابات|comiss\w+ .{0,15}eleiç',
@@ -31,57 +31,37 @@ KW={'court':r'supreme court|chief justice|constitutional c|cour (supr|constit|de
 'ombudsman':r'human rights (comm|counc|inst|cent|nat)|ombuds|droits de l.homme|derechos humanos|defensor|прав человека|حقوق الإنسان|control yuan',
 'deputy':r'deputy (speaker|president|chair)|vice[- ]?(speaker|president)|vice-président|vicepresident|vice-presidente|вице-спикер|نائب رئيس|نائب الرئيس'}
 HEAD=re.compile(r"(?i)president|chair|head|chief|director|auditor|commissioner|présiden|directeur|directrice|procur|presid|председател|رئيس|speaker|supervisor|ombuds|appoint|sworn|elected|nomm|élu|élue|elegid|designad|nombrad|назнач|избран|تعيين|انتخاب|спикер")
-def gd(q,n=20):
-    u='https://api.gdeltproject.org/api/v2/doc/doc?'+up.urlencode({'query':q,'mode':'ArtList','maxrecords':n,'format':'json','startdatetime':'20251001000000','enddatetime':'20270102000000','sort':'HybridRel'})
-    for t in range(3):
-        try: return json.loads(one(u,30,40)[1],strict=False).get('articles',[])
-        except ValueError: return []
-        except Exception as e:
-            x=str(e); time.sleep(20 if '429' in x else 6)
-    return None
-R={}; RL=threading.Lock()
-def allowed(u):
-    h=up.urlsplit(u).netloc
-    with RL: x=R.get(h)
-    if x is None:
-        x=rob(u)
-        with RL: R[h]=x
-    return x(u)
-Q=queue.Queue()
-def work():
-    while 1:
-        o,a=Q.get()
-        try:
-            if not allowed(a['url']): r='robots'
-            else:
-                h=one(a['url'],12,15)[1]; h=re.sub(r'(?i)</?(a|span|b|strong|em|i|font|sup|small|br)\b[^>]*>',' ',h); ls=[x for x in lines(h) if len(x)>60]; rx=re.compile('(?i)'+KW[o['k']]); r=[]
-                for x in ls:
-                    for s in re.split(r'(?<=[.!?؟])\s+(?=[^a-z])',x):
-                        if rx.search(s) and HEAD.search(s) and len(s)>35 and s[:320] not in r: r.append(s[:320])
-                r=r[:5]
-        except Exception as e: r='err '+str(e)[:40]
-        with L: D[o['i']]['a'].append([a.get('seendate','')[:8],a['title'][:160],a['url'],r])
-        Q.task_done()
-for _ in range(40): threading.Thread(target=work,daemon=True).start()
-def save():
-    with L: gzip.open('probe/gd.json.gz','wt').write(json.dumps(D,ensure_ascii=False))
-bad=0
-for n,o in enumerate(J):
-    if time.time()-T0>3000: break
-    A=gd(o['c']+' ('+' OR '.join(o['p'])+')'); time.sleep(5.2)
-    D[o['i']]={'a':[],'n':None if A is None else len(A)}
-    if A is None:
-        bad+=1
-        if bad>12 and bad>n*.6: print('gdelt refuses'); break
-        continue
-    seen=set(); k=0
-    for a in A:
-        t=re.sub(r'\W+','',a['title'].lower())[:50]
-        if t in seen: continue
-        seen.add(t); k+=1
-        if k<=8: Q.put((o,a))
-    if n%40==0: print(n,o['i'],len(A),int(time.time()-T0),flush=True); save()
-t=time.time()
-while Q.unfinished_tasks and time.time()-t<150: time.sleep(2)
-save(); print('done',len(D),'empty',sum(1 for v in D.values() if not v['n']),'failed',bad,int(time.time()-T0),flush=True)
-import os; os._exit(0)
+
+W=json.load(open('probe/cn.json'))   # iso -> {lang: [titles]}
+def api(lang,**q):
+    for t in range(4):
+        try: return json.loads(one('https://%s.wikipedia.org/w/api.php?'%lang+up.urlencode({**q,'format':'json','formatversion':2}),40,60)[1])
+        except Exception as e: print(lang,str(e)[:60],flush=True); time.sleep(20*(t+1))
+    return {}
+def plain(s):
+    s=re.sub(r'(?is)<!--.*?-->|<ref[^>]*/>|<ref.*?</ref>','',s)
+    for _ in range(4): s=re.sub(r'\{\{[^{}]*\}\}',' ',s)
+    s=re.sub(r'\[\[(?:[^\]|]*\|)?([^\]]*)\]\]',r'\1',s); return re.sub(r"'{2,}",'',s)
+want={}
+for iso,x in W.items():
+    for l,ts in x.items():
+        for t in ts: want.setdefault(l,{}).setdefault(t,set()).add(iso)
+kinds={}
+for o in J: k,iso,_=o['i'].split('|',2); kinds.setdefault(iso,set()).add(k)
+for l,T in want.items():
+    ks=sorted(T)
+    for i in range(0,len(ks),25):
+        d=api(l,action='query',prop='revisions',rvprop='content|timestamp',rvslots='main',titles='|'.join(ks[i:i+25]),redirects=1).get('query',{}); time.sleep(1.5)
+        to={x['from']:x['to'] for x in d.get('normalized',[])+d.get('redirects',[])}; P={p['title']:p['revisions'][0] for p in d.get('pages',[]) if p.get('revisions')}
+        for t in ks[i:i+25]:
+            u=to.get(t,t); u=to.get(u,u)
+            if u not in P: continue
+            r=P[u]; raw_=r['slots']['main']['content']; txt=plain(raw_); ed=r['timestamp'][:10]; year=re.search(r'20(2[4-7])',t)
+            for iso in T[t]:
+                for k in kinds.get(iso,()):
+                    rx=re.compile('(?i)'+KW[k]); out=[]
+                    for x in re.split(r'\n|(?<=[.!?])\s+(?=[A-ZÀ-Ý])',txt):
+                        if 30<len(x)<700 and rx.search(x) and HEAD.search(x): out.append(x.strip()[:330])
+                    if out: D.setdefault(iso,{}).setdefault(k,[]).append([l,t,ed,out[:14]])
+    print(l,len(ks),len(D),int(time.time()-T0),flush=True)
+gzip.open('probe/wy.json.gz','wt').write(json.dumps(D,ensure_ascii=False))
