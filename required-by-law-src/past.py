@@ -11,7 +11,7 @@ OFF = {
  "Decree of Muharrem (the Ottoman Public Debt Administration)": "*", "The Indian indenture system": "*", "The Combination Acts": "*", "Master and Servant Act 1823": "*", "The Permanent Settlement of Bengal": "*",
  "The Cultivation System (Java)": "*", "The Code de l'indigénat (France's law for its colonial subjects)": "*", "Nauru Island Agreement (the phosphate board)": "*", "Native Lands Act 1865 (New Zealand)": "*",
  "General Allotment Act (the Dawes Act)": "*", "Homestead Act": "*", "Natives Land Act 1913 (South Africa)": "*", "Crown Lands Ordinance 1915 (Kenya)": "*", "Land Law of 1850 (Brazil)": "*",
- "The Red Line Agreement (one cartel for the oil of the Middle East)": "*", "The Bracero Agreement (guest workers tied to one employer)": "*", "The Multi Fibre Arrangement (quotas on clothes)": "*",
+ "The Red Line Agreement (one cartel for the oil of the Middle East)": "*", "The Multi Fibre Arrangement (quotas on clothes)": "*",
  "Coalition Provisional Authority Order 17 (Iraq)": "*", "Law 2029 on drinking water (Bolivia)": "*", "Mining development agreements (Zambia)": "*", "The loans-for-shares decree (Russia)": "*", "The voucher privatisation decree (Russia)": "*",
  "Zones for Employment and Economic Development (Honduras)": "*", "Citizenship by investment (Malta)": "*", "Holding company law of 1929 (Luxembourg)": "*", "The Double Irish": "*", "The non-domiciled tax status (United Kingdom)": "*",
  "NAFTA, Chapter 11": "*", "The Irish bank guarantee": "*", "Troubled Asset Relief Program": "*", "The Greek loan agreement and its memorandum": "*", "Settlements that end all future claims (the Minamata contract, Japan)": "*",

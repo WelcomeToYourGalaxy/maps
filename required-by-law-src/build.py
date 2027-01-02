@@ -84,10 +84,14 @@ assert len(REACH) == len(M), [m["n"] for m in M if m["n"] not in REACH]
 # what the subject of the map looks like in each country: "@ Name", then a paragraph on each line
 CW = {}; GRIPC = {}; GRIPE = {}
 # Closing paragraph of each entry page: what the rule means in practice and where it can be used or challenged.
-# The entries of round8_e.txt already end that way.
+# The entries of round8_e.txt and round8_f.txt already end that way.
 for part in re.split(r"(?m)^@ ", open(HERE + "grip_entries.txt", encoding="utf-8").read())[1:]:
     nm_, body = part.split("\n", 1); nm_ = nm_.strip(); assert nm_ not in GRIPE, nm_; GRIPE[nm_] = [x.strip() for x in body.split("\n") if x.strip()]
-LEV_ = {l[2:].split(" | ")[0].strip() for l in open(HERE + "round8_e.txt", encoding="utf-8") if l.startswith("@ ")}
+LEV_ = {l[2:].split(" | ")[0].strip() for k_ in "ef" for l in open(HERE + "round8_%s.txt" % k_, encoding="utf-8") if l.startswith("@ ")} | {"Guest worker visas tied to one employer (the H-2A visa, United States)"}
+# Where the instrument itself has ended, was replaced or is often got round: what of it is in force today. Stands right after the account.
+TODAY = {}
+for part in re.split(r"(?m)^@ ", open(HERE + "today.txt", encoding="utf-8").read())[1:]:
+    nm_, body = part.split("\n", 1); nm_ = nm_.strip(); assert nm_ in IDX and nm_ not in TODAY, nm_; TODAY[nm_] = [x.strip() for x in body.split("\n") if x.strip()]
 assert set(GRIPE) | LEV_ == {m["n"] for m in M} and not set(GRIPE) & LEV_, ({m["n"] for m in M} - set(GRIPE) - LEV_, set(GRIPE) - {m["n"] for m in M})
 for i_ in range(1, 6):
     for part in ("\n" + open(HERE + "countries_%d.txt" % i_, encoding="utf-8").read()).split("\n@ ")[1:]:
@@ -119,10 +123,7 @@ def jtitle(n, y): c = CHIEF.get(n); return "Chief Justice of the United States" 
 OLD = {"Johnson v. M'Intosh": (["John Marshall"], [], "wrote the opinion for a unanimous court"),
        "Santa Clara County v. Southern Pacific Railroad": (["John Marshall Harlan"], [], "wrote the court's opinion, which does not decide whether a corporation is a person"),
        "The Insular Cases (Downes v. Bidwell)": (["Henry Billings Brown"], ["Edward Douglass White", "George Shiras Jr.", "Joseph McKenna", "Horace Gray"], "announced the judgment and wrote the lead opinion"),
-       "Lochner v. New York": (["Rufus W. Peckham"], ["Melville Fuller", "David J. Brewer", "Henry Billings Brown", "Joseph McKenna"], "wrote the majority opinion"),
-       "Feres v. United States": (["Robert H. Jackson"], [], "wrote the opinion for a unanimous court"),
        "United States v. Reynolds (state secrets)": (["Fred M. Vinson"], ["Stanley F. Reed", "William O. Douglas", "Harold H. Burton", "Tom C. Clark", "Sherman Minton"], "wrote the majority opinion"),
-       "Tee-Hit-Ton Indians v. United States": (["Stanley F. Reed"], ["Hugo Black", "Harold H. Burton", "Tom C. Clark", "Sherman Minton"], "wrote the majority opinion"),
        "Citizens United v. FEC": (["Anthony Kennedy"], ["John Roberts", "Antonin Scalia", "Samuel Alito", "Clarence Thomas"], "wrote the majority opinion")}
 SCV = {}   # ruling -> (writers, others in the majority, vote)
 for m in M:
@@ -135,10 +136,11 @@ for m in M:
         SCV[m["n"]] = (w, [x for x in maj if x not in w], "wrote the majority opinion" if d["nv"] else "wrote the opinion for a unanimous court", (d["mv"], d["nv"]))
         if d["cite"].get("volume") and d["cite"].get("page") and not m["url"]: m["ref2"] = m["ref"]; m["ref"] = "https://supreme.justia.com/cases/federal/us/%s/%s/" % (d["cite"]["volume"], d["cite"]["page"])
 import people as PP
+# people.py, past.py, who.py and places.py keep what they say about rules that were taken off (set_aside.md), so that a rule can be put back; it is passed over here
 for n, extra in PP.MORE.items():
+    if n not in IDX: continue
     m = M[IDX[n]]; assert m["flag"], n; m["ppl"] = list(m["ppl"]) + list(extra)
 import past as PA   # who is left off, and why
-assert not set(PA.OFF) - set(IDX), set(PA.OFF) - set(IDX)
 ALLP = set()
 PEOPLE = collections.OrderedDict()
 def addp(name, i, role): PEOPLE.setdefault(name, []).append([i, role])
@@ -158,14 +160,12 @@ import who as WH
 assert not set(R8.WHO) & set(WH.WHO), set(R8.WHO) & set(WH.WHO)
 WH.WHO.update(R8.WHO)
 miss = [n for n in PEOPLE if n not in WH.WHO]; assert not miss, ("no rundown for", miss)
-extra = [n for n in WH.WHO if n not in ALLP]; assert not extra, ("rundown for nobody", extra)
 PL = [{"n": n, "r": r, "w": WH.WHO[n], "s": r[0][1].split(";")[0]} for n, r in PEOPLE.items()]; PIDX = {p["n"]: i for i, p in enumerate(PL)}
 PORDER = sorted(range(len(PL)), key=lambda i: (-len(PL[i]["r"]), PL[i]["n"].split()[-1]))
 import places as PLC
 PPTS = []
 for src_, lab_, names in R8.places(PLC.P):
     ll_ = src_ if isinstance(src_, list) else (WIKI["place"].get(src_) or MANUAL.get(src_)); assert ll_, src_
-    assert not [n for n in names.split("|") if n not in ALLP], names
     ids_ = [PIDX[n] for n in names.split("|") if n in PIDX]
     if not ids_: continue
     for i in ids_: assert "a" not in PL[i], PL[i]["n"]; PL[i]["a"] = lab_; PL[i]["pp"] = len(PPTS)
@@ -216,7 +216,7 @@ def link(t, ppl):
     for i, x in enumerate(hold): t = t.replace("\x00%d\x01" % i, x)
     return t
 def block(i):
-    m = M[i]; ps = paras(m) + REACH[m["n"]][1] + GRIPE.get(m["n"], []); done = set(); out = []
+    m = M[i]; ps = paras(m) + TODAY.get(m["n"], []) + REACH[m["n"]][1] + GRIPE.get(m["n"], []); done = set(); out = []
     for q in ps:
         here = [n for n, _ in m.get("people", []) if n not in done and n in q]; done.update(here); out.append("<p>" + link(q, here) + "</p>")
     ref = '<a href="' + e(m["ref"]) + '" target="_blank" rel="noopener">' + e(host(m["ref"])) + '</a>' + (', <a href="' + e(m["ref2"]) + '" target="_blank" rel="noopener">' + e(host(m["ref2"])) + '</a>' if m["ref2"] else "")
@@ -267,7 +267,7 @@ N = dict(cw_n=len(CW), terr_n=len(TERR), stat_n=len(CW) - len(TERR), g_P=gcn["P"
          legal_civ=lc[0] + lc[1], legal_com=lc[2] + lc[3], legal_mix=W2.get(lc[4], str(lc[4])).capitalize(),
          suits_usa=sv("suits", "USA"), suits_gbr=sv("suits", "GBR"), suits_deu=sv("suits", "DEU"), suits_bra=sv("suits", "BRA"), dl_usa=sv("dirliab", "USA"), dl_fra=sv("dirliab", "FRA"),
          mcap_usa=sv("mcap", "USA"), mcap_jpn=sv("mcap", "JPN"), mcap_deu=sv("mcap", "DEU"), codet_n=len(SER["codet"]["v"]), codet_yes=cod[0], codet_no=str(cod[2]).capitalize() if False else cod[2],
-         just_ind=sv("just", "IND").lower(), recov_usa=sv("recov", "USA"), recov_ind=sv("recov", "IND"), ndns_gbr=sv("ndns", "GBR", 1), ndns_deu=sv("ndns", "DEU", 1),
+         just_ind=sv("just", "IND").lower(), recov_usa=sv("recov", "USA"), recov_gbr=sv("recov", "GBR"), flag_lbr=sv("flag", "LBR"), flag_usa=sv("flag", "USA"), recov_ind=sv("recov", "IND"), ndns_gbr=sv("ndns", "GBR", 1), ndns_deu=sv("ndns", "DEU", 1),
          min_cod=sv("minrent", "COD"), min_zmb=sv("minrent", "ZMB"), min_chl=sv("minrent", "CHL"), water_usa=sv("water", "USA"), water_ind=sv("water", "IND"), water_nga=sv("water", "NGA"),
          oil_irq=sv("oilrent", "IRQ"), oil_sau=sv("oilrent", "SAU"), oil_nga=sv("oilrent", "NGA"), un_usa=sv("union", "USA"), un_deu=sv("union", "DEU"), un_swe=sv("union", "SWE"),
          pris_usa=sv("prison", "USA"), pris_gbr=sv("prison", "GBR"), pris_ind=sv("prison", "IND"), upov_n=len(SER["upov"]["v"]), wealth_usa=sv("wealth", "USA").lower().replace("the wealthy hold", "they hold").replace("the wealthy have", "they have"),

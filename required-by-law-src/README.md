@@ -94,3 +94,10 @@ What changed in round 9
 - Bare figures in `countries_*.txt` and `frames_*.txt` say what they mean for the reader.
 - The story's connections are off until the story plays. Place names and Country borders stand beside Flat map. On a phone the Basemap and On the map boxes start folded.
 - The Method holds no process or history of changes; that belongs here.
+
+## Round 12 (2 January 2027)
+- Two tests for every entry, from the site's owner: it governs companies, or government activity broadly (not one corner such as policing), and is a main route worldwide; and it is in force, or a rule in force still rests on it. 122 entries failed and are whole in `set_aside.md` under "second pass". No entry has one bar any more; rules of one country are told in `countries_*.txt`.
+- `today.txt`: for entries whose instrument ended, was replaced or is often got round, a paragraph on what of it is alive. It stands right after the account.
+- `round8_f.txt`: government procurement and states of emergency. The H-2A visa (`round8_c.txt`) replaced the Bracero Agreement.
+- The build skips names in `people.py`, `past.py`, `who.py` and `places.py` that belong to entries no longer on the map, so an entry can be put back by pasting its blocks.
+- The filter shows only the levels of reach that exist.

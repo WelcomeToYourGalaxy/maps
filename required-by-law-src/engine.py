@@ -127,7 +127,7 @@ window.RCH = (function () {
   const on = { 1: true, 2: true, 3: true }, LAB = { 3: "Reach much of the world", 2: "Reach several countries or a world market", 1: "Stay mostly in their own country" };
   const has = (i) => on[MENU.inst[i].k], all = () => on[1] && on[2] && on[3];
   const bars = (k) => '<span class="rb" title="' + LAB[k] + '"><s></s><s' + (k < 2 ? ' class="o"' : '') + '></s><s' + (k < 3 ? ' class="o"' : '') + '></s></span>';
-  const boxes = () => '<div class="rchs">' + [3, 2, 1].map((k) => '<label class="rch"><input type="checkbox" data-rch="' + k + '"' + (on[k] ? " checked" : "") + '>' + bars(k) + '<span>' + LAB[k] + '</span><em>' + MENU.inst.filter((x) => x.k === k).length + '</em></label>').join("") + '</div>';
+  const boxes = () => '<div class="rchs">' + [3, 2, 1].filter((k) => MENU.inst.some((x) => x.k === k)).map((k) => '<label class="rch"><input type="checkbox" data-rch="' + k + '"' + (on[k] ? " checked" : "") + '>' + bars(k) + '<span>' + LAB[k] + '</span><em>' + MENU.inst.filter((x) => x.k === k).length + '</em></label>').join("") + '</div>';
   const one = (i) => { const it = MENU.inst[i]; return '<span style="color:' + (it.f ? "#f0b8b4" : "#c9cfc9") + '">' + (it.f ? "● " : "○ ") + esc(it.n) + ' <span class="mute">' + it.y + '</span></span><br>'; };
   function points() {
     return { type: "FeatureCollection", features: D.pts.map((p, i) => [p, i, p[5].filter(has)]).filter((x) => x[2].length).map(([p, i, ids]) => {

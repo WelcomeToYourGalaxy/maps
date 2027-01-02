@@ -66,10 +66,6 @@ I("co", 0, "T", 1999, "OECD Principles of Corporate Governance", "Paris", "Franc
   "A non-binding international standard for how listed companies should be governed, used by regulators and stock exchanges.",
   "Governments said common standards would help investors trust companies in other countries.",
   wp="Corporate governance")
-I("co", 0, "S", 2008, "Companies Act 2008, social and ethics committees (South Africa)", "Cape Town", "South Africa", "Houses of Parliament, Cape Town",
-  "Requires listed and other large companies to appoint a board committee that monitors the company's record on labour, the environment and corruption.",
-  "Parliament said companies are central to the country's social and economic life and should be held to account for more than profit.",
-  wp="South African company law")
 
 # ============================================================ LIABILITY AND INSOLVENCY
 I("li", 0, "S", 1855, "Limited Liability Act 1855", "Westminster, London", "United Kingdom", WM,
@@ -92,27 +88,10 @@ I("li", 1, "D", 1986, "Forum non conveniens (In re Union Carbide)", "Federal cou
   "The Government of India, suing for the victims, had told the court that its own courts could not handle a case of that size. The case ended three years later in a settlement worked out without a trial. Union Carbide's chairman was charged in India and never appeared.",
   "B", wp="Bhopal disaster", ch="shield",
   ppl=[("John F. Keenan", "United States district judge; made the order"), ("Warren Anderson", "Chairman of Union Carbide at the time of the leak; charged in India and never stood trial")])
-I("li", 1, "R", 1989, "Union Carbide v. Union of India (the Bhopal settlement)", "Bhopal, Madhya Pradesh", "India", "Bhopal",
-  "Approved a payment of 470 million dollars by Union Carbide to end every civil claim arising from the gas leak.",
-  "The Supreme Court of India said the victims had waited five years and needed relief at once, which a full trial would delay for many more.",
-  "The sum was worked out on about 3,000 deaths and 102,000 injuries. By 2003 the government had paid claims for 15,310 deaths and 554,895 injuries out of the same money. The average paid to the family of someone killed was about 2,200 dollars.",
-  "B", wp="Bhopal disaster", ch="shield",
-  ppl=[("R. S. Pathak", "Chief Justice of India; presided over the bench that approved the settlement")])
-I("li", 1, "S", 1989, "The Texas divisional merger", "Austin, Texas", "United States", "Texas State Capitol",
-  "Lets a Texas company divide itself into two or more new companies and choose which of them receives its debts.",
-  "Texas said the provision gives businesses flexibility to reorganise without transferring each asset one at a time.",
-  "The provision is now used to put injury claims into a new company and place only that company in bankruptcy. A federal appeals court threw out Johnson & Johnson's first attempt in 2023 because the new company, backed by its parent, was not in financial distress. The statute itself is unchanged.",
-  "C", wp="Texas two-step bankruptcy", ch="shield",
-  ppl=[("Thomas L. Ambro", "Judge of the United States Court of Appeals for the Third Circuit; wrote the 2023 opinion that rejected the first Johnson & Johnson filing"),
-       ("Christopher M. Lopez", "United States bankruptcy judge in Houston; rejected the third filing on 31 March 2025")])
 I("li", 0, "S", 1978, "Chapter 11 of the Bankruptcy Code", "Washington, DC", "United States", CAP,
   "Lets a company that cannot pay its debts keep operating under court protection while it agrees a plan with its creditors.",
   "Congress said a business kept running is worth more to creditors and workers than one sold off in pieces.",
   wp="Chapter 11, Title 11, United States Code")
-I("li", 0, "R", 2024, "Harrington v. Purdue Pharma", "Stamford, Connecticut", "United States", "Stamford, Connecticut",
-  "Held that a bankruptcy court cannot release the Sackler family, who had not filed for bankruptcy themselves, from the claims of opioid victims without the victims' consent.",
-  "The court said the bankruptcy code gives a discharge to the debtor who puts its assets on the table, and to no one else.",
-  wp="Harrington v. Purdue Pharma L.P.")
 I("li", 0, "R", 2013, "Piercing the corporate veil (Prest v Petrodel)", "London", "United Kingdom", "Middlesex Guildhall",
   "Set out when a court may look through a company to the person behind it: when that person uses the company to evade a legal obligation that already exists.",
   "The Supreme Court said the separate company is the basis of commercial life and may be set aside only for abuse.",
@@ -139,21 +118,12 @@ I("li", 1, "R", 1886, "Santa Clara County v. Southern Pacific Railroad", "San Jo
   "The amendment was written in 1868 to protect people freed from slavery. Justice Hugo Black counted in 1938 that, of the cases in which the court had applied it in its first fifty years, less than one half of one per cent invoked it to protect Black Americans and more than half asked that its benefits be extended to corporations.",
   "C", wp="Santa Clara County v. Southern Pacific Railroad Co.", big=1, ch="shield", sc=True,
   ppl=[("J. C. Bancroft Davis", "Reporter of Decisions of the Supreme Court and a former railroad company president; wrote the headnote"), ("Morrison Waite", "Chief Justice; made the statement from the bench that the headnote records")])
-I("li", 0, "R", 2014, "Burwell v. Hobby Lobby Stores", "Oklahoma City, Oklahoma", "United States", "Oklahoma City",
-  "Held that a closely held for-profit company can claim a religious exemption from a federal rule, here the requirement to cover contraception in staff health insurance.",
-  "The court said Congress defined person to include corporations, and that protecting a family company protects the religious freedom of the family that owns it.",
-  wp="Burwell v. Hobby Lobby Stores, Inc.")
 
 # ============================================================ PROPERTY: LAND, MINERALS AND IDEAS
 I("pr", 0, "C", 1791, "Eminent domain with just compensation (Fifth Amendment)", "Federal Hall, New York", "United States", "Federal Hall",
   "Lets government take private property for public use and requires it to pay a fair price. Almost every country has an equivalent.",
   "A road, a railway or a reservoir could be blocked by a single owner, so the public is allowed to buy the land at a fair price without consent.",
   wp="Eminent domain in the United States")
-I("pr", 1, "R", 2005, "Kelo v. City of New London", "Fort Trumbull, New London, Connecticut", "United States", "Fort Trumbull",
-  "Allowed a city to take people's homes and hand the land to a private developer, on the ground that the new development would bring jobs and tax.",
-  "The court said promoting economic development is a traditional function of government, and that judges should defer to a city's own judgment of what will benefit it.",
-  "The development was never built. Pfizer, whose research centre the plan was designed around, left New London in 2009, and the land where the homes stood lay empty for more than a decade. More than forty states changed their laws afterwards to restrict such takings.",
-  "B", wp="Kelo v. City of New London", big=1, ch="state", sc=True)
 I("pr", 1, "S", 1894, "Land Acquisition Act 1894 (India)", "Nandigram, West Bengal", "India", "Nandigram",
   "A colonial statute that let the state take land for any public purpose, including for private companies, with payment set by an official. It stayed in force in India until 2013.",
   "The government of British India said railways, canals and industry could not be built if each owner had to agree.",
@@ -180,11 +150,6 @@ I("pr", 1, "R", 1888, "St Catherine's Milling v The Queen", "Wabigoon Lake, Onta
   "The Supreme Court of Canada held in 1973 that Indigenous title exists in law whether or not the Crown has recognised it, and in 2014 that the idea that no one owned the land before Europeans arrived never applied in Canada.",
   "A", wp="Aboriginal title", url="https://www.bailii.org/uk/cases/UKPC/1888/1888_70.html", ch="state",
   ppl=[("William Watson, Baron Watson", "Law lord; gave the judgment of the Privy Council")])
-I("pr", 1, "R", 1955, "Tee-Hit-Ton Indians v. United States", "Wrangell, Alaska", "United States", "Wrangell, Alaska",
-  "Held that Native land never recognised by a treaty or statute can be taken by the government without any payment.",
-  "The court said that every American schoolboy knows the tribes were deprived of their ancestral ranges by force, and that land held in this way is occupied by permission of the government and is not property.",
-  "The reason is conquest. In Alaska there had been no war and no treaty: the Tlingit were living on the land when the government sold its timber to a pulp company in 1951. Congress did not rely on the ruling when it settled Alaska Native claims in 1971 with payment and 44 million acres.",
-  "B", wp="Tee-Hit-Ton v. United States", ch="state", sc=True)
 I("pr", 1, "D", 1889, "Terra nullius (Cooper v Stuart)", "Sydney, New South Wales", "Australia", "Sydney",
   "Treated Australia in 1788 as land without settled inhabitants or settled law, so that the whole continent became the property of the British Crown.",
   "The Privy Council said New South Wales had been a tract of territory practically unoccupied, peacefully annexed to the British dominions.",
@@ -207,11 +172,6 @@ I("pr", 0, "T", 2007, "UN Declaration on the Rights of Indigenous Peoples", "Uni
   "Sets out the rights of Indigenous peoples to their lands and to free, prior and informed consent. 143 states voted for it and four against.",
   "The General Assembly said Indigenous peoples had suffered historic injustices through colonisation and the taking of their lands.",
   wp="Declaration on the Rights of Indigenous Peoples")
-I("pr", 1, "S", 2023, "Law 14.701, the time-limit rule for Indigenous land (Brazil)", "Ibirama-La Klãnõ territory, Santa Catarina", "Brazil", None,
-  "Says Indigenous peoples can claim only the land they physically occupied on 5 October 1988, the day Brazil's constitution came into force.",
-  "Supporters in Congress said a fixed date gives farmers and investors legal certainty and ends claims without limit.",
-  "Brazil's Supreme Federal Court had ruled the same rule unconstitutional by nine votes to two in September 2023, in a case brought by the Xokleng people. Congress passed it as a statute a week later and overrode the president's veto in December. Many peoples were not on their land in 1988 because they had been driven off it.",
-  "A", wp="Milestone thesis", ll=[-49.6278, -26.9578], ch="state")
 I("pr", 1, "S", 1927, "Indian Forest Act 1927", "New Delhi", "India", "Parliament House, New Delhi",
   "Lets the state declare any forest to be government property and makes it an offence for the people living there to graze animals, cut wood or farm without permission.",
   "The colonial government said forests had to be managed scientifically to secure a lasting supply of timber.",
@@ -232,11 +192,6 @@ I("pr", 0, "S", 1920, "Mineral Leasing Act", "Teapot Dome, Wyoming", "United Sta
   "Took oil, gas and coal on federal land out of the 1872 system. Companies lease the right to extract them and pay the public a royalty.",
   "Congress said the public should be paid for fuel taken from public land.",
   wp="Mineral Leasing Act of 1920")
-I("pr", 1, "S", 2001, "Land Law 2001, economic land concessions (Cambodia)", "Sre Ambel, Koh Kong", "Cambodia", "Srae Ambel District",
-  "Lets the government lease state land to companies for plantations for up to 99 years.",
-  "The government said large plantations would bring investment, jobs and rural development.",
-  "In May 2012 the government itself stopped granting new concessions and ordered a review of the existing ones, after years of evictions. In Koh Kong, families lost their farmland in 2006 to sugar plantations that exported to Europe.",
-  "A", wp="Land grabbing")
 I("pr", 0, "S", 1624, "Statute of Monopolies (patents)", "Westminster, London", "United Kingdom", WM,
   "Banned royal monopolies, with one exception: a grant of limited length to the true inventor of a new manufacture. Modern patents last 20 years.",
   "Parliament said a short exclusive right rewards invention, and that the public gains when the invention is published and the right runs out.",

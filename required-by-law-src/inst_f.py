@@ -13,12 +13,6 @@ I("pr", 1, "D", 1901, "Oil concession agreements (the D'Arcy Concession, Persia)
   "The payment was fixed before anyone knew what was there, and Persia had no means of checking the accounts on which its share was worked out. The people whose oil it was had no say.",
   "D", wp="D'Arcy Concession", ll=[51.4725, 35.812],
   ppl=[("William Knox D'Arcy", "Investor who obtained the concession"), ("Mozaffar ad-Din Shah", "Shah of Persia; signed the concession on 28 May 1901")])
-I("wk", 1, "S", 1837, "The Indian indenture system", "Port Louis", "Mauritius", None,
-  "Regulated the shipping of Indian workers to plantations abroad under five-year contracts, enforced with fines and prison.",
-  "Officials and planters said this was free labour under a written contract, and nothing like the slavery it replaced.",
-  "A worker who left or refused work could be jailed, many could not read what they had signed, and the government of India itself suspended the traffic in 1839 and ended it in 1917.",
-  "AB", wp="Indian indenture system", ll=[57.5031, -20.1586],
-  ppl=[("John Gladstone", "Owner of sugar estates in British Guiana; asked for Indian workers in 1836"), ("Lord Hardinge", "Viceroy of India; accepted in 1916 that the system had to end")])
 I("wk", 1, "R", 1983, "O'Kelly v Trusthouse Forte (workers with no promised hours)", "Grosvenor House Hotel, London", "United Kingdom", None,
   "Held that regular casual waiters were not employees, because the hotel had not promised them work and they had not promised to come.",
   "A contract of employment needs obligations on both sides, the court said, and the written terms disclaimed them.",

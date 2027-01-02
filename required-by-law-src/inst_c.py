@@ -48,32 +48,10 @@ I("en", 0, "R", 2019, "Urgenda v Netherlands", "The Hague", "Netherlands", "Supr
   "Ordered the Dutch government to cut the country's greenhouse gas emissions by at least 25 per cent from the 1990 level by the end of 2020.",
   "The Supreme Court said the state's duty to protect life under the European human rights convention extends to the danger of climate change.",
   wp="Urgenda Foundation v State of the Netherlands")
-I("en", 1, "S", 2005, "Energy Policy Act, section 322 (the Halliburton loophole)", "Dimock, Pennsylvania", "United States", "Dimock Township, Susquehanna County, Pennsylvania",
-  "Rewrote the Safe Drinking Water Act's definition of underground injection to leave out the fluids used in fracking for oil and gas, apart from diesel.",
-  "Congress relied on a 2004 study by the Environmental Protection Agency which concluded that fracking in coal seams posed little or no threat to drinking water.",
-  "The agency's full assessment, finished in 2016, found that fracking can and does affect drinking water in some circumstances. One of its own engineers, Weston Wilson, had told Congress in 2004 that the first study's conclusions were unsupportable and that members of its review panel had ties to the industry. In this township, wells were contaminated with methane from 2009, and the driller pleaded no contest to environmental crimes in 2022.",
-  "B", wp="Exemptions for fracking under United States federal law", big=1, ch="pollute",
-  ppl=[("Joe Barton", "Representative for Texas; sponsor of the Energy Policy Act of 2005"), ("George W. Bush", "President; signed the Act on 8 August 2005"),
-       ("Dick Cheney", "Vice President and former chief executive of Halliburton, the oilfield company after which the exemption is nicknamed; led the 2001 energy task force")])
-I("en", 1, "S", 1980, "Oil and gas waste exemption (the Bentsen amendment)", "Washington, DC", "United States", CAP,
-  "Keeps drilling fluids, produced water and other waste from oil and gas wells outside the federal rules for hazardous waste, whatever they contain.",
-  "Congress asked the Environmental Protection Agency to study the wastes first. In 1988 the agency decided against regulating them, saying the rules would be costly for the industry and state programmes were adequate.",
-  "The agency's own study had found that the wastes can contain benzene, arsenic, lead and radioactive material. The stated ground for the exemption was the cost to the industry, and the waste is no less hazardous for it.",
-  "D", wp="Resource Conservation and Recovery Act", ch="pollute",
-  ppl=[("Lloyd Bentsen", "Senator for Texas; sponsor of the 1980 amendment")])
-I("en", 1, "S", 1977, "Clean Water Act, farm runoff exemptions", "Des Moines, Iowa", "United States", "Des Moines Water Works",
-  "Leaves runoff from fields and water draining back from irrigation outside the permit system that covers factories and sewage works.",
-  "Congress said water running off millions of fields cannot be traced to a pipe, and left it to states and voluntary programmes.",
-  "The Environmental Protection Agency's surveys name agriculture as the leading source of pollution in the rivers and streams it has assessed. This city's water utility sued upstream farm drainage districts in 2015 over the nitrate it has to remove from drinking water, and the case was dismissed in 2017.",
-  "D", wp="Agricultural pollution")
 I("en", 0, "R", 2022, "West Virginia v. EPA", "Charleston, West Virginia", "United States", "Charleston, West Virginia",
   "Held that the Environmental Protection Agency could not require a shift from coal to cleaner sources of power without clearer words from Congress.",
   "The court said decisions of great economic and political weight belong to elected legislators, and an agency must point to clear authority for them.",
   wp="West Virginia v. EPA")
-I("en", 0, "R", 2023, "Sackett v. EPA", "Priest Lake, Idaho", "United States", "Priest Lake",
-  "Narrowed the Clean Water Act to wetlands that have a continuous surface connection to a river, lake or sea.",
-  "The court said the Act's word waters means bodies of water as ordinarily understood, and landowners need a clear rule about when they need a permit.",
-  wp="Sackett v. Environmental Protection Agency (2023)")
 I("en", 0, "R", 2024, "Loper Bright Enterprises v. Raimondo", "Cape May, New Jersey", "United States", "Cape May, New Jersey",
   "Ended the forty-year rule that courts defer to a federal agency's reasonable reading of an unclear statute.",
   "The court said interpreting the law is the task of judges, and the 1984 rule had handed it to the government.",
@@ -83,11 +61,6 @@ I("en", 1, "T", 1994, "Energy Charter Treaty", "Lisbon", "Portugal", "Lisbon",
   "It was written to protect Western energy investment in the former Soviet states after 1991, where courts could not be relied on.",
   "It became the treaty most often used by investors, mostly by companies in one European Union state against another. The European Union and member states including France, Germany, Spain and the Netherlands have withdrawn, saying it cannot be reconciled with their climate commitments. Italy left in 2016 and was sued under the 20-year clause over a ban on drilling near its coast.",
   "A", wp="Energy Charter Treaty", ch="isds")
-I("en", 1, "S", 1926, "Percentage depletion allowance", "Washington, DC", "United States", CAP,
-  "Lets owners of oil and gas wells deduct a fixed share of their income from tax each year, regardless of what the well cost them.",
-  "Congress said a well is used up as it is pumped, and its owner should be compensated in the same way a factory owner writes off machinery.",
-  "A factory owner can write off only what the machinery cost. This deduction is a share of income and has no such limit, so over a well's life it can exceed the whole investment several times. Congress withdrew it from the largest oil companies in 1975 and kept it for the rest.",
-  "A", wp="Depletion (accounting)")
 I("en", 1, "S", 2012, "Forest Code of 2012, the amnesty (Brazil)", "Brasília", "Brazil", "National Congress Palace",
   "Released landowners from the duty to replant forest they had cleared illegally before 22 July 2008.",
   "Congress said millions of farms had been put outside the law by rules that changed over the decades, and needed a way back into compliance.",
@@ -98,11 +71,6 @@ I("en", 1, "S", 2002, "Mining Code of 2002 (Democratic Republic of the Congo)", 
   "The government and the bank said low and stable taxes were needed to bring investors back after the war.",
   "The Congolese state rewrote the code in 2018, raising royalties and ending the ten-year freeze, on the ground that the country had gained too little from the mining boom. The country supplies most of the world's cobalt.",
   "A", wp="Mining industry of the Democratic Republic of the Congo")
-I("en", 1, "S", 1972, "Aboriginal Heritage Act 1972, section 18 (Western Australia)", "Juukan Gorge, Pilbara", "Australia", "Juukan Gorge",
-  "Let a minister consent to the destruction of an Aboriginal site. The landholder could appeal a refusal. The site's traditional owners could not appeal a consent.",
-  "The state said the Act balanced the protection of heritage with the use of land.",
-  "In May 2020 the mining company Rio Tinto, holding a consent given in 2013, blew up rock shelters here that held evidence of 46,000 years of human occupation, in order to reach iron ore. It was lawful. A parliamentary inquiry found the law had failed, and the state amended it.",
-  "A", wp="Juukan Gorge")
 
 # ============================================================ CRIME AND PUNISHMENT
 I("cr", 0, "R", 1909, "New York Central & Hudson River Railroad v. United States", "New York", "United States", "Grand Central Terminal",
@@ -125,22 +93,6 @@ I("cr", 0, "T", 1997, "OECD Anti-Bribery Convention", "Paris", "France", "Châte
   "Commits its member states to make bribing a foreign official a crime under their own law.",
   "Governments said bribery distorts trade and undermines development.",
   wp="OECD Anti-Bribery Convention")
-I("cr", 1, "S", 1999, "Bribes paid abroad as a tax deduction (Germany)", "Siemens, Munich", "Germany", "Siemens",
-  "Until 1999 a German company could deduct bribes paid to win business abroad from its taxable income, as a business expense. France, the Netherlands, Switzerland and others had similar rules.",
-  "Tax authorities said the tax system measures real net income and does not pass moral judgment on how it was earned.",
-  "Germany ended the deduction in 1999 on joining the OECD's convention against bribery. This company kept paying. In 2008 it admitted to more than 1.3 billion dollars of suspect payments around the world and paid about 1.6 billion dollars to German and American authorities.",
-  "A", wp="Siemens scandal")
-I("cr", 1, "R", 2024, "Snyder v. United States", "Portage, Indiana", "United States", "Portage, Indiana",
-  "Held that the federal law against bribery of state and local officials does not cover a payment made as thanks after the official has acted.",
-  "The court said the statute is modelled on the bribery law for federal officials, and that punishing gifts given afterwards should be left to state and local rules.",
-  "The statute says it applies to an official who corruptly accepts anything of value intending to be influenced or rewarded. Three justices wrote in dissent that the majority's reading leaves the word rewarded with nothing to do. The mayor in the case was paid 13,000 dollars by a truck company after his city had bought more than a million dollars of trucks from it.",
-  "B", wp="Snyder v. United States", big=1, ch="money", sc=True)
-I("cr", 1, "S", 1984, "Civil asset forfeiture and equitable sharing", "Tenaha, Texas", "United States", "Tenaha, Texas",
-  "Lets police seize cash and property they suspect is linked to a crime without convicting the owner. The federal rules of 1984 let the seizing agency keep most of it.",
-  "Congress said taking the proceeds of drug dealing would hit the trade harder than prison.",
-  "The agency that decides what to seize keeps the money. In this town, police stopped drivers passing through, most of them Black or Latino, and had them sign over cash under threat of charges. The town settled a class action in 2012. The Institute for Justice counts at least 68.8 billion dollars forfeited since 2000. Four states have abolished the practice.",
-  "D", wp="Civil forfeiture in the United States", big=1, ch="state",
-  ppl=[("Ronald Reagan", "President; signed the Comprehensive Crime Control Act on 12 October 1984")])
 
 # ============================================================ POLITICS AND SPEECH
 I("po", 0, "C", 1791, "First Amendment (speech, press and petition)", "Federal Hall, New York", "United States", "Federal Hall",
@@ -157,12 +109,6 @@ I("po", 1, "R", 2010, "Citizens United v. FEC", "Washington, DC", "United States
   "Both parts can be checked. Groups that hide their donors spent 1.9 billion dollars on the 2024 federal elections, by the Brennan Center's count, so the disclosure the court relied on did not happen. Outside groups are commonly run by a candidate's former staff. In a 2023 survey by the Pew Research Center, about eight in ten Americans, in both parties, said that people who give large sums to campaigns have too much influence over members of Congress.",
   "B", wp="Citizens United v. FEC", big=1, ch="money", sc=True, ll=[-76.9905, 38.8823],
   ppl=[("David Bossie", "President of Citizens United, the group that brought the case"), ("Theodore Olson", "Lawyer who argued the case for Citizens United"), ("James Bopp", "Lawyer who devised and first brought the case")])
-I("po", 1, "R", 2010, "SpeechNow.org v. FEC", "Federal appeals court, Washington, DC", "United States", "E. Barrett Prettyman United States Courthouse",
-  "Applied Citizens United to strike down the limit on gifts to groups that only make independent expenditures. These groups became known as super PACs.",
-  "The appeals court said that since the Supreme Court had held independent spending does not corrupt, gifts to groups that only spend independently cannot corrupt either.",
-  "It rests on the same premise, and the same evidence answers it. A single donor may now give a super PAC any sum, and the largest gifts in 2024 exceeded 100 million dollars each.",
-  "B", wp="Super PAC", ch="money",
-  ppl=[("David B. Sentelle", "Chief Judge of the Court of Appeals for the District of Columbia Circuit; wrote for the unanimous court")])
 I("po", 0, "S", 1995, "Lobbying Disclosure Act", "Washington, DC", "United States", CAP,
   "Requires paid lobbyists to register and report whom they work for, what they lobby on and how much they are paid.",
   "Congress said the public has a right to know who is paid to influence its laws.",
@@ -175,8 +121,3 @@ I("po", 0, "R", 2011, "Sorrell v. IMS Health", "Montpelier, Vermont", "United St
   "Struck down a Vermont law that stopped pharmacies selling doctors' prescribing records to drug marketers.",
   "The court said the creation and sale of information is speech, and the law disfavoured one kind of speaker.",
   wp="Sorrell v. IMS Health Inc.")
-I("po", 1, "S", 1959, "The social welfare rule for political non-profits (Treasury Regulation 1.501(c)(4)-1)", "Internal Revenue Service, Washington, DC", "United States", "Internal Revenue Service Building",
-  "Lets a tax-exempt social welfare organisation spend on elections without naming its donors, provided politics is not its primary activity.",
-  "The tax agency said in 1959 that an organisation meets the test if it is primarily engaged in promoting the common good.",
-  "The statute says such an organisation must be operated exclusively for the promotion of social welfare. The regulation reads exclusively as primarily. The gap between the two words is the legal basis of dark money, groups that spend on elections and are not required to say who paid.",
-  "C", wp="501(c)(4)", ch="money")

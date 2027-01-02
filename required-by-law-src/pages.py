@@ -12,7 +12,7 @@ ABOUT = """
 
 <h3>What Is Here</h3>
 
-<p>%(inst)s legal instruments from %(ctys)s countries, some of them centuries old and still in use. They cover companies, debts, land, ideas, contracts, work, injuries, the environment, crime, politics, the powers of the state, tax, and dealings between countries. Each has a page that tells what it is, where it came from, the reason its makers gave for it, what happened next, what it means for someone who meets it, and where it can be used, changed or challenged.</p>
+<p>%(inst)s legal instruments from %(ctys)s countries, some of them centuries old, and all of them in force or still shaping rules that are. They cover companies, debts, land, ideas, contracts, work, injuries, the environment, crime, politics, the powers of the state, tax, and dealings between countries. Each has a page that tells what it is, where it came from, the reason its makers gave for it, what happened next, what it means for someone who meets it, and where it can be used, changed or challenged.</p>
 
 <p>%(red)s are in red. Those are the ones whose stated reason has not held up. The other %(grey)s are grey. They are here because a red rule makes sense only beside the rules around it, and because many of the grey ones were written to stop what the red ones allow. A law that causes harm may be preventing a worse one, so harm alone does not make an entry red.</p>
 
@@ -46,11 +46,13 @@ METHOD = """
 
 <p>I set twelve subjects first, so that between them they cover the law that decides how money is made and who carries the cost. Under each I listed the instruments that the rest of that subject is built on or measured against, and the ones most often named in writing about corporate and government abuse. The list holds %(n_R)s court rulings, %(n_S)s statutes and regulations, %(n_T)s treaties and other international texts, %(n_D)s doctrines and %(n_C)s constitutional texts.</p>
 
-<p>Each entry must itself be a rule or a set of rules: a statute, ruling, treaty, doctrine, or a kind of contract that governments and courts treat as law. Beyond that, two different tests decide what is here.</p>
+<p>Each entry must itself be a rule or a set of rules: a statute, ruling, treaty, doctrine, or a kind of contract that governments and courts treat as law. It must then pass two tests.</p>
 
-<p><b>Rules that reach across borders</b> are here because of how many people, how much land or how much money they touch outside the place that made them. Each page says how: who copied the rule, which later rules were built on it or written against it, and what reaches other countries through trade. The small bars in the list sum this up. Three bars, for %(rk3)s entries, mean that the rule applies, was copied or is felt across much of the world. Two bars, for %(rk2)s, mean several countries or a large share of some world market. The aim is to hold every rule of this kind.</p>
+<p><b>It is one of the main routes.</b> The rule governs companies, or it governs what governments do across the board, such as what they may keep secret, when they can be sued or what they must put out to tender. A rule on one corner of government work, such as how police handle seized cash, is not enough. It must also carry weight well beyond the place that made it, because others copied it, because later rules were built on it or against it, or because trade and money take it abroad. Each page says how. The small bars in the list sum this up. Three bars, for %(rk3)s entries, mean that the rule applies, was copied or is felt across much of the world. Two bars, for %(rk2)s, mean several countries or a large share of some world market. The aim is to hold every rule of this kind.</p>
 
-<p><b>Rules that stay within one country</b> have one bar, and there are %(rk1)s. Nearly every country has hundreds of such rules, so these are examples, and each had to meet three conditions. It governs a whole field or the whole public of its country, or of a state or province that makes its own law on the matter, and not one town or one company. It answers a question that every country has to settle, such as who may be fired, who owns what lies under a farm, whether a court may stop a dam, or who pays when a mine closes. And it is the rule that decides that question there, so there is one for each question in a country, along with the rule that checks it where there is one. To see which rule people in a country treat as the deciding one, I looked at what its courts, unions, journalists and campaigners argue about in their own language. A country with no such entry has rules like these too. Its own page names the chief ones.</p>
+<p><b>It is at work today.</b> Most entries are in force. An older rule that was repealed, replaced or partly got round is here only where something in force still rests on it, and its page says what that is. Article 47 of the Swiss banking act, for example, no longer hides money from most tax offices, and it can still send the person who leaks a bank's papers to prison.</p>
+
+<p>A rule that matters inside one country only is told on that country's own page, together with the others that weigh most there.</p>
 
 <p>The grading is my own.</p>
 
@@ -63,7 +65,7 @@ METHOD = """
 
 <p>The second is a slant in what I know. American courts and agencies publish almost everything, in English, and more has been written about them than about any others. So a ruling from Ohio is easier to find and to explain than one of equal weight from Jakarta or Kinshasa, and some that should be here are surely missing.</p>
 
-<p>The number therefore cannot tell you that American law is worse than other law, or that a third of the harm is American. What can be compared is the page of each rule. To see the map without this weight, untick the one-bar box, or click a country and read its own page.</p>
+<p>The number therefore cannot tell you that American law is worse than other law, or that a third of the harm is American. What can be compared is the page of each rule. To see a place without this weight, click it and read its own page.</p>
 
 
 <h3>The Country Pages</h3>
@@ -79,7 +81,7 @@ METHOD = """
 
 %(testlist)s
 
-<p>Some entries fail more than one. Every other entry is grey. Grey entries went through the same tests, and none was clearly met. %(g_P)s of them are laws that limit what the red ones allow. %(g_N)s are basic tools of the law that everything else rests on. The rest have a reason that stands, or effects that people who have studied them dispute. That last group includes Buckley v. Valeo, Kiobel, Sackett, West Virginia v. EPA, Loper Bright, the Taft-Hartley Act, Proposition 22, the CFA franc and the arbitration ruling for Chevron against Ecuador. Their pages give both sides briefly.</p>
+<p>Some entries fail more than one. Every other entry is grey. Grey entries went through the same tests, and none was clearly met. %(g_P)s of them are laws that limit what the red ones allow. %(g_N)s are basic tools of the law that everything else rests on. The rest have a reason that stands, or effects that people who have studied them dispute. That last group includes Buckley v. Valeo, Kiobel, West Virginia v. EPA, Loper Bright, Proposition 22, the CFA franc and the arbitration ruling for Chevron against Ecuador. Their pages give both sides briefly.</p>
 
 <p>Less evidence was gathered for grey entries than for red ones, because a red marking has to be shown. Grey is not a finding that a rule does no harm. The marking is my own judgment throughout.</p>
 
@@ -93,7 +95,7 @@ METHOD = """
 
 <h2>Languages</h2>
 
-<p>Much of what matters in a country is argued in its own language. For %(r8e_n)s entries the sources read were in Portuguese for Brazil, Spanish for Peru and Mexico, French for West Africa, France and Tunisia, German, Italian and Dutch for those countries, Turkish, Russian, Arabic for Egypt, Japanese, Korean, Chinese, Indonesian, Vietnamese, Thai and Bengali. They are court decisions, statutes, newspapers, and the writing of unions and lawyers there. Most of the other entries and the country pages rest on sources in English. Nothing was read in Hindi, Persian, Polish, Swahili or the other languages of Africa, or those of the Pacific and Central Asia, so that is where a rule that matters is most likely to be missing.</p>
+<p>Much of what matters in a country is argued in its own language. For the accounts of Brazil, Peru, Mexico, French-speaking Africa, Germany, Italy, the Netherlands, Turkey, Russia, Egypt, Japan, South Korea, China, Indonesia, Vietnam, Thailand and Bangladesh, some court decisions, statutes, newspapers and writing of unions and lawyers were read in the languages of those places. Most of the other entries and country pages rest on sources in English. Nothing was read in Hindi, Persian, Polish, Swahili or the other languages of Africa, or those of the Pacific and Central Asia, so that is where a rule that matters is most likely to be missing.</p>
 
 
 <h2>The People</h2>

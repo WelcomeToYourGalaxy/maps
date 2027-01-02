@@ -12,21 +12,11 @@ I("st", 0, "S", 1947, "Crown Proceedings Act 1947 and Federal Tort Claims Act 19
   "The statutes by which Britain and the United States agreed to be sued for most ordinary wrongs by their employees.",
   "Legislators said a citizen injured by a government lorry should have the same remedy as one injured by a private lorry.",
   wp="Crown Proceedings Act 1947")
-I("st", 1, "R", 1950, "Feres v. United States", "Pine Camp (now Fort Drum), New York", "United States", "Fort Drum",
-  "Held that members of the armed forces cannot sue the government for injuries connected to their service, including injuries from the mistakes of military doctors.",
-  "The court said service members already receive benefits for injury, and that lawsuits would bring civilian courts into questions of military discipline.",
-  "A surgeon's error in a military hospital raises no question of discipline. Justice Scalia wrote for four justices in 1987 that the case was wrongly decided. In 2019 Congress opened a claims process for medical malpractice in military hospitals, accepting that the reason did not reach those cases.",
-  "A", wp="Feres v. United States", ch="state", sc=True)
 I("st", 1, "R", 1953, "United States v. Reynolds (state secrets)", "Waycross, Georgia", "United States", "Waycross, Georgia",
   "Established that the government can keep evidence out of court by declaring it a state secret, without the judge seeing it.",
   "The court accepted the Air Force's statement that the report on a bomber crash near this town could not be shown without revealing secret electronic equipment.",
   "The report became public in 2000. It contained nothing about secret equipment. It described engine failure and maintenance orders that had not been carried out. The widows of the three civilian engineers killed had been refused it on the government's word.",
   "B", wp="United States v. Reynolds", ch="state", sc=True)
-I("st", 1, "R", 1982, "Harlow v. Fitzgerald (qualified immunity)", "The Pentagon, Virginia", "United States", "The Pentagon",
-  "Shields a government official from a lawsuit for violating someone's rights unless an earlier court had already held very similar conduct unlawful.",
-  "The court said officials would otherwise be distracted from their duties and deterred from acting by the fear of paying damages themselves.",
-  "A study by the law professor Joanna Schwartz of 81 police departments over six years found that officers personally paid 0.02 per cent of the money awarded against them. Their employers paid the rest. The personal ruin the court set out to prevent was not occurring.",
-  "B", wp="Harlow v. Fitzgerald", ch="state", sc=True)
 I("st", 0, "S", 1766, "Freedom of the Press Act (Sweden)", "Stockholm", "Sweden", "Parliament House, Stockholm",
   "The first law giving the public a right to read government documents. More than 120 countries now have freedom of information laws.",
   "The Swedish parliament said free inquiry and open records would expose abuses.",
@@ -46,12 +36,6 @@ I("st", 1, "R", 1901, "The Insular Cases (Downes v. Bidwell)", "San Juan, Puerto
   "The lead opinion said that territories inhabited by alien races, differing from Americans in religion, customs and laws, could not for a time be governed by Anglo-Saxon principles.",
   "The reason given is racial. The Justice Department has called the reasoning indefensible while still relying on the cases, and in 2022 Justice Gorsuch wrote that they rest on a rotten foundation and should be overruled. About 3.5 million people live in the five territories and cannot vote for the president or for a voting member of Congress.",
   "A", wp="Downes v. Bidwell", sc=True)
-I("st", 1, "S", 2004, "Coalition Provisional Authority Order 17 (Iraq)", "Nisour Square, Baghdad", "Iraq", "Nisour Square massacre",
-  "Made foreign contractors working for the occupation in Iraq immune from Iraqi law.",
-  "The occupation authority said contractors, like the troops they supported, needed protection from a legal system that was not yet working.",
-  "In 2007 guards employed by the security company Blackwater shot dead 17 Iraqi civilians in this square, by the Iraqi government's count. Iraq could not prosecute them. The immunity was ended from January 2009 by the agreement under which American forces stayed in the country.",
-  "A", wp="Coalition Provisional Authority Order 17",
-  ppl=[("L. Paul Bremer", "Head of the Coalition Provisional Authority; signed the order")])
 I("st", 0, "R", 2024, "Trump v. United States", "Washington, DC", "United States", SCB,
   "Held that a former president cannot be prosecuted for acts within the core powers of the office and is presumed immune for other official acts.",
   "The court said a president must be able to act boldly without fear of prosecution by the next government.",
@@ -64,11 +48,6 @@ I("st", 0, "D", 1892, "The public trust doctrine (Illinois Central Railroad v. I
   "Holds that a government owns shorelines and navigable waters in trust for the public and cannot give them away to a private company.",
   "The court said a state can no more give up its trust over such property than it can give up its police powers.",
   wp="Public trust doctrine")
-I("st", 1, "S", 1999, "Law 2029 on drinking water (Bolivia)", "Cochabamba", "Bolivia", "Cochabamba",
-  "Allowed a city's water system, and the wells and local systems people had built for themselves, to be handed to a single private company.",
-  "The government, under a condition of World Bank lending, said private investment would extend the water network without public debt.",
-  "Within weeks of taking over in Cochabamba, the company, led by the American firm Bechtel, raised bills by an average of more than a third. After mass protests in which a 17-year-old was shot dead, the government cancelled the contract in April 2000 and amended the law.",
-  "A", wp="Cochabamba Water War")
 I("st", 1, "S", 1981, "Water Code of 1981 (Chile)", "Petorca", "Chile", "Petorca",
   "Turned rights to use water into private property, granted free of charge and for ever, which can be bought and sold separately from the land.",
   "The military government's economists said a market would move water to its most valuable use.",
@@ -93,11 +72,6 @@ I("tx", 1, "S", 1997, "Check-the-box regulations", "Treasury Department, Washing
   "Companies used the choice to make payments between their own foreign subsidiaries invisible to the tax authority. The Treasury tried to withdraw it for foreign entities within a year, in 1998, and gave way after objections from companies and members of Congress. In 2009 it estimated that reform would raise more than 80 billion dollars over ten years.",
   "A", wp="Entity classification election", ch="tax",
   ppl=[("Robert Rubin", "Treasury Secretary when the regulations were issued")])
-I("tx", 1, "S", 1984, "The Delaware holding company exemption", "1209 North Orange Street, Wilmington", "United States", "Corporation Trust Center",
-  "Exempts from Delaware income tax a company whose only activity in the state is holding intangible assets such as trademarks and patents. The exemption is older, and Delaware broadened it in 1984.",
-  "Delaware said the rule would bring company registrations and fees to the state.",
-  "A company moves its brand to a Delaware subsidiary, pays that subsidiary royalties and deducts them from its taxable income in the states where it trades. The New York Times reported in 2012 that this had cut the taxes paid to other states by an estimated 9.5 billion dollars over ten years.",
-  "D", wp="Delaware", ch="tax")
 I("tx", 1, "S", 1934, "Banking Act 1934, article 47 (Swiss bank secrecy)", "Bern", "Switzerland", "Federal Palace of Switzerland",
   "Made it a crime for a bank employee to reveal a customer's affairs, including to foreign tax authorities.",
   "Swiss banks later said the law was passed to protect the savings of Jewish customers from the Nazi government in Germany.",
@@ -119,11 +93,6 @@ I("tx", 1, "S", 1799, "The non-domiciled tax status (United Kingdom)", "Westmins
   "Parliament abolished it from 6 April 2025. For 226 years a resident's tax bill could depend on the country that his or her father had regarded as home.",
   "A", wp="Taxation in the United Kingdom",
   ppl=[("William Pitt the Younger", "Prime Minister; introduced the income tax of 1799")])
-I("tx", 1, "S", 1999, "The Double Irish", "Grand Canal Dock, Dublin", "Ireland", "Grand Canal Dock",
-  "Irish law let a company registered in Ireland count as resident wherever it was managed. A group could register a subsidiary in Ireland, manage it from Bermuda, and pay tax on its profit in neither.",
-  "Ireland said its tax rules were open to all companies and had brought employers to the country.",
-  "Ireland closed the arrangement to new companies in 2015 and ended it in 2020, under pressure from the European Union and the United States. Filings reported by Reuters showed that in 2017 Google moved 19.9 billion euros through a Dutch company to Bermuda by this route.",
-  "A", wp="Double Irish arrangement", ch="tax")
 I("tx", 1, "T", 1982, "India-Mauritius tax treaty", "Port Louis", "Mauritius", "Port Louis",
   "Let a company based in Mauritius sell shares in Indian companies and pay capital gains tax in neither country.",
   "The two governments said the treaty would prevent the same income being taxed twice and encourage investment.",
@@ -165,11 +134,6 @@ I("xb", 1, "T", 1965, "ICSID Convention", "World Bank, Washington, DC", "United 
   "Studies, among them one published by the World Bank itself in 2003, have found little evidence that signing investment treaties brings a country more investment. Bolivia and Venezuela left the convention. South Africa, India and Indonesia ended most of their investment treaties, and the United States and Canada removed investor arbitration between themselves in 2020.",
   "B", wp="International Centre for Settlement of Investment Disputes", big=1, ch="isds",
   ppl=[("Aron Broches", "General Counsel of the World Bank; principal drafter of the convention")])
-I("xb", 1, "T", 1994, "NAFTA, Chapter 11", "San Antonio, Texas", "United States", "San Antonio",
-  "Let investors from the United States, Canada and Mexico sue each other's governments before arbitrators over measures that reduced the value of an investment.",
-  "The governments said investors needed protection in Mexico, whose courts they did not trust.",
-  "The chapter was used most against Canada. In 1998 Canada withdrew a ban on a petrol additive it considered a health risk and paid the American maker 13 million dollars to end a claim. The three governments replaced the treaty in 2020 and removed investor arbitration between the United States and Canada.",
-  "A", wp="North American Free Trade Agreement", ch="isds")
 I("xb", 1, "R", 2019, "Tethyan Copper v. Pakistan", "Reko Diq, Balochistan", "Pakistan", "Reko Diq Mine",
   "A panel at the World Bank's arbitration centre ordered Pakistan to pay 5.84 billion dollars for refusing a mining licence for a copper and gold deposit.",
   "The arbitrators said a state that breaks its promise of fair treatment must pay the investor what the investment was worth, and valued the mine by the profit it would have made.",
@@ -208,17 +172,6 @@ I("xb", 0, "T", 1989, "Basel Convention on hazardous waste", "Basel", "Switzerla
   "Requires the consent of the receiving country before hazardous waste is shipped to it.",
   "Governments acted after toxic waste from rich countries was found dumped in Africa in the 1980s.",
   wp="Basel Convention")
-I("xb", 1, "S", 1825, "The Haitian independence debt (Ordinance of Charles X)", "Port-au-Prince", "Haiti", "Port-au-Prince",
-  "France recognised Haiti's independence on condition that Haiti pay 150 million francs, later reduced to 90 million, to compensate the former slave owners. The demand was delivered by warships.",
-  "The French crown said the colonists had lost their property, meaning their plantations and the people they had enslaved.",
-  "The people who had freed themselves were made to pay their former owners. Haiti borrowed from French banks to pay, and was still repaying related loans in 1947. The New York Times calculated in 2022 that the payments came to about 560 million dollars in today's money. In April 2025 the President of France acknowledged the injustice and set up a commission.",
-  "A", wp="Haitian independence debt",
-  ppl=[("Charles X of France", "King of France; issued the ordinance on 17 April 1825")])
-I("xb", 1, "S", 1837, "Slavery Abolition Act 1833 and Slave Compensation Act 1837 (United Kingdom)", "Westminster, London", "United Kingdom", WM,
-  "Paid 20 million pounds, about 40 per cent of the government's yearly budget, to the owners of enslaved people in the British colonies for the loss of their property. The people freed received nothing.",
-  "Parliament said that slave owners held property recognised by law, and abolition without payment would be confiscation.",
-  "The property was human beings, and the same Parliament had just declared the ownership of them unlawful. The government borrowed the money, and the Treasury confirmed in 2018 that the debt was not fully repaid until 2015.",
-  "B", wp="Slave Compensation Act 1837")
 I("xb", 1, "T", 1885, "General Act of the Berlin Conference", "Berlin", "Germany", "Reich Chancellery",
   "Fourteen powers agreed the rules for claiming African territory and recognised the Congo basin as the possession of an association controlled by King Leopold II of Belgium.",
   "The Act said its purposes were free trade, the suppression of the slave trade and the improvement of the moral and material well-being of the native populations.",

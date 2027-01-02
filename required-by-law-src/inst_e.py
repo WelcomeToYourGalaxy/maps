@@ -5,10 +5,6 @@ privatisation, resource contracts, secrecy and tax, and the rulings that push th
 from menu import I
 
 # ============================================================ COMPANIES
-I("co", 0, "S", 1602, "Charter of the Dutch East India Company", "Amsterdam", "Netherlands", "Oost-Indisch Huis",
-  "Created the first company with permanent share capital that the public could buy into, and gave it the powers of a state east of the Cape of Good Hope: to make treaties, wage war and govern territory.",
-  "The States General said that merging the rival Dutch trading ventures would end their price war and give the republic strength against Spain and Portugal.",
-  wp="Dutch East India Company", g="N")
 I("co", 0, "S", 1889, "New Jersey holding company act", "Trenton", "United States", "New Jersey State House",
   "Let one corporation own shares in another, which had been forbidden. Standard Oil and most of the large trusts reorganised under it within a decade.",
   "The legislature wanted the fees that came with being the home of large companies, and its supporters said firms needed to be able to combine across state lines.",
@@ -37,65 +33,21 @@ I("li", 0, "R", 2021, "Okpabi v Royal Dutch Shell", "Port Harcourt", "Nigeria", 
   wp="Shell Nigeria", g="P")
 
 # ============================================================ PROPERTY: LAND, MINERALS AND IDEAS
-I("pr", 1, "S", 1850, "Land Law of 1850 (Brazil)", "Rio de Janeiro", "Brazil", "Paço Imperial",
-  "Ended the acquiring of public land by occupying and farming it. From then on, land could be had from the state only by purchase.",
-  "The imperial government said it would put order into land titles and that the proceeds would pay for bringing free immigrant workers.",
-  "It was passed two weeks after the law that ended the Atlantic slave trade to Brazil. Freed people and poor immigrants had no money to buy land, so they stayed as labourers on the estates. Large holders regularised what they already occupied. Brazil remains among the countries with the most unequal land ownership, and its 1988 constitution orders the redistribution of land that the 1850 law closed off.",
-  "D", url="https://pt.wikipedia.org/wiki/Lei_de_Terras", ppl=[("Pedro II of Brazil", "Emperor of Brazil; sanctioned the law on 18 September 1850")])
-I("pr", 1, "S", 1865, "Native Lands Act 1865 (New Zealand)", "Wellington", "New Zealand", "Parliament House, Wellington",
-  "Set up the Native Land Court to convert Māori land held by a tribe in common into titles held by named individuals, which could then be sold.",
-  "Parliament said individual title would give Māori the same rights as settlers and bring their land into productive use.",
-  "At first the court put no more than ten names on a title, and those ten could sell land that belonged to hundreds. Māori paid survey and court costs, often in land. By 1900 Māori held roughly a tenth of the country. Since the 1990s the Crown has signed settlements with tribes that say the court's system broke the Treaty of Waitangi, and has apologised for it in Acts of Parliament.",
-  "A", wp="Native Lands Act 1865", ppl=[("Francis Dart Fenton", "First Chief Judge of the Native Land Court and a drafter of the Act")])
-I("pr", 1, "S", 1887, "General Allotment Act (the Dawes Act)", "Washington", "United States", "United States Capitol",
-  "Broke up tribal reservations into plots for individual tribal members and declared the rest surplus, to be sold to settlers.",
-  "Its sponsors said private ownership would turn Native Americans into self-supporting farmers and citizens.",
-  "Tribal land fell from about 138 million acres in 1887 to about 48 million by 1934, much of the remainder desert. Congress ended allotment in the Indian Reorganization Act of 1934, after a report it had commissioned found the policy had produced poverty and not farmers.",
-  "AB", wp="Dawes Act", ppl=[("Henry L. Dawes", "Senator for Massachusetts, chairman of the Committee on Indian Affairs; sponsor of the Act"), ("Grover Cleveland", "President; signed the Act on 8 February 1887")])
-I("pr", 1, "S", 1913, "Natives Land Act 1913 (South Africa)", "Cape Town", "South Africa", "Houses of Parliament, Cape Town",
-  "Barred black South Africans, about two thirds of the population, from buying or renting land outside reserves that made up about 7 per cent of the country, later raised to 13 per cent.",
-  "The government said that separating land ownership by race would reduce conflict between the races.",
-  "Families who had farmed as tenants or sharecroppers were turned off the land and became a labour supply for the mines and white-owned farms. Parliament repealed the Act in 1991, and the 1994 Restitution of Land Rights Act takes 19 June 1913, the day it came into force, as the date from which dispossession can be claimed back.",
-  "A", wp="Natives Land Act, 1913", big=1, ppl=[("Jacobus Wilhelmus Sauer", "Minister of Native Affairs; introduced the bill"), ("Louis Botha", "Prime Minister of the Union of South Africa when the Act was passed")])
 I("pr", 1, "S", 1915, "Crown Lands Ordinance 1915 (Kenya)", "Nairobi", "Kenya", "Nairobi",
   "Declared all land occupied by Africans in the colony to be Crown land and let the governor lease it to European settlers for 999 years.",
   "The colonial government said settlers needed secure title to invest in farming and make the Uganda Railway pay.",
   "A court held in 1921 that Africans had become tenants at will of the Crown on their own land. The best farmland in the highlands was reserved for Europeans. The loss of land was a main cause of the Mau Mau uprising of the 1950s, and in 2013 the British government paid compensation to 5,228 Kenyans tortured during its suppression. Disputes that began with these leases are still before Kenya's National Land Commission.",
   "D", wp="White Highlands", ppl=[("Henry Conway Belfield", "Governor of the East Africa Protectorate; enacted the ordinance")])
-I("pr", 1, "S", 1926, "Concession agreements passed into law (Firestone, Liberia)", "Harbel", "Liberia", "Harbel",
-  "Leased up to one million acres of Liberia to the Firestone rubber company for 99 years at six cents an acre a year, with a loan from a Firestone subsidiary that put American advisers in charge of the government's revenue.",
-  "The Liberian government said the plantation and the loan would bring investment and clear its foreign debts.",
-  "The lease covered about a tenth of the country's farmable land. A League of Nations commission reported in 1930 that officials had forced men to work, including on labour recruited for the plantation, and the president and vice-president resigned. The loan repayments took a large share of government revenue through the 1930s. The lease, revised several times, is still in force.",
-  "D", wp="Firestone Natural Rubber Company", ppl=[("Harvey S. Firestone", "Founder of the Firestone Tire and Rubber Company; negotiated the concession and the loan"), ("Charles D. B. King", "President of Liberia; signed the agreements and resigned in 1930 after the League of Nations report")])
 I("pr", 1, "S", 1967, "Basic Forestry Law and the state forest (Indonesia)", "Jakarta", "Indonesia", "Constitutional Court of Indonesia",
   "Classed about 70 per cent of Indonesia's land as state forest under the forestry ministry, which then licensed it to logging, pulp and plantation companies. The forests of customary communities were counted as state forest.",
   "The government said the forests belonged to the nation and that central management would turn them into development.",
   "In 2013 the Constitutional Court ruled that customary forests are not state forests and struck the word 'state' from the definition in the 1999 Forestry Law. Indigenous groups have mapped tens of millions of hectares of customary land. The government had formally recognised only a small fraction of it a decade later.",
   "A", wp="Deforestation in Indonesia", ppl=[("Suharto", "President of Indonesia; signed the Basic Forestry Law of 1967")])
-I("pr", 1, "S", 1998, "Land Administration Law, the compensation cap (China)", "Beijing", "China", "Great Hall of the People",
-  "Allowed farmland owned by a village collective to be built on only after the state had taken it, and capped compensation at 30 times the land's average yearly farm output. Local governments then sold the building rights at market price.",
-  "The National People's Congress said state control of conversion would protect farmland and keep urban growth orderly.",
-  "The gap between the capped price paid to villagers and the market price paid by developers became a main source of income for local governments. Surveys by Chinese and foreign researchers estimated that tens of millions of farmers lost land this way. The 2019 revision of the law removed the cap and let collectives lease some land for building directly.",
-  "A", wp="Land use in China", big=1)
-I("pr", 1, "S", 1996, "Free entry mineral claims (British Columbia)", "Banks Island", "Canada", "Banks Island (British Columbia)",
-  "Lets anyone with a free miner certificate register a mineral claim over Crown land through an online map, for a small fee, without telling the First Nation whose territory it is.",
-  "The province says free entry, a rule from the gold rush of the 1850s, gives prospectors the certainty they need to explore.",
-  "In 2023 the Supreme Court of British Columbia ruled, in a case brought by the Gitxaała Nation, that granting claims this way breaches the Crown's constitutional duty to consult, and gave the province 18 months to change the system.",
-  "A", wp="Gitxaala Nation")
-I("pr", 1, "R", 1904, "The rule of capture for groundwater (Houston & Texas Central Railway v. East)", "Denison", "United States", "Denison, Texas",
-  "Lets a landowner in Texas pump as much groundwater as the pump can lift, even if the neighbours' wells run dry, with no liability to them.",
-  "The court said the movement of water underground was so secret and hidden that no court could make rules about it.",
-  "Hydrologists have been able to map aquifers and measure the effect of one well on another for most of a century. The Texas Supreme Court kept the rule in 1999 in a case over a bottled-water plant, while saying it was open to the legislature to change it. The Ogallala aquifer under the Texas Panhandle has lost a large share of its water to pumping.",
-  "B", wp="Rule of capture")
 I("pr", 1, "S", 1998, "Digital Millennium Copyright Act, section 1201", "Moline", "United States", "Moline, Illinois",
   "Makes it unlawful to get around a digital lock on a copyrighted work, including the software inside a tractor, a car, a phone or a medical device.",
   "Congress said the ban was needed to stop the copying of films and music as they moved to digital formats.",
   "Manufacturers applied it to machines. John Deere, based here, told the Copyright Office in 2015 that farmers hold only a licence to run the software in tractors they have bought. The Copyright Office has since granted exemptions for repairing vehicles, phones and medical equipment, which have to be applied for again every three years.",
   "C", wp="Anti-circumvention laws", ppl=[("Howard Coble", "Representative for North Carolina; sponsor of the Act"), ("Bill Clinton", "President; signed the Act on 28 October 1998")])
-I("pr", 0, "S", 1801, "The Inclosure Acts (England)", "London", "United Kingdom", "Palace of Westminster",
-  "By about 4,000 Acts of Parliament, turned open fields and common land that villagers had shared into fenced private farms. The 1801 Act standardised the procedure.",
-  "Landowners and agricultural writers said enclosed farms grew more food than open fields.",
-  wp="Inclosure (Consolidation) Act 1801", g="Q")
 I("pr", 0, "C", 1992, "Reform of Article 27 of the Constitution (Mexico)", "Mexico City", "Mexico", "Legislative Palace of San Lázaro",
   "Ended the redistribution of land that the 1917 constitution had promised and allowed communal ejido land to be rented and sold.",
   "The government said that small communal plots without title kept farmers poor and that secure ownership would bring investment.",
@@ -111,16 +63,6 @@ I("ma", 1, "S", 1980, "Decree Law 3,500, the private pension system (Chile)", "S
   "The labour minister said that workers who contributed steadily would retire on about 70 per cent of their final pay.",
   "A presidential commission found in 2015 that half of the pensions paid from 2007 to 2014 replaced a third or less of the worker's final pay, and less for women. The fund managers earned high returns on their own capital throughout. More than thirty countries copied the system on the advice of the World Bank, and most of those in Eastern Europe later reversed it. Chile's Congress added an employer contribution and a public insurance fund in 2025.",
   "AB", wp="Pensions in Chile", big=1, ppl=[("José Piñera", "Minister of Labour and Social Security; designed the system and promised the 70 per cent pension"), ("Augusto Pinochet", "Head of the military government that decreed it")])
-I("ma", 1, "S", 2003, "Medicare Part D, the ban on negotiating drug prices", "Washington", "United States", "United States Capitol",
-  "Created the drug benefit of the United States public health insurer for older people, and forbade the government to negotiate the prices it pays.",
-  "Congress said that private insurance plans competing with each other would bargain prices down better than the government could.",
-  "Medicare went on paying far more than the veterans' health service, which does negotiate, and more than other rich countries. The chairman of the committee that wrote the bill left Congress within months to run the drug industry's lobby. In 2022 Congress repealed the ban for a list of high-cost drugs, and the first negotiated prices took effect in 2026.",
-  "A", wp="Medicare Part D", ppl=[("Billy Tauzin", "Representative for Louisiana, chairman of the Energy and Commerce Committee; steered the bill and became head of the drug industry's lobby, PhRMA, in 2005"), ("George W. Bush", "President; signed the Act on 8 December 2003")])
-I("ma", 1, "S", 2008, "The Irish bank guarantee", "Dublin", "Ireland", "Government Buildings",
-  "Overnight on 29 September 2008 the Irish government guaranteed about 440 billion euros of the debts of six Irish banks, more than twice the country's yearly output.",
-  "The government said the banks were sound and were short only of cash because of the panic abroad, so the guarantee would never be called on.",
-  "The banks were insolvent. Rescuing them cost the state about 64 billion euros, and in 2010 Ireland had to take a loan from the European Union and the International Monetary Fund with spending cuts attached. A commission of inquiry reported in 2011 that the government had decided without the information it needed. The banks' senior bondholders were repaid in full.",
-  "B", wp="Credit Institutions (Financial Support) Act 2008", ppl=[("Brian Cowen", "Taoiseach; decided on the guarantee"), ("Brian Lenihan Jnr", "Minister for Finance; announced it and brought the Act through the Dáil")])
 I("ma", 0, "S", 1999, "Gramm-Leach-Bliley Act (repeal of Glass-Steagall)", "Washington", "United States", "United States Capitol",
   "Removed the 1933 rule that kept ordinary banks, which hold deposits, separate from firms that trade securities and sell insurance.",
   "Congress said the separation was out of date and that American banks needed to offer every service to compete with foreign ones.",
@@ -135,11 +77,6 @@ I("ma", 0, "S", 2016, "General Data Protection Regulation (European Union)", "Br
   wp="General Data Protection Regulation", g="P")
 
 # ============================================================ WORK
-I("wk", 1, "S", 1685, "Code Noir (France)", "Versailles", "France", "Palace of Versailles",
-  "The French royal decree that governed slavery in the colonies. It declared enslaved people to be movable property that could be bought, sold, mortgaged and inherited.",
-  "The crown said the code would keep order in the colonies and see that the enslaved were baptised and fed.",
-  "It stayed in force, with a break during the Revolution, until 1848. When France abolished slavery it compensated the owners and not the enslaved. In 2001 the French Parliament declared the slave trade and slavery a crime against humanity.",
-  "A", wp="Code noir", ppl=[("Louis XIV", "King of France; issued the decree in March 1685"), ("Jean-Baptiste Colbert", "Minister of the navy and colonies; began the drafting, completed after his death by his son")])
 I("wk", 1, "S", 1958, "The hukou household registration system (China)", "Beijing", "China", "Zhongnanhai",
   "Registers every citizen as belonging to one place. A worker from a village who moves to a city stays registered in the village, and is shut out of much of the city's schooling, health insurance, housing and pensions.",
   "The 1958 regulations said registration was needed to keep order and to stop the uncontrolled movement of peasants into cities that could not feed them.",
@@ -160,11 +97,6 @@ I("ha", 1, "D", 1959, "Settlements that end all future claims (the Minamata cont
   "Chisso and the prefectural mediators said the cause of the disease was unknown, so the payment was sympathy and not compensation.",
   "Chisso's own factory doctor had produced the disease in a cat fed the factory's waste water two months earlier, and the company kept the result secret. It went on discharging mercury until 1968. In 1973 the Kumamoto District Court held the contract void as contrary to public order and morals.",
   "AB", wp="Minamata disease")
-I("ha", 1, "S", 2003, "Caps on medical malpractice damages (Texas House Bill 4)", "Austin", "United States", "Texas State Capitol",
-  "Limits what a patient injured by a doctor's negligence can recover for pain, disfigurement and loss of the enjoyment of life to 250,000 dollars, whatever a jury finds.",
-  "The governor and the bill's sponsors said lawsuits were driving doctors out of Texas, and that a cap would bring them back and lower the cost of care.",
-  "Studies of the state's own licensing data by law and medical school researchers found no rise in the number of doctors per person beyond the earlier trend, and no fall in health spending. Claims by the elderly, children and people who did not work fell most, because they have little lost income to claim for.",
-  "B", wp="Medical malpractice in the United States", ppl=[("Rick Perry", "Governor of Texas; signed the bill and campaigned for the constitutional amendment that secured it"), ("Joe Nixon", "State representative; sponsor of the bill")])
 I("ha", 0, "R", 1993, "Oposa v. Factoran (Philippines)", "Manila", "Philippines", "Supreme Court of the Philippines",
   "The Supreme Court allowed a group of children to sue to cancel the country's timber licences, on behalf of their own generation and those not yet born.",
   "The court said the constitutional right to a balanced and healthful ecology belongs to future generations as well as the present one.",
@@ -175,21 +107,11 @@ I("ha", 0, "R", 2001, "SERAC v. Nigeria (the Ogoni case)", "Ogoniland", "Nigeria
   wp="Ogoni people", g="P")
 
 # ============================================================ LAND, WATER AND AIR
-I("en", 1, "T", 1946, "International Convention for the Regulation of Whaling, Article VIII", "Shimonoseki", "Japan", "Shimonoseki",
-  "Lets a government give its own nationals a permit to kill whales for scientific research, outside any limit set by the International Whaling Commission, and to sell the meat.",
-  "The drafters said scientists needed specimens to learn how many whales there were.",
-  "After commercial whaling was halted in 1986, Japan issued itself such permits and its fleet killed more than 10,000 whales under them. In 2014 the International Court of Justice ruled that the Antarctic programme was not for purposes of scientific research. Japan left the commission in 2019 and resumed commercial whaling in its own waters.",
-  "C", wp="Whaling in Japan")
 I("en", 1, "S", 1976, "Toxic Substances Control Act, the exemption of existing chemicals", "New Orleans", "United States", "John Minor Wisdom United States Court of Appeals Building",
   "Treated the roughly 62,000 chemicals already on sale in 1976 as safe until the Environmental Protection Agency proved otherwise, and required the agency to choose the least burdensome way of controlling any it restricted.",
   "Congress said testing every existing chemical was impractical and that regulation should not burden industry more than necessary.",
   "In forty years the agency required testing of about 200 of those chemicals and restricted five. Its 1989 ban on asbestos was struck down by the appeals court here in 1991 for failing the least-burdensome test. Congress rewrote the Act in 2016, with the support of the chemical industry, saying it had not worked.",
   "A", wp="Toxic Substances Control Act of 1976", ppl=[("Gerald Ford", "President; signed the Act on 11 October 1976")])
-I("en", 1, "S", 1979, "Associated Gas Re-injection Act and the minister's permits (Nigeria)", "Warri", "Nigeria", "Warri",
-  "Made it unlawful from 1984 to burn off the gas that comes up with oil, unless the oil minister issues a certificate allowing it for a fee.",
-  "The government said some fields had no practical use for the gas, and that the fee would push companies to end flaring.",
-  "The exception became the practice. The fee stayed at a token level for decades and deadlines to end flaring were set and missed in 1984, 2008 and later years. In 2005 the Federal High Court ruled, in a case brought from a community near here, that flaring violated the constitutional rights to life and dignity. The order was not carried out. Nigeria remains among the ten countries that flare the most gas.",
-  "C", wp="Environmental issues in the Niger Delta")
 I("en", 1, "S", 2009, "Renewable Energy Directive, the biofuel target (European Union)", "Brussels", "Belgium", "Espace Léopold",
   "Required every member state to supply 10 per cent of its transport energy from renewable sources by 2020, which in practice meant fuel made from food crops.",
   "The European Union said biofuels would cut greenhouse gases from transport.",
@@ -210,15 +132,6 @@ I("en", 1, "T", 1998, "Rotterdam Convention, the consensus rule", "Rotterdam", "
   "The drafters said a treaty about consent to trade should itself rest on the consent of all its parties.",
   "The convention's own scientific committee recommended listing chrysotile asbestos in 2006. A handful of exporting and using states, at different times including Canada, Russia, Kazakhstan and India, have blocked it at meeting after meeting. The World Health Organization attributes more than 200,000 deaths a year to asbestos. Listing would not ban the trade. It would only require that buyers be told.",
   "D", wp="Rotterdam Convention")
-I("en", 1, "S", 2015, "Petroleum Act 1998, the duty to maximise economic recovery (United Kingdom)", "Aberdeen", "United Kingdom", "Aberdeen",
-  "Makes it the principal objective of the oil and gas regulator, and a legal duty of every licence holder, to maximise the economic recovery of the United Kingdom's petroleum.",
-  "A government review in 2014 said that without a duty of this kind, companies would abandon fields early and the country would lose tax revenue and energy security.",
-  "Parliament wrote the duty into law in 2015. In 2019 the same Parliament made it a legal duty to cut the country's greenhouse gas emissions to net zero by 2050. The regulator's strategy was revised in 2021 to tell companies to assist with that as well. The duty to maximise recovery remains in the Act.",
-  "A", wp="North Sea Transition Authority", ppl=[("Ian Wood", "Oil services businessman; wrote the 2014 government review that proposed the duty")])
-I("en", 0, "R", 2017, "Te Awa Tupua Act (the Whanganui River, New Zealand)", "Whanganui", "New Zealand", "Whanganui River",
-  "Declares the Whanganui River a legal person with its own rights, represented by two guardians, one named by the Crown and one by the river's tribes.",
-  "Parliament said the Act settled the tribes' claim, pursued since the 1870s, and recognised their view of the river as an indivisible living whole.",
-  wp="Whanganui River", g="P")
 I("en", 0, "T", 2001, "Stockholm Convention on Persistent Organic Pollutants", "Stockholm", "Sweden", "Stockholm",
   "Bans or restricts the production and use of listed chemicals that do not break down, build up in living tissue and travel across the globe, starting with twelve including DDT and PCBs.",
   "Governments said no country acting alone could protect its people from chemicals carried by wind and water from elsewhere.",
@@ -253,31 +166,11 @@ I("cr", 0, "R", 2014, "SEC v. Citigroup Global Markets (settlements without admi
   wp="Jed S. Rakoff", g="Q")
 
 # ============================================================ THE STATE'S OWN POWERS
-I("st", 1, "S", 1995, "The loans-for-shares decree (Russia)", "Moscow", "Russia", "Kremlin",
-  "Had the Russian state borrow from a few private banks against its shares in the largest oil and metals companies. When it did not repay, as expected, the banks kept the shares.",
-  "The government said the budget needed money urgently and that the banks had bid for the right to lend.",
-  "The auctions were run by the banks that won them, and rival bids were disqualified. A controlling stake in Norilsk Nickel went for about 170 million dollars and 78 per cent of Yukos for about 310 million. Within a few years those stakes were worth billions. The official who ran privatisation said later that the aim had been to keep the Communists from returning to power.",
-  "B", wp="Loans for shares scheme", big=1, ppl=[("Boris Yeltsin", "President of Russia; signed Decree 889 on 31 August 1995"), ("Vladimir Potanin", "Head of Onexim Bank; proposed the scheme to the cabinet, and his bank won Norilsk Nickel"), ("Anatoly Chubais", "Deputy prime minister in charge of privatisation; carried the scheme out")])
 I("st", 1, "S", 1989, "Water Act 1989 (privatisation of water in England and Wales)", "London", "United Kingdom", "Palace of Westminster",
   "Sold the ten public water and sewerage authorities of England and Wales, each a monopoly in its region, to shareholders. The government wrote off their debts first.",
   "Ministers said private owners would raise the money for investment that the Treasury would not provide, and run the service more efficiently.",
   "The companies were sold with no debt and by 2023 owed more than 60 billion pounds, while paying out tens of billions in dividends. Raw sewage was discharged into rivers and the sea for millions of hours a year. An independent commission appointed by the government reported in 2025 that the regulatory system had failed and should be replaced, and the government accepted that. Scotland and Northern Ireland kept water public.",
   "B", wp="Water privatisation in England and Wales", ppl=[("Margaret Thatcher", "Prime Minister; her government carried out the sale"), ("Nicholas Ridley", "Secretary of State for the Environment; introduced the bill")])
-I("st", 1, "S", 2013, "Zones for Employment and Economic Development (Honduras)", "Roatán", "Honduras", "Roatán",
-  "Let private investors set up zones inside Honduras with their own laws, courts, police and tax rates, under a constitutional amendment that could be undone only by a two-thirds vote and with fifty years' guarantee by treaty.",
-  "The government said the zones would create jobs by offering investors better institutions than the country's own.",
-  "The Supreme Court had struck down an earlier version in 2012, and Congress then replaced four of the court's judges. In 2022 Congress repealed the law by a unanimous vote, and in 2024 the Supreme Court declared the zones unconstitutional. The company that runs the zone on this island has claimed more than 10 billion dollars from Honduras before an investment tribunal, about a third of the country's yearly output.",
-  "A", wp="Zone for Employment and Economic Development", ppl=[("Juan Orlando Hernández", "President of Congress when the law was passed and later President of Honduras; its chief promoter"), ("Porfirio Lobo Sosa", "President of Honduras; signed the law")])
-I("st", 1, "S", 1965, "British Indian Ocean Territory Order 1965 (the Chagos Islands)", "Diego Garcia", "Mauritius", "Diego Garcia",
-  "Detached the Chagos Islands from the colony of Mauritius, three years before its independence, so that the largest island could be leased to the United States as a military base. The 1,500 or more islanders were removed between 1968 and 1973.",
-  "The British government said the base was needed for the defence of the West, and told the United Nations that the islands had no permanent population.",
-  "The islanders' families had lived there for generations. Britain received a discount of 14 million dollars on Polaris nuclear missiles from the United States. In 2019 the International Court of Justice advised that the detachment had been unlawful and that Britain should end its administration. Britain signed a treaty in 2025 recognising Mauritius's sovereignty while leasing back the base.",
-  "AB", wp="Expulsion of the Chagossians", ppl=[("Harold Wilson", "Prime Minister; his government detached the islands and agreed the lease")])
-I("st", 1, "S", 2020, "Citizenship by investment (Malta)", "Valletta", "Malta", "Auberge de Castille",
-  "Granted Maltese nationality, and with it citizenship of the European Union, in return for set payments and investments of about a million euros.",
-  "The Maltese government said that granting nationality is a matter for each member state, and that the scheme brought in investment.",
-  "Malta had sold passports since 2014 and raised more than a billion euros. In April 2025 the Court of Justice of the European Union ruled that a state may not grant its nationality, and so Union citizenship, as a commercial transaction, and that the scheme broke Union law.",
-  "A", wp="Maltese nationality law", ppl=[("Joseph Muscat", "Prime Minister of Malta; introduced the first scheme in 2014")])
 
 # ============================================================ TAX AND PUBLIC MONEY
 I("tx", 1, "T", 1928, "The permanent establishment rule", "Geneva", "Switzerland", "Palais Wilson",
@@ -285,11 +178,6 @@ I("tx", 1, "T", 1928, "The permanent establishment rule", "Geneva", "Switzerland
   "The League of Nations' experts said it would stop two countries taxing the same profit and was easy to apply, since trading in a country meant being physically in it.",
   "A company can now sell to millions of customers in a country through a website and have no fixed place there. More than 130 countries agreed in an OECD statement in 2021 that the rule no longer fits, and negotiated a treaty to give market countries a share of the largest companies' profits. That treaty was not in force by the build date of this map.",
   "AC", wp="Permanent establishment")
-I("tx", 1, "S", 1929, "Holding company law of 1929 (Luxembourg)", "Luxembourg", "Luxembourg", "Hôtel de la Chambre",
-  "Exempted companies that only held shares in other companies, or licensed patents and lent within a group, from Luxembourg's tax on profits and from tax on the dividends and interest they paid out.",
-  "The government said it would attract capital to a small country with a shrinking steel industry.",
-  "By the 2000s about 14,000 such companies were registered. In 2006 the European Commission ruled that the regime was unlawful state aid that drew profits away from other member states, and Luxembourg closed it at the end of 2010. Other arrangements replaced it: leaked documents published in 2014 showed tax rulings for more than 340 multinational groups.",
-  "A", wp="LuxLeaks")
 I("tx", 1, "S", 1927, "Law 32 of 1927 on corporations (Panama)", "Panama City", "Panama", "Panama City",
   "Lets anyone form a Panamanian company through a local agent, with no tax on income earned abroad and no public record of who owns it. Until 2015 the shares could be made out to whoever physically held the paper.",
   "Panama modelled the law on Delaware's to bring registration fees and legal work to a small economy.",
@@ -300,11 +188,6 @@ I("tx", 1, "S", 1977, "Companies formed without naming their owners (United Stat
   "States said that keeping formation quick, cheap and private attracts business and fee income.",
   "The World Bank's 2011 study of large corruption cases found that American companies were the most used vehicle for hiding the proceeds. Congress accepted this in 2021 and required companies to report their owners to the Treasury. In March 2025 the Treasury exempted all American-owned companies from the requirement.",
   "D", wp="Corporate Transparency Act")
-I("tx", 1, "S", 2006, "Company registration without identity checks (United Kingdom)", "Cardiff", "United Kingdom", "Cardiff",
-  "For most of its history the British company register recorded whatever it was sent. It had no power to check that a director or owner was a real person or that an address was real.",
-  "Governments said a register that was fast and cheap made Britain an easy place to start a business.",
-  "British limited liability partnerships and Scottish limited partnerships with owners in secrecy jurisdictions carried much of the roughly 200 billion euros of suspect money that passed through Danske Bank's Estonian branch from 2007 to 2015. Parliament gave the registrar power to query and reject filings in 2023, and identity checks for directors began in 2025.",
-  "A", wp="Companies House")
 I("tx", 1, "S", 1983, "Dynasty trusts (South Dakota)", "Sioux Falls", "United States", "Sioux Falls, South Dakota",
   "South Dakota repealed the rule against perpetuities, which for three centuries had stopped a trust from lasting more than about a hundred years. A family fortune placed in trust there can now pass down untaxed for ever, with its existence kept secret by court seal.",
   "The governor said the state, which has no income tax, could win a new industry of trust companies.",
@@ -315,28 +198,13 @@ I("tx", 1, "T", 1944, "Chicago Convention, Article 24 (untaxed aviation fuel)", 
   "The 52 governments at the conference wanted to help a young industry grow and to stop countries taxing the same fuel twice.",
   "The industry now carries more than four billion passengers a year. Fuel for cars, lorries and trains is taxed in nearly every country. The European Commission proposed taxing jet fuel within the Union in 2021, which admits the exemption has no present reason, and the member states had not agreed by the build date of this map.",
   "C", wp="Convention on International Civil Aviation")
-I("tx", 1, "D", 1997, "Mining development agreements (Zambia)", "Kitwe", "Zambia", "Kitwe",
-  "Contracts signed when Zambia sold its state copper mines from 1997 to 2000. They set the royalty at 0.6 per cent of sales in place of the 3 per cent in the law, let losses be carried forward for up to twenty years, and froze these terms for fifteen to twenty years.",
-  "The government and its advisers at the World Bank said the mines were losing money and that no one would buy them on ordinary terms.",
-  "The copper price rose fourfold from 2003. In the 2006 financial year the mines paid royalties of about 25 million dollars on sales of about 3 billion. Parliament cancelled the agreements by statute in 2008.",
-  "A", wp="Mining in Zambia", ppl=[("Frederick Chiluba", "President of Zambia; his government sold the mines and signed the agreements"), ("Levy Mwanawasa", "President of Zambia; his government cancelled them in 2008")])
 
 # ============================================================ ACROSS BORDERS
-I("xb", 1, "T", 1842, "Treaty of Nanking", "Nanjing", "China", "Nanjing",
-  "Ended the First Opium War. China ceded Hong Kong to Britain, opened five ports to British merchants, paid 21 million silver dollars and, in a supplement the next year, gave up the right to try British subjects or set its own tariffs.",
-  "The British government said it was securing free trade and redress for its merchants, whose opium the Chinese authorities had seized and destroyed.",
-  "The opium had been imported in breach of Chinese law. The treaty was the first of a series that other powers copied. Britain and the United States gave up their treaty rights in China in 1943, and Hong Kong was returned in 1997.",
-  "AD", wp="Treaty of Nanking", ppl=[("Henry Pottinger", "British plenipotentiary; negotiated and signed the treaty"), ("Lord Palmerston", "Foreign Secretary; sent the expedition and set its demands")])
 I("xb", 1, "T", 1979, "Loan conditions of the International Monetary Fund and World Bank (structural adjustment)", "Washington", "United States", "International Monetary Fund",
   "The terms attached to rescue loans from 1980 onward: cut public spending, sell state companies, remove subsidies and price controls, and open the economy to foreign goods and capital. More than a hundred countries have borrowed on such terms.",
   "The two institutions said the conditions restored a government's ability to pay its debts and would bring growth.",
   "Per-person income in sub-Saharan Africa and Latin America stagnated or fell through the 1980s and 1990s under these programmes. The Fund's own evaluation office found that programmes had routinely forecast more growth than came. In 2016 three of the Fund's economists wrote in its own magazine that opening to capital flows and cutting budgets had raised inequality and that the benefits had been oversold.",
   "AB", wp="Structural adjustment", big=1)
-I("xb", 1, "T", 2010, "The Greek loan agreement and its memorandum", "Athens", "Greece", "Syntagma Square",
-  "The terms of the 110 billion euro loan to Greece from the euro area and the International Monetary Fund in May 2010: cuts to wages, pensions and public spending and rises in tax, with no reduction of the debt owed to private banks.",
-  "The lenders said Greece could repay in full, and forecast that the economy would shrink by about 5 per cent and return to growth in 2012.",
-  "Output fell by about a quarter and unemployment reached 27 per cent. The Fund's review of its own programme in 2013 listed notable failures, said it had underestimated the damage the cuts would do, and said the delay in restructuring the debt had let private lenders leave at the public's expense. French and German banks held most of that debt in 2010.",
-  "AB", wp="First Economic Adjustment Programme for Greece", ppl=[("Dominique Strauss-Kahn", "Managing Director of the International Monetary Fund; proposed the programme to its board"), ("George Papandreou", "Prime Minister of Greece; signed the memorandum")])
 I("xb", 1, "T", 1994, "WTO Agreement on Agriculture, the subsidy boxes", "Geneva", "Switzerland", "Centre William Rappard",
   "Limits farm subsidies that distort trade, but sorts subsidies into categories and exempts those paid in forms that rich countries mostly use, while limiting poorer members to the low levels they could afford in 1986 to 1988.",
   "Its negotiators said the exempt payments do not affect production or trade and so harm no one.",
@@ -347,19 +215,10 @@ I("xb", 1, "S", 1988, "Special 301 (United States Trade Act)", "Pretoria", "Sout
   "Congress said American inventions and films were being copied abroad and that trade pressure would stop it.",
   "The list has been used against measures that trade rules allow. South Africa was placed on it in 1998 over a law, signed here, that allowed cheaper imports of patented medicines at the height of its AIDS epidemic, while 39 drug companies sued to block the law. An executive order of 2000 said the United States would stop such pressure on African countries, and the companies dropped the suit in 2001. India is still listed each year for the patent standard its Supreme Court upheld in 2013.",
   "A", wp="Special 301 Report")
-I("xb", 1, "T", 2019, "European Union trade and fisheries agreements with Morocco covering Western Sahara", "Luxembourg", "Luxembourg", "Court of Justice of the European Union",
-  "Extended the European Union's lower tariffs and its fishing rights under agreements with Morocco to Western Sahara, a territory Morocco has controlled since 1975 and which the United Nations lists as not yet decolonised.",
-  "The European Commission and Council said the agreements benefited the population of the territory and that they had consulted local groups.",
-  "The court here ruled in October 2024 that the people of Western Sahara had not consented to the agreements, that consulting the present population was not the same thing, and that the agreements were invalid. It had already ruled in 2016 and 2018 that the earlier agreements could not apply to the territory.",
-  "A", wp="EU–Morocco Fisheries Partnership Agreement")
 I("xb", 0, "T", 1945, "The CFA franc monetary agreements", "Dakar", "Senegal", "Dakar",
   "Fourteen African countries share two currencies pegged first to the French franc and now to the euro, guaranteed by the French Treasury. Until a reform agreed in 2019 for West Africa, half their foreign reserves had to be kept in Paris.",
   "France and the member governments say the peg gives low inflation and a stable currency that investors trust.",
   wp="CFA franc", g="Q")
-I("xb", 0, "T", 1953, "London Agreement on German External Debts", "London", "United Kingdom", "Lancaster House",
-  "Creditor countries cancelled about half of West Germany's pre-war and post-war debts and tied repayment of the rest to its trade surplus, so that it paid only when it earned.",
-  "The creditors said a Germany crushed by debt, as after 1919, would not recover or remain stable.",
-  wp="London Agreement on German External Debts", g="P")
 I("xb", 0, "T", 1981, "International Code of Marketing of Breast-milk Substitutes", "Geneva", "Switzerland", "World Health Organization",
   "A code adopted by the World Health Assembly that bars advertising infant formula to the public, giving free samples to mothers and paying health workers to promote it.",
   "The assembly said that the marketing of formula in poor countries without clean water was causing infant deaths.",
