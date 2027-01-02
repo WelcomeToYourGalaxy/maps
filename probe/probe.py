@@ -112,4 +112,4 @@ def gitdata():
 T=[threading.Thread(target=grp,args=x,daemon=True) for x in H.items()]+[threading.Thread(target=wiki)]
 for t in T: t.start()
 for t in T: t.join(900)
-gzip.open('probe/m6.json.gz','wt').write(json.dumps(D,ensure_ascii=False))
+gzip.open('probe/m7.json.gz','wt').write(json.dumps(D,ensure_ascii=False))
