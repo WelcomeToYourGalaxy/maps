@@ -4,7 +4,7 @@ Source for `satellite_industry.html`: a map of the satellite industry. It holds 
 
 The page shell, the five basemaps, the place names and the box handling are shared with `prison_industry_world.html`: `build.py` reads `../prison-industry-src/shell_head.html`, `../prison-industry-world-src/basemaps.html`, `boxes.css` and five blocks of `app_c.js` (the palette, the arc, the tooltip, the boxes, the facts grid) by line number, and stops if a block has moved.
 
-Run from this folder: `python3 build_data.py` (writes `full/base.json`, the catalogue part), then from `full/`: `python3 ents.py`, `geo1.py web1.json web2.json web3.json`, `adv.py`, `extra.py`, `extra2.py`, `res2.py` and `build2.py` (writes `data.json`), then `python3 build.py` from this folder (writes `../satellite_industry.html` and `plate.webp`).
+Run from this folder: `python3 build_data.py` (writes `full/base.json`, the catalogue part), then from `full/`: `python3 ents.py`, `geo1.py web1.json web2.json web3.json`, `adv.py`, `extra.py`, `extra2.py`, `res2.py`, the address round below, `dedupe.py` and `build2.py` (writes `data.json`), then `python3 build.py` from this folder (writes `../satellite_industry.html` and `plate.webp`).
 
 ## Files
 
@@ -45,6 +45,15 @@ A report gives one sum for all its subjects. `ls` in the data holds the full sum
 
 ## Placement
 
-Every dot sits at the most exact point found: building or site (`pc` b), street (s), postcode (p), town (t, drawn as a ring). `ps` says where the point came from and `pu` links to it. Organisations with no place have no dot and stay in the list. **Dots are never fanned out or moved.** Organisations at one exact point share it, with a count beside the dot that opens a list. `res2.py` picks the best point for each and `build2.py` checks it against the country and the catalogue's town. `adv.py` uses the SEC's public register of investment advisers (`adv/`, not kept here). `extra.py` and `extra2.py` hold addresses confirmed one at a time.
+Every dot sits at the most exact point found: building or site (`pc` b), street (s), postcode (p), town (t, drawn as a ring). `ps` says where the point came from and `pu` links to it. Organisations with no place have no dot and stay in the list. **Dots are never fanned out or moved.** Hovering over a line says what it stands for (`linkText` in `app.js`). Organisations at one exact point share it, with a count beside the dot that opens a list. `res2.py` picks the best point for each and `build2.py` checks it against the country and the catalogue's town. `adv.py` uses the SEC's public register of investment advisers (`adv/`, not kept here). `extra.py` and `extra2.py` hold addresses confirmed one at a time.
+
+**The address round of January 2027** (`full/`) went back over everyone with only a town or no place at all. It cut the number with no place from 786 to 507 and the rings from 1,155 to 827.
+
+- `ov1.py` searches the Overture Maps places layer (open data, read straight from its public storage; `ovl.xml` and `ova.xml` are the file lists of the release used) by website and by name. `ov3.py` looks within 20 km of each known town, with the catalogue's native-language names. `ov2.py` and `ov4.py` score the results, `acc.py` and the `SHOP` list in `ov5.py` hold what was accepted or thrown out on reading the list through. **Large brands match their shops, and short names match namesakes, so read the list before accepting it**
+- `regs.py` checks public registers: U.S. small-business awards, Companies House, the French, Norwegian, Finnish, Czech, German and Singapore registers, Texas, Colorado and the IRS non-profit list
+- `web4.py` reads each website again, with map embeds; `man.txt` and `pin.txt` are the addresses and map pins taken from those pages and registers
+- `geo2.py`, `geo3.py`, `geo4.py` turn addresses into points with the Overture address layer, the Census geocoder, Postcodes.io and national services. GeoNames postcode points are used only if they lie near the town in the address, because some are far off, above all in India
+- `round3.py` puts it together as `round3_pos.json`, and corrects 20 catalogue coordinates that were plainly wrong (a missing minus sign, a wrong digit, or the two figures swapped). Its keys are the record numbers in `data_v2.json`, the data before this round
+- `dedupe.py` joins 82 organisations that had been listed twice under slightly different names
 
 Volunteers' home ground stations (SatNOGS) are left out on purpose: they are at private addresses.

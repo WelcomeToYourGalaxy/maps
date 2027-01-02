@@ -12,7 +12,7 @@ from shapely.prepared import prep
 from shapely.strtree import STRtree
 L = lambda f: json.load(open(f))
 C = collections.Counter
-D = L('base.json'); R = D['R']; G = D['G']; E = L('ents.json'); POS = L('pos.json'); POS.update(L('adv_pos.json')); POS.update(L('extra_pos.json')); HID = L('hid.json')
+D = L('base.json'); R = D['R']; G = D['G']; E = L('ents2.json'); POS = L('pos.json'); POS.update(L('adv_pos.json')); POS.update(L('extra_pos.json')); HID = L('hid.json')
 W8 = L('wd8.json'); UR = L('usrec.json'); GC = L('geocache.json'); W5 = L('wd5.json'); W6 = L('wd6.json'); W = L('../wd_props.json'); IV = L('wd_inv.json')
 from res2 import CO as TOWN, dist, clean, key, pt, sim, ISO
 from geo1 import key as ukey
@@ -113,8 +113,9 @@ for r in R:
         for c in f.get('roles', []):
             if RO[c] not in r['rl']: r['rl'].append(RO[c])
         r['s'] += [s for s in f.get('s', []) if s not in r['s']]
-        for k in ('prod', 'pl', 'ct', 'ev'):
+        for k in ('prod', 'pl', 'ct', 'useg', 'ev', 'op', 'ftype', 'd', 'wp', 'q'):
             if f.get(k) and not r.get(k): r[k] = f[k]
+        if f.get('al'): r['a'] = r.get('a', []) + [x for x in f['al'] if x not in r.get('a', []) and x != r['n']]
         if f.get('inv'): r['inv_'] = f['inv']
         if f.get('u') and not r.get('u'): r['u'] = f['u']
         if f.get('big'): r['big'] = 1
@@ -139,6 +140,8 @@ for e in E['new']:
     for k in ('d', 'u', 'wp', 'q', 'prod', 'pl', 'ct', 'useg', 'op', 'dishes', 'ftype', 'ev', 'off', 'uid'):
         if e.get(k): rec[k] = e[k]
     if e.get('big'): rec['big'] = 1
+    if e.get('k2'): rec['k2'] = e['k2']
+    if e.get('al'): rec['a'] = [x for x in e['al'] if x != e['n']]
     if e.get('inv'): rec['inv_'] = e['inv']
     if cl == 4: rec['site'] = 1
     if e['n'] == 'E-Space' and 'E-Space' in by:   # the French company belongs to the one in the catalogue
@@ -245,6 +248,21 @@ for r in R:
     else:
         links = len(set(r.get('hp', []) + r.get('hw', []))); ct = r.get('ct') or 0; iL = band((r.get('ls') or [0])[0], [1, 100000, 1000000, 5000000]); iT = band(links, [1, 2, 5, 10]); iG = band(ct, [1e-6, 10, 100, 1000]); r['i'] = [iL + iT + iG, iL, iT, iG, 0, links, ct, 0]
     r['i3'] = (N2I.get(r['cn']) or '') if r['cn'] else ''
+# ---------------------------------------------------------------- positions found in the January 2027 address round (round3.py)
+RD = L('round3_pos.json'); badc = []; gone = []; K2 = {r.get('k2', r['k']) if r['k'] < n0 or r.get('k2') else r['n']: r for r in R}
+def old(k, n): return K2.get(int(k)) if int(k) < n0 or (int(k) in K2) else K2.get(n)
+for k, (n, cn) in RD['cn'].items():
+    r = old(k, n); assert r['n'] == n; r['cn'] = cn; r['i3'] = N2I.get(cn, '')
+for k, v in RD['pos'].items():
+    r = old(k, v['n'])
+    if not r: gone.append(v['n']); continue   # merged into another entry by dedupe.py
+    assert r['n'] == v['n'], (k, r['n'], v['n'])
+    a3, nm = i3at(v['x'], v['y'])
+    if r['i3'] and a3 and not okc(r['i3'], a3) and v['ps'] != 'fix': badc.append((r['k'], r['n'], r['cn'], nm, v['ps'], v['ad'][:50])); continue
+    r['x'], r['y'], r['pc'], r['ps'], r['pu'], r['ad'] = v['x'], v['y'], v['pc'], v['ps'], v['pu'], v['ad']
+    if not r['i3'] and a3: r['i3'] = a3; r['cn'] = next((q['cn'] for q in R if q.get('i3') == a3 and q['cn']), nm)
+print('round 3: in another country, so left out', badc, 'merged', len(gone))
+for r in R: r.pop('k2', None)
 I3 = {}
 for r in R:
     if r['i3']: I3.setdefault(r['i3'], r['cn'])
@@ -259,6 +277,9 @@ for l in sp.values():
     for r in l: r['x'], r['y'] = l[0]['x'], l[0]['y']
     if len(l) > 1:
         for r in l: r['sp'] = l[0]['k']
+UFIX = {'EarthDaily Analytics': 'https://earthdaily.com/', 'Ooredoo': 'https://www.ooredoo.qa/', 'Astranis': 'https://www.astranis.com/'}   # wrong or dead links in the source lists
+for r in R:
+    if r['n'] in UFIX: r['u'] = UFIX[r['n']]
 def site(u): return bool(u) and re.match(r'https?://', u)
 for r in R:
     for k in ('d', 'u', 'wp', 'pu', 'ad', 'op', 'loc', 'prod', 'hp', 'hw', 'hr', 'bk', 'off', 'ct'):

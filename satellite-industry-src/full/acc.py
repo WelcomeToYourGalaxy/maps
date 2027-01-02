@@ -1,0 +1,4 @@
+# hand-reviewed lists for the Overture matches
+OKX={794,345,1783,1706,12,2305,770,1776,1051,790,1057,1322,1733,738,1795,1787,1303,1742,1038,1064,962,1696,1409,1169,217,1420,1310,1756,1594,806,1666,748,1788,4206}
+MIDOK={1391,959,909,1069,1564,2119,1915,1359,1093,1475,1034,1082,1419,843,840,726,1338,1501,1492,104,1841,1672,1451,1781,830,1113}
+NAMEX={'STELL','Regents of the University of California, The','Allianz Commercial','Axess Networks','ATSB (Astronautic Technology, CubeSatPro)','Cobalt Equipment, Inc.','Dish'}

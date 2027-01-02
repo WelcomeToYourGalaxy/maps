@@ -136,8 +136,8 @@ function addLayers() {
   map.addSource("cty", { type: "geojson", data: BOUND_URL, promoteId: "iso3" });
   L({ id: "cty-fill", type: "fill", source: "cty", paint: { "fill-color": SHADE_EXPR(), "fill-opacity": 0.3 } });
   L({ id: "cty-hi", type: "line", source: "cty", filter: ["==", ["get", "iso3"], ""], paint: { "line-color": "#f0ece4", "line-width": 1.4 } });
-  map.addSource("lines", { type: "geojson", data: FC([]) });
-  L({ id: "lines", type: "line", source: "lines", layout: { "line-cap": "round" }, paint: { "line-color": ["get", "c"], "line-width": ["get", "w"], "line-opacity": ["get", "o"], "line-dasharray": [2, 1.2] } });
+  map.addSource("lines", { type: "geojson", data: FC([]), generateId: true });
+  L({ id: "lines", type: "line", source: "lines", layout: { "line-cap": "round" }, paint: { "line-color": ["get", "c"], "line-width": ["case", ["boolean", ["feature-state", "h"], false], ["+", ["get", "w"], 1.8], ["get", "w"]], "line-opacity": ["case", ["boolean", ["feature-state", "h"], false], 1, ["get", "o"]], "line-dasharray": [2, 1.2] } });
   map.addSource("co", { type: "geojson", data: FC([]) });
   L({ id: "co", type: "circle", source: "co", paint: { "circle-color": ["case", ["==", ["get", "p"], 1], ["get", "c"], "rgba(0,0,0,0)"], "circle-radius": ZR(0),
       "circle-opacity": ["case", ["==", ["get", "a"], 1], 0.94, 0.62],
@@ -171,9 +171,9 @@ const ownLinks = (r) => { const out = []; if (r.par >= 0) out.push(r.par); (r.ch
 function drawLines() {
   if (!ready) return;
   const f = [], vis = new Set(SHOWN.map((r) => r.k)), seen = new Set();
-  const add = (a, b, strong, key) => { if (!a || !b || seen.has(key)) return; seen.add(key); const g = arc(a, b); if (g) f.push({ type: "Feature", properties: { c: P.ln, w: strong ? 1.4 : 0.6, o: strong ? 0.85 : 0.3 }, geometry: { type: "LineString", coordinates: g } }); };
+  const add = (a, b, strong, key) => { if (!a || !b || seen.has(key)) return; seen.add(key); const g = arc(a, b); if (g) f.push({ type: "Feature", properties: { a: +key.split("|")[0], b: +key.split("|")[1], c: P.ln, w: strong ? 1.4 : 0.6, o: strong ? 0.85 : 0.3 }, geometry: { type: "LineString", coordinates: g } }); };
   const pt = (r) => r.on_ ? [r.x, r.y] : null, key = (a, b) => Math.min(a, b) + "|" + Math.max(a, b);
-  if (S.sel != null && S.ownLines) { const r = R[S.sel]; ownLinks(r).concat(r.hold, r.bk || [], r.opk != null ? [r.opk] : []).forEach((j) => add(pt(r), pt(R[j]), true, key(r.k, j))); }
+  if (S.sel != null && S.ownLines) { const r = R[S.sel]; ownLinks(r).concat(r.hold, r.bk || []).forEach((j) => add(pt(r), pt(R[j]), true, key(r.k, j))); }
   if (S.allOwn) R.forEach((r) => { if (!vis.has(r.k)) return; ownLinks(r).forEach((j) => { if (vis.has(j)) add(pt(r), pt(R[j]), false, key(r.k, j)); }); });
   if (S.invLines) R.forEach((r) => { if (vis.has(r.k)) r.hold.forEach((j) => { if (vis.has(j)) add(pt(r), pt(R[j]), false, key(r.k, j)); }); });
   map.getSource("lines").setData(FC(f));
@@ -295,7 +295,7 @@ function fly(ll, z) { map.flyTo({ center: ll, zoom: Math.max(map.getZoom(), z ||
 
 /* ---------- right column and legend ---------- */
 function needNote(k) {
-  if (!NEED[k]) return "";
+  if (!NEED[k]) return '<div class="cutn mute">Showing all ' + fmt(R.length) + " organisations.</div>";
   const n = cnt(NEED[k][0]);
   return '<div class="cutn">Now showing only the ' + fmt(n) + " organisations with " + NEED[k][1] + ". The other " + fmt(R.length - n) + " have no such figure and are hidden.</div>";
 }
@@ -307,9 +307,8 @@ function buildTr() {
   $("#trBody").innerHTML = '<div class="bases" style="margin-top:6px">' + CulpritsBasemaps.list.map((b) => '<label><input type="radio" name="bm" value="' + b[0] + '"' + (b[0] === BM.current() ? " checked" : "") + "> " + esc(b[1]) + "</label>").join("") + "</div>" +
     '<div class="psec">View</div><div class="seg" style="align-items:center"><button class="btn' + (proj === "globe" ? " on" : "") + '" data-proj="globe">Globe</button><button class="btn' + (proj === "mercator" ? " on" : "") + '" data-proj="mercator">Flat map</button>' +
     '<label class="chk" style="margin:0 0 0 8px" data-tip="Untick to hide country, city and sea names on every basemap"><input type="checkbox" id="tNames"' + (S.names ? " checked" : "") + "> Place names</label></div>" +
-    '<div class="cutx">Some choices below also shrink the map. Pick a score or a figure, marked here with a number, and only the organisations it could be measured for stay on the map. The number is how many that is. The rest, where nothing could be measured, are hidden until you pick an unmarked choice again.</div>' +
-    '<div class="psec">Colour the dots by</div><div class="seg">' + COLOURS.map(([k, l]) => '<button class="btn' + (S.colour === k ? " on" : "") + '" data-colour="' + k + '"' + CUTS(k) + ">" + l + cutMark(k) + "</button>").join("") + "</div>" + needNote(S.colour) +
-    '<div class="psec">Size the dots by</div><div class="seg">' + SIZES.map(([k, l]) => '<button class="btn' + (S.size === k ? " on" : "") + '" data-size="' + k + '"' + CUTS(k) + ">" + l + cutMark(k) + "</button>").join("") + "</div>" + needNote(S.size);
+    '<div class="psec">Colour the dots by</div>' + needNote(S.colour) + '<div class="seg">' + COLOURS.map(([k, l]) => '<button class="btn' + (S.colour === k ? " on" : "") + '" data-colour="' + k + '"' + CUTS(k) + ">" + l + cutMark(k) + "</button>").join("") + "</div>" +
+    '<div class="psec">Size the dots by</div>' + needNote(S.size) + '<div class="seg">' + SIZES.map(([k, l]) => '<button class="btn' + (S.size === k ? " on" : "") + '" data-size="' + k + '"' + CUTS(k) + ">" + l + cutMark(k) + "</button>").join("") + "</div>";
   document.querySelectorAll("input[name=bm]").forEach((i) => i.onchange = () => BM.set(i.value));
   document.querySelectorAll("[data-proj]").forEach((b) => b.onclick = () => { proj = b.dataset.proj; map.setProjection({ type: proj }); freeFlat(); buildTr(); });
   document.querySelectorAll("[data-colour]").forEach((b) => b.onclick = () => { S.colour = b.dataset.colour; buildTr(); apply(); });
@@ -378,7 +377,7 @@ function marks(r) {
   return s + mark("Influence", U_TIP, u[0], uCol(u[0], 1), WORD5[uBand(u[0]) + 1], [["Lobbying in Washington, 2025", u[1]], ["Ownership and investment ties", u[2]], ["Business with governments", u[3]]]) + "</div>";
 }
 const yrs = (r) => r.y0 ? (r.y0 === r.y1 ? String(r.y0) : r.y0 + " to " + r.y1) : "";
-const PSN = { hand: "a location looked up by hand", space: "the address used on the companion map Who Runs Space", web: "the address on its own website", wd: "Wikidata", gleif: "the address on its company registration (GLEIF register)", osm: "OpenStreetMap", usasp: "the address on its U.S. contract record", gcat: "the satellite catalogue", adv: "its filing in the U.S. register of investment advisers (Form ADV)" };
+const PSN = { hand: "a location looked up by hand", space: "the address used on the companion map Who Runs Space", web: "the address on its own website", wd: "Wikidata", gleif: "the address on its company registration (GLEIF register)", osm: "OpenStreetMap", usasp: "the address on its U.S. contract record", gcat: "the satellite catalogue", ovm: "Overture Maps, an open database of mapped places", reg: "a public register of companies or grants", fix: "the town the satellite catalogue names, because the catalogue's own coordinates for it are wrong", adv: "its filing in the U.S. register of investment advisers (Form ADV)" };
 const PCN = { b: "Its building or site", s: "Its street address", p: "Its postcode area" };
 function PSW(r) {
   if (!r.on_) return "No place found beyond the country, so it has no dot.";
@@ -534,7 +533,25 @@ function stars() {
 let hovReg = null;
 function regionAt(pt) { const c = map.queryRenderedFeatures(pt, { layers: ["cty-fill"] }); return c.length && D.I3[c[0].properties.iso3] ? c[0].properties.iso3 : null; }
 const hit = (pt) => map.queryRenderedFeatures([[pt.x - 3, pt.y - 3], [pt.x + 3, pt.y + 3]], { layers: ["co"] });
+/* what a line stands for, in a sentence or two */
+function linkText(i, j) {
+  const A = R[i], B = R[j], n = (r) => "<b>" + esc(r.n) + "</b>", out = [];
+  const one = (x, y) => {   // x is the owner, backer or operator of y
+    if (y.par === x.k || (x.ch || []).indexOf(y.k) >= 0) out.push(n(y) + " is part of " + n(x) + ".<br><span class='mute'>" + (x.k < D.NG && y.k < D.NG ? "The satellite catalogue lists it under that parent" + (x.role === 3 ? ", which has no satellites in its own name" : "") + "." : "From the records used for this map.") + "</span>");
+    if ((x.hp || []).indexOf(y.k) >= 0) out.push((x.gg ? "<b>" + esc(x.gg.n) + "</b>" : n(x)) + " has put money into " + n(y) + ".<br><span class='mute'>From the list of its holdings in the NewSpace Index, which gives no amount.</span>");
+    if ((x.hw || []).indexOf(y.k) >= 0) out.push(n(x) + " owns, or owns part of, " + n(y) + ".<br><span class='mute'>Recorded on Wikidata, which seldom gives the size of the share.</span>");
+  };
+  one(A, B); one(B, A);
+  return out.length ? out.join("<br>") : n(A) + " and " + n(B) + " are linked by ownership or investment.";
+}
+const hitLine = (pt) => { if (!map.getLayer("lines")) return []; const s = new Set(); return map.queryRenderedFeatures([[pt.x - 4, pt.y - 4], [pt.x + 4, pt.y + 4]], { layers: ["lines"] }).filter((f) => !s.has(f.id) && s.add(f.id)); };
+let hovLine = null;
+function lineHi(id) { if (hovLine === id) return; if (hovLine != null) map.setFeatureState({ source: "lines", id: hovLine }, { h: false }); hovLine = id; if (id != null) map.setFeatureState({ source: "lines", id }, { h: true }); }
 const spotOf = (f) => { const sp = R[f[0].properties.k].sp; if (sp == null) return 0; const n = SHOWN.reduce((a, r) => a + (r.sp === sp ? 1 : 0), 0); return n > 1 ? n : 0; };
+function openLink(l) {   // the same explanation in the box, for touch screens, with links to both ends
+  S.region = null; hiRegion(null); const s = l.slice(0, 12);
+  showDet("<h3>" + (l.length > 1 ? fmt(l.length) + " links pass here" : "What this line means") + "</h3>" + s.map((f) => '<p class="m">' + linkText(f.properties.a, f.properties.b) + "<br>" + coLink(f.properties.a) + " · " + coLink(f.properties.b) + "</p>").join("") + (l.length > 12 ? '<p class="mute">Zoom in to see the rest.</p>' : ""), 1);
+}
 function init() {
   addLayers(); ready = true; order();
   $("#lede").textContent = "Who owns, builds, supplies, insures, resells and pays for satellites: companies, space agencies, armed forces, spy agencies, universities and investors in " + NCOUNTRY + " countries, with how many satellites each has put up, how many it plans and what it has left in orbit.";
@@ -544,16 +561,23 @@ function init() {
   map.on("mousemove", (e) => {
     const f = hit(e.point), st = f.length ? spotOf(f) : 0, X = e.originalEvent.clientX, Y = e.originalEvent.clientY;
     if (f.length) {
-      map.getCanvas().style.cursor = "pointer"; if (hovReg && hovReg !== S.region) hiRegion(S.region); hovReg = null;
+      lineHi(null); map.getCanvas().style.cursor = "pointer"; if (hovReg && hovReg !== S.region) hiRegion(S.region); hovReg = null;
       const r = R[f[0].properties.k];
       tip("<b style='font-weight:400;color:#f0ece4'>" + esc(r.n) + "</b><br><span class='mute'>" + esc([r.loc.split(",")[0], r.cn].filter(Boolean).join(", ")) + " · " + esc(SECT[r.sec[0]]) + (r.t ? " · " + pl(r.t, "satellite", "satellites") + ", " + fmt(r.io) + " in orbit" : "") + (r.zv ? " · size " + r.zv : "") + (r.iv > 3 ? " · influence " + r.iv : "") + (r.ring ? " · town only" : "") + "</span>" + (st ? "<br><span class='mute'>" + fmt(st) + " organisations at this exact point · click for the list</span>" : ""), X, Y);
       return;
     }
+    const ln = hitLine(e.point);
+    if (ln.length) {
+      map.getCanvas().style.cursor = "pointer"; if (hovReg && hovReg !== S.region) hiRegion(S.region); hovReg = null; lineHi(ln[0].id);
+      const p = ln[0].properties;
+      tip(linkText(p.a, p.b) + (ln.length > 1 ? "<br><span class='mute'>" + pl(ln.length - 1, "other line passes", "other lines pass") + " here. Zoom in to separate them.</span>" : ""), X, Y); return;
+    }
+    lineHi(null);
     const reg = regionAt(e.point);
     if (reg) { map.getCanvas().style.cursor = "pointer"; if (reg !== hovReg) { hovReg = reg; hiRegion(reg); } tip("<b style='font-weight:400;color:#f0ece4'>" + esc(D.I3[reg]) + "</b><br><span class='mute'>" + fmt(CN_N[reg] || 0) + " of " + fmt(R.filter((r) => r.i3 === reg).length) + " organisations shown · click for the list</span>", X, Y); }
     else { map.getCanvas().style.cursor = ""; if (hovReg) { hovReg = null; hiRegion(S.region); } tip(null); }
   });
-  map.on("mouseout", () => tip(null));
-  map.on("click", (e) => { const f = hit(e.point); if (f.length) { if (spotOf(f)) openSpot(R[f[0].properties.k].sp); else openCo(f[0].properties.k); return; } const reg = regionAt(e.point); if (reg) openRegion(reg); });
+  map.on("mouseout", () => { tip(null); lineHi(null); });
+  map.on("click", (e) => { const f = hit(e.point); if (f.length) { if (spotOf(f)) openSpot(R[f[0].properties.k].sp); else openCo(f[0].properties.k); return; } const ln = hitLine(e.point); if (ln.length) { openLink(ln); return; } const reg = regionAt(e.point); if (reg) openRegion(reg); });
 }
 })();

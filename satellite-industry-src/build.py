@@ -21,8 +21,7 @@ CSS = rd(REPO + "prison-industry-world-src/boxes.css") + """
 #tr{display:flex;flex-direction:column;box-sizing:border-box}#trBody{overflow:auto;min-height:0;flex:1}#legBox{box-sizing:border-box}
 #key{bottom:12px}#lib{bottom:12px}
 @media (max-width:760px){#tr{max-height:46vh}}
-.cutx{font-size:11.8px;line-height:1.42;color:#d6d3cb;border-left:2px solid var(--accent-hi);padding:1px 0 1px 9px;margin:11px 0 2px}
-.cutn{font-size:11.8px;line-height:1.4;color:#f0ece4;margin:5px 0 0}
+.cutn{font-size:11.8px;line-height:1.4;color:#f0ece4;margin:2px 0 7px}.cutn.mute{color:#a9a69e}
 .btn .cut{font-style:normal;font-size:10.4px;opacity:.68;margin-left:3px;font-variant-numeric:tabular-nums}
 """
 head = head.replace("</style>", CSS + "</style>", 1)
