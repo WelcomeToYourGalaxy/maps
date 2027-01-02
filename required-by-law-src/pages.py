@@ -24,7 +24,7 @@ ABOUT = """
 
 <h3>The People</h3>
 
-<p>Rules are made by people. %(ppl)s of them are named here, each with a short account of who they are and what they did, and each is drawn on the map at the place where they worked at the time. Some are here because they acted against a rule: a judge who struck it down, a minister who signed under protest. Their pages say so.</p>
+<p>Rules are made by people. %(ppl)s of them are named here, each with a short account of who they are and what they did, and each is drawn on the map at the place where they worked at the time. All of them stand behind a rule that is in force today: they wrote it, decided it, signed it or pushed it through. People tied to rules that have ended, and people who only took part in the events around a rule or fought it, are named in the accounts and are not on the map.</p>
 
 <p>Being named says that a person made, sought, signed or ruled on one of these rules, in a public role. It does not say that the person broke any law. The same goes for the companies named. In most of these cases the point is that they did not.</p>
 
@@ -50,7 +50,7 @@ METHOD = """
 
 <p>Each page ends with what the entry has to do with the rest of the field: who copied it, which later rules were built on it or written against it, and what reaches other countries through trade. The small bars in the list sum this up. Three bars, for %(rk3)s entries, mean that the rule applies, was copied or is felt across much of the world. Two bars, for %(rk2)s, mean several countries or a large share of some world market. One bar, for %(rk1)s, means mostly its own country. The boxes at the top of the list and on the map show only the levels you tick. Seventeen entries that had little effect beyond themselves were taken off in January 2027, and about 170 rules that reach further were added. Each entry must itself be a rule or a set of rules: a statute, ruling, treaty, doctrine, or a kind of contract that governments and courts treat as law. Fourteen that had been told as events or companies were rewritten around the legal instrument, and two that had none were replaced. The grading is my own.</p>
 
-<p>The countries have pages too. Each of the %(cw_n)s says in two paragraphs how this law works there: who owns land and minerals, what companies may do, what protects workers and investors, and which laws and cases matter most. The rules on the map that were made or decided in that country are listed underneath.</p>
+<p>The countries have pages too, %(stat_n)s of them, and so do %(terr_n)s territories that make law of their own, such as the Cayman Islands, Hong Kong and Greenland. A click inside any border on the map opens one. Each page begins with the whole of the subject there: what kind of legal system it is, what companies may do, who owns land and minerals, what protects workers, how tax and foreign investors are treated, whether courts can be relied on, and where the balance lies. The paragraphs after that give the particular laws, cases and people that weigh most. They are the chief ones and not all of them. The borders come from a public file that draws lines as they are held on the ground, so most of Western Sahara opens the page of Morocco, which controls it. Western Sahara's own page is in the list. Monaco, Nauru, Tuvalu and Vatican City are missing from the file and are also reached through the list. The rules on the map that were made or decided in that country are listed underneath.</p>
 
 
 <h2>How Red and Grey Were Decided</h2>
@@ -70,12 +70,14 @@ METHOD = """
 
 <p><b>From my own knowledge, not re-read while building.</b> Most of the accounts on the influence of each entry, most of the accounts on the entries' pages, including many figures, the accounts of the people, and the text of the slides that draws on them. Words of courts are given without quotation marks for that reason. These should be read against the references before being quoted elsewhere. For the %(r8n)s entries added last, the main dates, names and outcomes of many were looked up, and the rest was not. %(old_n)s rulings, and two of the newest, have their judges typed by hand from the published opinions. Links to official pages outside Wikipedia were mostly written from memory and not opened.</p>
 
-<p>The %(cw_n)s country pages are also written from my own knowledge and carry no references. About twenty of the facts most likely to have changed were looked up, among them elections, closed mines and laws passed in 2026. The rest were not, so names, dates and amounts there should be checked before they are quoted.</p>
+<p>The %(cw_n)s country and territory pages are also written from my own knowledge and carry no references. About twenty of the facts most likely to have changed were looked up, among them elections, closed mines and laws passed in 2026. The rest were not, so names, dates and amounts there should be checked before they are quoted.</p>
 
 
 <h2>The People</h2>
 
-<p>For the %(sc_red)s red rulings of the United States Supreme Court, every justice recorded in the majority is named. For other entries the names are those I could give with confidence: the judge who wrote the opinion, the sponsor of the bill, the head of government who signed it, and in some cases the executive or lawyer who asked for it. Where no author is on record, the name is the head of government or agency in office at the time, and the page says so. Some people are named for acting against a rule, such as a judge who struck it down or a legislator who tried to end it. Every red entry names at least one person. The legislators who voted for each statute, most of the lawyers and the lobbyists are missing.</p>
+<p>A person is on the map only if he or she made, wrote, decided or pushed through a rule that is in force today, or one whose system a direct successor carries on. In January 2027 about a hundred people were taken off for that reason, among them the shah who signed the Persian oil concession, Lord Cornwallis and the whistleblowers of Luxembourg. Some cases were close, such as a law that has been replaced by one much like it, and there the judgment is mine.</p>
+
+<p>For the %(sc_red)s red rulings of the United States Supreme Court that still stand, every justice recorded in the majority is named. For other entries the names are those I could give with confidence: the judge who wrote the opinion, the sponsor of the bill, the head of government who signed it, and in some cases the executive or lawyer who asked for it. Where no author is on record, the name is the head of government or agency in office at the time, and the page says so. A red entry whose rule has ended has no person on the map. The legislators who voted for each statute, most of the lawyers and the lobbyists are missing.</p>
 
 
 <h2>Where Things Are Placed</h2>
@@ -84,7 +86,7 @@ METHOD = """
 
 <p>A person is placed at the building he or she worked from when the act on the map was done: a justice at the court, a president at the presidential office, an executive at the company's head office. Where only the town is known, the figure stands in the town. Nobody is moved aside to make room. When several people share a building, or stand too close together to tell apart at the current zoom, one figure stands at one of those places with their number on it. Zooming in separates them, and clicking it lists them.</p>
 
-<p>%(manual_n)s places of rules and %(pman_n)s of people have coordinates from OpenStreetMap, looked up by the name or address of the building, because Wikidata had none. The rest are Wikidata's, apart from the entries added last. For Chisso's president only the district of the company's head office is shown, because its address in 1959 was not found.</p>
+<p>%(manual_n)s places of rules and %(pman_n)s of people have coordinates from OpenStreetMap, looked up by the name or address of the building, because Wikidata had none. The rest are Wikidata's, apart from the entries added last.</p>
 
 
 <h2>World Data on the Slides</h2>

@@ -4,7 +4,7 @@ Run:  python3 prep.py <repo dir>/ ; python3 verify.py ; python3 build.py <repo d
 import json, re, sys, os, base64, collections, html as H
 HERE = os.path.dirname(os.path.abspath(__file__)) + "/"
 sys.path.insert(0, HERE)
-import menu as MN, inst_a, inst_b, inst_c, inst_d, inst_e, inst_f, round8 as R8, grey as GY, story as S, orgs as OG, records as RC, pages as PG, engine as EN
+import menu as MN, inst_a, inst_b, inst_c, inst_d, inst_e, inst_f, round8 as R8, grey as GY, story as S, orgs as OG, records as RC, pages as PG, engine as EN, borders as BD
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else HERE + "../"
 OUT = sys.argv[2] if len(sys.argv) > 2 else REPO + "required_by_law.html"
@@ -15,8 +15,14 @@ h = open(TEMPLATE, encoding="utf-8").read()
 a = h.index("window.STOCK_DATA = ") + len("window.STOCK_DATA = "); b = h.index("\n", a)
 old = json.loads(h[a:b].rstrip(";"))
 CTY = {n: {"iso": v["iso"], "r": v["r"], "flows": [], "players": [], "ex": []} for n, v in old["cty"].items()}
+# territories with law of their own that the older maps leave out: "@ Name | iso | region | lon,lat", then the opening paragraph and the particulars
+TERR = {}
+for part in ("\n" + open(HERE + "territories.txt", encoding="utf-8").read()).split("\n@ ")[1:]:
+    head, body = part.split("\n", 1); n_, iso_, r_, ll_ = [x.strip() for x in head.split("|")]; assert n_ not in CTY and n_ not in TERR, n_
+    TERR[n_] = ([x.strip() for x in body.strip().split("\n") if x.strip()], iso_, [float(x) for x in ll_.split(",")]); CTY[n_] = {"iso": iso_, "r": r_, "flows": [], "players": [], "ex": []}
 ISO2NAME = {v["iso"]: n for n, v in CTY.items()}
 REG = old["regions"]; CEN = old["cen"]
+for t_ in TERR.values(): CEN[t_[1]] = t_[2]
 for iso_, c_ in {"MCO": [7.42, 43.74], "NRU": [166.93, -0.53], "TUV": [179.2, -8.52], "VAT": [12.453, 41.903], "XKX": [20.9, 42.6]}.items(): CEN.setdefault(iso_, c_)   # too small for, or missing from, the older map
 e = H.escape
 SER = json.load(open(HERE + "data/series.json"))
@@ -25,6 +31,9 @@ iia = json.load(open(HERE + "data/iia.json")); isds = json.load(open(HERE + "dat
 
 # ---------------------------------------------------------------- the menu
 M = MN.M
+for m in M:   # the three offshore laws belong to the territories that passed them
+    for k_, t_ in (("(British Virgin Islands)", "British Virgin Islands"), ("(Cayman Islands)", "Cayman Islands"), ("Trusts (Jersey) Law", "Jersey")):
+        if k_ in m["n"]: m["c"] = t_
 # places whose Wikipedia article has no coordinates in Wikidata: found in OpenStreetMap by the name or address of the building or site
 MANUAL = {"International Union for the Protection of New Varieties of Plants": [6.1367, 46.2220], "Bisha mine": [37.5025, 15.5144],
           "Supreme Court of the Netherlands": [4.31621, 52.08297], "Des Moines Water Works": [-93.6476, 41.5683], "Siemens": [11.5755, 48.1442], "World Bank Group headquarters": [-77.0426, 38.8988],
@@ -78,6 +87,15 @@ for i_ in range(1, 6):
     for part in ("\n" + open(HERE + "countries_%d.txt" % i_, encoding="utf-8").read()).split("\n@ ")[1:]:
         nm_, body = part.split("\n", 1); nm_ = nm_.strip(); assert nm_ in CTY and nm_ not in CW, nm_
         CW[nm_] = [x.strip() for x in body.strip().split("\n") if x.strip()]
+# the opening paragraph of each country's page: the whole of its law on this subject, before the particulars
+FR = {}
+for i_ in range(1, 6):
+    for part in ("\n" + open(HERE + "frames_%d.txt" % i_, encoding="utf-8").read()).split("\n@ ")[1:]:
+        nm_, body = part.split("\n", 1); nm_ = nm_.strip(); assert nm_ in CW and nm_ not in FR, nm_
+        FR[nm_] = body.strip().replace("\n", " ")
+assert len(FR) == len(CW), [n for n in CW if n not in FR]
+for n_ in CW: CW[n_] = [FR[n_]] + CW[n_]
+for n_, t_ in TERR.items(): CW[n_] = t_[0]
 assert len(CW) == len(CTY), [n for n in CTY if n not in CW]
 
 # ---------------------------------------------------------------- the people
@@ -108,6 +126,9 @@ for m in M:
 import people as PP
 for n, extra in PP.MORE.items():
     m = M[IDX[n]]; assert m["flag"], n; m["ppl"] = list(m["ppl"]) + list(extra)
+import past as PA   # who is left off, and why
+assert not set(PA.OFF) - set(IDX), set(PA.OFF) - set(IDX)
+ALLP = set()
 PEOPLE = collections.OrderedDict()
 def addp(name, i, role): PEOPLE.setdefault(name, []).append([i, role])
 for i, m in enumerate(M):
@@ -119,23 +140,27 @@ for i, m in enumerate(M):
         for n in j: m["people"].append((n, jtitle(n, m["y"]) + "; " + ("concurred in the judgment" if m["n"].startswith("The Insular") else "in the majority")))
     for n, r in m["ppl"]: m["people"].append((n, r))
     assert len({n for n, _ in m["people"]}) == len(m["people"]), m["n"]
+    off = PA.OFF.get(m["n"], []); ALLP.update(n for n, _ in m["people"]); assert off == "*" or not set(off) - {n for n, _ in m["people"]}, (m["n"], off)
+    m["people"] = [] if off == "*" else [(n, r) for n, r in m["people"] if n not in off]
     for n, r in m["people"]: addp(n, i, r)
 import who as WH
 assert not set(R8.WHO) & set(WH.WHO), set(R8.WHO) & set(WH.WHO)
 WH.WHO.update(R8.WHO)
 miss = [n for n in PEOPLE if n not in WH.WHO]; assert not miss, ("no rundown for", miss)
-extra = [n for n in WH.WHO if n not in PEOPLE]; assert not extra, ("rundown for nobody", extra)
+extra = [n for n in WH.WHO if n not in ALLP]; assert not extra, ("rundown for nobody", extra)
 PL = [{"n": n, "r": r, "w": WH.WHO[n], "s": r[0][1].split(";")[0]} for n, r in PEOPLE.items()]; PIDX = {p["n"]: i for i, p in enumerate(PL)}
 PORDER = sorted(range(len(PL)), key=lambda i: (-len(PL[i]["r"]), PL[i]["n"].split()[-1]))
 import places as PLC
 PPTS = []
 for src_, lab_, names in R8.places(PLC.P):
     ll_ = src_ if isinstance(src_, list) else (WIKI["place"].get(src_) or MANUAL.get(src_)); assert ll_, src_
-    ids_ = [PIDX[n] for n in names.split("|")]
+    assert not [n for n in names.split("|") if n not in ALLP], names
+    ids_ = [PIDX[n] for n in names.split("|") if n in PIDX]
+    if not ids_: continue
     for i in ids_: assert "a" not in PL[i], PL[i]["n"]; PL[i]["a"] = lab_; PL[i]["pp"] = len(PPTS)
     PPTS.append([ll_[0], ll_[1], lab_, ids_])
 assert all("a" in q for q in PL), [q["n"] for q in PL if "a" not in q]
-sc_red = [m["n"] for m in M if m["sc"]]
+sc_red = [m["n"] for m in M if m["sc"] and PA.OFF.get(m["n"]) != "*"]
 jc = collections.Counter(); wc = collections.Counter()
 for n in sc_red:
     w, j, role, vote = SCV[n]
@@ -226,7 +251,7 @@ def words(n): return W2.get(n, str(n))
 second = [n for n, c in topw[1:] if c == topw[1][1]]; assert topw[0][1] > topw[1][1]
 wr_rest = (", ".join(second[:-1]) + " and " + second[-1] if len(second) > 1 else second[0]) + " " + words(topw[1][1]) + (" each" if len(second) > 1 else "")
 gcn = collections.Counter(m["g"] for m in M if not m["flag"])
-N = dict(cw_n=len(CW), g_P=gcn["P"], g_N=gcn["N"], g_H=words(gcn["H"]), g_Q=gcn["Q"], r3=len(inst_e_names), nopeople=sum(1 for m in M if m["flag"] and not m["people"]), inst=len(M), red=nred, grey=len(M) - nred, ctys=len({m["c"] for m in M}), sites=len(PTS), us_n=us_n, nonus_red=sum(1 for m in M if m["flag"] and m["c"] != "United States"),
+N = dict(cw_n=len(CW), terr_n=len(TERR), stat_n=len(CW) - len(TERR), g_P=gcn["P"], g_N=gcn["N"], g_H=words(gcn["H"]), g_Q=gcn["Q"], r3=len(inst_e_names), nopeople=sum(1 for m in M if m["flag"] and not m["people"]), inst=len(M), red=nred, grey=len(M) - nred, ctys=len({m["c"] for m in M}), sites=len(PTS), us_n=us_n, nonus_red=sum(1 for m in M if m["flag"] and m["c"] != "United States"),
          n_R=kc["R"], n_S=kc["S"], n_T=kc["T"], n_D=kc["D"], n_C=words(kc["C"]), t_A=tc["A"], t_B=tc["B"], t_C=tc["C"], t_D=tc["D"],
          legal_civ=lc[0] + lc[1], legal_com=lc[2] + lc[3], legal_mix=W2.get(lc[4], str(lc[4])).capitalize(),
          suits_usa=sv("suits", "USA"), suits_gbr=sv("suits", "GBR"), suits_deu=sv("suits", "DEU"), suits_bra=sv("suits", "BRA"), dl_usa=sv("dirliab", "USA"), dl_fra=sv("dirliab", "FRA"),
@@ -346,7 +371,7 @@ def subre(pat, b):
     global h
     m = re.search(pat, h, flags=re.S); assert m, "not found: " + pat[:60]
     h = h[:m.start()] + b + h[m.end():]
-h = EN.apply(h)
+h = BD.apply(EN.apply(h))
 subre(r"attribution: 'Exchanges: .*?UN SSE</a>' \}\);", "attribution: 'Laws and rulings: compiled for this map, each with its reference' });")
 sub(""" + " stock exchanges, with listings, value and regulator")""", """ + " legal instruments, at the places they were made")""")
 subre(r"Every exchange in the World Federation of Exchanges statistics.*?regulator and ownership\.", "Every legal instrument, at the place it was made or where its dispute arose. A red dot holds at least one rule whose stated reason has not held up. Larger dots hold more. Click a dot to read about it.")

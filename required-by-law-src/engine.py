@@ -211,6 +211,9 @@ window.PIC = (function () {
     return MENU.porder.filter((i) => RCH.person(i)).filter((i) => !q || MENU.people[i].n.toLowerCase().indexOf(q) >= 0).map((i) => { const p = MENU.people[i];
       return '<a href="#" class="pp" data-person="' + i + '"><span>' + esc(p.n) + '<small>' + esc(p.s) + '</small></span><u>' + p.r.length + (p.r.length === 1 ? " rule" : " rules") + '</u></a>'; }).join("") || '<div class="bvd">No name matches.</div>';
   }
+  let hov = null;
+  function hover(n) { if (n === hov || !map.getLayer("cty-hov")) return; hov = n; map.setFilter("cty-hov", ["==", ["get", "iso3"], n ? CTY[n].iso : ""]); }
+  const ctyTip = (n) => { const k = (BYC[n] || []).length; return '<b>' + esc(cname(n)) + '</b><br><span class="mute">' + (k ? k + (k === 1 ? " rule" : " rules") + " on the map. " : "") + 'Click to read how this law works here</span>'; };
   function countryList() {
     const q = plain(find.countries.trim());
     return D.regions.map((r) => { const ns = Object.keys(CTY).filter((n) => CTY[n].r === r.k && (!q || plain(cname(n)).indexOf(q) >= 0)).sort((a, b) => cname(a).localeCompare(cname(b))); if (!ns.length) return "";
@@ -223,8 +226,8 @@ window.PIC = (function () {
       const m = p[0];
       h = '<div class="bvd">' + (m === "menu"
         ? 'Every legal instrument on the map, in ' + MENU.fams.length + ' families: <b>' + MENU.inst.length + '</b> in all, <b style="color:#f0b8b4">' + MENU.inst.filter((x) => x.f).length + ' in red</b>. Untick a box to hide those rules, here and on the map.'
-        : m === "countries" ? 'How this law works in each of <b>' + Object.keys(D.cw).length + '</b> countries, followed by the rules on the map that were made or decided there. A click on a country on the map opens the same page.'
-        : '<b>' + MENU.people.length + '</b> people tied to the rules in red: the judges who wrote or joined a ruling, the legislators who sponsored a statute, the heads of government who signed it, and those who asked for it or acted against it. Click a name to read who they are.') +
+        : m === "countries" ? 'How this law works in <b>' + Object.keys(D.cw).length + '</b> countries and territories. Each page opens with the whole of it: company law, land and resources, work, tax and foreign investors, courts, and where the balance lies. The particulars that weigh most follow, and then the rules on the map that were made or decided there. A click inside a border on the map opens the same page.'
+        : '<b>' + MENU.people.length + '</b> people tied to the rules in red: the judges who wrote or joined a ruling, the legislators who sponsored a statute, the heads of government who signed it, and those who pushed it through. Only people behind rules still in force are here. Click a name to read who they are.') +
         '</div>' + (m === "menu" ? RCH.boxes() : "") + '<input id="bevFind" type="search" placeholder="Find by name" aria-label="Find by name"><div id="bevList"></div>';
       el.innerHTML = h; const inp = $("#bevFind"); inp.value = find[m];
       RCH.wire(el); fill = () => { $("#bevList").innerHTML = m === "menu" ? menuList() : m === "people" ? peopleList() : countryList(); wire($("#bevList")); };
@@ -293,7 +296,7 @@ window.PIC = (function () {
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && isOpen()) show(false); });
   }
   function light(id) { cur = id; }
-  return { refresh: () => { if (fill && isOpen()) fill(); }, start, light, open, go, place, show, isOpen, law: (i) => go(["law", i]), person: (i) => go(["person", i]), country: (n) => go(["country", n]) };
+  return { refresh: () => { if (fill && isOpen()) fill(); }, start, light, open, go, place, show, isOpen, law: (i) => go(["law", i]), person: (i) => go(["person", i]), country: (n) => go(["country", n]), hover, ctyTip };
 })();
 '''
 

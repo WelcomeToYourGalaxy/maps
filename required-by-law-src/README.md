@@ -80,3 +80,9 @@ What changed in round 9
 - A page for each of the 196 countries: `countries_1.txt` to `countries_5.txt`, "@ Name" and then one paragraph on each line. The build stops if a country is missing. It opens from a click on the map, the third button at the top centre, the index, or the country under an entry's title. Written from knowledge; about twenty facts that change were looked up.
 - Every entry has to be a legal instrument or a set of rules. Fourteen were renamed and recast around the instrument, and two without one (Labour transfer programmes in Xinjiang, Doing Business rankings) were moved to `set_aside.md` and replaced by the EU Forced Labour Regulation and the WTO Anti-Dumping Agreement.
 - About 290 passages that only alluded to laws, treaties or cases now name them.
+
+## Round 10 (2 January 2027)
+- People: only those behind a rule still in force. `past.py` lists who is taken off the map, by entry ("*" means everyone in it); they stay named in the accounts.
+- `borders.py`: all country borders drawn, the country under the pointer lit, and small areas without a code sent to the page that covers them.
+- `frames_1.txt` to `frames_5.txt`: the opening paragraph of each country page, which gives the whole picture. `countries_*.txt` hold the particulars, with every general claim backed by a named law, case or person.
+- `territories.txt`: 29 territories with law of their own, "@ Name | iso | region | lon,lat", opening paragraph, then particulars.
