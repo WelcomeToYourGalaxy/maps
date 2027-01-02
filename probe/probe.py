@@ -1,4 +1,5 @@
 import unicodedata,json,re,time,gzip,html,threading,queue,ssl,urllib.request as ur,urllib.parse as up,urllib.robotparser as rp
+import urllib,urllib.error
 UA='legislature-list-reader/1.0 (weekly public map build)'; D={'site':{},'ent':{},'find':{},'txt':{},'rev':[]}; N=[]; T0=time.time(); L=threading.Lock()
 def one(u,timeout=20,limit=25,acc='text/html,application/json,*/*',data=None):
     t=time.time(); r=ur.urlopen(ur.Request(u,data=data,headers={'User-Agent':UA,'Accept':acc}),timeout=timeout); b=b''
@@ -23,45 +24,53 @@ def rob(u):
     return lambda x: R.can_fetch(UA,x)
 
 
-J=json.load(open("probe/jobs.json")); D={}
-KW={'court':r'supreme court|chief justice|constitutional c|cour (supr|constit|de cass)|conseil (d.état|constitut)|corte (supr|constit)|tribunal (supr|const|super)|верховн\w* суд|конституц\w* суд|المحكمة|مجلس الدولة|court of (appeal|cass)|high court|cassation|supreme judicial|hooggerecht|high court',
-'audit':r'audit|cour des comptes|comptroller|contralor|tribunal de contas|счетн\w* палат|ديوان|accounts chamber|inspection générale',
-'election':r'elect\w* (comm|counc|auth|comit|trib)|commission[^.]{0,20}élect|ceni\b|cne\b|supervisor of elections|electoral|избират|الانتخابات|comiss\w+ .{0,15}eleiç',
-'anticorruption':r'corrup|integrity comm|коррупц|الفساد|النزاهة|transparen',
-'ombudsman':r'human rights (comm|counc|inst|cent|nat)|ombuds|droits de l.homme|derechos humanos|defensor|прав человека|حقوق الإنسان|control yuan',
-'deputy':r'deputy (speaker|president|chair)|vice[- ]?(speaker|president)|vice-président|vicepresident|vice-presidente|вице-спикер|نائب رئيس|نائب الرئيس'}
-HEAD=re.compile(r"(?i)president|chair|head|chief|director|auditor|commissioner|présiden|directeur|directrice|procur|presid|председател|رئيس|speaker|supervisor|ombuds|appoint|sworn|elected|nomm|élu|élue|elegid|designad|nombrad|назнач|избран|تعيين|انتخاب|спикер")
-
-W=json.load(open('probe/cn.json'))   # iso -> {lang: [titles]}
-def api(lang,**q):
-    for t in range(4):
-        try: return json.loads(one('https://%s.wikipedia.org/w/api.php?'%lang+up.urlencode({**q,'format':'json','formatversion':2}),40,60)[1])
-        except Exception as e: print(lang,str(e)[:60],flush=True); time.sleep(20*(t+1))
-    return {}
-def plain(s):
-    s=re.sub(r'(?is)<!--.*?-->|<ref[^>]*/>|<ref.*?</ref>','',s)
-    for _ in range(4): s=re.sub(r'\{\{[^{}]*\}\}',' ',s)
-    s=re.sub(r'\[\[(?:[^\]|]*\|)?([^\]]*)\]\]',r'\1',s); return re.sub(r"'{2,}",'',s)
-want={}
-for iso,x in W.items():
-    for l,ts in x.items():
-        for t in ts: want.setdefault(l,{}).setdefault(t,set()).add(iso)
-kinds={}
-for o in J: k,iso,_=o['i'].split('|',2); kinds.setdefault(iso,set()).add(k)
-for l,T in want.items():
-    ks=sorted(T)
-    for i in range(0,len(ks),25):
-        d=api(l,action='query',prop='revisions',rvprop='content|timestamp',rvslots='main',titles='|'.join(ks[i:i+25]),redirects=1).get('query',{}); time.sleep(1.5)
-        to={x['from']:x['to'] for x in d.get('normalized',[])+d.get('redirects',[])}; P={p['title']:p['revisions'][0] for p in d.get('pages',[]) if p.get('revisions')}
-        for t in ks[i:i+25]:
-            u=to.get(t,t); u=to.get(u,u)
-            if u not in P: continue
-            r=P[u]; raw_=r['slots']['main']['content']; txt=plain(raw_); ed=r['timestamp'][:10]; year=re.search(r'20(2[4-7])',t)
-            for iso in T[t]:
-                for k in kinds.get(iso,()):
-                    rx=re.compile('(?i)'+KW[k]); out=[]
-                    for x in re.split(r'\n|(?<=[.!?])\s+(?=[A-ZÀ-Ý])',txt):
-                        if 30<len(x)<700 and rx.search(x) and HEAD.search(x): out.append(x.strip()[:330])
-                    if out: D.setdefault(iso,{}).setdefault(k,[]).append([l,t,ed,out[:14]])
-    print(l,len(ks),len(D),int(time.time()-T0),flush=True)
-gzip.open('probe/wy.json.gz','wt').write(json.dumps(D,ensure_ascii=False))
+import urllib.error,io,pypdf,zipfile
+J=json.load(open("probe/mjobs.json")); D={'u':{},'w':{}}; R={}
+def raw(u,timeout=40,limit=90):
+    t=time.time(); p=up.urlsplit(u); u=up.urlunsplit((p.scheme,p.netloc,up.quote(p.path,safe="/%:@'(),"),up.quote(p.query,safe='=&%'),''))
+    for k in range(2):
+        try:
+            r=ur.urlopen(ur.Request(u,headers={'User-Agent':UA,'Accept':'*/*'}),timeout=timeout); b=b''
+            while True:
+                c=r.read1(65536)
+                if not c: break
+                b+=c
+                if len(b)>25000000 or time.time()-t>limit: break
+            return r.geturl(),r.headers.get('Content-Type') or '',b
+        except urllib.error.HTTPError as e:
+            if e.code!=429 and e.code<500: raise
+        except Exception:
+            if k: raise
+        time.sleep(15)
+    raise Exception('server error')
+def text(ct,b,u):
+    if b[:5]==b'%PDF-': return '\n'.join('[page]\n'+(p.extract_text(extraction_mode='layout') or '') for p in pypdf.PdfReader(io.BytesIO(b)).pages)
+    if b[:2]==b'PK': return re.sub(r'<[^>]+>','',re.sub(r'</w:(p|tc)>','\n',zipfile.ZipFile(io.BytesIO(b)).read('word/document.xml').decode()))
+    m=re.search(r'charset=([\w-]+)',ct); s=b.decode(m[1] if m else 'utf8','replace')
+    if 'html' not in ct: return s
+    links=sorted({a+' | '+re.sub(r'<[^>]+>|\s+',' ',t).strip()[:80] for a,t in re.findall(r'(?is)<a[^>]+href="([^"#]+)"[^>]*>(.*?)</a>',s) if re.search(r'(?i)deput|diput|member|membre|senat|sénat|mps?\b|نواب|أعضاء|شيوخ|list|composi',a+t)})
+    return '\n'.join(lines(s))+'\n\n[links]\n'+'\n'.join(links[:150])
+def grp(h,us):
+    for iso,u in us:
+        try:
+            if h not in R: R[h]=rob(u)
+            if not R[h](u): D['u'][u]=[iso,'robots']; continue
+            g,ct,b=raw(u); D['u'][u]=[iso,'ok',g,text(ct,b,u)[:900000]]
+        except Exception as e: D['u'][u]=[iso,'ERR '+repr(e)[:160]]
+        print(iso,u[:90],D['u'][u][1][:120],len(D['u'][u][-1]),flush=True); time.sleep(3)
+H={}
+for iso,u in J['u']: H.setdefault(up.urlsplit(u).netloc,[]).append((iso,u))
+def wiki():
+    for l,ts in J['w'].items():
+        for i in range(0,len(ts),20):
+            for k in range(4):
+                try: d=json.loads(one('https://%s.wikipedia.org/w/api.php?'%l+up.urlencode(dict(action='query',prop='revisions',rvprop='content|timestamp',rvslots='main',titles='|'.join(ts[i:i+20]),redirects=1,format='json',formatversion=2)),40,60)[1]).get('query',{}); break
+                except Exception as e: print(l,repr(e)[:80],flush=True); time.sleep(20*(k+1)); d={}
+            for p in d.get('pages',[]):
+                if p.get('revisions'): r=p['revisions'][0]; D['w'][l+':'+p['title']]=[r['timestamp'][:10],r['slots']['main']['content']]; print(l,p['title'],r['timestamp'][:10],len(r['slots']['main']['content']),flush=True)
+                else: print(l,'none',p['title'],flush=True)
+            time.sleep(3)
+T=[threading.Thread(target=grp,args=x,daemon=True) for x in H.items()]+[threading.Thread(target=wiki)]
+for t in T: t.start()
+for t in T: t.join(900)
+gzip.open('probe/m1.json.gz','wt').write(json.dumps(D,ensure_ascii=False))
