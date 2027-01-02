@@ -84,7 +84,31 @@ def wiki():
                 if p.get('revisions'): r=p['revisions'][0]; D['w'][l+':'+p['title']]=[r['timestamp'][:10],r['slots']['main']['content']]; print(l,p['title'],r['timestamp'][:10],len(r['slots']['main']['content']),flush=True)
                 else: print(l,'none',p['title'],flush=True)
             time.sleep(3)
-T=[threading.Thread(target=grp,args=x,daemon=True) for x in H.items()]+[threading.Thread(target=wiki)]
+def follow(iso,u,rx,depth=2,seen=None):
+    seen=seen if seen is not None else set()
+    try:
+        g,ct,b=raw(u); s=b.decode('utf8','replace'); H=re.findall(r'(?is)<a[^>]+href="([^"#]+)"[^>]*>(.*?)</a>',s)
+        D['u'].setdefault(u,[iso,'ok',g,text(ct,b,u)[:400000]]); print('F',iso,u[:110],len(H),flush=True)
+        for a,t in H:
+            a=up.urljoin(g,html.unescape(a))
+            if re.search(rx,a+' '+re.sub(r'<[^>]+>|\s+',' ',t)) and a not in seen and len(seen)<14 and a.startswith('http') and not re.search(r'facebook|twitter|whatsapp|t\.me',a):
+                seen.add(a); time.sleep(3)
+                if re.search(r'(?i)\.pdf',a):
+                    try: g2,c2,b2=raw(a); D['u'][a]=[iso,'ok',g2,text(c2,b2,a)[:900000]]; print('F pdf',a[:150],len(D['u'][a][3]),flush=True)
+                    except Exception as e: print('F ERR',a[:120],repr(e)[:120],flush=True)
+                elif depth>1: follow(iso,a,rx,depth-1,seen)
+                else: D['u'][a]=[iso,'link',re.sub(r'<[^>]+>|\s+',' ',t)[:120]]
+    except Exception as e: print('F ERR',u[:110],repr(e)[:140],flush=True)
+def gitdata():
+    import glob
+    p=subprocess.run(['git','clone','-q','--depth','1','https://github.com/frectonz/rep.et','/tmp/rep'],capture_output=True,text=True); print('clone',p.returncode,p.stderr[:200],flush=True)
+    for d,_,fs in os.walk('/tmp/rep'):
+        if '/.git' in d: continue
+        for f in fs:
+            q=os.path.join(d,f); z=os.path.getsize(q)
+            if z>15000 or re.search(r'(?i)licen|readme',f): print('G',q,z,flush=True)
+            if re.search(r'\.(json|csv|tsv|toml|sql|ya?ml)$',f) and 15000<z<6000000 and 'lock' not in f: D['u']['git:'+q]=['ETH','ok',q,open(q,encoding='utf8',errors='replace').read()]
+T=[threading.Thread(target=follow,args=x,daemon=True) for x in J.get('f',[])]+[threading.Thread(target=gitdata,daemon=True)]+[threading.Thread(target=grp,args=x,daemon=True) for x in H.items()]+[threading.Thread(target=wiki)]
 for t in T: t.start()
 for t in T: t.join(900)
-gzip.open('probe/m3.json.gz','wt').write(json.dumps(D,ensure_ascii=False))
+gzip.open('probe/m4.json.gz','wt').write(json.dumps(D,ensure_ascii=False))
