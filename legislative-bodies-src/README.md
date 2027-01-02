@@ -67,11 +67,19 @@ that cannot be read, or comes back shorter than its floor, keeps its last good c
 the House's is read each week, the Senate's is a scan dated 7 August 2023 and was typed out once, and both say so.
 `assemble.py` joins a committee that is on both a parliament's list and Parline, and keeps Wikidata's committees for a
 house whose own list was not read.
-Refuse automated reading (403), left alone: Uruguay, Chile's Senate, Mexico's Senate, Malta, Portugal, North Macedonia,
-Moldova, Iraq, Georgia, Malawi, Morocco's lower house. Certificate or timeout: Pakistan's National Assembly, Romania's
-Deputies, Zambia, Uganda, Nepal, Botswana, Eswatini, Zimbabwe, Jordan, Costa Rica, Panama, Egypt. No list found in the
-page as sent: Austria, Hungary, Slovakia, Montenegro, Albania, Guatemala, Tunisia, Canada's Senate, Latvia, Argentina's
-Senate, Kenya's Senate. Wikipedia's lists for Bangladesh and for Nigeria are out of date and not used.
+`data/committees_hand.json` holds the lists found once (2 January 2027: 60 lists, 1,112 committees, 52 countries), for houses
+the job cannot read: the address, the date of the source (`on`), the month to look again (`until`), the names as published,
+the chair only where the source is recent enough to trust, and `same`, which ties a name to Parline's English one. A list
+read each week always wins over one kept by hand. When `until` passes, the committees stay, the chairs are hidden and the run
+log says "to look up again". Best way to renew one: search the news in the country's language for the committees being formed.
+Refuse automated reading (403): Uruguay, Chile's Senate, Mexico's Senate, Malta, Portugal, North Macedonia, Moldova, Iraq,
+Georgia, Malawi, Morocco's lower house. Certificate or timeout: Pakistan's National Assembly, Romania's Deputies, Zambia,
+Uganda, Nepal, Botswana, Eswatini, Zimbabwe, Jordan, Costa Rica, Panama, Egypt. No list in the page as sent: Austria, Hungary,
+Slovakia, Montenegro, Albania, Guatemala, Tunisia, Canada's Senate, Latvia, Argentina's Senate, Kenya's Senate. Wikipedia's
+lists for Bangladesh and for Nigeria are out of date and not used. Partial in the hand file: both houses of Liberia, Eswatini's
+Senate, Austria's Federal Council. Still without a list: Uruguay, Yemen, North Macedonia, Portugal, Papua New Guinea, Palau,
+Barbados, Botswana, Algeria, Bhutan, Ethiopia (new house of October 2026), Iran, Bahrain, Namibia, Nicaragua, Tajikistan,
+Equatorial Guinea, Paraguay's Senate, Guinea-Bissau, and no sitting parliament in Afghanistan, Myanmar, Haiti, Kuwait and Sudan.
 Not tried or not written: Denmark (no end dates in its data), Finland, France, Germany, Italy, Switzerland, Brazil's Senate, Taiwan.
 
 ### Who chairs each committee
@@ -196,7 +204,7 @@ so `fetch_wikidata.py` asks for one class at a time and then reads properties 25
 | --- | --- | --- | --- |
 | Houses, presiding officers, clerks | 286 houses | IPU Parline's own list: all of it | none |
 | Sitting members | 45,365 (43,973 of 46,012 seats named, 96%) | seats in sitting parliaments; houses Parline marks suspended or replaced are not counted | the lists named under `members_hand.json` above; China's last 260; turn hand lists into weekly ones |
-| Committees | about 3,600 | 4,124 standing committees reported to Parline by sitting houses; counting no country above what it reports, 2,739 (66%) are on the map | more rows in `committee_pages.py`; Mexico's Senate, Austria, Eswatini, Liberia and Bangladesh are the largest gaps |
+| Committees | about 4,500 | 4,124 standing committees reported to Parline by sitting houses; counting no country above what it reports, about 3,540 (86%) are on the map | more rows in `committee_pages.py` or `data/committees_hand.json`; the countries still without a list are named above |
 | Party groups | about 6,000 with seats in about 947 legislatures, in the card of each house; 854 more with a point | Parline's per-house counts (1,478 groups in 198 national houses) | houses whose fact box has no list |
 | Officers below the speaker | about 2,500 from the fact boxes, about 2,180 committee chairs, 752 others (668 of them Spain); a deputy speaker named in about 230 of 286 national houses, a group leader, floor leader or whip in 91 | every committee chair, whip and deputy | group leaders in about 195 national houses, mostly where parliaments print no list; deputy speakers in about 55; chairs for the lists named above as not written; deputy chairs |
 | Staff offices | 107 | unknown | Wikidata only |

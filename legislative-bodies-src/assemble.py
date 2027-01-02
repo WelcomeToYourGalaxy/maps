@@ -311,30 +311,31 @@ if os.path.exists(RAW + '/official_committees.json'):
                 sub = (hs[0]['n'] if hs else (C[iso].get('par', {}).get('parl') or 'Both houses'))
             if r.get('parent'): sub += ' · ' + r['parent']
             E.append({'k': 'committee', 'n': r.get('en') or r['n'], 'local': r['n'] if r.get('en') else '', 'iso': iso, 'll': ll, 'how': 'parent', 'sub': sub, 'head': r.get('chair', ''), 'seats': r.get('members'),
-                      'web': r.get('web', ''), 'q': '', 'inc': '', 'so': r['src'], 'su': r['srcu'], 'kw': r.get('kind', ''), 'email': r.get('email', ''), 'read': r.get('read', rec['read'])})
+                      'web': r.get('web', ''), 'q': '', 'inc': '', 'so': r['src'], 'su': r['srcu'], 'kw': r.get('kind', ''), 'email': r.get('email', ''), 'read': r.get('read', rec['read']), **({'same': r['parline']} if r.get('parline') else {})})
 
 # Parline reports a handful of committees per house, in English, by subject. Where the parliament's own list has the same
 # committee, the two become one: the parliament's name, with Parline's subjects, chair and English name.
 SUBJ = [re.compile(x, re.I) for x in (
-    r"foreign|exterior|extérieur|étrang|buitenland|auswärtig|иностран|международн|vanjsk|خارجية|外務|εξωτερικ|väliskom|beynəlxalq|mambo ya nje",
-    r"defen[cs]|defensa|defesa|défense|оборон|obran|دفاع|安全保障|άμυν|riigikaitse|müdafiə|ulinzi",
-    r"financ|finanz|hacienda|finans|бюджет|финанс|المال|財務|οικονομικ|rahandus|bajeti",
-    r"human rights|derechos humanos|droits (de l.homme|humains)|прав[а]? человек|ljudsk|حقوق الإنسان|δικαιωμάτων|insan hüquq",
-    r"gender|equality|igualdad|wom[ae]n|mujer|femme|женщ|ravnopravn|المرأة|qadın|género",
-    r"youth|juventud|jeunesse|молод|mlad|الشباب|gənclər|jóven")]
+    r"foreign|exterior|extérieur|étrang|buitenland|auswärtig|иностран|международн|vanjsk|خارجية|外務|εξωτερικ|väliskom|beynəlxalq|mambo ya nje|politică extern|külügy|zunanj|zahraničn|ārlietu|međunarodn|পররাষ্ট্র|अन्तर्राष्ट्रिय|ต่างประเทศ|Արտաքին|xalqaro",
+    r"defen[cs]|defensa|defesa|défense|оборон|obran|دفاع|安全保障|άμυν|riigikaitse|müdafiə|ulinzi|apărare|honvéd|obramb|odbran|aizsardzīb|প্রতিরক্ষা|ทหาร|Պաշտպանության և|mudofaa",
+    r"financ|finanz|hacienda|finans|бюджет|финанс|المال|財務|οικονομικ|rahandus|bajeti|finanț|finanţ|finanč|pénzügy|finanš|অর্থ মন্ত্রণালয়|^अर्थ समिति|การเงิน|Ֆինանս|budjet|الموازنة",
+    r"human rights|derechos humanos|droits (de l.homme|humains)|прав[а]? человек|ljudsk|حقوق الإنسان|δικαιωμάτων|insan hüquq|drepturile omului|drepturilor omului|ľudské práv|cilvēktiesīb|मानवअधिकार|สิทธิมนุษยชน|Մարդու իրավունք",
+    r"gender|equality|igualdad|wom[ae]n|mujer|femme|женщ|ravnopravn|المرأة|qadın|género|egalitatea de şanse|महिला|মহিলা|สตรี",
+    r"youth|juventud|jeunesse|молод|mlad|الشباب|gənclər|jóven|tineret|mládež|mladin|যুব|เยาวชน|yoshlar")]
 merged = 0
 for e in [e for e in E if e['k'] == 'committee' and e.get('pl') and e['iso'] in OFFICIAL]:
     own = [o for o in E if o['iso'] == e['iso'] and o['k'] == 'committee' and o.get('so') and not o.get('pl') and not o.get('themes') and (o['sub'].split(' · ')[0] == e['sub'] or len(CH.get(e['iso'], [])) == 1)]
     topic = lambda n: set(norm(n).split()) - {'committee', 'standing', 'select', 'portfolio', 'permanent', 'commission', 'on', 'of', 'the', 'and', 'for', 'affairs', 'house', 'senate'}
-    hit = [o for o in own if topic(o['n']) and topic(o['n']) == topic(e['n'])]
+    hit = [o for o in E if o.get('same') == e['n'] and o['iso'] == e['iso'] and (o['sub'].split(' · ')[0] == e['sub'] or len(CH.get(e['iso'], [])) == 1)] or [o for o in own if topic(o['n']) and topic(o['n']) == topic(e['n'])]
     if not hit:
         k = [i for i, x in enumerate(SUBJ) if x.search(e['n'])]
         hit = [o for o in own if k and [i for i, x in enumerate(SUBJ) if x.search(o['n'])] == k]
     if len(hit) < 1: continue
     o = min(hit, key=lambda o: len(o['n'])); merged += 1; E.remove(e)
-    o['themes'] = e.get('themes', []); o['head'] = o['head'] or e['head']; o['seats'] = o['seats'] or e['seats']; o['web'] = o['web'] or e['web']
+    o['themes'] = sorted({*(o.get('themes') or []), *e.get('themes', [])}); o['head'] = o['head'] or e['head']; o['seats'] = o['seats'] or e['seats']; o['web'] = o['web'] or e['web']
     if e.get('fan'): o['fan'] = e['fan']
     if not o['local'] and norm(o['n']) != norm(e['n']) and not topic(o['n']) & topic(e['n']): o['local'] = o['n']; o['n'] = e['n']
+for e in E: e.pop('same', None)
 for e in E:      # Parline numbers people who share a name ("Ibou Gueye 002"), and once gives a placeholder for a name
     if e['k'] == 'committee' and e['head']: e['head'] = re.sub(r' 00\d\b', '', '' if re.match(r'(Fem|M)ale \d', e['head']) else e['head'])
 print('committees on both the parliament\'s own list and Parline, made one:', merged)

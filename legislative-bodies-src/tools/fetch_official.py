@@ -148,6 +148,27 @@ def ltu():
 ADAPTERS = {'GBR': gbr, 'GBR-SCT': sco, 'NOR': nor, 'BRA': bra, 'POL': pol, 'ISR': isr, 'CHL': chl, 'NLD': nld, 'ISL': isl, 'USA': usa, 'LTU': ltu}
 committee_pages.get = get
 ADAPTERS.update(committee_pages.ADAPTERS)
+# Lists found once, in the press, a decree or a page that cannot be read by the weekly job (data/committees_hand.json):
+# [{iso, house, src, url, on (date of the source), until (month to look again), rows: [[name, chair?]],
+# same: {Parline's name for a committee: its name in rows}, where the two would not be recognised as one}]
+HAND = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'committees_hand.json')
+def hand(out, today):
+    """Adds the lists kept by hand for the houses no adapter reads. A chair is not shown once the list is due again."""
+    low = lambda s: (s or '').lower()
+    live = {(r['iso'], low(r.get('house'))) for d in out.values() for r in d['rows'] if not r.get('body')}
+    add, due = {}, []
+    for x in json.load(open(HAND)):
+        h = low(x['house'])
+        if any(i == x['iso'] and (h in l and l if h else not l) or i == x['iso'] and l and l in h for i, l in live): continue
+        late = x['until'] <= today[:7]
+        if late: due.append('%s %s' % (x['iso'], x['house']))
+        day = time.strptime(x['on'], '%Y-%m-%d')
+        src = '%s, %s' % (x['src'], ('read ' if x['src'].startswith('The parliament') or x['on'] >= '2026-12-31' else '') + '%d %s' % (day.tm_mday, time.strftime('%B %Y', day)))
+        d = add.setdefault('hand-%s-%s' % (x['iso'], x['house']), {'read': x['on'], 'rows': []})
+        same = {v: k for k, v in x.get('same', {}).items()}
+        d['rows'] += [{'iso': x['iso'], 'house': x['house'], 'n': r[0], 'chair': r[1] if len(r) > 1 and not late else '', 'web': '', 'src': src, 'srcu': x['url'], 'read': x['on'], **({'parline': same[r[0]]} if r[0] in same else {})} for r in x['rows']]
+    out.update(add)
+    print('committee lists kept by hand:', len(add), 'with', sum(len(d['rows']) for d in add.values()), 'committees; to look up again:', ', '.join(due) or 'none', flush=True)
 def main():
     path = RAW + '/official_committees.json'
     old = json.load(open(path)) if os.path.exists(path) else {}
@@ -162,13 +183,17 @@ def main():
             else: print(key, 'not read (%s)' % str(e)[:120], flush=True)
     try: committee_chairs.fill(out)
     except Exception as e: print('chairs not read:', str(e)[:200], flush=True)
+    try: hand(out, today)
+    except Exception as e:
+        print('lists kept by hand not read:', str(e)[:200], flush=True)
+        out.update({k: v for k, v in old.items() if k.startswith('hand-')})
     # a chair that could not be read today stays for a while: the page is asked again next week
     for key, d in out.items():
         was = {(r.get('house'), r['n']): r for r in (old.get(key) or {}).get('rows', [])}
         for r in d['rows']:
             o = was.get((r.get('house'), r['n'])) or {}
             if r.get('chair'): r['seen'] = today
-            elif o.get('chair') and o.get('seen', '') > time.strftime('%Y-%m-%d', time.gmtime(time.time() - 35 * 86400)): r['chair'] = o['chair']; r['seen'] = o['seen']
+            elif not key.startswith('hand-') and o.get('chair') and o.get('seen', '') > time.strftime('%Y-%m-%d', time.gmtime(time.time() - 35 * 86400)): r['chair'] = o['chair']; r['seen'] = o['seen']
     print('committees', sum(len(d['rows']) for d in out.values()), 'with a chair', sum(bool(r.get('chair')) for d in out.values() for r in d['rows']), flush=True)
     json.dump(out, open(path, 'w'), ensure_ascii=False)
 if __name__ == '__main__': main()
