@@ -16,6 +16,10 @@ Rebuild: `python3 build.py`, which writes `../uap.html`.
 - `figures.py`: founding years and headcounts found in round twelve, laid over the entries after `prose.py`. A whole agency's or company's staff goes in the wording only and never sizes a marker.
 - `checked.py`: corrections from reading the older entries against their sources, laid over the entries after `figures.py`
 - `latest.py`: founding years, headcounts and replacement sources found in round fourteen, laid over the entries last
+- `connect.py`: who paid for, founded, worked for or investigated whom, one line for each connection with the source it rests on
+- `sorts.py`: the types of UFO, their texts, sources and credited pictures
+- `typepoints.py`, `data/types.json`, `../uap-types/`: sorts every drawn report into the types and writes one file of positions for each. Run it with the path of culprits-tiles-more after that repo's corrections change
+- `data/uso.json`: reports of objects in, entering or leaving the water. A radius above zero means that only an area is known
 - `scores.py`: yearly money, the size score and the influence score for the colour and size choices
 - `prose.py`: the text shown in each entry's box. Change it together with the facts in the entry
 - `locate.py`, `regions.py`: work out where each UFOSINT report happened. Writes `data/places.json` (counts), `data/located.json` (not kept in git) and `ufosint/corrections.json` for the culprits-tiles-more repo, which draws the circles. Run it again for each UFOSINT release
