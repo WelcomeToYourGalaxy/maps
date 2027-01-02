@@ -325,3 +325,209 @@ wr('SSD', 'admin_det', 'The secret service can lock up anybody', [
  'South Sudan\'s national security service may arrest people without a warrant, and a law of 2024 confirmed that. In March 2025 it and the army\'s own spies took at least 22 members of the opposition and told nobody where they were. They also put the vice-president, Riek Machar, under house arrest.',
  'Machar is now on trial for murder and treason. By December 2026 the court had sat 133 times, and the judge had to warn the soldiers not to keep the public out. The seven people on trial with Machar are in the cells of the secret service itself. A prison run by the people who arrest you has no one to complain to, so a family should get a lawyer to ask the court, and not the guards, for a visit.'], 'South Sudan', 'south-sudan',
  ['Radio Tamazuj, Court warns security forces against intimidating Machar trial attendees (4 December 2026)', 'https://www.radiotamazuj.org/en/news/article/court-warns-security-forces-against-intimidating-machar-trial-attendees'])
+
+# ---------------------------------------------------------------- third batch (2 January 2027)
+AM = lambda nm, url: ['Amnesty International, annual report on %s' % nm, 'https://www.amnesty.org/en/location/%s/' % url]
+IQ = ['Hathalyoum, on the findings of the Justice Network for Prisoners in Iraq (31 December 2026)', 'https://en.hathalyoum.net/articles/314049']
+o('IRQ', 'death', 'Nearly 12,000 people waiting to be hanged', [
+ 'According to the Justice Network for Prisoners, which visited 30 places of detention in 2026, 11,991 people in Iraq have a death sentence that the state has not yet carried out. Iraq executed 29 people during the year. Its courts handed down 554 new death sentences.',
+ 'An amnesty law has let 44,484 people out, so a sentence here is not always final. If a relative was convicted years ago, ask a lawyer whether the amnesty covers the case.'], IQ)
+o('IRQ', 'deaths', 'At least 400 deaths in prison in a year', [
+ 'According to the Iraqi Observatory for Human Rights, at least 400 people died in Iraq\'s prisons in 2025, and it links the deaths to torture, neglect and overcrowding. Officials closed 140 of the cases without saying what the cause was. Nearly 67,000 people were living in space for 25,000.',
+ 'A death certificate that names no cause helps only the prison. Families can ask for a doctor to examine the body, and it has to happen before the burial.'],
+ ['964media, on the report of the Iraqi Observatory for Human Rights (25 May 2026)', 'https://en.964media.com/47876/'], IQ)
+CD = H('Democratic Republic of Congo', 'democratic-republic-of-congo')
+o('COD', 'death', 'Death sentences by the hundred, and no lawyer', [
+ 'In 2024 the Democratic Republic of Congo ended its long pause on executions. Courts sentenced 122 people to death in 2023, over 480 in 2024 and 344 in 2025. The group Together Against the Death Penalty and its Congolese partners found at least 950 people on death row, and some of them did not know that they had been sentenced to die. Nobody has confirmed an execution so far.',
+ 'Many of the trials are over quickly, and the accused often has no lawyer. In September 2025 a military court sentenced the former president Joseph Kabila to death. He was not there, and nobody defended him. An appeal is out of reach without a lawyer or money, so the first hearing is the one that counts.'],
+ ['Africanews, Death sentences soar in DR Congo after moratorium lifted (22 April 2026)', 'https://www.africanews.com/2026/04/22/death-sentences-soar-in-dr-congo-after-moratorium-lifted-report-warns/'], CD)
+o('COD', 'admin_det', 'Camps run by the M23', [
+ 'The armed group M23, which Rwanda backs, holds large parts of the east of the Democratic Republic of Congo. United Nations investigators found that it took thousands of civilians by force and kept them in camps. There it made them work on hardly any food. Guards beat people and sexually abused them, and killed some.',
+ 'None of these people saw a judge, and no court in the area can order the M23 to let them go. It also locks up journalists and others who criticise it. Relatives who know a name and a date should give them to the United Nations or to a human rights group, because that record may be the only one.'], CD)
+o('SYR', 'investig', '1,400 dead, and sixteen people on trial', [
+ 'In March 2025 government forces and armed groups on their side killed civilians in the Alawite towns on Syria\'s coast. Syria\'s own commission counted more than 1,400 dead. It named 298 people who may have attacked Alawite civilians, and 265 who may have attacked government forces. Sixteen people went on trial in Aleppo, eight from each side.',
+ 'The first verdicts came in September 2026. One soldier got 20 years for murder, and his brother asked why no commander was in the dock. There are films of some of the killings, and survivors say that people whose faces are in them are still free. Anyone who has such a film should keep the original file, because a copy from social media loses the date and the place.'],
+ ['New Lines Magazine, Syria Hands Down Sentences in 2025 Coastal Massacres Trial', 'https://newlinesmag.com/spotlight/syria-hands-down-sentences-in-2025-coastal-massacres-trial/'], H('Syria', 'syria'))
+SYC = ['Human Rights Watch, Northeast Syria: Camp Closures Leave Thousands Stranded (23 February 2026)', 'https://www.hrw.org/news/2026/02/23/northeast-syria-camp-closures-leave-thousands-stranded']
+o('SYR', 'children', 'Boys held for what their parents joined', [
+ 'For years the camps of al-Hol and Roj in north-east Syria held families of suspected Islamic State members, most of them children, and no court had ordered it. Al-Hol closed in February 2026, in chaos. Roj still held 2,300 foreign women and children at that time. Women there say that guards raid the tents at night and take boys from the age of 11 away from their mothers.',
+ 'American forces also moved 5,700 men and boys from prisons there to Iraq for trial. Iraq\'s judges say that 157 of them are under 18. Many countries have left their own citizens in Roj, so families abroad do better to press their own government than anyone in Syria.'], SYC)
+o('LBN', 'investig', 'Six years to an indictment for the port blast', [
+ 'On 4 August 2020 a store of ammonium nitrate blew up in the port of Beirut and killed more than 200 people. It had been lying there since 2013. Politicians refused to answer the judge, Tarek Bitar, and sued to have him removed. In 2023 the chief prosecutor set the detained suspects free and the investigation stopped for two years.',
+ 'In December 2026 Bitar finally published the indictment, the paper that sends people to trial. He ordered the arrest of a former prime minister, a former army chief and a former head of security, among others. Nobody has been tried yet. A parliament that wants to can still slow it down, because the case of the former president Michel Aoun goes there first.'],
+ ['The New Arab, What does Lebanon\'s landmark Beirut port blast indictment mean?', 'https://www.newarab.com/analysis/what-does-lebanons-landmark-beirut-port-blast-indictment-mean'], H('Lebanon', 'lebanon'))
+o('YEM', 'incommunicado', 'Aid workers taken, and now facing death', [
+ 'The Houthis rule the north of Yemen, and since May 2024 they have seized more than 100 people who worked for the United Nations or for aid groups. In October 2026 at least 72 United Nations staff were still inside, all of them Yemeni. Most have seen neither their family nor a lawyer.',
+ 'In August 2026 the Houthis sent at least eight of them to a special court for spying, and that charge carries the death penalty. One has stomach cancer. Some families say that the confessions came after torture. The government side and the forces that the Emirates backed have made people disappear as well, so it is no safer to be arrested in the south.'],
+ ['Amnesty International, Yemen: Huthis Prosecute UN, Civil Society Staff (6 October 2026)', 'https://www.amnesty.org/en/latest/news/2026/10/yemen-huthis-prosecute-un-civil-society-staff/'], H('Yemen', 'yemen'))
+o('YEM', 'gay', 'Nine people sentenced to death in one trial', [
+ 'In January 2024 a Houthi court tried 32 men together on sodomy charges, and sentenced nine of them to death. Others were to be flogged in public or jailed for up to ten years. Human Rights Watch calls the trial unfair and the charges dubious.',
+ 'The law behind it is the law of the whole country. It sets 100 lashes and a year in prison for a man who is not married, and death by stoning for one who is.'], H('Yemen', 'yemen'))
+GW = ['Amnesty International, Gulf states: More than 1,000 arrested in sweeping war-related crackdown on expression (June 2026)', 'https://www.amnesty.org/en/latest/news/2026/06/gulf-states-more-than-1000-arrested-in-sweeping-war-related-crackdown-on-expression/']
+o('QAT', 'status_crimes', '313 arrests in ten days over videos', [
+ 'During the war in the region in early 2026 Qatar arrested 313 people between 28 February and 9 March. They had filmed something, shared a video, or posted what the police called misleading information. The law it uses, from 2014, punishes anything online that harms "social values".',
+ 'Nobody can know in advance what that covers. Forwarding a film can be enough. If you live there, do not send on pictures of an attack or of soldiers, even to your family.'], GW)
+o('KWT', 'unequal', 'Citizens one day, stateless the next', [
+ 'Kuwait has taken the nationality of more than 71,000 people since March 2024, by one count up to April 2026. That is over four in every hundred of its citizens. About 31,700 of them were women who had become Kuwaiti by marriage. When one person loses it, so do the children and grandchildren who got it through them.',
+ 'The state does it by decree, and no judge looks at it first. People lose state payments and the vote, and some now have no nationality at all. Women carry most of it, since men rarely become Kuwaiti by marriage. Anyone who gave up another passport to become Kuwaiti should ask that country whether it will take them back.'],
+ ['New Lines Magazine, Kuwait Is Stripping Its People of Citizenship at an Unprecedented Rate', 'https://newlinesmag.com/essays/kuwait-is-stripping-its-people-of-citizenship-at-an-unprecedented-rate/'], AM('Kuwait', 'middle-east-and-north-africa/middle-east/kuwait/report-kuwait'))
+o('KWT', 'status_crimes', 'Sentenced for a post about the war', [
+ 'In April and May 2026 courts in Kuwait ruled against 204 people over what they had said about the war in the region. One person got ten years and one got five. Another 23 got three years. The courts suspended most of the sentences, which means that people go to prison only if they do it again.',
+ 'A new law of 2026 allows up to ten years for "false rumours" about the army. A suspended sentence works as a gag, because the next post can put you inside.'], GW)
+o('OMN', 'status_crimes', 'Four years for calling the government corrupt', [
+ 'In June 2025 Mohammed Ali Al-Bar\'ami wrote on X that Oman\'s government was corrupt. The police came two days later. By the end of July a court in Salalah had given him four years in prison and a fine of about 13,000 dollars, and ordered him to close his accounts.',
+ 'Since February 2025 the state may also take the nationality of anybody who offends the country or the Sultan. So one sentence on your phone can cost you your freedom and your passport. Police also took Salem Al-Salti in August 2025 after he wrote about unemployment, and did not say where he was.'],
+ AM('Oman', 'middle-east-and-north-africa/middle-east/oman/report-oman'))
+KP = H('North Korea', 'north-korea')
+o('PRK', 'death', 'Executed for passing on a television series', [
+ 'North Korea can put a person to death for handing out foreign films or music. According to the Transitional Justice Working Group, which talked to hundreds of people who had escaped, executions and death sentences more than doubled in the five years after the border closed in January 2020. Nearly three in four executions took place in public.',
+ 'It is hard to get out now. Guards on the northern border reportedly still have orders to shoot anyone who crosses. Over 1,000 people reached South Korea in 2019, and only 96 in the first half of 2025.'],
+ ['Taipei Times, North Korea executions rose dramatically in pandemic: report (29 April 2026)', 'https://www.taipeitimes.com/News/world/archives/2026/04/29/2003856453'], KP)
+o('PRK', 'admin_det', 'Camps for up to 65,000 political prisoners', [
+ 'According to the Korea Institute for National Unification, which the South Korean state pays for, North Korea runs four camps for political prisoners. It puts the number of people inside at between 53,000 and 65,000. The estimate rests on satellite pictures and on what escaped people remember, because no outsider has ever been let in.',
+ 'People land there for disobeying an order of Kim Jong Un, or for practising a religion. In 2013 the same institute counted more, up to 120,000. It does not think that the fall means better treatment.'],
+ ['The Korea Times, North Korea operating 4 political prison camps with up to 65,000 detainees (17 October 2025)', 'https://www.koreatimes.co.kr/foreignaffairs/northkorea/20251017/n-korea-operating-4-political-prison-camps-with-up-to-65000-detainees-report'])
+o('KOR', 'migrants', 'Fourteen months in an airport', [
+ 'A man from Congo landed at Incheon airport in 2020 and asked for asylum. South Korea would not take his claim, because he was only changing planes. He lived in the transit area for 14 months, through the worst of the pandemic.',
+ 'In April 2026 the United Nations Human Rights Committee ruled that this was arbitrary detention, which means being locked up without a proper legal reason. It told South Korea to pay him. Korean courts have since said that passengers in transit may apply. So if an officer at the gate refuses your claim, ask for the refusal in writing and call a lawyer before you board anything.'],
+ ['The Korea Times, UN finds Korea violated rights of Congolese asylum seeker held 14 months at airport (3 April 2026)', 'https://www.koreatimes.co.kr/southkorea/society/20260403/un-finds-korea-violated-rights-of-congolese-asylum-seeker-held-14-months-at-airport'])
+
+# ---------------------------------------------------------------- Africa, third batch
+NE = H('Niger', 'niger')
+o('NER', 'admin_det', 'A president locked up for three years', [
+ 'Soldiers took power in Niger in July 2023. They have held the president, Mohamed Bazoum, and his wife in a wing of the palace ever since. He has never seen a judge, and his family has not been let in once. The soldiers said that he would stand trial for treason, and no case has opened.',
+ 'In February 2025 United Nations experts called it arbitrary detention. They said the same in 2026 about Moussa Tchangari, a campaigner whom men took from his home in December 2024. He is in a high-security prison in Filingué and could face the death penalty. If this can be done to a president, a market trader has little to fall back on.'],
+ ['Africanews, Lawyers call for former president to be freed three years after coup (25 July 2026)', 'https://www.africanews.com/2026/07/25/lawyers-call-for-former-president-to-be-freed-three-years-after-coup/'],
+ ['ActuNiger, on the call to free Moussa Tchangari (December 2026, in French)', 'https://actuniger.com/societe/niger-apres-deux-ans-de-detention-la-fidh-appelle-les-autorites-a-liberer-moussa-tchangari.html'], NE)
+SD = H('Sudan', 'sudan')
+o('SDN', 'death', 'Death sentences for having stayed behind', [
+ 'When the army takes a town back from the Rapid Support Forces, or RSF, it goes after the people who stayed. Courts sentenced at least 108 people to death in the first half of 2025, mostly for helping the RSF. Rights groups say that hundreds of women have been locked up on this charge, and that at least 25 were sentenced to death.',
+ 'Khadamallah Mousa Abdelghani was training to be a lawyer. Her relatives say that she taught children and carried water through the checkpoints. A court sentenced her to death in August 2025, and on appeal it became 20 years. People who stayed were mostly too poor to leave. One man told Human Rights Watch that an officer made him unlock his phone and used old pictures of a protest against him, so look at what is on yours.'],
+ ['Human Rights Watch, Sudan: Arbitrary Detention by Army, Security Forces (7 April 2026)', 'https://www.hrw.org/news/2026/04/07/sudan-arbitrary-detention-by-army-security-forces'],
+ ['Sudan Tribune, Sudan courts sentence women over alleged RSF collaboration', 'https://sudantribune.com/article/318873'])
+o('SDN', 'torture', 'Torture and hunger in the RSF\'s jails', [
+ 'In March 2025 reporters found what may be the graves of around 500 people north of Khartoum, next to a base of the Rapid Support Forces, or RSF. People who got out of the cells there spoke of torture and starvation. United Nations investigators say that its fighters beat and shot prisoners in Omdurman.',
+ 'The same investigators say that both sides have tortured and killed civilians whom they held. Neither army lets anyone independent see the cells. So the lists that relatives and local volunteers keep are often the only proof that a person was taken.'], SD)
+o('CAF', 'pretrial', 'A prison three times too full, mostly of people without a verdict', [
+ 'Ngaragba is the main prison of the Central African Republic. According to Amnesty International it was at 329 per cent in 2025, which means more than three people in the space for one. Over 65 per cent of them had not been tried.',
+ 'A foreign aid researcher, Joseph Figueira Martin, spent 682 days locked up in the country until April 2026. His case had the European Parliament behind it. Most people in Ngaragba have nobody like that, and a file can sit there simply because no one asks about it.'],
+ AM('the Central African Republic', 'africa/west-and-central-africa/central-african-republic/report-central-african-republic'),
+ ['Protect Humanitarians, on the release of Joseph Figueira Martin (April 2026)', 'https://protecthumanitarians.org/en/protect-humanitarians-welcomes-with-immense-relief-the-release-of-joseph-figueira-martin-after-681-days-of-arbitrary-detention-in-the-central-african-republic/'])
+o('SOM', 'special_courts', 'Soldiers who sentence civilians to death', [
+ 'Military courts in Somalia try civilians, and they can pass a death sentence. On 11 November 2026 nine men were executed in Hargeisa, in Somaliland, after murder trials in a military court. The United Nations said that those trials fell short of a fair hearing.',
+ 'A military judge takes orders from the army, so the side that accuses you also picks who decides. Days later Somalia backed a call at the United Nations for a pause on executions. Until that pause is real, a family should look for a lawyer before the first hearing.'],
+ ['United Nations Human Rights Office, Somalia: Recent executions in Hargeisa deeply disturbing (18 November 2026)', 'https://www.ohchr.org/en/statements-and-speeches/2026/11/somalia-recent-executions-hargeisa-deeply-disturbing'],
+ ['Somali News Today, Somalia backs UN moratorium on executions, days after Somaliland executes nine', 'https://ftlsomalia.com/somalia-backs-un-moratorium-on-executions-days-after-somaliland-executes-nine/'], H('Somalia', 'somalia'))
+wr('AGO', 'protest', 'At least 30 dead after a taxi strike', [
+ 'In July 2025 taxi drivers in Angola went on strike over the price of diesel, and the anger spread. The government itself counted 30 dead, 277 injured and over 1,200 arrested in three days. The opposition party UNITA counted at least 90 dead.',
+ 'A year later no official had been charged and no report explained the deaths. The courts were quick with the protesters, and convicted hundreds. That tells you whom the system is built to punish. If you were hurt, get the hospital to write down a gunshot wound as a gunshot wound.'], 'Angola', 'angola',
+ ['Friends of Angola, One Year After the July 2025 Massacre', 'https://friendsofangola.org/angola-one-year-after-the-july-2025-massacre-truth-justice-and-accountability-remain-unfulfilled/'])
+o('TCD', 'special_courts', 'One mass trial, and 65 people still inside', [
+ 'In August 2025 a court in Chad sentenced Succès Masra, the leader of the opposition, to 20 years. Dozens of others were convicted with him over killings in the village of Mandakao. In August 2026 the president pardoned Masra and eight more politicians.',
+ 'According to Human Rights Watch, 65 people from the same trial are still in prison for 20 years, and some may have died there. They are not famous, so nobody bargained for them. A pardon does not clear a name either: Masra keeps his record, and it bars him from standing for president.'],
+ ['Human Rights Watch, Chad: Political Opponents Freed (August 2026)', 'https://www.africa-newsroom.com/press/chad-political-opponents-freed?lang=en'], H('Chad', 'chad'))
+TG = AM('Togo', 'africa/west-and-central-africa/togo/report-togo')
+o('TGO', 'torture', 'Fourteen protesters with doctors\' notes, and no investigation', [
+ 'Togo arrested at least 81 people over the protests of 5 and 6 June 2025. Fourteen of them say that they were tortured in the cells, and medical certificates back them up. They complained to the military court. By the end of the year nobody had looked into it.',
+ 'The complaint had to go to a court that belongs to the army. It is still worth seeing a doctor the day you get out, and keeping the original certificate at somebody else\'s house.'], TG)
+o('TGO', 'protest', 'Bodies in the rivers after a protest', [
+ 'At the end of June 2025 people in Lomé went into the streets again. Togolese groups reported seven dead, with bodies found in the city\'s rivers. The prosecutor announced an investigation into five of the deaths in July. Amnesty International could find no public word on how far it got.',
+ 'When a state says that it is investigating and then goes quiet, the families have to keep asking. Written questions to the prosecutor leave a trail that a court outside Togo can use later.'], TG)
+o('GIN', 'vanish', 'Taken by soldiers, and never seen again', [
+ 'On 9 July 2024 men took Oumar Sylla, known as Foniké Mengué, and Mamadou Billo Bah from a house in Conakry. Both campaigned for an end to army rule in Guinea. A third man was let go the next day. He said that special forces had taken them to an island and tortured them. The government denies holding them.',
+ 'The journalist Habib Marouane Camara vanished in December 2024, and there was still no trace of him two years later. In November 2025 men seized five relatives of a singer who lives abroad. Four of them were children, and only the youngest came back. So speaking out from exile does not keep your family safe.'],
+ ['Amnesty International, Guinea: Two Years After the Enforced Disappearance of FNDC Activists (9 July 2026)', 'https://www.amnestyusa.org/press-releases/guinea-two-years-after-the-enforced-disappearance-of-fndc-activists-abductions-and-disappearances-continue-with-impunity/'],
+ ['allAfrica and RFI, on Habib Marouane Camara (December 2026, in French)', 'https://fr.allafrica.com/stories/202612140224.html'])
+o('SEN', 'gay', 'Ten years in prison, and a wave of arrests', [
+ 'In March 2026 Senegal\'s parliament doubled the longest sentence for gay sex to ten years. Nobody voted against it. Speaking up for gay people can now bring seven years. One Senegalese group counted 212 arrests from February to July 2026.',
+ 'The police charged 82 people with passing on HIV, and a court threw those charges out in August. It had been enough to make people scared of the clinic. A 24-year-old got six years in April. Police look for proof on phones, so use a code to lock yours, and not a fingerprint.'],
+ ['Human Rights Watch, Senegal: Brutal Crackdown Violates LGBT People\'s Rights (12 October 2026)', 'https://www.hrw.org/news/2026/10/12/senegal-brutal-crackdown-violates-lgbt-peoples-rights'])
+o('SEN', 'overcrowd', 'Three prisoners in the space for one', [
+ 'According to Amnesty International, Senegal had 15,267 people in its prisons in August 2025 and 4,924 places to put them. That is three people for every place.',
+ 'In a cell like that people sleep in turns, and one person with tuberculosis is everybody\'s problem. The state fills the cells faster than it can build new ones. Every arrest over a post or a protest takes up space there too.'],
+ AM('Senegal', 'africa/west-and-central-africa/senegal/report-senegal'))
+o('MWI', 'women', 'Jailed for fighting back', [
+ 'In 2025 the Clooney Foundation for Justice looked at 63 women whom Malawi held for serious violent crimes. At the time of the crime, 27 of them had been defending themselves against a man\'s violence.',
+ 'Courts tend to ask why she did not leave. A lawyer can only raise the years of beating if somebody tells them about it, and many women are too ashamed or too scared to. If you are helping a woman in this spot, write down the dates and the names of neighbours who heard it.'],
+ AM('Malawi', 'africa/southern-africa/malawi/report-malawi'))
+o('SWZ', 'migrants', 'Held in prison for another country', [
+ 'The United States flew five men to Eswatini in July 2025, ten more people in October and four in March 2026. None of them came from there, and they had committed no crime there. Eswatini put them in the Matsapha prison all the same.',
+ 'Lawyers fought for about nine months to be let in. In April 2026 the Supreme Court said that they must be. Amnesty International points out that the men are still locked up, and that the government has not said under which law. A person in this position should ask a lawyer to put exactly that question to a judge.'],
+ ['Amnesty International, Eswatini: Supreme Court ruling on legal access offers limited relief for US deportees (10 April 2026)', 'https://www.amnesty.org/en/latest/news/2026/04/eswatini-supreme-court-ruling-on-legal-access-offers-limited-relief-for-us-deportees/'])
+o('BEN', 'special_courts', 'A special court that tries reporters', [
+ 'Benin set up a special court, known as CRIET, for terrorism and big economic crimes. It goes after journalists as well. In July 2025 agents brought the editor Hugues Sossoukpè over from Abidjan, in Côte d\'Ivoire. The charges include rebellion and praising terrorism.',
+ 'In August 2026 a judge refused to let him wait for the trial at home. So he had spent more than a year in prison with no verdict. Crossing a border does not protect a reporter if the neighbouring state hands them over.'],
+ ['Wikipedia, Hugues Comlan Sossoukpè', 'https://en.wikipedia.org/wiki/Hugues_Comlan_Sossoukp%C3%A8'],
+ AM('Benin', 'africa/west-and-central-africa/benin/report-benin'))
+o('CIV', 'protest', 'More than a year in jail for a banned march', [
+ 'Côte d\'Ivoire banned gatherings before its election in October 2025 and sent out 44,000 police and soldiers. They arrested more than 1,600 people. Some got three years in prison without ever having a lawyer. Three of the people whom Amnesty International found inside were pregnant.',
+ 'In November 2026 the government let 234 people go, because it did not have enough evidence to try them. They had lost more than a year. If you plan to march, sort out a lawyer\'s number first, and remember that the sentence can come within days.'],
+ ['Amnesty International, Côte d\'Ivoire: Pregnant women among those detained without cause (10 March 2026)', 'https://www.amnesty.org/en/latest/news/2026/03/cote-divoire-women-detained-without-cause/'],
+ ['allAfrica, on the release of 234 people (26 November 2026, in French)', 'https://fr.allafrica.com/stories/202611260191.html'])
+o('GNQ', 'vanish', 'A campaigner moved to another prison, and then silence', [
+ 'Police in Equatorial Guinea arrested the campaigner Joaquín Elo Ayeto on 1 August 2024. Two weeks later he was moved from the Black Beach prison in Malabo to Oveng Azem, on the mainland. At the end of 2025 his family still did not know what had become of him.',
+ 'Julio Obama, an opposition activist who was allegedly kidnapped in South Sudan, died in Oveng Azem in 2023. So a transfer there is bad news. A family should ask in writing where the person is, and send a copy to an embassy or the United Nations, because the prison will not answer by itself.'],
+ ['Amnesty International, annual report on Equatorial Guinea', 'https://www.ecoi.net/en/document/2139285.html'])
+
+# ---------------------------------------------------------------- Americas and Pacific, third batch
+DO = AM('the Dominican Republic', 'americas/central-america-and-the-caribbean/dominican-republic/report-dominican-republic')
+o('DOM', 'pretrial', 'Most prisoners have had no trial', [
+ 'More than 60 per cent of the roughly 26,000 prisoners in the Dominican Republic have not been convicted, the Associated Press reported in February 2025. La Victoria was built for 2,100 people and held more than 7,000. A fire there killed 11 of them the year before.',
+ 'The constitution calls detention before a trial exceptional. The law has six other ways to make sure that somebody turns up, bail among them, and judges pass over them. About 2,700 people were inside only because the courts were behind. Ask the lawyer to name one of the other measures at the first hearing, and to say why it would be enough.'],
+ ['Associated Press, Dominican officials cram thousands of inmates facing no charges into overcrowded prisons (19 February 2025)', 'https://thepublicsradio.org/npr/dominican-officials-cram-thousands-of-inmates-facing-no-charges-into-overcrowded-prisons/'])
+o('DOM', 'migrants', 'A thousand people a day put over the border', [
+ 'The Dominican Republic deported about 380,000 people in 2025, nearly all of them to Haiti. In the first seven months of 2026 it was another 226,500, or about a thousand a day. Hardly anybody gets to see a judge first.',
+ 'Since April 2025 officers have also waited in the hospitals. A Haitian aid group counted more than 1,000 pregnant women among the people sent back in 2025. That keeps women away from a doctor, which is a danger to two people at once. Haiti cannot protect them either, since armed gangs hold most of its capital.'],
+ ['DR1, Migration director on deportations in 2026 (30 July 2026)', 'https://dr1.com/news/2026/07/30/migration-director-reports-it-cost-rd5-billion-to-deport-226000-deportations-in-2026-amid-escalating-haitian-border-challenges/'], DO)
+o('URY', 'overcrowd', 'The highest share of people in prison in South America', [
+ 'Uruguay has a name for being fair and calm. Yet by the middle of 2025 it had 477 prisoners for every 100,000 people, more than any other country in South America. Parliament\'s own prison watchdog said that nearly half of them, 46 per cent, lived in cruel conditions. In Paysandú there were 178 people for every 100 places.',
+ 'In 2024, 57 people died inside, and 36 of those deaths were violent. The watchdog found neglect or a failure by the state in almost half of them. A family can write to the watchdog, called the comisionado parlamentario, without a lawyer.'],
+ ['UyPress, on the report of the parliamentary prison commissioner for 2024 (in Spanish)', 'https://www.uypress.net/Actualidad/Uruguay-aumento-su-tasa-de-reclusion-y-hubo-57-muertes-bajo-custodia-del-Estado-segun-informe-del-comisionado-uc146979'],
+ ['Infobae, on the plan to reform the prisons (11 February 2026, in Spanish)', 'https://www.infobae.com/america/america-latina/2026/02/11/uruguay-quiere-reformar-sus-carceles-hay-477-personas-presas-por-cada-100-mil-habitantes-el-nivel-mas-alto-de-la-region/'])
+o('PNG', 'hold', 'Weeks in a police cell, and then a prison that hits', [
+ 'In Simbu, in Papua New Guinea, police said in 2025 that up to 200 people a day were waiting for a court in their cells, some of them for over a month. When the cells are full, people sleep in the corridor. A police cell is meant for a night or two.',
+ 'The prison that comes after can be worse. In February 2026 nine prisoners from Bomana, near Port Moresby, went to hospital, two of them in critical condition. They had not been convicted of anything. They say that officers attacked them with bush knives and iron bars after a search for phones. The prison service confirmed that there had been an incident.'],
+ ['Evening Report and RNZ, Papua New Guinea police blame overrun system for prison breakouts (26 June 2025)', 'https://eveningreport.nz/2025/06/26/papua-new-guinea-police-blame-overrun-system-for-prison-breakouts/'],
+ ['Radio Free and RNZ Pacific, Inmates in critical condition after alleged attack by PNG corrections officers (26 February 2026)', 'https://www.radiofree.org/2026/02/26/inmates-in-critical-condition-after-alleged-attack-by-png-corrections-officers/'])
+
+# ---------------------------------------------------------------- Europe and Central Asia, third batch
+UA = H('Ukraine', 'ukraine')
+o('UKR', 'conscript', 'Prison for refusing to kill', [
+ 'Ukraine is fighting off an invasion, and it gives people with religious or moral reasons no way out of the army during the war. The news service Forum 18 counted more than 1,000 criminal cases against such people by July 2026. Jehovah\'s Witnesses make up most of them. The longest sentence it reports is six years.',
+ 'Refusing the call-up brings three to five years. Once the army has you in uniform it can be five to ten. About 300 Adventists were being held on military bases, and a Baptist, Dmytro Koval, died in detention in March 2026. International law protects this refusal in wartime too. Say why you refuse, in writing, before anyone signs you in, because the charge gets heavier afterwards.'],
+ ['Forum 18, Ukraine: Conscientious objectors convicted, jailed, held in military units (10 July 2026)', 'https://www.forum18.org/archive.php?article_id=3057'])
+o('UKR', 'badlaw', 'Collaboration, whatever that means', [
+ 'After Russia invaded, Ukraine made it a crime to collaborate with the occupier. Some people did real harm. The law is so loose that it also catches people who kept a town running. United Nations monitors read 950 verdicts from December 2024 to May 2025. In 72 of them the crime was work that an occupier may lawfully make people do.',
+ 'That leaves millions of people in the occupied areas guessing whether their job will count as treason one day. If you did such work, keep anything that shows who ordered it and what would have happened if you had said no.'], UA)
+o('TKM', 'aftersent', 'The sentence ends, and the person does not come home', [
+ 'Dozens of people vanished into the prisons of Turkmenistan more than 20 years ago. At least 21 of them should have been free between 2017 and 2024, and nobody has heard from them. In early 2025 the state finally said where 12 others were. Five were dead.',
+ 'Murat Dushemov, an activist, had served four years and was due out in June 2025. The prison accused him of hitting another prisoner, and in September a closed court gave him eight more. His brother and sister were banned from travelling. So a family here cannot count on the date in the verdict.'], H('Turkmenistan', 'turkmenistan'))
+o('HUN', 'protest', 'The law against Pride is still there', [
+ 'In March 2025 Hungary banned gatherings that show gay or trans people in a way that children might see. The organiser of such a march risked a year in prison. Prosecutors charged the mayor of Budapest and the organiser of the Pride march in Pécs, and dropped both cases in 2026 after the European Union\'s top court had ruled against Hungary.',
+ 'The voters threw out that government in April 2026. Police let the Budapest march go ahead in the summer, and parliament cut the rules on books and films in October. The ban in the law on gatherings was not part of that change. Until parliament takes it out, another government can pick it up again.'],
+ ['Human Rights Watch, Reforms to Hungary\'s Anti-LGBT Laws Welcome, but More to Do (16 September 2026)', 'https://www.hrw.org/news/2026/09/16/reforms-to-hungarys-anti-lgbt-laws-welcome-but-more-to-do'],
+ ['The Journal, Hungary votes to remove anti-LGBTQ+ ban (October 2026)', 'https://www.thejournal.ie/hungary-votes-remove-anti-lgbtq-ban-7191494-Oct2026/'],
+ ['Hungarian Helsinki Committee, Prosecution drops charges against organisers of Budapest and Pécs Pride marches', 'https://helsinki.hu/en/freedom-prevails-prosecution-drops-charges-against-organisers-of-budapest-and-pecs-pride-marches/'])
+ES = ['Council of Europe anti-torture committee (CPT), report on its visit to Spain in 2025 (published July 2026)', 'https://rm.coe.int/48802cb814']
+o('ESP', 'torture', 'Beaten where the cameras do not reach', [
+ 'Inspectors from the Council of Europe visited Spain in 2025. In the prisons of Algeciras, Huelva and Puerto III they heard many credible accounts of guards who slapped, punched and kicked prisoners, or hit them with truncheons. It mostly happened in spots with no camera. In Huelva it was a man in a wheelchair, and his injuries matched his story.',
+ 'The inspectors called this "a well-known and persistent pattern". Guards often stand next to the doctor during the examination, so the record of an injury says little. Prisoners can ask to see the doctor alone and to have a copy. Ask for the camera film on the same day, in writing.'], ES)
+o('POL', 'migrants', 'No right to ask for asylum at the Belarus border', [
+ 'Since March 2025 Poland has refused to take asylum claims from people who cross from Belarus. Parliament keeps renewing it for 60 days, most recently in November 2026 by 425 votes to 17. By May 2026 the state had turned away 480 people under this rule. It let 141 others apply because they were vulnerable.',
+ 'The top chamber of the European Court of Human Rights ruled in 2026 on an Afghan who was pushed back at this border in 2021. Poland had not checked what might happen to them in Belarus, and it had kept their lawyers away. The court found that this broke the ban on inhuman treatment. Anyone in this spot should tell the guard out loud that they are afraid to go back, with a witness or a phone recording.'],
+ ['Reform.news, Poland again extends suspension of right to seek asylum at Belarusian border (November 2026)', 'https://reform.news/en/poland-again-extends-suspension-of-right-to-seek-asylum-at-belarusian-border/'],
+ ['European Court of Human Rights, A.R. and Others v. Poland (Grand Chamber, 2026)', 'https://www.marinacastellaneta.it/blog/wp-content/uploads/2026/11/CASE-OF-A.R.-AND-OTHERS-v.-POLAND.pdf'],
+ ['SchengenVisaInfo, Poland extends asylum suspension at the Belarus border (May 2026)', 'https://schengenvisainfo.com/news/poland-belarus-border/'])
+o('LTU', 'sexual', 'Prisons where other prisoners are in charge', [
+ 'Inspectors from the Council of Europe went to four prisons in Lithuania in 2026: Alytus, Marijampolė and two at Pravieniškės. In all of them prisoners were being beaten or sexually abused by other prisoners. Drugs are easy to get, and a lot of the violence is about debts for them.',
+ 'Lithuania has about half of the guards it needs, and many people sleep in big dormitories. So prisoners with a rank run the place at night. The state is responsible for that, even if no guard lays a hand on anyone. A new prisoner should ask for a cell in writing and say who they are afraid of.'],
+ ['Council of Europe anti-torture committee (CPT), on its report on prisons in Lithuania (1 December 2026)', 'https://www.coe.int/fi/web/cpt/-/council-of-europe-anti-torture-committee-publishes-report-on-prisons-in-lithuania'])
+o('NLD', 'migrants', 'Ill people in a migration jail that cannot treat them', [
+ 'The Netherlands detained about 4,400 foreigners in 2024 who had no right to stay. At the centre in Rotterdam inspectors from the Council of Europe met many people with serious illness, mental illness or an addiction. The centre could not give them the care they needed. Fights were common, and a squad in protective gear went in often.',
+ 'These people are not serving a sentence. The government now wants a law that keeps solitary confinement as a punishment there. The inspectors advised against it. Detainees can complain, but an answer can take months, so a lawyer should ask the judge for release on medical grounds at the same time.'],
+ ['Council of Europe anti-torture committee (CPT), on its 2025 visit to the Netherlands', 'https://www.coe.int/nl/web/cpt/-/council-of-europe-anti-torture-committee-cpt-publishes-report-on-its-2025-visit-to-the-netherlands'])
+o('DEU', 'protest', 'Police force, and long detention, over Gaza protests', [
+ 'In 2025 the human rights commissioner of the Council of Europe wrote to the German government about protests against the war in Gaza. He named reports of excessive violence by the police, also against minors. In Berlin the police allowed one march only as a gathering that stood still, and limited the use of Arabic.',
+ 'Five activists who broke equipment at an arms plant in Ulm in September 2025 waited for the police to come. They were still locked up without a verdict more than fourteen months later. According to Amnesty International, they sit behind glass in court and come in shackled. At a protest in Germany, read the conditions that the police announce on the day, since breaking them is an offence by itself.'],
+ ['ORF, on the letter of the Council of Europe commissioner (2025, in German)', 'https://orf.at/stories/3397209/'],
+ ['Amnesty International, public statement on the "Ulm 5" case (4 December 2026)', 'https://www.amnesty.org/ru/wp-content/uploads/2026/12/EUR2317042026ENGLISH.pdf'])
