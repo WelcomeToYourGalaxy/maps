@@ -14,7 +14,7 @@ ABOUT = """
 
 <p>One law seldom does much by itself. What lets a mine take a valley, or a bank hand its losses to the public, is a whole body of law that works together: a principle, the statutes that carry it out, the rulings that stretched it, the treaties that spread it to other countries, and the contracts written under its protection. That is called a legal regime. It stays in place when governments change, and companies plan around it years ahead.</p>
 
-<p>The map holds %(inst)s of them, in twelve families: companies, debts, land and ideas, contracts and markets, work, injuries, the environment, crime, politics, the powers of the state, tax, and dealings between countries. Each has a page. It tells what the regime lets companies or governments do, where it came from and the reason given for it, who pays, how it spread, where it stands today, and where a person can take hold of it. At the end are the laws, rulings and treaties it is made of, %(laws)s in all, from %(lawcty)s countries and territories, each with a link.</p>
+<p>The map holds %(inst)s of them, in twelve families: companies, debts, land and ideas, contracts and markets, work, injuries, the environment, crime, politics, the powers of the state, tax, and dealings between countries. Each has a page. It tells what the regime lets companies or governments do, where it came from and the reason given for it, who pays, how it spread and where it stands today. At the end are the laws, rulings and treaties it is made of, %(laws)s in all, from %(lawcty)s countries and territories, each with a link.</p>
 
 <p>%(red)s regimes are in red, because the reason given for them has not held up. The other %(grey)s are grey. They put profit first as well, and people who have studied them still disagree about whether the reason for them is good enough.</p>
 
@@ -79,14 +79,14 @@ METHOD = """
 
 <h3>The Country Pages</h3>
 
-<p>There are %(stat_n)s pages on countries and %(terr_n)s on territories that make law of their own, such as the Cayman Islands, Hong Kong and Greenland. A click inside any border on the map opens one. Each begins with the whole of the subject there: what kind of legal system it is, what companies may do, who owns land and minerals, what protects workers, how tax and foreign investors are treated, whether courts can be relied on, and where the balance lies. The paragraphs after that give the particular laws, cases and people that weigh most, and the last says where there is something to hold on to: a law that can be used, an office that takes complaints, a case to cite or a decision that is coming. The regimes that a law or ruling of that country helped to build are listed underneath.</p>
+<p>There are %(stat_n)s pages on countries and %(terr_n)s on territories that make law of their own, such as the Cayman Islands, Hong Kong and Greenland. A click inside any border on the map opens one. Each tells how the law of that place puts profit ahead of people or land, through the laws, rulings and cases that weigh most there, and where the law has held it back. The regimes that a law or ruling of that country helped to build are listed underneath.</p>
 
 <p>The borders come from a public file that draws lines as they are held on the ground, so most of Western Sahara opens the page of Morocco, which controls it. Western Sahara's own page is in the list. Monaco, Nauru, Tuvalu and Vatican City are missing from the file and are also reached through the list.</p>
 
 
 <h2>How Far to Rely on It</h2>
 
-<p>This is an account for readers and not legal advice. Most of it, including many figures, the accounts of the people, the country pages and what each page says can be done, is written from general knowledge and not taken line by line from a source. Words of courts are given without quotation marks for that reason. Read the references on the page, or the law itself, before quoting a detail. Before acting on a deadline, a fee, a limit or the name of an office, check it with a lawyer, a union or the office, because those change often and a missed date can end a claim.</p>
+<p>This is an account for readers and not legal advice. Most of it, including many figures, the accounts of the people and the country pages, is written from general knowledge and not taken line by line from a source. Words of courts are given without quotation marks for that reason. Read the references on the page, or the law itself, before quoting a detail. Laws change often, so check with a lawyer or a union before acting on one.</p>
 
 <p>These parts do rest on a source. Every figure on the slides comes from the source linked there or from the table below, except where a slide repeats an account given on a regime's page. The names of justices who wrote rulings of the United States Supreme Court are from the published opinions or the Oyez record of the case. Events of 2026, such as laws passed, permits granted and cases decided, are the likeliest to be out of date, and the ones that matter most to an account were looked up. Links to official pages outside Wikipedia may have moved.</p>
 

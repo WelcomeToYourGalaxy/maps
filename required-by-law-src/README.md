@@ -121,3 +121,11 @@ What changed in round 9
 - A person is on the map when they stood behind a law of a red regime and the regime's page names them.
 - Opening a regime rings every place where one of its laws was made.
 - Sequence: each paragraph must take up the point on which the last one ended, and none may go back to the top of the topic. In the country pages that holds from `frames_*` to `countries_*` to `grip_*`; an edit to the end of one needs a look at the start of the next.
+
+## Round 15 (2 January 2027)
+
+- Voice, set by the site's owner with a sample on pollution permits: plain, connected prose in which each paragraph follows from the last, with the logic stated, concrete cases, succinct and not boring, entirely accurate. Every page stays on how the law puts profit ahead of people and land. No alternatives, no advice on how to object, no "what can be done" endings; a page closes with a short line on where things stand.
+- All 94 regimes in `regimes.txt`, all country and territory pages and the whole story were rewritten to that.
+- `country_pages.txt` is the one text of each country and territory (`@ Name`, one paragraph per line, three to five). It replaces `countries_*`, `frames_*` and `grip_*`. `territories.txt` now holds only the header line of each territory.
+- In `story.py` a slide's text may hold paragraphs, parted by a blank line (`\n\n`). `bridge` is empty in every chapter, so the intro no longer lists what the slides show.
+- Former texts, not read by the build: `earlier_regimes_2jan2027.txt`, `earlier_country_pages/`, `earlier_story_2jan2027.txt`.

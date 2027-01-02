@@ -71,27 +71,12 @@ for fl in S.FLOWS:
             if len(p) == 2:
                 assert p[0] in REGOF, p[0]; r_ = M[IDX[REGOF[p[0]]]]; r_["ch"] = r_["ch"] or fl["id"]
 # what the subject of the map looks like in each country: "@ Name", then a paragraph on each line
-CW = {}; GRIPC = {}
-for i_ in range(1, 6):
-    for part in ("\n" + open(HERE + "countries_%d.txt" % i_, encoding="utf-8").read()).split("\n@ ")[1:]:
-        nm_, body = part.split("\n", 1); nm_ = nm_.strip(); assert nm_ in CTY and nm_ not in CW, nm_
-        CW[nm_] = [x.strip() for x in body.strip().split("\n") if x.strip()]
-# the opening paragraph of each country's page: the whole of its law on this subject, before the particulars
-FR = {}
-for i_ in range(1, 6):
-    for part in ("\n" + open(HERE + "frames_%d.txt" % i_, encoding="utf-8").read()).split("\n@ ")[1:]:
-        nm_, body = part.split("\n", 1); nm_ = nm_.strip(); assert nm_ in CW and nm_ not in FR, nm_
-        FR[nm_] = body.strip().replace("\n", " ")
-assert len(FR) == len(CW), [n for n in CW if n not in FR]
-for n_ in CW: CW[n_] = [FR[n_]] + CW[n_]
-for n_, t_ in TERR.items(): CW[n_] = t_[0]
+CW = {}
+for part in ("\n" + open(HERE + "country_pages.txt", encoding="utf-8").read()).split("\n@ ")[1:]:
+    nm_, body = part.split("\n", 1); nm_ = nm_.strip(); assert nm_ in CTY and nm_ not in CW, nm_
+    CW[nm_] = [x.strip() for x in body.strip().split("\n") if x.strip()]
+    assert len(CW[nm_]) >= 3, nm_
 assert len(CW) == len(CTY), [n for n in CTY if n not in CW]
-# the last paragraph of each page: what the figures mean for someone who lives there, and what a person can take hold of
-for fn in ["grip_countries_%d.txt" % i_ for i_ in range(1, 6)] + ["grip_territories.txt"]:
-    for part in ("\n" + open(HERE + fn, encoding="utf-8").read()).split("\n@ ")[1:]:
-        nm_, body = part.split("\n", 1); nm_ = nm_.strip(); assert nm_ in CW and nm_ not in GRIPC, nm_
-        GRIPC[nm_] = [x.strip() for x in body.strip().split("\n") if x.strip()]; CW[nm_] = CW[nm_] + GRIPC[nm_]
-assert len(GRIPC) == len(CW), [n for n in CW if n not in GRIPC]
 
 # ---------------------------------------------------------------- the people
 OYN = {"Anthony M. Kennedy": "Anthony Kennedy", "David H. Souter": "David Souter", "Stephen G. Breyer": "Stephen Breyer", "William H. Rehnquist": "William Rehnquist", "John G. Roberts, Jr.": "John Roberts",
