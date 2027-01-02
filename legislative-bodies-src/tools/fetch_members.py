@@ -154,14 +154,17 @@ def palau():
 def ethiopia(url): return [[name(x['candidate']), '' if x['party'] == 'Independent' else x['party']] for x in json.loads(get(url))]
 def burundi(url):
     L = lines(url); i = next(k for k, x in enumerate(L) if re.search('LIST OF SENATORS', x)); out = []
-    for k in range(i, min(i + 120, len(L) - 1)):
-        if re.fullmatch(r'\d{1,2}', L[k]) and len(L[k + 1]) < 90 and (m := re.match(r'^(?:Très )?Hon.*?((?:[A-Z]{3,} ?)+ .*)$', L[k + 1].split('Sénat ')[-1] if 'Sénat ' in L[k + 1] else L[k + 1]) or re.match(r'^((?:[A-Z]{3,} )+.*)$', L[k + 1].split('Sénat ')[-1])): out.append([m[1].strip(), ''])
+    for k in range(i, min(i + 140, len(L) - 1)):
+        if not re.fullmatch(r'\d{1,2}', L[k]): continue
+        t = L[k + 1]; q = k + 2      # "2 ème V. P." is cut in pieces by its raised letters
+        while q < min(k + 6, len(L)) and not re.search(r'[A-Z]{3,} ', t) and not re.fullmatch(r'\d+', L[q]): t += ' ' + L[q]; q += 1
+        m = re.match(r'^(?:(?:Très )?Hon.*? )?((?:[A-Z]{3,} )+[A-Z][a-zé].*)$', t.split('Sénat ')[-1])
+        if m and len(t) < 90: out.append([m[1].strip(), ''])
     return surname_first(out)
 def lesotho(url):
     out = []
     for k in ('', '?paged521=2', '?paged521=3'): out += [[name(m[1]), ''] for m in (re.match(r'^(?:Hon\.?|Dr\.?) (.+?)(?: Principal Chief .*)?$', x) for x in lines(url + k)) if m]
     return out
-def honourable(url): return [[name(m[1]), ''] for m in (re.match(r'^The Honou?rable (.+)$', x) for x in lines(url)) if m]
 
 now = lambda *ks: (lambda r: not any(r.get(k, '').strip() for k in ks))
 W = lambda lang, title, *specs: ('https://%s.wikipedia.org/wiki/%s' % (lang, urllib.parse.quote(title.replace(' ', '_'))), lambda: tables(lang, title, specs))
@@ -206,7 +209,6 @@ SOURCES = [
  ('PLW', 'Member of the Senate of Palau (elected in 2024)', 15, (WIKI('en', '2024 Palauan general election'), palau), 'Senat(e|or) '),
  ('BDI', 'Member of the Senate of Burundi', 13, O('https://senat.bi/en/', burundi), 'Senat'),
  ('LSO', 'Member of the Senate of Lesotho', 33, O('https://senate.parliament.ls/members/', lesotho), 'Senat'),
- ('VCT', 'Senator in the House of Assembly of Saint Vincent and the Grenadines', 6, O('https://assembly.gov.vc/assembly/index.php/senators', honourable), '^Senator'),
 ]
 def key(s): return ' '.join(sorted(w for w in re.sub(r'[^\w ]', ' ', ''.join(c for c in unicodedata.normalize('NFD', s.lower()) if not unicodedata.combining(c))).split() if len(w) > 1))
 def main():

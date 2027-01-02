@@ -195,7 +195,7 @@ so `fetch_wikidata.py` asks for one class at a time and then reads properties 25
 | Layer | On the map | Measured against | Next step |
 | --- | --- | --- | --- |
 | Houses, presiding officers, clerks | 286 houses | IPU Parline's own list: all of it | none |
-| Sitting members | 42,402 (41,014 of 46,012 seats named) | seats in sitting parliaments; houses Parline marks suspended or replaced are not counted | read the lists still missing; reread the lists not from OpenSanctions |
+| Sitting members | 45,365 (43,973 of 46,012 seats named, 96%) | seats in sitting parliaments; houses Parline marks suspended or replaced are not counted | the lists named under `members_hand.json` above; China's last 260; turn hand lists into weekly ones |
 | Committees | about 3,600 | 4,124 standing committees reported to Parline by sitting houses; counting no country above what it reports, 2,739 (66%) are on the map | more rows in `committee_pages.py`; Mexico's Senate, Austria, Eswatini, Liberia and Bangladesh are the largest gaps |
 | Party groups | about 6,000 with seats in about 947 legislatures, in the card of each house; 854 more with a point | Parline's per-house counts (1,478 groups in 198 national houses) | houses whose fact box has no list |
 | Officers below the speaker | about 2,500 from the fact boxes, about 2,180 committee chairs, 752 others (668 of them Spain); a deputy speaker named in about 230 of 286 national houses, a group leader, floor leader or whip in 91 | every committee chair, whip and deputy | group leaders in about 195 national houses, mostly where parliaments print no list; deputy speakers in about 55; chairs for the lists named above as not written; deputy chairs |
