@@ -1,0 +1,36 @@
+"""Fourth pass, January 2027: places for companies that had no address. Run from the repository root:
+   python3 prison-industry-world-src/audit/addresses.py prison_industry_world.html prison-industry-world-src/combined.json
+Reads the published page, applies addresses.json and writes combined.json for build_c.py.
+Each entry names a ring (name, country and where the ring was) and gives its place, how exact it is, and the source:
+USAS USAspending.gov recipient profile, OSHA 300A summary, LEI register, PSPC federal contract history, FC postal area in the
+federal disclosures, REQ Quebec enterprise register, CRA charity register, CH Companies House, TN town in the record or name,
+HQ head office looked up by hand. Canadian records named after individual people were left out on purpose."""
+import sys,json,os,math
+H=open(sys.argv[1],encoding='utf-8').read(); i=H.index('var DATA = ')+11
+D,_=json.JSONDecoder().raw_decode(H,i); R=D['R']
+L=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'addresses.json'),encoding='utf-8'))
+RING=('country','state','none'); by={}; taken=set()
+for r in R:
+    by.setdefault((r['n'],r['cc'],r['x'],r['y']),[]).append(r)
+    if r['lo'] not in RING: taken.add((round(r['x'],3),round(r['y'],3)))
+def spot(x,y):
+    """the place itself, or the next free step on the small spiral the map uses for companies at one point"""
+    for j in range(5000):
+        a=j*2.39996; d=.006*math.sqrt(j); p=(round(x+d*math.cos(a)/max(.2,math.cos(math.radians(y))),4),round(y+d*math.sin(a),4))
+        k=(round(p[0],3),round(p[1],3))
+        if k not in taken: taken.add(k); return p
+done=0
+for x in L:
+    l=by.get((x['name'],x['cc'],*x['was']),[]); assert len(l)==1,(x['name'],len(l)); r=l[0]; assert r['lo'] in RING,x['name']
+    r['x'],r['y']=spot(x['x'],x['y']); r['lo']=x['level']; r['cc']=x.get('cc_new',r['cc'])
+    if x.get('state'): r['st']=x['state']
+    if r.get('w') and x.get('address'):
+        a=x['address']; url=f"https://www.usaspending.gov/recipient/{x['ref']}/latest" if x['from']=='USAS' else f"https://search.gleif.org/#/record/{x['ref']}" if x['from']=='LEI' and x.get('ref') else ''
+        r['w']['ad']=[*a,x['from'],url,x['level']]
+    else: r['ci']=x['place']; r['ls']=x['from']
+    done+=1
+json.dump(D,open(sys.argv[2],'w',encoding='utf-8'),separators=(',',':'),ensure_ascii=False)
+c={}
+for r in R:
+    if r['lo'] in RING: c[r['cc'] or '-']=c.get(r['cc'] or '-',0)+1
+print(len(R),'records;',done,'placed; still rings',sum(c.values()),sorted(c.items(),key=lambda z:-z[1])[:6])
