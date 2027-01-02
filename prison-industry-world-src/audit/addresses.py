@@ -13,7 +13,9 @@ infonif; each with the page in url. Fourth round: OWN the company's own website,
 (addresses5.json): OV the Overture Maps places directory, release 2026-12-16.0, with the id of the listing in overture_id, and more WEB pages. Sixth round
 (addresses6.json): CB CanadaBuys award notices, GR federal grants and contributions, LM employers approved to hire foreign workers,
 IM Canadian Importers Database, FCR Corporations Canada, RBQ Quebec builders' licences, PAY vendor and payment lists of U.S. states and
-cities, FRS the EPA facility register, ARC a copy of the company's own website in Common Crawl (crawls from 2014 to 2023). An entry with replaces gives a source to a place that had been entered from general knowledge (HT), and
+cities, FRS the EPA facility register, ARC a copy of the company's own website in Common Crawl (crawls from 2014 to 2023). Seventh round (addresses7.json):
+the same sources, with the region in the contract number used to choose between firms of one name; then run unplaced.py. From then on a company
+with no known place has no coordinates, so leave out was. An entry with replaces gives a source to a place that had been entered from general knowledge (HT), and
 one with ring puts such a place back among the rings because no source confirmed it. Canadian records named after individual people were left out on purpose."""
 import sys,json,os,math
 H=open(sys.argv[1],encoding='utf-8').read(); i=H.index('var DATA = ')+11
@@ -21,7 +23,7 @@ D,_=json.JSONDecoder().raw_decode(H,i); R=D['R']
 L=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),sys.argv[3] if len(sys.argv)>3 else 'addresses.json'),encoding='utf-8'))
 RING=('country','state','none'); by={}; taken=set()
 for r in R:
-    by.setdefault((r['n'],r['cc'],r['x'],r['y']),[]).append(r)
+    by.setdefault((r['n'],r['cc'],r.get('x'),r.get('y')),[]).append(r)
     if r['lo'] not in RING: taken.add((round(r['x'],3),round(r['y'],3)))
 def spot(x,y):
     """the place itself, or the next free step on the small spiral the map uses for companies at one point"""
@@ -31,7 +33,7 @@ def spot(x,y):
         if k not in taken: taken.add(k); return p
 done=back=0
 for x in L:
-    l=by.get((x['name'],x['cc'],*x['was']),[]); assert len(l)==1,(x['name'],len(l)); r=l[0]
+    l=by.get((x['name'],x['cc'],*(x.get('was') or (None,None))),[]); assert len(l)==1,(x['name'],len(l)); r=l[0]
     if x.get('replaces') or x.get('ring'):
         assert 'HT' in (r.get('ls'),((r.get('w') or {}).get('ad') or ['']*5)[4]),x['name']
         taken.discard((round(r['x'],3),round(r['y'],3))); r.pop('ls',None); r.pop('ci',None); (r.get('w') or {}).pop('ad',None)
