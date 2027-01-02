@@ -5,14 +5,14 @@ LEDE = "The doctrines, statutes, rulings and treaties that companies and governm
 ABOUT = """
 <h2>About This Map</h2>
 
-<p class="big">When a company or a government harms people or land for money, the usual assumption is that it broke a rule. This map shows how often the rule itself allowed the harm, protected whoever did it, or required the choice in the first place.</p>
+<p class="big">When a company or a government harms people or land for money, most people assume that it broke a rule. This map shows how often a rule allowed the harm, protected whoever did it, or required the choice in the first place.</p>
 
 <p>I built it for a reader with no legal training. Every legal term is explained where it first appears.</p>
 
 
 <h3>What Is Here</h3>
 
-<p>%(inst)s legal instruments from %(ctys)s countries, some of them centuries old, and all of them in force or still shaping rules that are. They cover companies, debts, land, ideas, contracts, work, injuries, the environment, crime, politics, the powers of the state, tax, and dealings between countries. Each has a page that tells what it is, where it came from, the reason its makers gave for it, what happened next, what it means for someone who meets it, and where it can be used, changed or challenged.</p>
+<p>%(inst)s legal instruments from %(ctys)s countries, some of them centuries old. Each is in force today, or is the source of something that is. They cover companies, debts, land, ideas, contracts, work, injuries, the environment, crime, politics, the powers of the state, tax, and dealings between countries. Each has a page that tells what it is, where it came from, the reason its makers gave for it, what happened next, what it means for someone who meets it, and where it can be used, changed or challenged.</p>
 
 <p>%(red)s are in red. Those are the ones whose stated reason has not held up. The other %(grey)s are grey. They are here because a red rule makes sense only beside the rules around it, and because many of the grey ones were written to stop what the red ones allow. A law that causes harm may be preventing a worse one, so harm alone does not make an entry red.</p>
 
@@ -48,7 +48,7 @@ METHOD = """
 
 <p>Each entry must itself be a rule or a set of rules: a statute, ruling, treaty, doctrine, or a kind of contract that governments and courts treat as law. It must then pass two tests.</p>
 
-<p><b>It is one of the main routes.</b> The rule governs companies, or it governs what governments do across the board, such as what they may keep secret, when they can be sued or what they must put out to tender. A rule on one corner of government work, such as how police handle seized cash, is not enough. It must also carry weight well beyond the place that made it, because others copied it, because later rules were built on it or against it, or because trade and money take it abroad. Each page says how. The small bars in the list sum this up. Three bars, for %(rk3)s entries, mean that the rule applies, was copied or is felt across much of the world. Two bars, for %(rk2)s, mean several countries or a large share of some world market. The aim is to hold every rule of this kind.</p>
+<p><b>It is one of the main routes.</b> The rule governs companies, or it governs what governments do across the board, such as what they may keep secret, when they can be sued or what they must put out to tender. A rule on one corner of government work, such as how police handle seized cash, is not enough. It must also carry weight well beyond the place that made it, because others copied it, because later rules were built on it or written to answer it, or because trade and money take it abroad. Each page says how. The small bars in the list sum this up. Three bars, for %(rk3)s entries, mean that the rule applies, was copied or is felt across much of the world. Two bars, for %(rk2)s, mean several countries or a large share of some world market. The aim is to hold every rule of this kind.</p>
 
 <p><b>It is at work today.</b> Most entries are in force. An older rule that was repealed, replaced or partly got round is here only where something in force still rests on it, and its page says what that is. Article 47 of the Swiss banking act, for example, no longer hides money from most tax offices, and it can still send the person who leaks a bank's papers to prison.</p>
 
@@ -81,7 +81,7 @@ METHOD = """
 
 %(testlist)s
 
-<p>Some entries fail more than one. Every other entry is grey. Grey entries went through the same tests, and none was clearly met. %(g_P)s of them are laws that limit what the red ones allow. %(g_N)s are basic tools of the law that everything else rests on. The rest have a reason that stands, or effects that people who have studied them dispute. That last group includes Buckley v. Valeo, Kiobel, West Virginia v. EPA, Loper Bright, Proposition 22, the CFA franc and the arbitration ruling for Chevron against Ecuador. Their pages give both sides briefly.</p>
+<p>Some entries fail more than one. Every other entry is grey. Grey entries went through the same tests, and none was clearly met. %(g_P)s of them are laws that limit what the red ones allow. %(g_N)s are basic tools of the law that everything else rests on. The rest have a reason that stands, or effects that people who have studied them dispute. That last group includes the American ruling of 1976 on limits to campaign money (Buckley v. Valeo), the one that keeps most foreigners from suing there over abuse abroad (Kiobel), two that narrow what American agencies may do (West Virginia v. EPA and Loper Bright), California's law on app drivers (Proposition 22), the CFA franc used by fourteen African countries, and the arbitration award for Chevron against Ecuador. Their pages give both sides.</p>
 
 <p>Less evidence was gathered for grey entries than for red ones, because a red marking has to be shown. Grey is not a finding that a rule does no harm. The marking is my own judgment throughout.</p>
 
@@ -109,14 +109,16 @@ METHOD = """
 
 <p>A ruling is placed where its dispute arose. A statute is placed where the event that led to it or its best-known use took place, when there is one, and otherwise at the legislature that passed it. A treaty is placed where it was signed or where the body that keeps it sits, and a doctrine where it was first set down. Entries that share a place share one dot.</p>
 
-<p>A person is placed at the building they worked from when the act on the map was done: a justice at the court, a president at the presidential office, an executive at the company's head office. Where only the town is known, the figure stands in the town. Nobody is moved aside to make room. When several people share a building, or stand too close together to tell apart at the current zoom, one figure stands at one of those places with their number on it. Zooming in separates them, and clicking it lists them.</p>
+<p>A person is placed at the building they worked from when the act on the map was done: a justice at the court, a president at the presidential office, an executive at the company's head office. Where only the town is known, the figure stands in the town. When several people share a building, or stand too close together to tell apart at the current zoom, one figure stands at one of those places with their number on it. Zooming in separates them, and clicking it lists them.</p>
 
-<p>%(manual_n)s places of rules and %(pman_n)s of people have coordinates from OpenStreetMap, looked up by the name or address of the building, because Wikidata had none. Most of the rest are Wikidata's. Some were set from memory, so a dot may be a few streets off.</p>
+<p>An organisation named in the story is drawn as a small building at its own address.</p>
+
+<p>The coordinates of %(manual_n)s places of rules and %(pman_n)s places of people come from OpenStreetMap, and most of the rest from Wikidata. Some were set from memory, so a dot may be a few streets off.</p>
 
 
 <h2>World Data on the Slides</h2>
 
-<p>%(nser)s measures shade the map. Several were built for this site's other story maps and are reused from those pages. A country is left clear where the source has no figure for it.</p>
+<p>%(nser)s measures shade the map. A country is left clear where the source has no figure for it.</p>
 
 <table class="srs"><tr><th>Measure</th><th>Source</th><th>Countries</th></tr>%(serlist)s</table>
 

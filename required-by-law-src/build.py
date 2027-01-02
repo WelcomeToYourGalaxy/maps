@@ -190,22 +190,16 @@ def tests(m): return " and ".join(MN.TESTS[x][0].lower() for x in m["test"])
 def names_(l): return l[0] if len(l) == 1 else ", ".join(l[:-1]) + " and " + l[-1]
 def cn(c): return {"Turkiye": "Türkiye"}.get(c, c)
 def where(m): return m["place"] if m["place"] == m["c"] or m["c"] in m["place"] else m["place"] + ", " + cn(m["c"])
+LESSON = {}
+for part in re.split(r"(?m)^@ ", open("lessons.txt", encoding="utf-8").read())[1:]:
+    nm_, body = part.split("\n", 1); nm_ = nm_.strip(); assert nm_ in IDX and nm_ not in LESSON, nm_; LESSON[nm_] = [x.strip() for x in body.split("\n") if x.strip()]
+assert set(LESSON) == {m["n"] for m in M}, {m["n"] for m in M} ^ set(LESSON)
 def paras(m):
-    """the account, with the judges of a United States Supreme Court ruling added in a sentence of their own when the account does not name them"""
-    ps = list(WR[m["n"]])
-    if not m["flag"]: return ps
-    txt = " ".join(ps)
-    if m["n"] in SCV:
-        w, j, role, vote = SCV[m["n"]]; rest = [x for x in j if x not in txt]
-        if rest:
-            au = w[0]
-            if au not in txt: BADN.append((m["n"], au))
-            if m["n"].startswith("The Insular"): ps.append(names_(rest) + " agreed with the result.")
-            elif not vote or vote[1]: ps.append(names_(rest) + " joined " + au.split()[-1 if not au.endswith("Jr.") else -2] + " in the majority.")
-            else: ps.append("The other justices were " + names_(rest) + ".")
-    txt = " ".join(ps)
-    for n, r in m["people"]:
-        if n not in txt: BADN.append((m["n"], n))
+    """the finished write-up of an entry, in teaching order, from lessons.txt; everyone responsible for a red rule has to be named in it"""
+    ps = LESSON[m["n"]]; txt = " ".join(ps)
+    if m["flag"]:
+        for n in [n for n, r in m["people"]] + (list(SCV[m["n"]][1]) if m["n"] in SCV else []):
+            if n not in txt: BADN.append((m["n"], n))
     return ps
 BADN = []
 def link(t, ppl):
@@ -216,7 +210,7 @@ def link(t, ppl):
     for i, x in enumerate(hold): t = t.replace("\x00%d\x01" % i, x)
     return t
 def block(i):
-    m = M[i]; ps = paras(m) + TODAY.get(m["n"], []) + REACH[m["n"]][1] + GRIPE.get(m["n"], []); done = set(); out = []
+    m = M[i]; ps = paras(m); done = set(); out = []
     for q in ps:
         here = [n for n, _ in m.get("people", []) if n not in done and n in q]; done.update(here); out.append("<p>" + link(q, here) + "</p>")
     ref = '<a href="' + e(m["ref"]) + '" target="_blank" rel="noopener">' + e(host(m["ref"])) + '</a>' + (', <a href="' + e(m["ref2"]) + '" target="_blank" rel="noopener">' + e(host(m["ref2"])) + '</a>' if m["ref2"] else "")
@@ -224,7 +218,7 @@ def block(i):
     if w_.endswith(", " + cn(m["c"])): c_ = e(w_[:-len(cn(m["c"]))]) + c_
     return '<div class="lw' + (" red" if m["flag"] else "") + '"><h4>' + e(m["n"]) + '</h4><div class="lsub">' + e(yr(m) + " · ") + c_ + '</div><div class="wr">' + "".join(out) + '</div><div class="lr">Read more: ' + ref + \
         ('<br>Part of the story in <a href="#" data-flow="' + m["ch"] + '">' + e(CHT[m["ch"]]) + '</a>' if m["ch"] else "") + '</div></div>'
-def first(m): return re.split(r"(?<=[.])\s+(?=[A-Z])", WR[m["n"]][0])[0]
+def first(m): return re.split(r"(?<!\b[A-Z]\.)(?<!v\.)(?<=[.])\s+(?=[A-Z])", LESSON[m["n"]][0])[0]
 PTS = []; SITEOF = {}
 for si, (key, idxs) in enumerate(sites.items()):
     idxs = sorted(idxs, key=lambda i: (-M[i]["flag"], M[i]["y"])); n = len(idxs); nred = sum(M[i]["flag"] for i in idxs)
@@ -328,7 +322,7 @@ for fl in S.FLOWS:
             bits = [SERNOTE % ("A country left clear is one the source has no figure for." if "labs" not in ser else "A country left clear is not in the source.")]
             if pins: bits.append("Labelled points: " + ", ".join(p[2] for p in pins) + ".")
             if s["an"]: bits.append("Line: " + "; ".join(a_ + " to " + b_ for a_, b_ in s["an"]) + ".")
-            if s["pl"]: bits.append("Ringed circles: the bodies named in this slide, each at its own address.")
+            if s["pl"]: bits.append("Small buildings: the organisations named in this slide, each at its own address.")
             if exi: bits.append("Diamond: the documented record behind this slide.")
             bits.append("Red and grey dots: the legal instruments. Small figures: people tied to the instruments labelled here. Source of the shading: " + ser["srcname"] + ".")
             mnote = " ".join(bits)
@@ -367,7 +361,7 @@ rk = collections.Counter(v[0] for v in REACH.values())
 PN = dict(N); PN.update(rk3=rk[3], rk2=rk[2], rk1=rk[1] + rk[0], rk0=words(rk[0]), parts=len(S.PARTS), chapters=len(FLOWS), slides=nslides, orgs=len(PLAY), built=BUILT, testlist=testlist, serlist=serlist, nser=len(SEROUT),
                         wiki_n=sum(1 for m in M if "wikipedia.org" in m["ref"]), oyez_n=sum(1 for n in sc_red if n not in OLD and n not in R8.WR), r8n=len(R8.WR), r8e_n=len(LEV_), old_n=len(OLD), manual_n=len({m["wpp"] or m["n"] for m in M if m["n"] not in R8.WR and (not m["wpp"] or m["wpp"] in MANUAL)}), pman_n=sum(1 for q in PLC.P if isinstance(q[0], list) or q[0] in MANUAL))
 ABOUT = PG.ABOUT % PN; METHOD = PG.METHOD % PN
-alltext = json.dumps(FLOWS, ensure_ascii=False) + ABOUT + METHOD + json.dumps(PLAY, ensure_ascii=False) + json.dumps(EX, ensure_ascii=False) + json.dumps(M, ensure_ascii=False) + json.dumps(PL, ensure_ascii=False) + json.dumps(WR, ensure_ascii=False) + json.dumps(REACH, ensure_ascii=False) + json.dumps(PPTS, ensure_ascii=False) + json.dumps(CW, ensure_ascii=False)
+alltext = json.dumps(FLOWS, ensure_ascii=False) + ABOUT + METHOD + json.dumps(PLAY, ensure_ascii=False) + json.dumps(EX, ensure_ascii=False) + json.dumps(M, ensure_ascii=False) + json.dumps(PL, ensure_ascii=False) + json.dumps(LESSON, ensure_ascii=False) + json.dumps(REACH, ensure_ascii=False) + json.dumps(PPTS, ensure_ascii=False) + json.dumps(CW, ensure_ascii=False)
 alltext = re.sub(r'https?://[^\s"<\\]+', "", alltext).replace("Our World in Data", "")
 for bad in ["dearer", "Welcome to Your Galaxy", " our ", "Our ", " we ", "We ", " us ", "investigat", "—", "%("]:
     assert bad not in alltext, (bad, alltext[max(0, alltext.find(bad) - 80):alltext.find(bad) + 40])
@@ -385,7 +379,7 @@ def subre(pat, b):
 h = BD.apply(EN.apply(h))
 subre(r"attribution: 'Exchanges: .*?UN SSE</a>' \}\);", "attribution: 'Laws and rulings: compiled for this map, each with its reference' });")
 sub(""" + " stock exchanges, with listings, value and regulator")""", """ + " legal instruments, at the places they were made")""")
-subre(r"Every exchange in the World Federation of Exchanges statistics.*?regulator and ownership\.", "Every legal instrument, at the place it was made or where its dispute arose. A red dot holds at least one rule whose stated reason has not held up. Larger dots hold more. Click a dot to read about it.")
+subre(r"Every exchange in the World Federation of Exchanges statistics.*?regulator and ownership\.", "Every legal instrument, at the place it was made or where its dispute arose. A dot is red if at least one of the rules made there is red, which means that the reason given for it has not held up. The bigger the dot, the more rules were made at that spot. Click a dot to read them.")
 sub("<title>The Going Price</title>", "<title>" + PG.TITLE + "</title>")
 sub("<h1>The Going Price</h1>", "<h1>" + PG.TITLE + "</h1>")
 a = h.index('  <p class="lede">'); b = h.index("</p>", a) + 4
@@ -403,14 +397,12 @@ subre(r"/\* The Going Price: [^\n]*", "/* Required by Law: the whole field of la
 subre(r"The bodies that operate the stock market: .*?double-click to show only that kind\.", "The courts, legislatures and treaty bodies that made the rules, the companies and lobbies named in the story, and the researchers whose counts it uses. Each is drawn at its own address and stays there at every zoom; where several share a city, zoom in to separate them. Click a kind below to hide or show it; double-click to show only that kind.")
 sub("Being on this map says only that this body is a working part of the stock market, or of the record about it, not that it has done anything wrong.",
     "Being on this map says only that this body made, used or recorded one of these rules, not that it has broken any law.")
-sub("Ticked, the map hides the smaller bodies that are here mainly because the story names them, such as a single broker or a mid-sized exchange, and leaves every large one.",
-    "Ticked, the map hides the bodies that are here only because one slide names them, such as a single company or research group, and leaves the rule-makers.")
 subre(r"The exchange groups that hold most of the world\\'s listed value.*?stand behind them\.", "The courts, legislatures and treaty bodies behind the largest number of red entries, and three business lobbies.")
 sub("""The Story, From the Whole Picture to the Parts</div>""", """The Story, From the Whole Field to the Rules in Red</div>""")
 subre(r"It starts with the whole picture, then goes inside: how a company lists.*?Click a chapter to start there\.",
     "It starts with the whole field of law and what makes a rule red. It then follows the red rules: whom a company serves, who is left with the cost, how the rules are kept, what governments take, and what happens across borders. Click a chapter to start there.")
-subre(r"One share, followed from the company that sells it.*?click it to open its chapter\.", "The chain the story follows, one link for each chapter. The lit link is the one this chapter is about. Hover a link to ring its bodies on the map; click it to open its chapter.")
-sub("""Show only the bodies at the centre <span""", """Show only the bodies that made the most of the rules <span""")
+subre(r"One share, followed from the company that sells it.*?click it to open its chapter\.", "The chain the story follows, one link for each chapter. The lit link is the one this chapter is about. Hover a link to light up its organisations on the map; click it to open its chapter.")
+sub("""Show only the bodies at the centre <span""", """Show only the chief rule-makers <span""")
 sub("""<div class="hp-h">Regulates or acts on</div>""", """<div class="hp-h">Acts on</div>""")
 sub("""<div class="hp-h">Regulated or acted on by</div>""", """<div class="hp-h">Acted on by</div>""")
 sub("map = window.stockMapGL = BM.maplibre;", "map = window.lawMapGL = BM.maplibre;")

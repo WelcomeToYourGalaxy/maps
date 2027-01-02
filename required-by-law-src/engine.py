@@ -359,4 +359,23 @@ def apply(h):
     m = re.search(r"  h \+= '<div class=\"psec\">Reference library: .*?</div>';\n", h, flags=re.S); assert m
     h = h[:m.start()] + h[m.end():]
     # the highlighted bodies of a slide stay visible on data slides
+
+    # 7. organisations are small buildings, never circles, so that they cannot be taken for the dots of the rules
+    sub('function diamondIcon() {', 'function buildingIcon() {\n  const s = 48, c = document.createElement("canvas"); c.width = c.height = s; const g = c.getContext("2d");\n'
+        '  g.fillStyle = "#fff"; g.beginPath(); g.moveTo(24, 5); g.lineTo(43, 16); g.lineTo(43, 20); g.lineTo(5, 20); g.lineTo(5, 16); g.closePath(); g.fill();\n'
+        '  [9, 21, 33].forEach((x) => g.fillRect(x, 22, 6, 13)); g.fillRect(7, 35, 34, 3); g.fillRect(4, 39, 40, 5);\n'
+        '  return { width: s, height: s, data: new Uint8Array(g.getImageData(0, 0, s, s).data.buffer) }; }\nfunction diamondIcon() {')
+    sub('map.addImage("dia", diamondIcon(), { sdf: true });', 'map.addImage("dia", diamondIcon(), { sdf: true }); map.addImage("bld", buildingIcon(), { sdf: true });')
+    a = h.index('  addL({ id: "players", type: "circle"'); b = h.index('  addL({ id: "players-lab"', a)
+    bl = lambda i, f, k, col, halo, w: '  addL({ id: "%s", type: "symbol", source: "players",%s layout: { "icon-image": "bld", "icon-size": ["interpolate", ["linear"], ["zoom"], 1, %s, 6, %s, 10, %s], "icon-allow-overlap": true, "icon-ignore-placement": true },\n    paint: { "icon-color": %s, "icon-halo-color": %s, "icon-halo-width": %s } });\n' % ((i, f) + k + (col, halo, w))
+    none = ' filter: ["in", ["get", "k"], ["literal", []]],'
+    h = h[:a] + bl("players", "", (".36", ".46", ".56"), '["get", "c"]', "P.halo", "1.4") + bl("players-hi", none, (".62", ".74", ".84"), '"#ffffff"', '"rgba(10,12,10,0.8)"', "1.2") + bl("players-top", none, (".44", ".54", ".62"), '["get", "c"]', '"rgba(10,12,10,0.9)"', "1") + h[b:]
+    sub('  map.setPaintProperty("players", "circle-stroke-color", P.halo);\n  map.setPaintProperty("players-hi", "circle-stroke-color", "#ffffff");', '  map.setPaintProperty("players", "icon-halo-color", P.halo);')
+    sub('<span class="sw dot" style="background:\' + P.p[0] + \'"></span>Organisations', '<span class="sw bld" style="background:\' + P.p[0] + \'"></span>Organisations')
+    sub('<span class="sw dot\' + (t[0] === "fp" || t[0] === "mill" ? " ring2" : "") + \'"', '<span class="sw bld"')
+    h = h.replace('<i class="sw dot" style="background:\' + typeCol(', '<i class="sw bld" style="background:\' + typeCol(')
+    m = re.search(r"    '<label class=\"chk sub2\"><input type=\"checkbox\" data-lay=\"bigOnly\"'.*?\n.*?</div>' ;", h); assert m
+    h = h[:m.start()] + "    '';" + h[m.end():]
+    svg = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 4 44 16v4H4v-4zM9 22h6v13H9zM21 22h6v13h-6zM33 22h6v13h-6zM7 35h34v3H7zM4 39h40v6H4z'/%3E%3C/svg%3E\")"
+    i = h.index("</style>"); h = h[:i] + "\n.sw.bld,.chip i.bld{width:13px;height:13px;border-radius:0;box-shadow:none;-webkit-mask:" + svg + " center/contain no-repeat;mask:" + svg + " center/contain no-repeat;filter:brightness(2.1)}\n" + h[i:]
     return h

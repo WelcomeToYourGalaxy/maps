@@ -17,7 +17,7 @@ Run from this folder:
 - `who.py` — a short account of each named person, shown on that person's page
 - `people.py` — more people tied to red entries (signers, sponsors, heads of government)
 - `story.py` — parts, chapters, slides and the connecting line shown beside the story
-- `orgs.py`, `records.py` — the bodies drawn as ringed circles and the documented records
+- `orgs.py`, `records.py` — the organisations, drawn as small buildings and the documented records
 - `pages.py` — the About and Method text, filled with counts by `build.py`
 - `engine.py` — the changes made to the engine for this map
 - `prep.py` — builds the world data series
@@ -101,3 +101,11 @@ What changed in round 9
 - `round8_f.txt`: government procurement and states of emergency. The H-2A visa (`round8_c.txt`) replaced the Bracero Agreement.
 - The build skips names in `people.py`, `past.py`, `who.py` and `places.py` that belong to entries no longer on the map, so an entry can be put back by pasting its blocks.
 - The filter shows only the levels of reach that exist.
+
+## Round 13 (2 January 2027)
+
+- `lessons.txt` holds the one final text of each rule's page and wins over every older layer (`writeups_*`, `reach.txt`, `today.txt`, `grip_*`). Edit a rule's page there.
+- Teaching order for every text: what the rule is in plain words, the reason given, how it works and who pays, how that reason held up, how it spread, where it stands today, what can be done. Nothing may rest on something explained later, and a legal term or body is explained at its first mention on the page.
+- Organisations are small buildings, so that only rules are dots. Legends say what the size of a dot counts: the rules made at that spot.
+- People, organisations, countries, territories and slides were read through on the same terms. A country page is frame, then particulars (`countries_*`), then what can be done (`grip_*`).
+- Each slide ends by saying what its map shows and what a high or low figure means for people.
