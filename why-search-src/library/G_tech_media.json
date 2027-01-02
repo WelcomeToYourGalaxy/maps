@@ -103,7 +103,7 @@
        "source_title": "Microsoft to acquire LinkedIn",
        "source_url": "https://news.microsoft.com/2016/06/13/microsoft-to-acquire-linkedin/",
        "source_type": "company filing",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -146,7 +146,7 @@
        "source_url": "https://techcrunch.com/2020/12/17/europe-clears-google-fitbit-with-a-ten-year-ban-on-using-health-data-for-ads/",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Reddit licenses its posts to Google for AI training",
@@ -165,7 +165,7 @@
        "source_url": "https://fortune.com/2024/02/23/reddit-60m-deal-google-search-giant-train-ai-models-on-posts/",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -176,11 +176,91 @@
      ]
     },
     {
-     "id": "G104-r3",
-     "short": "Joining the app's data to its other profiles",
+     "id": "G104-r4",
+     "short": "Buying customer data from a bankrupt company",
      "band": 3,
      "tone": "negative",
      "legality": "grey",
+     "legality_by_country": [],
+     "reason": "When a company goes bankrupt, its customer data can be the most valuable thing left to sell, so buyers bid for it.",
+     "how_it_works": "A bankrupt company sells what it owns to pay its debts, and that can include its customer records. 23andMe filed for bankruptcy in March 2025 and planned to sell its assets, with genetic data from about 15 million customers. New York's attorney general and 27 other attorneys general went to court, saying the data could not be sold without each customer's express, informed consent.",
+     "cases": [
+      {
+       "name": "State attorneys general v. 23andMe over sale of genetic data",
+       "year": 2025,
+       "country": "USA",
+       "place": "New York State (attorney general's announcement)",
+       "lat": 43.1562,
+       "lon": -75.845,
+       "place_precision": "region",
+       "level": "state-province",
+       "branch": "police-prosecution",
+       "actor_type": "bankrupt genetic testing company selling its assets",
+       "what_happened": "23andMe filed for bankruptcy in March 2025 and announced plans to sell its assets. New York's attorney general and a bipartisan group of 27 other attorneys general said the company could not auction the genetic information of about 15 million customers without their consent or knowledge.",
+       "outcome": "filed a lawsuit against 23andMe; the source reports no ruling",
+       "source_title": "Attorney General James Sues 23andMe to Protect New Yorkers' Genetic Data",
+       "source_url": "https://ag.ny.gov/press-release/2025/attorney-general-james-sues-23andme-protect-new-yorkers-genetic-data",
+       "source_type": "government",
+       "flows": [],
+       "accessed": "2027-01-02"
+      }
+     ],
+     "signs": [
+      "The company that holds your data has filed for bankruptcy or is being sold off in parts",
+      "News reports describe the customer database as the main asset",
+      "Officials tell customers to delete their data before a sale",
+      "You get an email saying your data will move to a new owner"
+     ]
+    },
+    {
+     "id": "G104-r7",
+     "short": "Controlling a service that rivals rely on",
+     "band": 3,
+     "tone": "negative",
+     "legality": "grey",
+     "legality_by_country": [
+      {
+       "country": "GBR",
+       "status": "the Competition and Markets Authority found the Meta/Giphy merger reduced competition and ordered Giphy sold in its entirety to an approved buyer",
+       "source_url": "https://www.gov.uk/government/news/cma-orders-meta-to-sell-giphy"
+      }
+     ],
+     "reason": "The buyer wants to own a tool that competing apps depend on, which lets it set the terms of access, including how much user data rivals must hand over.",
+     "how_it_works": "Giphy supplied GIFs to many social apps. The UK regulator said Meta could deny or limit rivals' access to Giphy, or change the terms, for example by requiring more UK user data. It also noted that Meta ended Giphy's advertising services, which could have competed with Meta's own. Meta's sites already took 73% of UK social media user time. The regulator described what Meta could do with this power, and ordered the sale before it happened.",
+     "cases": [
+      {
+       "name": "CMA orders Meta to sell Giphy",
+       "year": 2022,
+       "country": "GBR",
+       "place": "United Kingdom",
+       "lat": 54.7024,
+       "lon": -3.2766,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "social media company that bought a GIF library",
+       "what_happened": "The Competition and Markets Authority concluded that Meta's purchase of Giphy would harm competition in social media and display advertising. It said Meta could limit rivals' access to GIFs or require more UK user data from them. The Competition Appeal Tribunal had upheld the regulator on 5 of 6 grounds.",
+       "outcome": "the CMA concluded that Giphy must be 'sold off in its entirety to an approved buyer'",
+       "source_title": "CMA orders Meta to sell Giphy",
+       "source_url": "https://www.gov.uk/government/news/cma-orders-meta-to-sell-giphy",
+       "source_type": "regulator",
+       "flows": [],
+       "accessed": "2027-01-02"
+      }
+     ],
+     "signs": [
+      "Many competing apps use the service that was bought",
+      "After the deal, the service's terms for other apps change",
+      "The buyer shuts down a part of the service that competed with its own business",
+      "A regulator opens an in-depth merger review"
+     ]
+    },
+    {
+     "id": "G104-r3",
+     "short": "Joining the app's data to its other profiles",
+     "band": 4,
+     "tone": "negative",
+     "legality": "illegal",
      "legality_by_country": [
       {
        "country": "DEU",
@@ -213,7 +293,7 @@
        "source_url": "https://www.bundeskartellamt.de/SharedDocs/Meldung/EN/Pressemitteilungen/2019/07_02_2019_Facebook.html",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -221,43 +301,6 @@
       "You cannot keep using the app unless you agree",
       "Ads on one app seem to know what you did on another app owned by the same company",
       "A single login or account centre links the apps together"
-     ]
-    },
-    {
-     "id": "G104-r4",
-     "short": "Buying customer data from a bankrupt company",
-     "band": 3,
-     "tone": "negative",
-     "legality": "grey",
-     "legality_by_country": [],
-     "reason": "When a company goes bankrupt, its customer data can be the most valuable thing left to sell, so buyers bid for it.",
-     "how_it_works": "A bankrupt company sells what it owns to pay its debts, and that can include its customer records. 23andMe filed for bankruptcy in March 2025 and planned to sell its assets, with genetic data from about 15 million customers. New York's attorney general and 27 other attorneys general went to court, saying the data could not be sold without each customer's express, informed consent.",
-     "cases": [
-      {
-       "name": "State attorneys general v. 23andMe over sale of genetic data",
-       "year": 2025,
-       "country": "USA",
-       "place": "New York State (attorney general's announcement)",
-       "lat": 43.1562,
-       "lon": -75.845,
-       "place_precision": "region",
-       "level": "state-province",
-       "branch": "police-prosecution",
-       "actor_type": "bankrupt genetic testing company selling its assets",
-       "what_happened": "23andMe filed for bankruptcy in March 2025 and announced plans to sell its assets. New York's attorney general and a bipartisan group of 27 other attorneys general said the company could not auction the genetic information of about 15 million customers without their consent or knowledge.",
-       "outcome": "filed a lawsuit against 23andMe; the source reports no ruling",
-       "source_title": "Attorney General James Sues 23andMe to Protect New Yorkers' Genetic Data",
-       "source_url": "https://ag.ny.gov/press-release/2025/attorney-general-james-sues-23andme-protect-new-yorkers-genetic-data",
-       "source_type": "government",
-       "flows": [],
-       "accessed": "2026-12-29"
-      }
-     ],
-     "signs": [
-      "The company that holds your data has filed for bankruptcy or is being sold off in parts",
-      "News reports describe the customer database as the main asset",
-      "Officials tell customers to delete their data before a sale",
-      "You get an email saying your data will move to a new owner"
      ]
     },
     {
@@ -287,7 +330,7 @@
        "source_url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_17_1369/IP_17_1369_EN.pdf",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -335,7 +378,7 @@
        "source_url": "https://en.agcm.it/en/media/press-releases/2017/5/alias-2380",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "India: appeal over the competition authority's WhatsApp privacy policy order",
@@ -354,7 +397,7 @@
        "source_url": "https://www.barandbench.com/news/litigation/nclat-sets-aside-cci-ban-on-whatsapp-meta-data-sharing-for-advertising-upholds-213-crore-penalty",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -362,49 +405,6 @@
       "The box that allows data sharing is already ticked",
       "It is hard to find how to say no, or to change your mind later",
       "The new terms mention sharing with the parent company or its 'family' of apps"
-     ]
-    },
-    {
-     "id": "G104-r7",
-     "short": "Controlling a service that rivals rely on",
-     "band": 4,
-     "tone": "negative",
-     "legality": "illegal",
-     "legality_by_country": [
-      {
-       "country": "GBR",
-       "status": "the Competition and Markets Authority found the Meta/Giphy merger reduced competition and ordered Giphy sold in its entirety to an approved buyer",
-       "source_url": "https://www.gov.uk/government/news/cma-orders-meta-to-sell-giphy"
-      }
-     ],
-     "reason": "The buyer wants to own a tool that competing apps depend on, which lets it set the terms of access, including how much user data rivals must hand over.",
-     "how_it_works": "Giphy supplied GIFs to many social apps. The UK regulator said Meta could deny or limit rivals' access to Giphy, or change the terms, for example by requiring more UK user data. It also noted that Meta ended Giphy's advertising services, which could have competed with Meta's own. Meta's sites already took 73% of UK social media user time. The regulator described what Meta could do with this power, and ordered the sale before it happened.",
-     "cases": [
-      {
-       "name": "CMA orders Meta to sell Giphy",
-       "year": 2022,
-       "country": "GBR",
-       "place": "United Kingdom",
-       "lat": 54.7024,
-       "lon": -3.2766,
-       "place_precision": "country",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "social media company that bought a GIF library",
-       "what_happened": "The Competition and Markets Authority concluded that Meta's purchase of Giphy harmed competition in social media and display advertising. It said Meta could limit rivals' access to GIFs or require more UK user data from them. The Competition Appeal Tribunal had upheld the regulator on 5 of 6 grounds.",
-       "outcome": "the CMA concluded that Giphy must be 'sold off in its entirety to an approved buyer'",
-       "source_title": "CMA orders Meta to sell Giphy",
-       "source_url": "https://www.gov.uk/government/news/cma-orders-meta-to-sell-giphy",
-       "source_type": "regulator",
-       "flows": [],
-       "accessed": "2026-12-29"
-      }
-     ],
-     "signs": [
-      "Many competing apps use the service that was bought",
-      "After the deal, the service's terms for other apps change",
-      "The buyer shuts down a part of the service that competed with its own business",
-      "A regulator opens an in-depth merger review"
      ]
     },
     {
@@ -434,7 +434,7 @@
        "source_url": "https://www.ftc.gov/news-events/press-releases/2020/12/ftc-sues-facebook-illegal-monopolization",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "FTC v. Meta: court ruling",
@@ -453,7 +453,7 @@
        "source_url": "https://www.pbs.org/newshour/nation/meta-wins-historic-antitrust-case-and-wont-have-to-spin-off-whatsapp-instagram",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -508,7 +508,7 @@
        "source_title": "CFIUS Forces Kunlun to Unwind 2016 Acquisition of Grindr Over Concerns About the Protection of Sensitive Personal Data",
        "source_url": "https://clearygottlieb.com/news-and-insights/publication-listing/cfius-forces-kunlun-to-unwind-2016-acquisition-of-grindr",
        "source_type": "law firm summary",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -633,7 +633,7 @@
        "source_title": "Why Am I Getting All These Terms of Service Update Emails?",
        "source_url": "https://www.eff.org/deeplinks/2018/05/why-am-i-getting-all-these-terms-service-update-emails",
        "source_type": "news report",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -670,7 +670,7 @@
        "source_title": "How Zoom's terms of service and practices apply to AI features",
        "source_url": "https://careers.zoom.us/blogs/zoomblog/how-zoom-s-terms-of-service-and-practices-apply-to-ai-features",
        "source_type": "company filing",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -707,7 +707,7 @@
        "source_title": "Zoom clarifies terms of service after customer outcry",
        "source_url": "https://www.axios.com/2023/08/11/zoom-clarifies-terms-service-customer-outcry",
        "source_type": "news report",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "noyb complaints over Meta's AI privacy policy change",
@@ -726,7 +726,7 @@
        "source_title": "noyb urges 11 DPAs to immediately stop Meta's abuse of personal data for AI",
        "source_url": "https://noyb.eu/node/1418",
        "source_type": "investigative report",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -769,7 +769,7 @@
        "source_title": "AI (and other) Companies: Quietly Changing Your Terms of Service Could Be Unfair or Deceptive",
        "source_url": "https://www.ftc.gov/policy/advocacy-research/tech-at-ftc/2024/02/ai-other-companies-quietly-changing-your-terms-service-could-be-unfair-or-deceptive",
        "source_type": "regulator",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -806,7 +806,7 @@
        "source_title": "Facebook and Google manipulate users into sharing personal data",
        "source_url": "https://www.forbrukerradet.no/side/facebook-and-google-manipulate-users-into-sharing-personal-data/",
        "source_type": "study",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -835,7 +835,7 @@
       }
      ],
      "reason": "The company wants user data for advertising, so it writes the terms so that using the service means agreeing to that use, and a regulator later finds this broke the law.",
-     "how_it_works": "Ad businesses earn more when they know more about users. One way to get that data is to make sharing a condition of using the app, with no way to refuse. India's competition regulator found WhatsApp's 2021 update did this and fined Meta Rs. 213.14 crore. In Ireland, Meta was fined 390 million euros after it changed its Facebook and Instagram terms ahead of the GDPR to rely on a 'contract' with users instead of their consent. Both cases began with complaints and were decided by regulators reading the terms themselves.",
+     "how_it_works": "Ad businesses earn more when they know more about users. One way to get that data is to make sharing a condition of using the app, with no way to refuse. India's competition regulator found WhatsApp's 2021 update did this and fined Meta Rs. 213.14 crore. In Ireland, Meta was fined 390 million euros after it changed its Facebook and Instagram terms ahead of the GDPR to rely on a 'contract' with users instead of their consent. The Irish case began with complaints from users. In both cases regulators looked at the terms themselves.",
      "cases": [
       {
        "name": "Competition Commission of India order on WhatsApp's 2021 privacy policy",
@@ -854,7 +854,7 @@
        "source_title": "Competition Commission of India imposes penalty of Rs. 213.14 crore on Meta for abusing dominant position",
        "source_url": "https://www.scconline.com/blog/post/2024/11/20/competition-commission-india-imposes-penalty-213-14-crore-meta-abusing-dominant-position-legal-news",
        "source_type": "law firm summary",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Irish Data Protection Commission fines on Meta over Facebook and Instagram terms",
@@ -873,7 +873,7 @@
        "source_title": "Meta fined 390 million euros over GDPR breaches",
        "source_url": "https://www.lawsociety.ie/gazette/top-stories/2023/january/meta-fined-390-million-over-gdpr-breaches/",
        "source_type": "news report",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -890,8 +890,8 @@
      "tone": "negative",
      "legality": "illegal",
      "legality_by_country": [],
-     "reason": "The company wants more user data to be public or collected than users picked, and it changes or words its settings in a way a regulator or court later finds misleading.",
-     "how_it_works": "Data such as location can be used to target ads, so a company gains when collection stays switched on. In Australia, Google told some Android users that 'Location History' was the only setting that controlled location data, while 'Web & App Activity', on by default, also collected it; about 1.3 million accounts may have seen the screen. In the US, the FTC said Facebook changed its site in December 2009 so that information users had set as private became public, without warning. Regulators compared what the settings screens said with what the companies did.",
+     "reason": "The company wants more user data to be public or collected than users picked, and it changes or words its settings in a way a court later finds misleading.",
+     "how_it_works": "Data such as location can be used to target ads, so a company gains when collection stays switched on. In Australia, Google told some Android users that 'Location History' was the only setting that controlled location data, while 'Web & App Activity', on by default, also collected it; about 1.3 million accounts may have seen the screen. The regulator compared what the settings screens said with what the company did.",
      "cases": [
       {
        "name": "ACCC v Google over location settings",
@@ -910,26 +910,7 @@
        "source_title": "Google LLC to pay $60 million for misleading representations",
        "source_url": "https://www.accc.gov.au/media-release/google-llc-to-pay-60-million-for-misleading-representations",
        "source_type": "regulator",
-       "accessed": "2026-12-29"
-      },
-      {
-       "name": "FTC charges against Facebook over privacy promises",
-       "year": 2011,
-       "country": "USA",
-       "place": "United States",
-       "lat": 39.7837,
-       "lon": -100.4459,
-       "place_precision": "country",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "social media company",
-       "what_happened": "The FTC said that in December 2009 Facebook changed its website so that certain information users may have set as private was made public, without warning them or asking first. The proposed settlement requires Facebook to get users' express consent before changes that override their privacy choices, and to have independent privacy audits for 20 years.",
-       "outcome": "agreed to settle FTC charges under a proposed settlement; a consent agreement 'does not constitute an admission by the respondent that the law has been violated'",
-       "flows": [],
-       "source_title": "Facebook Settles FTC Charges That It Deceived Consumers By Failing To Keep Privacy Promises",
-       "source_url": "https://www.ftc.gov/news-events/news/press-releases/2011/11/facebook-settles-ftc-charges-it-deceived-consumers-failing-keep-privacy-promises",
-       "source_type": "regulator",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -966,7 +947,7 @@
        "source_title": "23andMe changes to terms of service are 'cynical' and 'self-serving,' lawyers say",
        "source_url": "https://techcrunch.com/2023/12/11/23andme-changes-to-terms-of-service-are-cynical-and-self-serving-lawyers-say",
        "source_type": "news report",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -980,6 +961,47 @@
       "Would confirm it: a court ruling that the new terms cannot be applied to claims that arose before the change",
       "Would rule it out: records showing the change was drafted and scheduled before the company knew of the breach",
       "Would rule it out: the same update being made at the same time by companies with no breach, for example after a change in arbitration provider rules"
+     ]
+    },
+    {
+     "id": "G105-r9",
+     "short": "Exposing more data than users chose (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. The company was accused of making information public that users had set as private.",
+     "how_it_works": "In the US, the FTC said Facebook changed its site in December 2009 so that information users had set as private became public, without warning. Facebook agreed to settle the charges, and the agreement was not an admission.",
+     "cases": [
+      {
+       "name": "FTC charges against Facebook over privacy promises",
+       "year": 2011,
+       "country": "USA",
+       "place": "United States",
+       "lat": 39.7837,
+       "lon": -100.4459,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "social media company",
+       "what_happened": "The FTC said that in December 2009 Facebook changed its website so that certain information users may have set as private was made public, without warning them or asking first. The proposed settlement requires Facebook to get users' express consent before changes that override their privacy choices, and to have independent privacy audits for 20 years.",
+       "outcome": "agreed to settle FTC charges under a proposed settlement; a consent agreement 'does not constitute an admission by the respondent that the law has been violated'",
+       "flows": [],
+       "source_title": "Facebook Settles FTC Charges That It Deceived Consumers By Failing To Keep Privacy Promises",
+       "source_url": "https://www.ftc.gov/news-events/news/press-releases/2011/11/facebook-settles-ftc-charges-it-deceived-consumers-failing-keep-privacy-promises",
+       "source_type": "regulator",
+       "accessed": "2027-01-02"
+      }
+     ],
+     "signs": [
+      "After an update, things you had set to private are visible to others",
+      "Turning one setting off does not stop the tracking it seems to control",
+      "A related setting was switched on by default",
+      "The settings screen says one thing and the privacy policy says another"
+     ],
+     "rules_out": [
+      "No court or regulator ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -1085,7 +1107,7 @@
        "source_title": "FTC Recommends Congress Require the Data Broker Industry to be More Transparent and Give Consumers Greater Control Over Their Personal Information",
        "source_url": "https://www.ftc.gov/news-events/news/press-releases/2014/05/ftc-recommends-congress-require-data-broker-industry-be-more-transparent-give-consumers-greater",
        "source_type": "regulator",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -1138,7 +1160,7 @@
        "source_title": "ICO (mostly) loses data broking appeal (Ropes & Gray)",
        "source_url": "https://www.ropesgray.com/en/insights/viewpoints/102i8be/ico-mostly-loses-data-broking-appeal",
        "source_type": "law firm summary",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -1169,13 +1191,13 @@
        "level": "state-province",
        "branch": "police-prosecution",
        "actor_type": "state police agency buying location data",
-       "what_happened": "Records obtained by EFF show the California Highway Patrol paid $7,500 for a year of Fog's location search tool, plus $2,400 for 500 extra queries per month. EFF filed more than 100 public records requests to find Fog's customers, which also included police in Chino, Anaheim and Chicago.",
+       "what_happened": "Records obtained by EFF show the California Highway Patrol paid $7,500 for a year of Fog's location search tool, plus $2,400 for 500 extra queries per month. EFF filed more than 100 public records requests and found at least 18 local, state and federal police clients.",
        "outcome": "investigation published; no legal finding reported in the source",
        "flows": [],
        "source_title": "Inside Fog Data Science, the Secretive Company Selling Mass Surveillance to Local Police (EFF)",
        "source_url": "https://eff.org/deeplinks/2022/08/inside-fog-data-science-secretive-company-selling-mass-surveillance-local-police",
        "source_type": "investigative report",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Washington County, Ohio sheriff's Fog subscription",
@@ -1194,7 +1216,7 @@
        "source_title": "Inside Fog Data Science, the Secretive Company Selling Mass Surveillance to Local Police (EFF)",
        "source_url": "https://eff.org/deeplinks/2022/08/inside-fog-data-science-secretive-company-selling-mass-surveillance-local-police",
        "source_type": "investigative report",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -1231,7 +1253,7 @@
        "source_title": "Wyden Reveals Phone Data Used to Target Abortion Misinformation at Visitors to Hundreds of Reproductive Health Clinics",
        "source_url": "https://www.wyden.senate.gov/news/press-releases/wyden-reveals-phone-data-used-to-target-abortion-misinformation-at-visitors-to-hundreds-of-reproductive-health-clinics",
        "source_type": "government",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Senators' letters to SafeGraph and Placer.ai over abortion clinic data",
@@ -1250,7 +1272,7 @@
        "source_title": "Wyden, Colleagues Blast Data Brokers for Collecting and Selling Location Data of People Who Visit Abortion Clinics",
        "source_url": "https://www.wyden.senate.gov/news/press-releases/wyden-colleagues-blast-data-brokers-for-collecting-and-selling-location-data-of-people-who-visit-abortion-clinics",
        "source_type": "government",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -1258,66 +1280,6 @@
       "A broker's catalogue offers 'foot traffic' or 'visitor' data for named buildings",
       "The buyer is a campaign or advocacy group, not a shop planning store locations",
       "The data lists where visitors came from and where they went next"
-     ]
-    },
-    {
-     "id": "G106-r5",
-     "short": "Location data sold without real consent (alleged)",
-     "band": 5,
-     "tone": "negative",
-     "legality": "unproven",
-     "legality_by_country": [],
-     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. Location brokers sold precise data about people's movements because it earned money from many buyers, and the regulator said they did it without people's informed consent.",
-     "how_it_works": "Brokers collect location from apps and from other brokers, then sell it to businesses and government contractors. The FTC said Gravy Analytics and Venntel claimed to handle more than 17 billion signals from about a billion devices a day, and sold lists of people who went to medical events or places of worship. It said X-Mode sold data that could track visits to clinics, places of worship and domestic abuse shelters, and had no policy to remove such places until May 2023. These were caught through FTC investigations, and the orders ban the sale of sensitive location data.",
-     "cases": [
-      {
-       "name": "FTC v. Gravy Analytics and Venntel",
-       "year": 2024,
-       "country": "USA",
-       "place": "Virginia",
-       "lat": 37.1232,
-       "lon": -78.4928,
-       "place_precision": "region",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "location data broker and its government-sales subsidiary",
-       "what_happened": "The FTC said the Virginia-based companies violated the FTC Act by unfairly selling sensitive location data and by collecting and using it without verifiable consent for commercial and government uses. It said Gravy Analytics kept using data after learning people had not given informed consent.",
-       "outcome": "the Commission voted 5-0 to issue the administrative complaint and accept the consent agreement (a proposed order, subject to public comment)",
-       "flows": [],
-       "source_title": "FTC Takes Action Against Gravy Analytics, Venntel for Unlawfully Selling Location Data Tracking Consumers to Sensitive Sites",
-       "source_url": "https://ftc.gov/news-events/news/press-releases/2024/12/ftc-takes-action-against-gravy-analytics-venntel-unlawfully-selling-location-data-tracking-consumers",
-       "source_type": "regulator",
-       "accessed": "2026-12-29"
-      },
-      {
-       "name": "FTC v. X-Mode Social and Outlogic",
-       "year": 2024,
-       "country": "USA",
-       "place": "Columbus, Ohio (area covered by one data contract)",
-       "lat": 39.9623,
-       "lon": -83.0007,
-       "place_precision": "city",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "location data broker",
-       "what_happened": "The FTC said X-Mode sold precise location data tied to phone advertising IDs to hundreds of clients and to private government contractors. In one contract it gave a clinical research company data on people who visited certain medical facilities and then pharmacies in the Columbus, Ohio area. The FTC said users of its own apps and partner apps were not fully told how the data would be used.",
-       "outcome": "settlement; proposed order accepted by a 3-0 vote, which the FTC called its 'first-ever ban' on the use and sale of sensitive location data",
-       "flows": [],
-       "source_title": "FTC Order Prohibits Data Broker X-Mode Social and Outlogic from Selling Sensitive Location Data",
-       "source_url": "https://ftc.gov/news-events/news/press-releases/2024/01/ftc-order-prohibits-data-broker-x-mode-social-outlogic-selling-sensitive-location-data",
-       "source_type": "regulator",
-       "accessed": "2026-12-29"
-      }
-     ],
-     "signs": [
-      "A free app asks for 'always on' location that it does not need to work",
-      "The app's privacy policy mentions an 'SDK', 'partners' or 'aggregated location' in vague terms",
-      "A regulator has opened a case or published a consent order against the company",
-      "The broker offers lists of visitors to clinics, places of worship or shelters"
-     ],
-     "rules_out": [
-      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
-      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     },
     {
@@ -1358,7 +1320,7 @@
        "source_title": "FCC Fines AT&T, Sprint, T-Mobile, and Verizon Nearly $200 Million for Illegally Sharing Access to Customers' Location Data",
        "source_url": "https://docs.fcc.gov/public/attachments/DOC-402213A1.pdf",
        "source_type": "regulator",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Norway's Datatilsynet v. Grindr",
@@ -1377,7 +1339,7 @@
        "source_title": "Grindr's $7M GDPR fine is a stark warning to adtech not to track (TechCrunch)",
        "source_url": "https://techcrunch.com/2021/12/15/grindr-final-gdpr-fine/",
        "source_type": "news report",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -1414,7 +1376,7 @@
        "source_title": "Marketing Company Agrees to Pay $150 Million for Facilitating Elder Fraud Schemes",
        "source_url": "https://www.justice.gov/archives/opa/pr/marketing-company-agrees-pay-150-million-facilitating-elder-fraud-schemes",
        "source_type": "government",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -1425,6 +1387,66 @@
      ]
     },
     {
+     "id": "G106-r5",
+     "short": "Location data sold without real consent (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. Location brokers sold precise data about people's movements because it earned money from many buyers, and the regulator said they did it without people's informed consent.",
+     "how_it_works": "Brokers collect location from apps and from other brokers, then sell it to businesses and government contractors. The FTC said Gravy Analytics and Venntel claimed to handle more than 17 billion signals from about a billion devices a day, and sold lists of people who went to medical events or places of worship. It said X-Mode sold data that could track visits to clinics, places of worship and domestic abuse shelters, and had no policy to remove such places until May 2023. These were caught through FTC investigations, and the orders ban the sale of sensitive location data.",
+     "cases": [
+      {
+       "name": "FTC v. Gravy Analytics and Venntel",
+       "year": 2024,
+       "country": "USA",
+       "place": "Virginia",
+       "lat": 37.1232,
+       "lon": -78.4928,
+       "place_precision": "region",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "location data broker and its government-sales subsidiary",
+       "what_happened": "The FTC said the Virginia-based companies violated the FTC Act by unfairly selling sensitive location data and by collecting and using it without verifiable consent for commercial and government uses. It said Gravy Analytics kept using data after learning people had not given informed consent.",
+       "outcome": "the Commission voted 5-0 to issue the administrative complaint and accept the consent agreement (a proposed order, subject to public comment)",
+       "flows": [],
+       "source_title": "FTC Takes Action Against Gravy Analytics, Venntel for Unlawfully Selling Location Data Tracking Consumers to Sensitive Sites",
+       "source_url": "https://ftc.gov/news-events/news/press-releases/2024/12/ftc-takes-action-against-gravy-analytics-venntel-unlawfully-selling-location-data-tracking-consumers",
+       "source_type": "regulator",
+       "accessed": "2027-01-02"
+      },
+      {
+       "name": "FTC v. X-Mode Social and Outlogic",
+       "year": 2024,
+       "country": "USA",
+       "place": "Columbus, Ohio (area covered by one data contract)",
+       "lat": 39.9623,
+       "lon": -83.0007,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "location data broker",
+       "what_happened": "The FTC said X-Mode sold precise location data tied to phone advertising IDs to hundreds of clients and to private government contractors. In one contract it gave a clinical research company data on people who visited certain medical facilities and then pharmacies in the Columbus, Ohio area. The FTC said users of its own apps and partner apps were not fully told how the data would be used.",
+       "outcome": "settlement; proposed order accepted by a 3-0 vote, which the FTC called its 'first-ever ban' on the use and sale of sensitive location data",
+       "flows": [],
+       "source_title": "FTC Order Prohibits Data Broker X-Mode Social and Outlogic from Selling Sensitive Location Data",
+       "source_url": "https://ftc.gov/news-events/news/press-releases/2024/01/ftc-order-prohibits-data-broker-x-mode-social-outlogic-selling-sensitive-location-data",
+       "source_type": "regulator",
+       "accessed": "2027-01-02"
+      }
+     ],
+     "signs": [
+      "A free app asks for 'always on' location that it does not need to work",
+      "The app's privacy policy mentions an 'SDK', 'partners' or 'aggregated location' in vague terms",
+      "A regulator has opened a case or published a consent order against the company",
+      "The broker offers lists of visitors to clinics, places of worship or shelters"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
+     ]
+    },
+    {
      "id": "G106-r8",
      "short": "Selling driving data to insurers (alleged)",
      "band": 5,
@@ -1432,7 +1454,7 @@
      "legality": "unproven",
      "legality_by_country": [],
      "reason": "A state attorney general alleges an insurer's data company secretly collected drivers' data through phone apps because insurers would pay for it and use it to set prices.",
-     "how_it_works": "Texas alleges that Allstate's subsidiary Arity paid app makers millions of dollars to put its tracking software inside apps such as Life360. The state says this gathered data on 'trillions of miles' of driving from over 45 million people, sold to insurers and used to justify higher premiums. Texas says people were not told and did not consent. These are claims in a lawsuit, and the source reports no court ruling.",
+     "how_it_works": "Texas alleges that Allstate paid app makers millions of dollars to secretly put tracking software inside apps such as Life360 and GasBuddy. The software came from Allstate's analytics unit, Arity. The state says this gathered driving data on more than 45 million people, which was used to raise premiums or refuse cover and was sold to other insurers. Texas says people did not consent. These are claims in a lawsuit, and the source reports no court ruling.",
      "cases": [
       {
        "name": "Texas v. Allstate and Arity",
@@ -1445,13 +1467,13 @@
        "level": "state-province",
        "branch": "police-prosecution",
        "actor_type": "insurer and its data analytics subsidiary",
-       "what_happened": "Texas Attorney General Ken Paxton sued Allstate and Arity under the Texas Data Privacy and Security Act. The state alleges they collected, used and sold driving data from over 45 million Americans through software placed in phone apps, without notice or consent.",
+       "what_happened": "Texas Attorney General Ken Paxton sued the insurer Allstate in a Texas state court, naming software from its analytics unit Arity. The state alleges that driving data from more than 45 million Americans was collected through software placed in phone apps, without consent, then used to raise prices and sold to other insurers.",
        "outcome": "sued (allegations; no ruling reported in the source)",
        "flows": [],
-       "source_title": "Attorney General Ken Paxton Sues Allstate and Arity for Unlawfully Collecting, Using, and Selling Over 45 Million Americans' Driving Data to Insurance Companies",
-       "source_url": "https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-sues-allstate-and-arity-unlawfully-collecting-using-and-selling-over-45",
-       "source_type": "government",
-       "accessed": "2026-12-29"
+       "source_title": "Texas sues Allstate for collecting driver data without consent",
+       "source_url": "https://finance.yahoo.com/news/texas-sues-allstate-over-data-170851283.html",
+       "source_type": "news report",
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -1494,7 +1516,7 @@
        "source_title": "News: Tech Policy Report on Sale of Data on US Military Personnel (Duke Sanford School of Public Policy)",
        "source_url": "https://sanford.duke.edu/story/news-tech-policy-report-sale-data-us-military-personnel/",
        "source_type": "study",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -1614,7 +1636,7 @@
        "source_url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
        "source_type": "company filing",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -1651,7 +1673,7 @@
        "source_url": "https://www.sec.gov/Archives/edgar/data/0001639920/000156459020004357/ck0001639920-20f_20191231.htm",
        "source_type": "company filing",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -1685,13 +1707,13 @@
       {
        "name": "Meta's 'subscription for no ads' offer in Europe",
        "year": 2023,
-       "country": "USA",
-       "place": "Menlo Park, California (Meta headquarters; the offer applies in the EU, EEA and Switzerland)",
-       "lat": 37.452,
-       "lon": -122.178,
-       "place_precision": "city",
+       "country": "EUU",
+       "place": "European Union (the offer applies in the EU, EEA and Switzerland; Meta is based in Menlo Park, California)",
+       "lat": 51.0,
+       "lon": 10.0,
+       "place_precision": "region",
        "level": "international",
-       "branch": "executive",
+       "branch": "agency-regulator",
        "actor_type": "social media company",
        "what_happened": "Meta's annual report says that 'in November 2023 we began offering users in the region a \"subscription for no ads\" alternative'. People who keep using the services 'free-of-charge, supported by ads' can choose to see less personalized ads. The report says the European Commission 'issued preliminary findings in July 2024' with the 'preliminary view that our model does not comply'.",
        "outcome": "European Commission issued preliminary findings (a preliminary view, not a final decision), as described in Meta's filing",
@@ -1699,7 +1721,7 @@
        "source_url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
        "source_type": "company filing",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -1707,47 +1729,6 @@
       "The free option says your activity will be used to show you ads",
       "The choice appears only in some countries",
       "There is a setting for 'less personalised' ads"
-     ]
-    },
-    {
-     "id": "G107-r4",
-     "short": "Keeping young users on the app longer to earn more",
-     "band": 3,
-     "tone": "negative",
-     "legality": "grey",
-     "legality_by_country": [],
-     "reason": "The more time people spend in a free app, the more ads it can show, so the company may design the app to hold attention for as long as possible.",
-     "how_it_works": "A free app that lives on ads earns more when people stay longer and come back more often. In October 2023, 33 US attorneys general sued Meta. The complaint says Meta built 'a business model focused on maximizing young users' time on its platforms' and used 'psychologically manipulative platform features'. These are allegations in a lawsuit. The source does not report a court ruling on them.",
-     "cases": [
-      {
-       "name": "33 attorneys general v. Meta over harms to young users",
-       "year": 2023,
-       "country": "USA",
-       "place": "San Francisco, California (US District Court, Northern District of California)",
-       "lat": 37.7879,
-       "lon": -122.4075,
-       "place_precision": "city",
-       "level": "state-province",
-       "branch": "police-prosecution",
-       "actor_type": "social media company",
-       "what_happened": "California's attorney general and a coalition of 33 attorneys general filed a federal lawsuit against Meta. It alleges that Meta 'designed and deployed harmful features on Instagram and Facebook' and created 'a business model focused on maximizing young users' time on its platforms'. It also alleges Meta broke the children's privacy law COPPA, which protects children under 13.",
-       "outcome": "lawsuit filed; the press release describes allegations, not a court finding",
-       "source_title": "Attorney General Bonta Files Lawsuit Against Meta Over Harms to Youth Mental Health",
-       "source_url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-files-lawsuit-against-meta-over-harms-youth-mental-health",
-       "source_type": "government",
-       "flows": [],
-       "accessed": "2026-12-29"
-      }
-     ],
-     "signs": [
-      "The feed never ends and the next video starts by itself",
-      "You get many notifications that pull you back in",
-      "Streaks, likes or rewards make it hard to stop",
-      "You often spend longer in the app than you meant to"
-     ],
-     "rules_out": [
-      "A court ruling or settlement in the lawsuit would show whether the allegations are proven",
-      "Company documents shown in court could confirm or contradict what the complaint says about design choices"
      ]
     },
     {
@@ -1774,7 +1755,7 @@
       }
      ],
      "reason": "The company earns money from data about its users, and some companies were found to have taken or sold that data without properly asking.",
-     "how_it_works": "Data about what people search for and look at is valuable to advertisers. The FTC said Avast collected browsing data through its antivirus software and browser extensions, and its subsidiary Jumpshot sold it to more than 100 third parties from 2014 to 2020. Ireland's regulator fined Meta 390 million euros over the legal basis for behavioural ads. South Korea's regulator fined Google 69.2 billion won and Meta 30.8 billion won over consent. These were found by regulators checking what users were told against what the companies did with the data.",
+     "how_it_works": "Data about what people search for and look at is valuable to advertisers. Ireland's regulator fined Meta 390 million euros over the legal basis for behavioural ads. South Korea's regulator fined Google 69.2 billion won and Meta 30.8 billion won over consent. These were found by regulators checking what users were told against what the companies did with the data.",
      "cases": [
       {
        "name": "Irish Data Protection Commission fines Meta Ireland 390 million euros",
@@ -1793,7 +1774,7 @@
        "source_url": "https://www.lawsociety.ie/gazette/top-stories/2023/january/meta-fined-390-million-over-gdpr-breaches/",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "South Korea's privacy regulator fines Google and Meta",
@@ -1812,7 +1793,7 @@
        "source_url": "https://techcrunch.com/2022/09/14/google-meta-fined-71-8m-for-violating-privacy-law-in-south-korea",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -1820,43 +1801,6 @@
       "The 'agree' option is already ticked or other choices are hidden in settings",
       "The privacy policy mentions sharing data with 'partners' or 'third parties'",
       "A regulator has fined or made an order against the company over user data"
-     ]
-    },
-    {
-     "id": "G107-r6",
-     "short": "Free game earns from purchases, some unwanted",
-     "band": 4,
-     "tone": "negative",
-     "legality": "illegal",
-     "legality_by_country": [],
-     "reason": "The game is free to download because the company earns from purchases inside it, and one company was found to have tricked players into buying.",
-     "how_it_works": "A free game can reach far more players than a paid one. It then sells items or game money inside the game. The FTC said Fortnite, which is 'generally free to download and play' and has more than 400 million users, used confusing designs 'to dupe millions of players into making unintentional purchases'. Until 2018 children could buy V-Bucks 'by simply pressing buttons'. The FTC acted after looking at the game's design and its billing practices.",
-     "cases": [
-      {
-       "name": "FTC v. Epic Games (Fortnite)",
-       "year": 2022,
-       "country": "USA",
-       "place": "North Carolina (Epic Games; US District Court, Eastern District of North Carolina)",
-       "lat": 35.673,
-       "lon": -79.0393,
-       "place_precision": "region",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "video game company",
-       "what_happened": "The FTC said Epic Games broke the children's privacy law COPPA and used 'dark patterns' to make players buy things by mistake. Epic will pay 'a $275 million monetary penalty for violating the COPPA Rule' and '$245 million to refund consumers for its dark patterns and billing practices'.",
-       "outcome": "agreed 'to pay a total of $520 million in relief' under a federal court order and an FTC administrative order",
-       "source_title": "Fortnite Video Game Maker Epic Games to Pay More Than Half a Billion Dollars over FTC Allegations of Privacy Violations and Unwanted Charges",
-       "source_url": "https://www.ftc.gov/news-events/news/press-releases/2022/12/fortnite-video-game-maker-epic-games-pay-more-half-billion-dollars-over-ftc-allegations",
-       "source_type": "regulator",
-       "flows": [],
-       "accessed": "2026-12-29"
-      }
-     ],
-     "signs": [
-      "The game is free but sells its own coins, skins or passes",
-      "One button press can buy something without a confirm step",
-      "Buttons for buying sit where you normally tap to play or preview",
-      "Charges show up that nobody in the family remembers making"
      ]
     },
     {
@@ -1873,7 +1817,7 @@
       }
      ],
      "reason": "The company wants its free service to be the one almost everyone uses, so rivals cannot grow and the ad money keeps coming to it.",
-     "how_it_works": "A free search engine earns from ads, so being the one people use by default is worth a lot. A US judge found Google spent more than $26 billion in 2021 to be the default search engine on phones and other devices, including an estimated $20 billion paid to Apple in 2022. Google held 89.2% of general search and 94.9% on mobile. The case came from a lawsuit by the US Justice Department, and the court examined the company's contracts.",
+     "how_it_works": "A free search engine earns from ads, so being the one people use by default is worth a lot. A US judge found Google spent more than $26 billion in 2021 to be the default search engine on phones and other devices. He said it paid Apple an estimated $20 billion in 2022. Google held 89.2% of general search and 94.9% on mobile. The case came from a lawsuit by the US Justice Department, and the court examined the company's contracts.",
      "cases": [
       {
        "name": "United States v. Google (search monopoly ruling)",
@@ -1892,7 +1836,7 @@
        "source_url": "https://www.npr.org/2024/08/05/nx-s1-5064624/google-justice-department-antitrust-search",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -1900,6 +1844,88 @@
       "Changing the default takes several steps",
       "Almost everyone you know uses the same one service",
       "News reports describe payments between big companies to be the default"
+     ]
+    },
+    {
+     "id": "G107-r4",
+     "short": "Keeping young users on the app to earn more (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "A lawsuit claims this, and no court has ruled on it. The more time people spend in a free app, the more ads it can show, so the company is accused of designing the app to hold young people for as long as possible.",
+     "how_it_works": "A free app that lives on ads earns more when people stay longer and come back more often. In October 2023, 33 US attorneys general sued Meta. The complaint says Meta built 'a business model focused on maximizing young users' time on its platforms' and used 'psychologically manipulative platform features'. These are allegations in a lawsuit. The source does not report a court ruling on them.",
+     "cases": [
+      {
+       "name": "33 attorneys general v. Meta over harms to young users",
+       "year": 2023,
+       "country": "USA",
+       "place": "San Francisco, California (US District Court, Northern District of California)",
+       "lat": 37.7879,
+       "lon": -122.4075,
+       "place_precision": "city",
+       "level": "state-province",
+       "branch": "police-prosecution",
+       "actor_type": "social media company",
+       "what_happened": "California's attorney general co-led a coalition of 33 attorneys general that filed a federal lawsuit against Meta. It alleges that Meta 'designed and deployed harmful features on Instagram and Facebook' and created 'a business model focused on maximizing young users' time on its platforms'. It also alleges Meta broke the children's privacy law COPPA, which protects children under 13.",
+       "outcome": "lawsuit filed; the press release describes allegations, not a court finding",
+       "source_title": "Attorney General Bonta Files Lawsuit Against Meta Over Harms to Youth Mental Health",
+       "source_url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-files-lawsuit-against-meta-over-harms-youth-mental-health",
+       "source_type": "government",
+       "flows": [],
+       "accessed": "2027-01-02"
+      }
+     ],
+     "signs": [
+      "The feed never ends and the next video starts by itself",
+      "You get many notifications that pull you back in",
+      "Streaks, likes or rewards make it hard to stop",
+      "You often spend longer in the app than you meant to"
+     ],
+     "rules_out": [
+      "A court ruling or settlement in the lawsuit would show whether the allegations are proven",
+      "Company documents shown in court could confirm or contradict what the complaint says about design choices"
+     ]
+    },
+    {
+     "id": "G107-r6",
+     "short": "Free game tricking players into buying (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "The game is free to download because the company earns from purchases inside it. A US regulator alleged that one company tricked players into buying, and that case ended in a settlement, not a ruling.",
+     "how_it_works": "A free game can reach far more players than a paid one. It then sells items or game money inside the game. The FTC said Fortnite, which is 'generally free to download and play' and has more than 400 million users, used confusing designs 'to dupe millions of players into making unintentional purchases'. Until 2018 children could buy V-Bucks 'by simply pressing buttons'. The FTC acted after looking at the game's design and its billing practices.",
+     "cases": [
+      {
+       "name": "FTC v. Epic Games (Fortnite)",
+       "year": 2022,
+       "country": "USA",
+       "place": "North Carolina (Epic Games; US District Court, Eastern District of North Carolina)",
+       "lat": 35.673,
+       "lon": -79.0393,
+       "place_precision": "region",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "video game company",
+       "what_happened": "The FTC alleged that Epic Games broke the children's privacy law COPPA and used 'dark patterns' to make players buy things by mistake. Epic agreed to pay 'a $275 million monetary penalty for violating the COPPA Rule' and '$245 million to refund consumers for its dark patterns and billing practices'.",
+       "outcome": "agreed 'to pay a total of $520 million in relief' under a proposed federal court order and a proposed FTC administrative order (settlement of allegations, no finding stated)",
+       "source_title": "Fortnite Video Game Maker Epic Games to Pay More Than Half a Billion Dollars over FTC Allegations of Privacy Violations and Unwanted Charges",
+       "source_url": "https://www.ftc.gov/news-events/news/press-releases/2022/12/fortnite-video-game-maker-epic-games-pay-more-half-billion-dollars-over-ftc-allegations",
+       "source_type": "regulator",
+       "flows": [],
+       "accessed": "2027-01-02"
+      }
+     ],
+     "signs": [
+      "The game is free but sells its own coins, skins or passes",
+      "One button press can buy something without a confirm step",
+      "Buttons for buying sit where you normally tap to play or preview",
+      "Charges show up that nobody in the family remembers making"
+     ],
+     "rules_out": [
+      "No court or regulator ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     },
     {
@@ -1929,7 +1955,7 @@
        "source_url": "https://news.northeastern.edu/2018/07/06/is-your-smartphone-spying-on-you/",
        "source_type": "study",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -1978,7 +2004,7 @@
        "source_url": "https://www.law.cornell.edu/supremecourt/text/24-656",
        "source_type": "court",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -2017,27 +2043,27 @@
        "source_url": "https://techcrunch.com/2022/09/14/google-meta-fined-71-8m-for-violating-privacy-law-in-south-korea"
       }
      ],
-     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. The company earns money from data about its users, and some companies were found to have taken or sold that data without properly asking.",
-     "how_it_works": "Data about what people search for and look at is valuable to advertisers. The FTC said Avast collected browsing data through its antivirus software and browser extensions, and its subsidiary Jumpshot sold it to more than 100 third parties from 2014 to 2020. Ireland's regulator fined Meta 390 million euros over the legal basis for behavioural ads. South Korea's regulator fined Google 69.2 billion won and Meta 30.8 billion won over consent. These were found by regulators checking what users were told against what the companies did with the data.",
+     "reason": "A regulator claimed this, and the case ended in a settlement, not a ruling. The company earns money from data about its users, and it was accused of collecting and selling that data without properly asking.",
+     "how_it_works": "Data about what people search for and look at is valuable to advertisers. The FTC said Avast collected browsing data through its antivirus software and browser extensions, and its subsidiary Jumpshot sold it to more than 100 third parties from 2014 to 2020.",
      "cases": [
       {
        "name": "FTC v. Avast (Jumpshot browsing data sales)",
        "year": 2024,
-       "country": "GBR",
-       "place": "United Kingdom (where the FTC says Avast Limited is based)",
-       "lat": 54.7024,
-       "lon": -3.2766,
+       "country": "USA",
+       "place": "United States (Federal Trade Commission; Avast Limited is based in the United Kingdom)",
+       "lat": 39.7837,
+       "lon": -100.4459,
        "place_precision": "country",
        "level": "national",
        "branch": "agency-regulator",
        "actor_type": "antivirus software company",
        "what_happened": "The US Federal Trade Commission said Avast 'unfairly collected consumers' browsing information through the company's browser extensions and antivirus software' and sold it 'without adequate notice and without consumer consent'. From 2014 to 2020 its subsidiary Jumpshot sold the data to more than 100 third parties. The data included web searches and pages visited.",
-       "outcome": "FTC order 'will require software provider Avast to pay $16.5 million' and bans it from selling browsing data for advertising; the settlement resolves the FTC's charges",
+       "outcome": "settlement with the FTC: a proposed order 'will require software provider Avast to pay $16.5 million' and bans it from selling browsing data for advertising; it resolves the FTC's charges and was subject to public comment",
        "source_title": "FTC Order Will Ban Avast from Selling Browsing Data for Advertising Purposes, Require It to Pay $16.5 Million",
        "source_url": "https://www.ftc.gov/news-events/news/press-releases/2024/02/ftc-order-will-ban-avast-selling-browsing-data-advertising-purposes-require-it-pay-165-million-over",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -2154,7 +2180,7 @@
        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8740571",
        "source_type": "study",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Moody v. NetChoice (US Supreme Court)",
@@ -2173,7 +2199,7 @@
        "source_url": "https://supreme.justia.com/cases/federal/us/603/22-277/",
        "source_type": "court",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -2210,7 +2236,7 @@
        "source_url": "https://blog.x.com/en_us/topics/product/2023/freedom-of-speech-not-reach-an-update-on-our-enforcement-philosophy",
        "source_type": "company filing",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -2248,7 +2274,7 @@
        "source_url": "https://www.cbsnews.com/news/facebook-whistleblower-frances-haugen-60-minutes-polarizing-divisive-content",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -2285,7 +2311,7 @@
        "source_url": "https://platformer.news/yes-elon-musk-created-a-special-system/",
        "source_type": "investigative report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Oversight Board review of Meta's cross-check programme",
@@ -2304,7 +2330,7 @@
        "source_url": "https://www.oversightboard.com/?p=5388",
        "source_type": "investigative report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -2352,7 +2378,7 @@
        "source_url": "https://scroll.in/latest/1051822/karnataka-high-court-upholds-centre-order-to-block-tweets-dismisses-twitters-challenge",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "X Corp v. Union of India (Karnataka High Court)",
@@ -2371,7 +2397,7 @@
        "source_url": "https://www.barandbench.com/news/karnataka-high-court-dismisses-twitter-plea-challenging-central-government-orders-to-block-tweets-accounts-imposes-50-lakh-costs",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -2409,7 +2435,7 @@
        "source_url": "https://netzpolitik.org/2019/discrimination-tiktok-curbed-reach-for-people-with-disabilities/",
        "source_type": "investigative report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Human Rights Watch report on Meta and Palestine content",
@@ -2428,7 +2454,7 @@
        "source_url": "https://www.hrw.org/report/2023/12/21/metas-broken-promises/systemic-censorship-palestine-content-instagram-and",
        "source_type": "investigative report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -2466,7 +2492,7 @@
        "source_url": "https://curia.europa.eu/jcms/upload/docs/application/pdf/2024-09/cp240135en.pdf",
        "source_type": "court",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Korea Fair Trade Commission fine on Naver",
@@ -2485,7 +2511,7 @@
        "source_url": "https://www.koreajoongangdaily.com/2020/10/06/business/economy/naver-FTC-shopping/20201006171200467.html",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -2528,7 +2554,7 @@
        "source_url": "https://supreme.justia.com/cases/federal/us/603/23-411",
        "source_type": "court",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -2655,7 +2681,7 @@
        "source_title": "Bots in the Twittersphere (Pew Research Center)",
        "source_url": "https://www.pewresearch.org/internet/2018/04/09/bots-in-the-twittersphere/",
        "source_type": "study",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -2696,7 +2722,7 @@
        "source_title": "Twitter suspends 70 pro-Bloomberg accounts for 'platform manipulation'",
        "source_url": "https://www.timesofisrael.com/twitter-suspends-70-pro-bloomberg-accounts-for-platform-manipulation/",
        "source_type": "news report",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -2737,7 +2763,7 @@
        "source_title": "New Orleans fines Entergy $5M over actors paid to support gas plant",
        "source_url": "https://www.utilitydive.com/news/new-orleans-fines-entergy-5m-over-actors-paid-to-support-gas-plant/541144/",
        "source_type": "news report",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "New Orleans City Council vote on the Entergy fine",
@@ -2756,7 +2782,7 @@
        "source_title": "Entergy fined $5 million, can move forward with new power plant",
        "source_url": "https://thelensnola.org/2019/02/21/entergy-fined-5-million-can-move-forward-with-new-power-plant/",
        "source_type": "news report",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -2797,7 +2823,7 @@
        "source_title": "How the Chinese Government Fabricates Social Media Posts for Strategic Distraction, Not Engaged Argument",
        "source_url": "https://gking.harvard.edu/50c/",
        "source_type": "study",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Oxford Internet Institute 2020 inventory of organised manipulation",
@@ -2807,7 +2833,7 @@
        "lat": 51.752,
        "lon": -1.2578,
        "place_precision": "city",
-       "level": "international",
+       "level": "not government",
        "branch": "not government",
        "actor_type": "university research institute counting government and party 'cyber troops'",
        "what_happened": "The institute's yearly report found organised social media manipulation campaigns in 81 countries, up from 70 in 2019. It found a government agency using these methods in 62 countries and private firms working with state actors in 48. Facebook and Twitter removed more than 317,000 linked accounts and pages between January 2019 and November 2020.",
@@ -2816,7 +2842,7 @@
        "source_title": "Social media manipulation by political actors now an industrial scale problem prevalent in over 80 countries - annual Oxford report",
        "source_url": "https://www.oii.ox.ac.uk/social-media-manipulation-by-political-actors-now-an-industrial-scale-problem-prevalent-in-over-80-countries-annual-oxford-report/",
        "source_type": "study",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Venezuela: rewards for posting, as listed in the Oxford report",
@@ -2835,7 +2861,7 @@
        "source_title": "Industrialized Disinformation: 2020 Global Inventory of Organized Social Media Manipulation",
        "source_url": "https://demtech.oii.ox.ac.uk/wp-content/uploads/sites/127/2021/01/CyberTroop-Report-2020-v.2.pdf",
        "source_type": "study",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -2856,7 +2882,7 @@
      "tone": "negative",
      "legality": "illegal",
      "legality_by_country": [],
-     "reason": "An industry wants a rule changed and wants it to look as if millions of ordinary people agree, so it pays for comments filed in real people's names without asking them.",
+     "reason": "An industry wants a rule changed and wants it to look as if millions of ordinary people agree, so it pays firms to collect comments, and those firms make up comments in real people's names without asking them.",
      "how_it_works": "In 2017 the US communications regulator received more than 22 million comments on repealing net neutrality rules. The New York Attorney General found that nearly 18 million were fake. More than 8.5 million of them used real people's names and came from a campaign funded by the country's largest broadband companies, and more than half a million fake letters went to Congress. The marketing firms hired to sign people up 'simply fabricated consumers' responses'. Another 9.3 million fake comments supported the other side, most of them sent by one 19-year-old student using automated software.",
      "cases": [
       {
@@ -2876,7 +2902,7 @@
        "source_title": "Attorney General James Issues Report Detailing Millions of Fake Comments, Revealing Secret Campaign to Influence FCC's 2017 Repeal of Net Neutrality Rules",
        "source_url": "https://ag.ny.gov/press-release/2021/attorney-general-james-issues-report-detailing-millions-fake-comments-revealing",
        "source_type": "government",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -2888,47 +2914,6 @@
      "rules_out": [
       "Points toward this reason: people named on the comments say they never sent them, and an investigation traces the batch to a paid campaign",
       "Points away from it: a form-letter campaign where each person really clicked to send it; the Attorney General's advice was that advocacy groups get valid consent before filing for someone"
-     ]
-    },
-    {
-     "id": "G109-r6",
-     "short": "Buying fake followers to look popular",
-     "band": 4,
-     "tone": "negative",
-     "legality": "illegal",
-     "legality_by_country": [],
-     "reason": "A person, brand or cause wants to look more popular and trusted than it is, and a seller makes money by supplying fake followers, likes and endorsements.",
-     "how_it_works": "A company called Devumi sold followers, likes and views made by bot accounts and 'sock-puppet' accounts, some copying real people's profiles without consent. A law firm summary says it took in $15 million from 2015 to 2017. The New York Attorney General said some customers thought they were buying real endorsements while many knew the activity was fake. The settlement was described as the first finding by a law enforcement agency that selling fake engagement with stolen identities is illegal. The settlements did not decide whether buying fake engagement is legal for the customer.",
-     "cases": [
-      {
-       "name": "New York Attorney General settlement with Devumi",
-       "year": 2019,
-       "country": "USA",
-       "place": "New York (office of the state Attorney General)",
-       "lat": 40.7127,
-       "lon": -74.006,
-       "place_precision": "region",
-       "level": "state-province",
-       "branch": "police-prosecution",
-       "actor_type": "seller of fake followers and likes",
-       "what_happened": "Devumi and related companies sold fake followers, likes and views on platforms including Twitter, YouTube and LinkedIn, using bot and sock-puppet accounts. Some accounts copied real people's profiles without consent. It also sold endorsements from influencers without saying they were paid. Devumi stopped operating in mid-2018, shortly after the investigation began.",
-       "outcome": "settlement that 'marks the first finding by a law enforcement agency that selling fake social media engagement' and using stolen identities 'is illegal'; it prohibits Devumi and related companies from the same conduct",
-       "flows": [],
-       "source_title": "Attorney General James Announces Groundbreaking Settlement With Sellers Of Fake Followers And \"Likes\" On Social Media",
-       "source_url": "https://ag.ny.gov/press-release/2019/attorney-general-james-announces-groundbreaking-settlement-sellers-fake-followers",
-       "source_type": "government",
-       "accessed": "2026-12-29"
-      }
-     ],
-     "signs": [
-      "An account's follower count jumps by thousands overnight",
-      "Followers have no posts, odd names or photos copied from other people",
-      "A post has many likes but almost no real replies",
-      "Someone finds a copy of their own profile following accounts they never chose"
-     ],
-     "rules_out": [
-      "Points toward this reason: sales records or a platform's review show the followers were bought, as the investigation of Devumi found",
-      "Points away from it: the jump follows a real event, such as a viral post or news coverage, and the new followers are active accounts"
      ]
     },
     {
@@ -2958,7 +2943,7 @@
        "source_title": "Top court confirms opinion rigging conviction of President Moon's key aide",
        "source_url": "https://www.koreatimes.co.kr/southkorea/law-crime/20210721/top-court-confirms-opinion-rigging-conviction-of-president-moons-key-aide",
        "source_type": "news report",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -2999,7 +2984,7 @@
        "source_title": "Online Posts Make Baseless Claim Linking Protesters to Craigslist Ad",
        "source_url": "https://www.factcheck.org/2025/06/online-posts-make-baseless-claim-linking-protesters-to-craigslist-ad/",
        "source_type": "fact check",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Elon Musk's claim about the share of bots on Twitter",
@@ -3018,7 +3003,7 @@
        "source_title": "Elon Musk commissioned a bot analysis in his fight with Twitter. The results are in",
        "source_url": "https://www.ksl.com/article/50492562/elon-musk-commissioned-a-bot-analysis-in-his-fight-with-twitter-the-results-are-in",
        "source_type": "news report",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -3041,7 +3026,7 @@
      "tone": "neutral",
      "legality": "unproven",
      "legality_by_country": [],
-     "reason": "Authorities claimed this, and the case was settled with no admission of wrongdoing. A person, brand or cause wants to look more popular and trusted than it is, and a seller makes money by supplying fake followers, likes and endorsements.",
+     "reason": "Authorities claimed this, and the cases were settled with no admission or court ruling. A person, brand or cause wants to look more popular and trusted than it is, and a seller makes money by supplying fake followers, likes and endorsements.",
      "how_it_works": "A company called Devumi sold followers, likes and views made by bot accounts and 'sock-puppet' accounts, some copying real people's profiles without consent. A law firm summary says it took in $15 million from 2015 to 2017. The New York Attorney General said some customers thought they were buying real endorsements while many knew the activity was fake. The settlement was described as the first finding by a law enforcement agency that selling fake engagement with stolen identities is illegal. The settlements did not decide whether buying fake engagement is legal for the customer.",
      "cases": [
       {
@@ -3056,12 +3041,31 @@
        "branch": "police-prosecution",
        "actor_type": "seller of fake followers and likes",
        "what_happened": "Florida's Attorney General investigated Devumi under the state's law against deceptive and unfair trade practices. The settlement bars it from using people's personal information to create account activity without written consent, and from paid endorsements that do not disclose the payment. A law firm summary says the New York settlement cited state laws on fraud, deceptive practices, false advertising and impersonation.",
-       "outcome": "settled; paid $50,000 in investigative fees in Florida and a $50,000 fine in New York, and in New York 'did not admit or deny wrongdoing'",
+       "outcome": "settled; paid $50,000 in investigative fees in Florida and a $50,000 fine in New York; in New York Devumi 'did not admit or deny any wrongdoing' (the page does not say this about Florida)",
        "flows": [],
        "source_title": "In Groundbreaking Settlements, Attorneys General Find Fake Social Media Engagement Illegal",
        "source_url": "https://privacylaw.proskauer.com/2019/04/articles/social-media/in-groundbreaking-settlements-attorneys-general-find-fake-social-media-engagement-illegal/",
        "source_type": "law firm summary",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
+      },
+      {
+       "name": "New York Attorney General settlement with Devumi",
+       "year": 2019,
+       "country": "USA",
+       "place": "New York (office of the state Attorney General)",
+       "lat": 40.7127,
+       "lon": -74.006,
+       "place_precision": "region",
+       "level": "state-province",
+       "branch": "police-prosecution",
+       "actor_type": "seller of fake followers and likes",
+       "what_happened": "Devumi and related companies sold fake followers, likes and views on platforms including Twitter, YouTube and LinkedIn, using bot and sock-puppet accounts. Some accounts copied real people's profiles without consent. It also sold endorsements from influencers without saying they were paid. Devumi stopped operating in mid-2018, shortly after the investigation began.",
+       "outcome": "settlement that 'marks the first finding by a law enforcement agency that selling fake social media engagement' and using stolen identities 'is illegal'; it prohibits Devumi and related companies from the same conduct",
+       "flows": [],
+       "source_title": "Attorney General James Announces Groundbreaking Settlement With Sellers Of Fake Followers And \"Likes\" On Social Media",
+       "source_url": "https://ag.ny.gov/press-release/2019/attorney-general-james-announces-groundbreaking-settlement-sellers-fake-followers",
+       "source_type": "government",
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -3171,7 +3175,7 @@
        "source_url": "https://macleans.ca/news/world/transcript-a-letter-from-jeff-bezos-to-washington-post-staff/",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Stewart Bainum Jr.'s bid for The Baltimore Sun",
@@ -3190,7 +3194,7 @@
        "source_url": "https://www.npr.org/2021/05/21/998730863/vulture-fund-alden-global-known-for-slashing-newsrooms-buys-tribune-papers",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -3227,7 +3231,7 @@
        "source_url": "https://www.npr.org/2021/05/21/998730863/vulture-fund-alden-global-known-for-slashing-newsrooms-buys-tribune-papers",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -3265,7 +3269,7 @@
        "source_url": "https://www.npr.org/2021/05/21/998730863/vulture-fund-alden-global-known-for-slashing-newsrooms-buys-tribune-papers",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -3302,7 +3306,7 @@
        "source_url": "https://www.npr.org/2025/02/26/nx-s1-5309725/jeff-bezos-washington-post-opinion-section",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -3332,7 +3336,7 @@
       }
      ],
      "reason": "Owners who are close to a government buy outlets, or pool the ones they own, so that much of the country's news comes from one friendly group.",
-     "how_it_works": "If business people close to the ruling party own many outlets, the government gets friendly coverage without owning anything itself. In Hungary in 2018, several pro-government businessmen gave their media companies to one foundation as charitable donations. The foundation ended up with more than 400 outlets, and a civil liberties group counted 476 offered at once. The prime minister signed a decree that kept competition and media regulators from reviewing the deal.",
+     "how_it_works": "If business people close to the ruling party own many outlets, the government gets friendly coverage without owning anything itself. In Hungary in 2018, several pro-government businessmen gave their media companies to one foundation as charitable donations. The foundation ended up with more than 400 outlets, and a civil liberties group counted 476 offered at once. The prime minister signed a decree that kept the competition regulator from reviewing the deal.",
      "cases": [
       {
        "name": "Hungarian decree exempting the Central European Press and Media Foundation from review",
@@ -3351,7 +3355,7 @@
        "source_url": "https://www.euronews.com/2018/12/06/hungarys-orban-exempts-pro-government-media-group-from-scrutiny",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Court ruling on the competition authority's approval of the KESMA merger",
@@ -3361,7 +3365,7 @@
        "lat": 47.1818,
        "lon": 19.5061,
        "place_precision": "country",
-       "level": "state-province",
+       "level": "national",
        "branch": "judicial",
        "actor_type": "competition authority and media foundation",
        "what_happened": "The Hungarian Civil Liberties Union sued on behalf of an independent news site. The court found that the competition authority unlawfully approved the 2018 formation of the foundation, which had been offered 476 outlets without payment, and ordered a competition review. The authority said it still had no power to investigate because of the \"national strategic importance\" exemption.",
@@ -3370,7 +3374,7 @@
        "source_url": "https://insighthungary.444.hu/2020/01/30/court-says-pro-government-media-merger-was-unlawfully-approved",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -3407,7 +3411,7 @@
        "source_url": "https://www.cbnews.fr/medias/honnetete-propos-discriminatoire-maitrise-antenne-arcom-sanctionne-les-manquements-cnews",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -3435,7 +3439,7 @@
        "lat": 45.4642,
        "lon": 9.1896,
        "place_precision": "city",
-       "level": "state-province",
+       "level": "national",
        "branch": "judicial",
        "actor_type": "media company owner and former prime minister",
        "what_happened": "A Milan appeals court upheld Berlusconi's conviction and four-year prison sentence for tax fraud over the price his company Mediaset paid for TV rights to about 3,000 US films. It also barred him from public office for five years and from managing any company for three years. He denied the charges and called the case a \"political witch hunt\".",
@@ -3444,7 +3448,7 @@
        "source_url": "https://cbsnews.com/news/silvio-berlusconi-sentenced-to-4-years-in-prison-after-tax-fraud-verdict-upheld",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -3484,7 +3488,7 @@
        "source_url": "https://www.ynetnews.com/article/s1hoj3n1me",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -3527,7 +3531,7 @@
        "source_url": "https://fortune.com/2015/12/16/sheldon-adelson-bought-the-las-vegas-review-tribune/",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Adelson family statement confirming ownership",
@@ -3546,7 +3550,7 @@
        "source_url": "https://www.mprnews.org/story/2015/12/17/las-vegas-newspaper-owner-mystery",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -3662,7 +3666,7 @@
        "source_url": "https://www.gov.uk/government/news/cairncross-report-recommends-levelling-of-the-playing-field-for-uk-journalism",
        "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Medill State of Local News report 2025",
@@ -3681,7 +3685,7 @@
        "source_url": "https://www.medill.northwestern.edu/news/2025/news-deserts-hit-new-high-and-50-million-have-limited-access-to-local-news-study-finds.html",
        "source_type": "study",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -3701,7 +3705,7 @@
      "legality": "legal",
      "legality_by_country": [],
      "reason": "The paper is merged into a larger chain because the owners expect to save money by sharing printing, offices and staff across many papers.",
-     "how_it_works": "When two chains join, each town's paper no longer needs its own printing press, accounts team or design desk. When the two largest US chains merged in 2019, they told investors the deal would join 263 daily papers in 47 states and save $275 million to $300 million a year. A lender committed a loan at 11.5% interest to pay the cash part of the deal, and the companies said paying down debt was one of their goals.",
+     "how_it_works": "When two chains join, each town's paper no longer needs its own printing press, accounts team or design desk. When two big US chains merged in 2019, they told investors the deal would join 263 daily papers in 47 states and Guam and save $275 million to $300 million a year. A lender committed a loan at 11.5% interest to pay the cash part of the deal, and the companies said paying down debt was one of their goals.",
      "cases": [
       {
        "name": "New Media (GateHouse) buys Gannett",
@@ -3714,13 +3718,13 @@
        "level": "not government",
        "branch": "not government",
        "actor_type": "newspaper chains",
-       "what_happened": "On a call with investors on 5 August 2019, the two largest US newspaper chains said their merger would join 263 daily local newspapers across 47 states and Guam. They said it would save $275 million to $300 million a year in costs, most of it within 24 months. A lender committed a loan for the cash part of the deal at an interest rate of 11.5%.",
+       "what_happened": "On a call with investors on 5 August 2019, two big US newspaper chains said their merger would join 263 daily local newspapers across 47 states and Guam. They said it would save $275 million to $300 million a year in costs, most of it within 24 months. A lender committed a loan for the cash part of the deal at an interest rate of 11.5%.",
        "outcome": "merger announced; transcript filed with the US Securities and Exchange Commission",
        "source_title": "New Media Investment Group Rule 425 filing: transcript of joint teleconference, 5 August 2019",
        "source_url": "https://sec.gov/Archives/edgar/data/1579684/000114036119014405/nc10003799x14_425.htm",
        "source_type": "company filing",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -3758,7 +3762,7 @@
        "source_url": "https://www.canada.ca/en/competition-bureau/news/2021/01/competition-bureau-closes-investigation-of-postmedia-and-torstar.html",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -3799,7 +3803,7 @@
        "source_url": "https://www.cjr.org/special_report/alden-global-capital-medianews-tribune-company.php",
        "source_type": "investigative report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -3848,7 +3852,7 @@
        "lon": 134.755,
        "place_precision": "country",
        "level": "national",
-       "branch": "agency-regulator",
+       "branch": "legislative",
        "actor_type": "competition regulator and digital platforms",
        "what_happened": "Australia passed a law on 25 February 2021 because large digital platforms held a 'significant bargaining power imbalance' over news businesses. The government can name a platform and make it bargain over payment. A Treasury review counted over 30 deals that Google and Meta then signed with Australian news businesses, and said these were highly unlikely without the code.",
        "outcome": "code took effect on 2 March 2021; no platform has been designated under it",
@@ -3856,7 +3860,7 @@
        "source_url": "https://www.accc.gov.au/by-industry/digital-platforms-and-services/news-media-bargaining-code/news-media-bargaining-code",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -3875,7 +3879,7 @@
      "legality": "grey",
      "legality_by_country": [],
      "reason": "Local officials who dislike a paper's reporting take away its paid public notices or use official powers against it, which cuts its income or disrupts its work.",
-     "how_it_works": "Many small papers depend on being paid to print official public notices. In Custer County, Colorado, commissioners voted 2-1 in 2022 to move the notices from a paper that had held them since 1883 to one with half the readers and a bid more than twice as high, after one said the paper 'doesn't support the county'. The paper sued and the county paid $50,000 and gave the contract back. In Marion, Kansas, police raided a weekly paper's office in 2023; the county later agreed to pay a little more than $3 million. Neither source reports a court ruling on the officials' conduct.",
+     "how_it_works": "Many small papers depend on being paid to print official public notices. In Custer County, Colorado, commissioners voted 2-1 in 2022 to move the notices from a paper that had held them for all but two years since 1883 to one with half the readers and a bid more than twice as high. One commissioner said the paper 'doesn't support the county'. The paper sued and the county paid $50,000 and gave the contract back. In Marion, Kansas, police raided a weekly paper's office in 2023; the county later agreed to pay a little more than $3 million. Neither source reports a court ruling on the officials' conduct.",
      "cases": [
       {
        "name": "Custer County takes legal notices from the Wet Mountain Tribune",
@@ -3888,13 +3892,13 @@
        "level": "county-district",
        "branch": "executive",
        "actor_type": "county commissioners",
-       "what_happened": "On 19 January 2022 county commissioners voted 2-1 to move the county's paid public notices away from a paper that had carried them since 1883. The winning paper had about half the circulation and bid more than twice as much. One commissioner said, 'I don't know why I would support a paper that doesn't support the county.' The publisher sued, saying it was payback for critical reporting.",
+       "what_happened": "On 19 January 2022 county commissioners voted 2-1 to move the county's paid public notices away from a paper that had carried them since 1883, except for two years. The winning paper had about half the circulation and bid more than twice as much. One commissioner said, 'I don't know why I would support a paper that doesn't support the county.' The publisher sued, saying it was payback for critical reporting.",
        "outcome": "the county agreed to pay $50,000 and to make the Tribune the newspaper of record for the next four years; the publisher dropped the suit; no admission of wrongdoing is reported",
        "source_title": "Colorado county settles lawsuit after denying outlet's bid for legal notices (U.S. Press Freedom Tracker)",
        "source_url": "https://pressfreedomtracker.us/all-incidents/colorado-county-settles-lawsuit-after-denying-outlets-bid-for-legal-notices/",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Police raid on the Marion County Record",
@@ -3907,13 +3911,13 @@
        "level": "city-municipal",
        "branch": "police-prosecution",
        "actor_type": "city police and county sheriff's office",
-       "what_happened": "In August 2023 city police searched a weekly paper's office after it had looked into the police chief's background and obtained a restaurant owner's driving record. The paper's 98-year-old co-owner died of a heart attack the next day. Two special prosecutors later said the paper and its staff committed no crimes. The source does not report the paper closing.",
+       "what_happened": "In August 2023 city police searched a weekly paper's office after it had looked into the police chief's background and obtained a restaurant owner's driving record. The paper's 98-year-old co-owner died of a heart attack the next day. Two special prosecutors later said the paper and its staff committed no crimes, and that the searches were not legally justified. The source does not report the paper closing.",
        "outcome": "the county agreed to pay a little more than $3 million and the sheriff's statement expressed 'sincere regrets'; the former police chief was charged with interfering with a judicial process and pleaded not guilty; the article reports no court ruling on whether the raid was legal",
        "source_title": "Kan. county agrees to pay $3 million and apologize over a raid on a small-town newspaper (Associated Press)",
        "source_url": "https://firstamendment.mtsu.edu/post/kan-county-agrees-to-pay-3-million-and-apologize-over-a-raid-on-a-small-town-newspaper/",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -3955,7 +3959,7 @@
        "source_url": "https://www.justice.gov/opa/pr/department-justice-prevails-landmark-antitrust-case-against-google",
        "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "French competition authority fines Google over talks with news publishers",
@@ -3974,7 +3978,7 @@
        "source_url": "https://www.autoritedelaconcurrence.fr/en/communiques-de-presse/remuneration-related-rights-press-publishers-and-agencies-autorite-fines",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -4012,7 +4016,7 @@
        "source_url": "https://thetyee.ca/News/2021/03/01/Emails-Confirm-Torstar-Postmedia-Knew-Both-Planned-Cuts/",
        "source_type": "investigative report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -4123,7 +4127,7 @@
        "source_url": "https://thedesk.net/2013/12/heres-how-conan-obrien-gets-news-anchors-to-say-the-same-thing/",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "The 'a little salty' election story sent to dozens of stations",
@@ -4142,7 +4146,7 @@
        "source_url": "https://nexttv.com/blog/conan-canned-news-and-cnn-newsource-66591",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -4185,7 +4189,7 @@
        "source_url": "https://gsb.stanford.edu/insights/media-consolidation-means-less-local-news-more-right-wing-slant",
        "source_type": "study",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -4222,7 +4226,7 @@
        "source_url": "https://www.cbsnews.com/colorado/news/sinclair-same-script-criticism-viral/",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -4230,53 +4234,6 @@
       "Every station with the same owner airs it, in the same week",
       "The anchor says 'we' about the station but the wording matches other cities exactly",
       "A commentary segment with the same presenter appears on stations far apart"
-     ]
-    },
-    {
-     "id": "G112-r4",
-     "short": "Someone supplies a finished 'news story' as publicity",
-     "band": 3,
-     "tone": "negative",
-     "legality": "grey",
-     "legality_by_country": [
-      {
-       "country": "USA",
-       "status": "Grey for stations; for the federal agencies that made them, the Government Accountability Office concluded the unattributed stories violated the publicity or propaganda prohibition in appropriations law.",
-       "source_url": "https://www.govinfo.gov/content/pkg/GAOREPORTS-GAO-05-643T/html/GAOREPORTS-GAO-05-643T.htm"
-      }
-     ],
-     "reason": "A government agency or company wants its message to reach viewers as if it were independent news, so it hands stations a finished story for free.",
-     "how_it_works": "The supplier makes a 'video news release': a complete segment built to look like local TV news, with a suggested introduction for the anchor and a narrator who sounds like a reporter. Stations short of material can air it unaltered. The US Government Accountability Office looked at stories made for two federal agencies, where the narrators were hired contractors and not journalists. It concluded the stories were covert propaganda because viewers did not know the government had prepared them.",
-     "cases": [
-      {
-       "name": "GAO opinions on US agency-made 'prepackaged news stories'",
-       "year": 2005,
-       "country": "USA",
-       "place": "Washington, DC",
-       "lat": 38.8951,
-       "lon": -77.0364,
-       "place_precision": "city",
-       "level": "national",
-       "branch": "legislative",
-       "actor_type": "federal agencies and their contractors",
-       "what_happened": "The Department of Health and Human Services sent stations video stories about the Medicare prescription drug law, and the Office of National Drug Control Policy sent anti-drug stories. The narrators were contractors, not news reporters, and the stories did not say the government made them. GAO testified about this to a Senate committee in May 2005.",
-       "outcome": "GAO: 'we concluded that those prepackaged news stories violated the publicity or propaganda prohibition'; it also found the agencies violated the Antideficiency Act",
-       "source_title": "Video News Releases: Unattributed Prepackaged News Stories Violate Publicity or Propaganda Prohibition (GAO-05-643T)",
-       "source_url": "https://www.govinfo.gov/content/pkg/GAOREPORTS-GAO-05-643T/html/GAOREPORTS-GAO-05-643T.htm",
-       "source_type": "government",
-       "flows": [],
-       "accessed": "2026-12-29"
-      }
-     ],
-     "signs": [
-      "The segment praises one programme, law or product and has no critical voice",
-      "The 'reporter' signing off is not someone who works at the station",
-      "The same full segment, voice and all, runs on unrelated stations",
-      "Nothing on screen says who made the video"
-     ],
-     "rules_out": [
-      "A label or spoken credit naming who supplied the video points to ordinary, disclosed use",
-      "Agency contracts or audit reports showing who paid for the segment would confirm it"
      ]
     },
     {
@@ -4306,7 +4263,7 @@
        "source_url": "https://www.cjr.org/tow_center/the-non-profits-and-pacs-that-spent-14-million-on-the-metric-media-network-in-2021-22.php",
        "source_type": "study",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -4347,7 +4304,7 @@
        "source_url": "https://chinadigitaltimes.net/2007/09/about-how-those-stars-aligned/",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Identical Orbán interview leading Hungary's county news portals",
@@ -4366,7 +4323,7 @@
        "source_url": "https://444.hu/2023/12/23/jonnek-az-unnepek-ismet-egyen-orban-interju-tarolta-le-az-osszes-megyei-hirportal-cimlapjat",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -4377,69 +4334,50 @@
      ]
     },
     {
-     "id": "G112-r7",
-     "short": "Paid segments aired as news without naming the sponsor",
+     "id": "G112-r4",
+     "short": "Someone supplies a finished 'news story' as publicity",
      "band": 4,
      "tone": "negative",
      "legality": "illegal",
      "legality_by_country": [
       {
        "country": "USA",
-       "status": "Illegal. Section 317 of the Communications Act requires stations to disclose matter aired in exchange for money, services or other valuable consideration.",
-       "source_url": "https://wiley.law/alert-1827"
+       "status": "Grey for stations; for the federal agencies that made them, the Government Accountability Office concluded the unattributed stories violated the publicity or propaganda prohibition in appropriations law.",
+       "source_url": "https://www.govinfo.gov/content/pkg/GAOREPORTS-GAO-05-643T/html/GAOREPORTS-GAO-05-643T.htm"
       }
      ],
-     "reason": "A sponsor pays for or supplies a segment, and the stations run it looking like their own news without telling viewers who is behind it.",
-     "how_it_works": "A message looks more believable as news than as an advert, so a sponsor gains when the label is left off. The US regulator, the FCC, found that 64 Sinclair stations aired segments about a cancer institute more than 1,400 times as news or programmes although a foundation had sponsored them, and 13 other stations aired them 280 times. Sinclair agreed to a $48 million fine in a consent decree closing three investigations. Earlier cases began with a complaint about company-made video news releases and ended in proposed fines of $4,000 per station.",
+     "reason": "A government agency or company wants its message to reach viewers as if it were independent news, so it hands stations a finished story for free.",
+     "how_it_works": "The supplier makes a 'video news release': a complete segment built to look like local TV news, with a suggested introduction for the anchor and a narrator who sounds like a reporter. Stations short of material can air it unaltered. The US Government Accountability Office looked at stories made for two federal agencies, where the narrators were hired contractors and not journalists. It concluded the stories were covert propaganda because viewers did not know the government had prepared them.",
      "cases": [
       {
-       "name": "FCC notice to Fox Television Stations over KMSP-TV car segment",
-       "year": 2011,
-       "place": "United States (station KMSP-TV)",
+       "name": "GAO opinions on US agency-made 'prepackaged news stories'",
+       "year": 2005,
        "country": "USA",
-       "lat": 39.7837,
-       "lon": -100.4459,
-       "place_precision": "country",
+       "place": "Washington, DC",
+       "lat": 38.8951,
+       "lon": -77.0364,
+       "place_precision": "city",
        "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "TV station licensee",
-       "what_happened": "KMSP-TV aired a segment on summer convertibles taken from a video news release, with 12 shots of three General Motors cars, and did not say who supplied it. Fox said nobody paid for the broadcast, but the FCC's Enforcement Bureau treated the supplied video as 'valuable consideration'.",
-       "outcome": "Notice of Apparent Liability for Forfeiture proposing a $4,000 fine (a proposed penalty, not a final order)",
-       "source_title": "FCC Issues Fines for Airing Video News Releases Without Sponsorship Identification (Wiley)",
-       "source_url": "https://wiley.law/alert-1827",
-       "source_type": "law firm summary",
+       "branch": "legislative",
+       "actor_type": "federal agencies and their contractors",
+       "what_happened": "The Department of Health and Human Services sent stations video stories about the Medicare prescription drug law, and the Office of National Drug Control Policy sent anti-drug stories. The narrators were contractors, not news reporters, and the stories did not say the government made them. GAO testified about this to a Senate committee in May 2005.",
+       "outcome": "GAO: 'we concluded that those prepackaged news stories violated the publicity or propaganda prohibition'; it also found the agencies violated the Antideficiency Act",
+       "source_title": "Video News Releases: Unattributed Prepackaged News Stories Violate Publicity or Propaganda Prohibition (GAO-05-643T)",
+       "source_url": "https://www.govinfo.gov/content/pkg/GAOREPORTS-GAO-05-643T/html/GAOREPORTS-GAO-05-643T.htm",
+       "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-29"
-      },
-      {
-       "name": "FCC notice to Access.1 over WMGM-TV cold remedy segment",
-       "year": 2011,
-       "country": "USA",
-       "place": "New Jersey (station WMGM-TV)",
-       "lat": 40.0757,
-       "lon": -74.4042,
-       "place_precision": "region",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "TV station licensee",
-       "what_happened": "WMGM-TV used material from a Zicam video news release in a health segment, including four shots of the product and a doctor recommending it by name. The station's sponsor announcement named a hospital, not the product's maker.",
-       "outcome": "Notice of Apparent Liability for Forfeiture proposing a $4,000 fine (a proposed penalty, not a final order)",
-       "source_title": "FCC Issues Fines for Airing Video News Releases Without Sponsorship Identification (Wiley)",
-       "source_url": "https://wiley.law/alert-1827",
-       "source_type": "law firm summary",
-       "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
-      "A 'news' segment keeps showing one brand, product or organisation",
-      "An expert recommends a product by name",
-      "No 'sponsored by' or 'paid for by' line appears",
-      "The same segment runs many times, or on several stations, unchanged"
+      "The segment praises one programme, law or product and has no critical voice",
+      "The 'reporter' signing off is not someone who works at the station",
+      "The same full segment, voice and all, runs on unrelated stations",
+      "Nothing on screen says who made the video"
      ],
      "rules_out": [
-      "An on-air sponsor credit naming the real sponsor means the rule was followed",
-      "A regulator's order, consent decree or complaint file naming the segment would confirm it"
+      "A label or spoken credit naming who supplied the video points to ordinary, disclosed use",
+      "Agency contracts or audit reports showing who paid for the segment would confirm it"
      ]
     },
     {
@@ -4469,7 +4407,7 @@
        "source_url": "https://au.variety.com/2025/tv/global/nexstar-jimmy-kimmel-suspension-fcc-pressure-27910/",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -4498,7 +4436,7 @@
        "source_url": "https://wiley.law/alert-1827"
       }
      ],
-     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. A sponsor pays for or supplies a segment, and the stations run it looking like their own news without telling viewers who is behind it.",
+     "reason": "Authorities claimed this, and the cases ended in a settlement or only a proposed fine. A sponsor pays for or supplies a segment, and the stations run it looking like their own news without telling viewers who is behind it.",
      "how_it_works": "A message looks more believable as news than as an advert, so a sponsor gains when the label is left off. The US regulator, the FCC, found that 64 Sinclair stations aired segments about a cancer institute more than 1,400 times as news or programmes although a foundation had sponsored them, and 13 other stations aired them 280 times. Sinclair agreed to a $48 million fine in a consent decree closing three investigations. Earlier cases began with a complaint about company-made video news releases and ended in proposed fines of $4,000 per station.",
      "cases": [
       {
@@ -4518,7 +4456,45 @@
        "source_url": "https://www.npr.org/2020/05/07/851783937/fcc-fines-sinclair-record-48-million-for-deceptive-bid-for-tribune-stations",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
+      },
+      {
+       "name": "FCC notice to Fox Television Stations over KMSP-TV car segment",
+       "year": 2011,
+       "place": "United States (station KMSP-TV)",
+       "country": "USA",
+       "lat": 39.7837,
+       "lon": -100.4459,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "TV station licensee",
+       "what_happened": "KMSP-TV aired a segment on summer convertibles taken from a video news release, with 12 shots of three General Motors cars, and did not say who supplied it. Fox said nobody paid for the broadcast, but the FCC's Enforcement Bureau treated the supplied video as 'valuable consideration'.",
+       "outcome": "Notice of Apparent Liability for Forfeiture proposing a $4,000 fine (a proposed penalty, not a final order)",
+       "source_title": "FCC Issues Fines for Airing Video News Releases Without Sponsorship Identification (Wiley)",
+       "source_url": "https://wiley.law/alert-1827",
+       "source_type": "law firm summary",
+       "flows": [],
+       "accessed": "2027-01-02"
+      },
+      {
+       "name": "FCC notice to Access.1 over WMGM-TV cold remedy segment",
+       "year": 2011,
+       "country": "USA",
+       "place": "New Jersey (station WMGM-TV)",
+       "lat": 40.0757,
+       "lon": -74.4042,
+       "place_precision": "region",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "TV station licensee",
+       "what_happened": "WMGM-TV used material from a Zicam video news release in a health segment, including four shots of the product and a doctor recommending it by name. The station's sponsor announcement named a hospital, not the product's maker.",
+       "outcome": "Notice of Apparent Liability for Forfeiture proposing a $4,000 fine (a proposed penalty, not a final order)",
+       "source_title": "FCC Issues Fines for Airing Video News Releases Without Sponsorship Identification (Wiley)",
+       "source_url": "https://wiley.law/alert-1827",
+       "source_type": "law firm summary",
+       "flows": [],
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -4628,7 +4604,7 @@
        "source_url": "https://www.ofcom.org.uk/media-use-and-attitudes/media-habits-adults/gen-z-swerves-traditional-broadcast-tv-as-less-than-half-tune-in-weekly",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -4665,7 +4641,7 @@
        "source_url": "https://www.poynter.org/reporting-editing/2013/the-atlantic-pulls-sponsored-content-from-church-of-scientology/",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -4702,7 +4678,7 @@
        "source_url": "https://germany.representation.ec.europa.eu/news/screening-von-kommissionverbraucherschutzbehorden-influencer-kennzeichnen-selten-werbung-2024-02-14_de",
        "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -4739,7 +4715,7 @@
        "source_url": "https://www.nbcnews.com/tech/tech-news/hit-youtuber-ryan-toysreview-accused-deceiving-kids-watching-sponsored-content-n1052006",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -4787,7 +4763,7 @@
        "source_url": "https://www.vie-publique.fr/node/288793",
        "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -4824,7 +4800,7 @@
        "source_url": "https://en.agcm.it/en/media/press-releases/2023/12/PS12506",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "SEBI order against 'Baap of Chart' finfluencer",
@@ -4843,7 +4819,7 @@
        "source_url": "https://www.business-standard.com/markets/news/sebi-bars-finfluencer-from-securities-market-asks-to-disgorge-rs-17-cr-123102501080_1.html",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -4878,9 +4854,9 @@
        "outcome": "indicted; 'An indictment is merely an allegation' and the defendants are presumed innocent; both are at large",
        "flows": [
         {
-         "from_place": "Moscow, Russia",
-         "from_lat": 55.6256,
-         "from_lon": 37.6064,
+         "from_place": "Shell companies in Turkey, the United Arab Emirates and Mauritius",
+         "from_lat": 39.2941,
+         "from_lon": 35.2317,
          "to_place": "Tennessee, USA",
          "to_lat": 35.773,
          "to_lon": -86.282,
@@ -4892,7 +4868,7 @@
        "source_title": "Two RT Employees Indicted for Covertly Funding and Directing U.S. Company that Published Thousands of Videos in Furtherance of Russian Interests",
        "source_url": "https://www.justice.gov/archives/opa/pr/two-rt-employees-indicted-covertly-funding-and-directing-us-company-published-thousands",
        "source_type": "government",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -4936,7 +4912,7 @@
        "source_url": "https://www.sec.gov/news/press-release/2022-183",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "FTC v. Warner Bros. Home Entertainment (paid YouTube gameplay videos)",
@@ -4955,7 +4931,7 @@
        "source_url": "https://ftc.gov/news-events/press-releases/2016/07/warner-bros-settles-ftc-charges-it-failed-adequately-disclose-it",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -5073,7 +5049,7 @@
        "source_title": "eCall in all new cars from April 2018 (European Commission)",
        "source_url": "https://digital-strategy.ec.europa.eu/en/news/ecall-all-new-cars-april-2018",
        "source_type": "government",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -5117,7 +5093,7 @@
        "source_title": "Tesla makes car security cameras more privacy-friendly after Dutch watchdog probe (Pinsent Masons Out-Law)",
        "source_url": "https://www.pinsentmasons.com/out-law/news/tesla-car-security-cameras-privacy-friendly-dutch-watchdog-probe",
        "source_type": "law firm summary",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -5155,7 +5131,7 @@
        "source_title": "Vizio Holding Corp. Form 10-K for fiscal year 2023",
        "source_url": "https://www.sec.gov/Archives/edgar/data/1835591/000183559124000011/vzio-20231231.htm",
        "source_type": "company filing",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -5186,11 +5162,11 @@
       }
      ],
      "reason": "They are doing this because long privacy policies let them collect more than the product needs and use it for marketing, guesses about you, and sharing or selling.",
-     "how_it_works": "Mozilla reviewed the privacy policies of 25 car brands and said every one collects more personal data than necessary. It found 84% say they can share personal data with service providers, data brokers and other businesses, and 76% say they can sell it. The policies say the data is used for research, marketing and 'business purposes', and to make guesses about drivers such as their interests. Mozilla wrote that consent is often assumed, for example one policy says passengers have agreed just by being in the car. 92% of brands give drivers little or no control.",
+     "how_it_works": "Mozilla reviewed 25 car brands in 2023 and gave all of them failing marks for privacy. It found 84% say they can share personal data with service providers, data brokers and others, and 76% say they can sell it. Some policies list very private data, such as sexual activity and genetic information. Consent is often assumed: one brand's policy says 'by being a passenger, you are considered a user', and being a user counts as agreeing to the privacy policy.",
      "cases": [
       {
        "name": "Mozilla review of 25 car brands' privacy policies",
-       "year": null,
+       "year": 2023,
        "country": "USA",
        "place": "United States",
        "lat": 39.7837,
@@ -5199,13 +5175,13 @@
        "level": "not government",
        "branch": "not government",
        "actor_type": "carmakers",
-       "what_happened": "Mozilla's researchers spent over 600 hours reading the privacy policies of 25 car brands and gave all 25 a privacy warning label. They found 84% say they can share personal data, 76% say they can sell it, and 56% say they can share it with government or police after a 'request'. Some policies list data such as 'sexual activity', and six companies say they can collect genetic information.",
-       "outcome": "review published; all 25 brands received Mozilla's 'Privacy Not Included' warning label (no legal action)",
+       "what_happened": "Mozilla's researchers reviewed 25 car brands for privacy and gave them all failing marks. They found 84% say they can share personal data with service providers, data brokers and others, and 76% say they can sell it. More than half say they can share it with police or government agencies. The data listed in some policies includes sexual activity and genetic information.",
+       "outcome": "review published; all 25 brands got failing marks from Mozilla (no legal action)",
        "flows": [],
-       "source_title": "It's Official: Cars Are the Worst Product Category We Have Ever Reviewed for Privacy (Mozilla Foundation)",
-       "source_url": "https://www.mozillafoundation.org/en/privacynotincluded/articles/its-official-cars-are-the-worst-product-category-we-have-ever-reviewed-for-privacy/",
-       "source_type": "study",
-       "accessed": "2026-12-29"
+       "source_title": "25 Major Car Brands Get Failing Marks From Mozilla for Security and Privacy (SecurityWeek)",
+       "source_url": "https://www.securityweek.com/25-major-car-brands-get-failing-marks-from-mozilla-for-security-and-privacy/amp/",
+       "source_type": "news report",
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -5214,84 +5190,6 @@
       "The policy says data can be shared or sold for 'business purposes'",
       "You count as agreeing just by using the product or sitting in the car",
       "There is no clear way to delete your data"
-     ],
-     "rules_out": []
-    },
-    {
-     "id": "G114-r5",
-     "short": "Selling your data without clearly asking you",
-     "band": 4,
-     "tone": "negative",
-     "legality": "illegal",
-     "legality_by_country": [],
-     "reason": "They are doing this because the data can be sold to other companies for money, and regulators have acted against makers that did it without telling people clearly or getting consent.",
-     "how_it_works": "The US Federal Trade Commission (FTC) said Vizio's TVs captured second-by-second information about what was on screen on 11 million TVs, starting in February 2014, and sold it to other companies that used it to target ads across devices. The setting was presented as 'Smart Interactivity' without saying it switched on viewing data collection. The FTC also said General Motors and OnStar used a misleading sign-up process, collected precise location and driving behaviour from millions of vehicles, and sold it, including sharing with consumer reporting agencies. Both companies settled; the cases began from regulators' investigations.",
-     "cases": [
-      {
-       "name": "FTC order against General Motors and OnStar",
-       "year": 2026,
-       "country": "USA",
-       "place": "United States",
-       "lat": 39.7837,
-       "lon": -100.4459,
-       "place_precision": "country",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "carmaker",
-       "what_happened": "The FTC said GM used a misleading sign-up process for OnStar and its Smart Driver feature, and collected precise location and driving behaviour data from millions of vehicles without clear notice or consent. The FTC said GM sold the data to third parties and shared it with consumer reporting agencies. The order bans GM for five years from giving this data to consumer reporting agencies and requires express consent for 20 years.",
-       "outcome": "the FTC \"finalized an order with General Motors and OnStar settling allegations\" (complaint first announced in January 2025)",
-       "flows": [],
-       "source_title": "FTC Finalizes Order Settling Allegations that GM and OnStar Collected and Sold Geolocation Data Without Consumers' Informed Consent",
-       "source_url": "https://ftc.gov/news-events/news/press-releases/2026/01/ftc-finalizes-order-settling-allegations-gm-onstar-collected-sold-geolocation-data-without-consumers",
-       "source_type": "regulator",
-       "accessed": "2026-12-29"
-      }
-     ],
-     "signs": [
-      "A setting with a friendly name is switched on by default",
-      "You were signed up to a 'driving score' or similar feature at the dealer or during setup",
-      "A company you never dealt with holds a report about you",
-      "The sign-up screens did not say who the data would be sold to",
-      "A regulator has opened a case against the maker"
-     ],
-     "rules_out": []
-    },
-    {
-     "id": "G114-r6",
-     "short": "Keeping data after you said no or asked to delete",
-     "band": 4,
-     "tone": "negative",
-     "legality": "illegal",
-     "legality_by_country": [],
-     "reason": "They are doing this because the data is valuable for advertising or for building products, so some companies kept collecting or storing it after users switched it off or asked for deletion.",
-     "how_it_works": "Forty US states said Google kept tracking location after users opted out and misled users about its location practices since at least 2014. The states said location data is a key part of Google's advertising business. The investigation started after a 2018 Associated Press story. Separately, the US Justice Department and the FTC said Amazon kept children's Alexa voice recordings indefinitely by default and sometimes failed to delete recordings and location data when asked. The FTC wrote that more than 800,000 children had their own Alexa profiles and that transcripts were kept in a form usable for product development.",
-     "cases": [
-      {
-       "name": "United States v. Amazon (Alexa children's voice recordings)",
-       "year": 2023,
-       "country": "USA",
-       "place": "Washington State (US District Court for the Western District of Washington)",
-       "lat": 47.2868,
-       "lon": -120.2126,
-       "place_precision": "region",
-       "level": "national",
-       "branch": "police-prosecution",
-       "actor_type": "voice assistant maker",
-       "what_happened": "The Justice Department, acting with the FTC, said Amazon kept children's voice recordings indefinitely by default, against the children's privacy law COPPA. It also said Amazon told users they could delete recordings and location data but sometimes failed to delete them. The order requires deleting inactive child profiles and deleting data when users or parents ask.",
-       "outcome": "Amazon \"agreed to a permanent injunction and a $25 million civil penalty\" to settle the alleged violations",
-       "flows": [],
-       "source_title": "Amazon Agrees to Injunctive Relief and $25 Million Civil Penalty for Alleged Violations of Children's Privacy Law Relating to Alexa (US Department of Justice)",
-       "source_url": "https://www.justice.gov/opa/pr/amazon-agrees-injunctive-relief-and-25-million-civil-penalty-alleged-violations-childrens",
-       "source_type": "government",
-       "accessed": "2026-12-29"
-      }
-     ],
-     "signs": [
-      "Ads or maps still show places you went after you turned location off",
-      "There are two or more settings that seem to control the same thing",
-      "Deleted recordings or history show up again or still shape what you see",
-      "A child's profile keeps old voice recordings with no end date",
-      "News reports or researchers find the setting does not do what it says"
      ],
      "rules_out": []
     },
@@ -5322,7 +5220,7 @@
        "source_title": "Securing the Information and Communications Technology and Services Supply Chain: Connected Vehicles (Federal Register, 90 FR, January 16, 2025)",
        "source_url": "https://www.govinfo.gov/content/pkg/FR-2025-01-16/html/2025-00592.htm",
        "source_type": "government",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -5365,7 +5263,7 @@
        "source_title": "Is your smartphone spying on you? (Northeastern Global News)",
        "source_url": "https://news.northeastern.edu/2018/07/06/is-your-smartphone-spying-on-you/",
        "source_type": "study",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -5388,7 +5286,7 @@
      "tone": "negative",
      "legality": "unproven",
      "legality_by_country": [],
-     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. They are doing this because the data can be sold to other companies for money, and regulators have acted against makers that did it without telling people clearly or getting consent.",
+     "reason": "Authorities claimed this, and the cases ended in settlements, not rulings. They are doing this because the data can be sold to other companies for money, and regulators have acted against makers that did it without telling people clearly or getting consent.",
      "how_it_works": "The US Federal Trade Commission (FTC) said Vizio's TVs captured second-by-second information about what was on screen on 11 million TVs, starting in February 2014, and sold it to other companies that used it to target ads across devices. The setting was presented as 'Smart Interactivity' without saying it switched on viewing data collection. The FTC also said General Motors and OnStar used a misleading sign-up process, collected precise location and driving behaviour from millions of vehicles, and sold it, including sharing with consumer reporting agencies. Both companies settled; the cases began from regulators' investigations.",
      "cases": [
       {
@@ -5408,7 +5306,26 @@
        "source_title": "VIZIO to Pay $2.2 Million to FTC, State of New Jersey to Settle Charges It Collected Viewing Histories on 11 Million Smart Televisions without Users' Consent",
        "source_url": "https://www.ftc.gov/news-events/news/press-releases/2017/02/vizio-pay-22-million-ftc-state-new-jersey-settle-charges-it",
        "source_type": "regulator",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
+      },
+      {
+       "name": "FTC order against General Motors and OnStar",
+       "year": 2026,
+       "country": "USA",
+       "place": "United States",
+       "lat": 39.7837,
+       "lon": -100.4459,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "carmaker",
+       "what_happened": "The FTC said GM used a misleading sign-up process for OnStar and its Smart Driver feature, and collected precise location and driving behaviour data from millions of vehicles without clear notice or consent. The FTC said GM sold the data to third parties and shared it with consumer reporting agencies. The order bans GM for five years from giving this data to consumer reporting agencies and requires express consent for 20 years.",
+       "outcome": "the FTC \"finalized an order with General Motors and OnStar settling allegations\" (complaint first announced in January 2025)",
+       "flows": [],
+       "source_title": "FTC Finalizes Order Settling Allegations that GM and OnStar Collected and Sold Geolocation Data Without Consumers' Informed Consent",
+       "source_url": "https://ftc.gov/news-events/news/press-releases/2026/01/ftc-finalizes-order-settling-allegations-gm-onstar-collected-sold-geolocation-data-without-consumers",
+       "source_type": "regulator",
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -5430,8 +5347,8 @@
      "tone": "negative",
      "legality": "unproven",
      "legality_by_country": [],
-     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. They are doing this because the data is valuable for advertising or for building products, so some companies kept collecting or storing it after users switched it off or asked for deletion.",
-     "how_it_works": "Forty US states said Google kept tracking location after users opted out and misled users about its location practices since at least 2014. The states said location data is a key part of Google's advertising business. The investigation started after a 2018 Associated Press story. Separately, the US Justice Department and the FTC said Amazon kept children's Alexa voice recordings indefinitely by default and sometimes failed to delete recordings and location data when asked. The FTC wrote that more than 800,000 children had their own Alexa profiles and that transcripts were kept in a form usable for product development.",
+     "reason": "Authorities claimed this, and the cases ended in settlements, not rulings. They are doing this because the data is valuable for advertising or for building products, so some companies kept collecting or storing it after users switched it off or asked for deletion.",
+     "how_it_works": "Forty US states said Google kept tracking location after users opted out and misled users about its location practices since at least 2014. The states said location data is a key part of Google's advertising business. The investigation started after a 2018 Associated Press story. Separately, the US Justice Department and the FTC said Amazon kept children's Alexa voice recordings indefinitely by default and sometimes failed to delete recordings and location data when asked.",
      "cases": [
       {
        "name": "40 US states' settlement with Google over location tracking",
@@ -5450,7 +5367,26 @@
        "source_title": "Google settles charges of user location tracking for $391.5 million (AP via PBS NewsHour)",
        "source_url": "https://www.pbs.org/newshour/amp/politics/google-settles-charges-of-user-location-tracking-charges-for-391-5-million",
        "source_type": "news report",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
+      },
+      {
+       "name": "United States v. Amazon (Alexa children's voice recordings)",
+       "year": 2023,
+       "country": "USA",
+       "place": "Washington State (US District Court for the Western District of Washington)",
+       "lat": 47.2868,
+       "lon": -120.2126,
+       "place_precision": "region",
+       "level": "national",
+       "branch": "police-prosecution",
+       "actor_type": "voice assistant maker",
+       "what_happened": "The Justice Department, acting with the FTC, said Amazon kept children's voice recordings indefinitely by default, against the children's privacy law COPPA. It also said Amazon told users they could delete recordings and location data but sometimes failed to delete them. The order requires deleting inactive child profiles and deleting data when users or parents ask.",
+       "outcome": "Amazon \"agreed to a permanent injunction and a $25 million civil penalty\" to settle the alleged violations",
+       "flows": [],
+       "source_title": "Amazon Agrees to Injunctive Relief and $25 Million Civil Penalty for Alleged Violations of Children's Privacy Law Relating to Alexa (US Department of Justice)",
+       "source_url": "https://www.justice.gov/opa/pr/amazon-agrees-injunctive-relief-and-25-million-civil-penalty-alleged-violations-childrens",
+       "source_type": "government",
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -5562,7 +5498,7 @@
        "source_title": "M-Trends 2026: Data, Insights, and Strategies From the Frontlines",
        "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026",
        "source_type": "study",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -5630,7 +5566,7 @@
        "source_title": "Select List of Global Cyber Incidents Reporting Requirements",
        "source_url": "https://www.csis.org/blogs/strategic-technologies-blog/select-list-global-cyber-incidents-reporting-requirements",
        "source_type": "study",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -5667,7 +5603,7 @@
        "source_title": "SEC Charges Four Companies for Misleading Cyber Disclosures (Debevoise & Plimpton)",
        "source_url": "https://www.debevoise.com/insights/publications/2024/10/sec-charges-four-companies-for-misleading-cyber",
        "source_type": "law firm summary",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -5675,66 +5611,6 @@
       "The scope grows in later updates",
       "The statement does not say how long the attackers had access",
       "Risk warnings talk about breaches as something that 'could' happen after one already has"
-     ]
-    },
-    {
-     "id": "G115-r4",
-     "short": "Keeping bad news from investors and buyers (alleged)",
-     "band": 5,
-     "tone": "negative",
-     "legality": "unproven",
-     "legality_by_country": [],
-     "reason": "Authorities claimed this, and the case was settled with no admission of wrongdoing. The company keeps the breach quiet, or plays it down, so that investors and buyers do not mark down its value.",
-     "how_it_works": "News of a big breach can lower a share price or the price of a company sale. The SEC found that Yahoo's security team learned within days of a December 2014 theft of data on hundreds of millions of accounts, but the company did not disclose it until 2016, while it was closing the sale of its business to Verizon. In 2024 the SEC fined four companies for reports that made breaches look smaller than they knew them to be. These cases were caught when regulators compared internal records with what the companies told investors.",
-     "cases": [
-      {
-       "name": "SEC v. Altaba (formerly Yahoo) over the 2014 breach",
-       "year": 2018,
-       "country": "USA",
-       "place": "Washington, D.C. (SEC; investigated by its San Francisco office)",
-       "lat": 38.8951,
-       "lon": -77.0364,
-       "place_precision": "city",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "internet company",
-       "what_happened": "The SEC said hackers stole data on hundreds of millions of Yahoo accounts in December 2014 and that senior management and the legal department were told. Yahoo did not disclose the breach until 2016, more than two years later, while it was closing the sale of its operating business to Verizon. The company agreed to pay a $35 million penalty.",
-       "outcome": "agreed to pay a $35 million penalty; neither admitted nor denied the findings; ordered to cease and desist from further violations",
-       "flows": [],
-       "source_title": "Altaba, Formerly Known as Yahoo!, Charged With Failing to Disclose Massive Cybersecurity Breach; Agrees To Pay $35 Million",
-       "source_url": "https://www.sec.gov/news/press-release/2018-71",
-       "source_type": "regulator",
-       "accessed": "2026-12-29"
-      },
-      {
-       "name": "SEC actions against Unisys, Avaya, Check Point and Mimecast",
-       "year": 2024,
-       "country": "USA",
-       "place": "United States",
-       "lat": 39.7837,
-       "lon": -100.4459,
-       "place_precision": "country",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "four technology companies",
-       "what_happened": "On October 22, 2024 the SEC announced settled actions against four companies hit in the SolarWinds hacking campaign. It said Mimecast called the scope 'small' when attackers had taken a database of credentials covering about 31,000 customers, and that Avaya mentioned 'a limited number' of emails but left out that 145 files were accessed. Penalties were $4 million (Unisys), $1 million (Avaya), $995,000 (Check Point) and $990,000 (Mimecast).",
-       "outcome": "settled; each company neither admitted nor denied the findings; two commissioners dissented",
-       "flows": [],
-       "source_title": "SEC Charges Four Companies for Misleading Cyber Disclosures (Debevoise & Plimpton)",
-       "source_url": "https://www.debevoise.com/insights/publications/2024/10/sec-charges-four-companies-for-misleading-cyber",
-       "source_type": "law firm summary",
-       "accessed": "2026-12-29"
-      }
-     ],
-     "signs": [
-      "The company is being sold, raising money or about to report results",
-      "The breach comes out only after a buyer or auditor starts asking questions",
-      "Earlier reports to investors spoke of breach risk only as a possibility",
-      "A regulator later says senior managers knew much earlier"
-     ],
-     "rules_out": [
-      "The case ended in a settlement with no admission of wrongdoing, so no court ruled that this happened.",
-      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     },
     {
@@ -5764,7 +5640,7 @@
        "source_title": "Appellate court upholds sentence for former Uber cyber executive Joe Sullivan",
        "source_url": "https://therecord.media/joe-sullivan-former-uber-executive-conviction-upheld",
        "source_type": "news report",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -5817,7 +5693,7 @@
        "source_title": "Data Protection Commission announces decision in Twitter inquiry",
        "source_url": "https://www.dataprotection.ie/news-media/press-releases/data-protection-commission-announces-decision-twitter-inquiry",
        "source_type": "regulator",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Dutch Data Protection Authority fine on Booking.com",
@@ -5836,7 +5712,7 @@
        "source_title": "Dutch Regulator Fines Booking.com 475,000 Euros for Late Breach Reporting (Hunton)",
        "source_url": "https://www.hunton.com/privacy-and-cybersecurity-law-blog/dutch-regulator-fines-booking-com-475000-euros-for-late-breach-reporting",
        "source_type": "law firm summary",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Australian Information Commissioner v Australian Clinical Labs",
@@ -5855,7 +5731,7 @@
        "source_title": "Australian Clinical Labs ordered to pay penalties in relation to Medlab Pathology data breach in first for Privacy Act",
        "source_url": "https://www.oaic.gov.au/news/media-centre/australian-clinical-labs-ordered-to-pay-penalties-in-relation-to-medlab-pathology-data-breach-in-first-for-privacy-act",
        "source_type": "regulator",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -5863,6 +5739,66 @@
       "Customers were told before the regulator, or the other way round",
       "The company gives no clear reason for the gap",
       "A regulator opens its own investigation into the timing"
+     ]
+    },
+    {
+     "id": "G115-r4",
+     "short": "Keeping bad news from investors and buyers (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case was settled with no admission of wrongdoing. The company keeps the breach quiet, or plays it down, so that investors and buyers do not mark down its value.",
+     "how_it_works": "News of a big breach can lower a share price or the price of a company sale. The SEC found that Yahoo's security team learned within days of a December 2014 theft of data on hundreds of millions of accounts, but the company did not disclose it until 2016, while it was closing the sale of its business to Verizon. In 2024 the SEC fined four companies for reports that made breaches look smaller than they knew them to be. These cases were caught when regulators compared internal records with what the companies told investors.",
+     "cases": [
+      {
+       "name": "SEC v. Altaba (formerly Yahoo) over the 2014 breach",
+       "year": 2018,
+       "country": "USA",
+       "place": "Washington, D.C. (SEC; investigated by its San Francisco office)",
+       "lat": 38.8951,
+       "lon": -77.0364,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "internet company",
+       "what_happened": "The SEC said hackers stole data on hundreds of millions of Yahoo accounts in December 2014 and that senior management and the legal department were told. Yahoo did not disclose the breach until 2016, more than two years later, while it was closing the sale of its operating business to Verizon. The company agreed to pay a $35 million penalty.",
+       "outcome": "agreed to pay a $35 million penalty; neither admitted nor denied the findings; ordered to cease and desist from further violations",
+       "flows": [],
+       "source_title": "Altaba, Formerly Known as Yahoo!, Charged With Failing to Disclose Massive Cybersecurity Breach; Agrees To Pay $35 Million",
+       "source_url": "https://www.sec.gov/news/press-release/2018-71",
+       "source_type": "regulator",
+       "accessed": "2027-01-02"
+      },
+      {
+       "name": "SEC actions against Unisys, Avaya, Check Point and Mimecast",
+       "year": 2024,
+       "country": "USA",
+       "place": "United States",
+       "lat": 39.7837,
+       "lon": -100.4459,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "four technology companies",
+       "what_happened": "On October 22, 2024 the SEC announced settled actions against four companies hit in the SolarWinds hacking campaign. It said Mimecast called the scope 'small' when attackers had taken a database of credentials covering about 31,000 customers, and that Avaya mentioned 'a limited number' of emails but left out that 145 files were accessed. Penalties were $4 million (Unisys), $1 million (Avaya), $995,000 (Check Point) and $990,000 (Mimecast).",
+       "outcome": "settled; each company neither admitted nor denied the findings; two commissioners dissented",
+       "flows": [],
+       "source_title": "SEC Charges Four Companies for Misleading Cyber Disclosures (Debevoise & Plimpton)",
+       "source_url": "https://www.debevoise.com/insights/publications/2024/10/sec-charges-four-companies-for-misleading-cyber",
+       "source_type": "law firm summary",
+       "accessed": "2027-01-02"
+      }
+     ],
+     "signs": [
+      "The company is being sold, raising money or about to report results",
+      "The breach comes out only after a buyer or auditor starts asking questions",
+      "Earlier reports to investors spoke of breach risk only as a possibility",
+      "A regulator later says senior managers knew much earlier"
+     ],
+     "rules_out": [
+      "The case ended in a settlement with no admission of wrongdoing, so no court ruled that this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     },
     {
@@ -5892,7 +5828,7 @@
        "source_title": "High Court discharges super-injunction in Afghan data breach case (CMS)",
        "source_url": "https://cms.law/en/gbr/legal-updates/high-court-discharges-super-injunction-in-afghan-data-breach-case-ministry-of-defence-v-global-media-and-entertainment-limited-ors",
        "source_type": "law firm summary",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -6012,7 +5948,7 @@
        "source_url": "https://www.library.hbs.edu/working-knowledge/the-yelp-factor-are-consumer-reviews-good-for-business",
        "source_type": "study",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "CMA guidance: asking real customers for reviews is allowed",
@@ -6031,7 +5967,7 @@
        "source_url": "https://assets.publishing.service.gov.uk/media/67eeb64fe9c76fa33048c790/CMA208_-_Fake_reviews_guidance.pdf",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -6069,7 +6005,7 @@
        "source_url": "https://assets.publishing.service.gov.uk/media/67eeb64fe9c76fa33048c790/CMA208_-_Fake_reviews_guidance.pdf",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -6098,7 +6034,7 @@
       }
      ],
      "reason": "Shoppers trust star ratings, so some sellers buy fake reviews or borrow another product's rating to sell more.",
-     "how_it_works": "The UK regulator says around 90% of consumers use reviews and as much as £23 billion of UK spending a year may be influenced by them. UK government research in 2023 estimated that 11% to 15% of reviews in three product categories were fake. Well-written fake reviews made people 3.1% more likely to buy, and 9.2% for electronics and products over £80. The researchers found the fakes by training a model on reviews from private Facebook groups where sellers buy reviews; products sharing the same reviewers was a stronger clue than the wording.",
+     "how_it_works": "The UK regulator says around 90% of consumers use reviews and as much as £23 billion of UK spending a year may be influenced by them. UK government research in 2023 estimated that 11% to 15% of reviews in three product categories were fake. Well-written fake reviews made people 3.1% more likely to buy, and 9.2% more likely for products over £80. The researchers found the fakes by training a model on reviews from private Facebook groups where sellers buy reviews; products sharing the same reviewers was a stronger clue than the wording.",
      "cases": [
       {
        "name": "UK government research on how common fake reviews are",
@@ -6117,7 +6053,7 @@
        "source_url": "https://www.gov.uk/government/publications/investigating-the-prevalence-and-impact-of-fake-reviews/fake-online-reviews-research-executive-summary",
        "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Amazon undertakings to the CMA on fake reviews and catalogue abuse",
@@ -6136,7 +6072,7 @@
        "source_url": "https://www.gov.uk/government/news/amazon-gives-undertakings-to-cma-to-curb-fake-reviews",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -6155,27 +6091,8 @@
      "legality": "illegal",
      "legality_by_country": [],
      "reason": "A company writes its own reviews, or buys fake ones, because higher ratings and bigger follower counts bring in sales.",
-     "how_it_works": "In the Sunday Riley case, the FTC quoted a 2016 email from the chief executive telling staff to always leave 5 stars and to dislike negative reviews, because getting them removed 'directly translates into sales'. In Italy, a business sold packages of fake TripAdvisor reviews to hospitality businesses. In the US, Devumi filled more than 58,000 orders for fake Twitter followers. These were caught by the platforms themselves: Sephora removed the reviews, and TripAdvisor gave the court evidence from its own fraud investigations.",
+     "how_it_works": "In Italy, a business sold packages of fake TripAdvisor reviews to hospitality businesses. TripAdvisor gave the court evidence from its own fraud investigations, and the seller was found guilty.",
      "cases": [
-      {
-       "name": "FTC v. Sunday Riley Modern Skincare",
-       "year": 2020,
-       "country": "USA",
-       "place": "Texas",
-       "lat": 31.2639,
-       "lon": -98.5456,
-       "place_precision": "region",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "skincare company and its chief executive",
-       "what_happened": "The FTC said managers of the Texas-based company, including the chief executive, posted reviews of their own products on Sephora's website from November 2015 to August 2017, using fake accounts, and asked other employees to do the same. Sephora removed the reviews.",
-       "outcome": "the FTC approved a final consent agreement by a 3-2 vote; the release mentions no monetary penalty",
-       "source_title": "FTC Approves Final Consent Agreement with Sunday Riley Modern Skincare, LLC",
-       "source_url": "https://ftc.gov/news-events/press-releases/2020/11/ftc-approves-final-consent-agreement-sunday-riley-modern-skincare",
-       "source_type": "regulator",
-       "flows": [],
-       "accessed": "2026-12-29"
-      },
       {
        "name": "Lecce criminal court: seller of fake TripAdvisor reviews",
        "year": 2018,
@@ -6184,7 +6101,7 @@
        "lat": 40.357,
        "lon": 18.1718,
        "place_precision": "city",
-       "level": "county-district",
+       "level": "national",
        "branch": "judicial",
        "actor_type": "fake review seller",
        "what_happened": "The owner of PromoSalento sold fake reviews, written under false identities, to businesses that wanted to raise their profiles. TripAdvisor took part as a civil plaintiff.",
@@ -6193,7 +6110,7 @@
        "source_url": "https://www.ansa.it/english/news/2018/09/12/author-of-fake-tripadvisor-reviews-gets-jail-term_6a5b3daf-5ebf-4968-ad1c-a687658fe766.html",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -6202,48 +6119,6 @@
       "Negative reviews get many 'not helpful' votes very fast",
       "A small account has a huge follower count but almost no comments or likes",
       "Reviews use marketing phrases from the brand's own adverts"
-     ]
-    },
-    {
-     "id": "G116-r5",
-     "short": "Hiding bad reviews so ratings look better (alleged)",
-     "band": 5,
-     "tone": "negative",
-     "legality": "unproven",
-     "legality_by_country": [],
-     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. A seller blocks low-star reviews because a page showing only happy customers sells more.",
-     "how_it_works": "The FTC said Fashion Nova used a review tool that posted 4 and 5 star reviews automatically and held lower ones for approval, then never approved them from late 2015 to November 2019. Hundreds of thousands of lower-starred reviews were withheld. The FTC also sent letters to 10 companies that offer review management services, warning that avoiding collecting or publishing negative reviews violates the FTC Act. UK guidance treats inviting only satisfied customers to review as misleading.",
-     "cases": [
-      {
-       "name": "FTC v. Fashion Nova",
-       "year": 2022,
-       "country": "USA",
-       "place": "California",
-       "lat": 36.7015,
-       "lon": -118.756,
-       "place_precision": "region",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "online fashion retailer",
-       "what_happened": "The FTC alleged the California-based retailer 'suppressed reviews with ratings lower than four stars out of five', withholding hundreds of thousands of more negative reviews while presenting its reviews as the views of all buyers who submitted one.",
-       "outcome": "will pay $4.2 million as part of a proposed settlement of FTC allegations (Commission vote 4-0)",
-       "source_title": "Fashion Nova will Pay $4.2 Million as part of Settlement of FTC Allegations it Blocked Negative Reviews of Products",
-       "source_url": "https://www.ftc.gov/news-events/press-releases/2022/01/fashion-nova-will-pay-42-million-part-settlement-ftc-allegations",
-       "source_type": "regulator",
-       "flows": [],
-       "accessed": "2026-12-29"
-      }
-     ],
-     "signs": [
-      "A shop's own website shows almost no reviews below 4 stars",
-      "The same shop has much lower ratings on independent review sites",
-      "Your own low-star review never appears",
-      "Only customers who said they were happy get asked for a public review",
-      "Thousands of reviews but none mention late delivery or returns"
-     ],
-     "rules_out": [
-      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
-      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     },
     {
@@ -6273,7 +6148,7 @@
        "source_url": "https://accc.gov.au/media-release/trivago-to-pay-447-million-in-penalties-for-misleading-consumers-over-hotel-room-rates",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Korea Fair Trade Commission v. Coupang",
@@ -6292,7 +6167,7 @@
        "source_url": "https://www.koreatimes.co.kr/amp/business/companies/20240613/koreas-e-commerce-giant-coupang-fined-102-million-for-alleged-manipulation-of-search-algorithm-and-product-reviews",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -6301,6 +6176,48 @@
       "Small print says ranking is affected by payments or commission",
       "The same partner site wins the top spot on most searches",
       "A platform-brand product has many early reviews with similar praise"
+     ]
+    },
+    {
+     "id": "G116-r5",
+     "short": "Hiding bad reviews so ratings look better (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. A seller blocks low-star reviews because a page showing only happy customers sells more.",
+     "how_it_works": "The FTC said Fashion Nova used a review tool that posted 4 and 5 star reviews automatically and held lower ones for approval, then never approved them from late 2015 to November 2019. Hundreds of thousands of lower-starred reviews were withheld. The FTC also sent letters to 10 companies that offer review management services, warning that avoiding collecting or publishing negative reviews violates the FTC Act. UK guidance treats inviting only satisfied customers to review as misleading.",
+     "cases": [
+      {
+       "name": "FTC v. Fashion Nova",
+       "year": 2022,
+       "country": "USA",
+       "place": "California",
+       "lat": 36.7015,
+       "lon": -118.756,
+       "place_precision": "region",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "online fashion retailer",
+       "what_happened": "The FTC alleged the California-based retailer 'suppressed reviews with ratings lower than four stars out of five', withholding hundreds of thousands of more negative reviews while presenting its reviews as the views of all buyers who submitted one.",
+       "outcome": "will pay $4.2 million as part of a proposed settlement of FTC allegations (Commission vote 4-0)",
+       "source_title": "Fashion Nova will Pay $4.2 Million as part of Settlement of FTC Allegations it Blocked Negative Reviews of Products",
+       "source_url": "https://www.ftc.gov/news-events/press-releases/2022/01/fashion-nova-will-pay-42-million-part-settlement-ftc-allegations",
+       "source_type": "regulator",
+       "flows": [],
+       "accessed": "2027-01-02"
+      }
+     ],
+     "signs": [
+      "A shop's own website shows almost no reviews below 4 stars",
+      "The same shop has much lower ratings on independent review sites",
+      "Your own low-star review never appears",
+      "Only customers who said they were happy get asked for a public review",
+      "Thousands of reviews but none mention late delivery or returns"
+     ],
+     "rules_out": [
+      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     },
     {
@@ -6330,7 +6247,7 @@
        "source_url": "https://www.cbsnews.com/news/google-maps-fake-listings-lawsuit-scams/",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -6375,7 +6292,7 @@
        "source_url": "https://cases.justia.com/federal/appellate-courts/ca9/11-17676/9126333608/0.pdf",
        "source_type": "court",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -6399,8 +6316,8 @@
      "tone": "negative",
      "legality": "unproven",
      "legality_by_country": [],
-     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. A company writes its own reviews, or buys fake ones, because higher ratings and bigger follower counts bring in sales.",
-     "how_it_works": "In the Sunday Riley case, the FTC quoted a 2016 email from the chief executive telling staff to always leave 5 stars and to dislike negative reviews, because getting them removed 'directly translates into sales'. In Italy, a business sold packages of fake TripAdvisor reviews to hospitality businesses. In the US, Devumi filled more than 58,000 orders for fake Twitter followers. These were caught by the platforms themselves: Sephora removed the reviews, and TripAdvisor gave the court evidence from its own fraud investigations.",
+     "reason": "Authorities claimed this, and the cases ended in settlements, not rulings. A company writes its own reviews, or buys fake ones, because higher ratings and bigger follower counts bring in sales.",
+     "how_it_works": "In the Sunday Riley case, the FTC quoted a 2016 email from the chief executive telling staff to always leave 5 stars and to dislike negative reviews, because getting them removed 'directly translates into sales'. In the US, Devumi filled more than 58,000 orders for fake Twitter followers. Both cases were settled.",
      "cases": [
       {
        "name": "FTC v. Devumi (fake followers and likes)",
@@ -6419,7 +6336,26 @@
        "source_url": "https://www.ftc.gov/news-events/news/press-releases/2019/10/devumi-owner-ceo-settle-ftc-charges-they-sold-fake-indicators-social-media-influence-cosmetics-firm?ref=devilslane.com",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
+      },
+      {
+       "name": "FTC v. Sunday Riley Modern Skincare",
+       "year": 2020,
+       "country": "USA",
+       "place": "Texas",
+       "lat": 31.2639,
+       "lon": -98.5456,
+       "place_precision": "region",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "skincare company and its chief executive",
+       "what_happened": "The FTC said managers of the Texas-based company, including the chief executive, posted reviews of their own products on Sephora's website from November 2015 to August 2017, using fake accounts, and asked other employees to do the same. Sephora removed the reviews.",
+       "outcome": "the FTC approved a final consent agreement by a 3-2 vote; the release mentions no monetary penalty",
+       "source_title": "FTC Approves Final Consent Agreement with Sunday Riley Modern Skincare, LLC",
+       "source_url": "https://ftc.gov/news-events/press-releases/2020/11/ftc-approves-final-consent-agreement-sunday-riley-modern-skincare",
+       "source_type": "regulator",
+       "flows": [],
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -6526,12 +6462,12 @@
        "branch": "executive",
        "actor_type": "government department",
        "what_happened": "The UK government asked players, companies and researchers about loot boxes. Some players reported positive experiences, such as \"receiving a sought after, rare or valuable item\". An Ipsos survey it cited found 7% of players paid for a loot box in the 12 months to December 2020.",
-       "outcome": "government response published 17 July 2022; no law changed",
+       "outcome": "government response published in July 2022; no law changed",
        "flows": [],
        "source_title": "Government response to the call for evidence on loot boxes in video games (GOV.UK)",
        "source_url": "https://www.gov.uk/government/consultations/loot-boxes-in-video-games-call-for-evidence/outcome/government-response-to-the-call-for-evidence-on-loot-boxes-in-video-games",
        "source_type": "government",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -6563,12 +6499,12 @@
        "branch": "executive",
        "actor_type": "government department",
        "what_happened": "Game companies told the UK government that loot boxes are one of several revenue strategies in a \"games as a service\" model. Ofcom's 2020 data found 6% of children had bought a loot box in a free-to-play game and 3% in a paid game. An Ipsos survey found loot boxes were 10% of players' monthly spend.",
-       "outcome": "government response published 17 July 2022; no law changed",
+       "outcome": "government response published in July 2022; no law changed",
        "flows": [],
        "source_title": "Government response to the call for evidence on loot boxes in video games (GOV.UK)",
        "source_url": "https://www.gov.uk/government/consultations/loot-boxes-in-video-games-call-for-evidence/outcome/government-response-to-the-call-for-evidence-on-loot-boxes-in-video-games",
        "source_type": "government",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -6605,7 +6541,7 @@
        "source_title": "Electronic Arts Inc. Form 10-K, fiscal year 2024",
        "source_url": "https://www.sec.gov/Archives/edgar/data/712515/000071251524000023/ea-20240331.htm",
        "source_type": "company filing",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "UK call for evidence: loot box market size and heavy spenders",
@@ -6618,13 +6554,13 @@
        "level": "national",
        "branch": "executive",
        "actor_type": "government department",
-       "what_happened": "The UK government's response cited a Juniper estimate that the UK loot box market was worth £700 million at the end of 2019. It also cited one study that found the top 5% of spenders generated half of all loot box spending.",
-       "outcome": "government response published 17 July 2022; no law changed",
+       "what_happened": "The UK government's response cited a projection that the UK loot box market was worth £700 million at the end of 2019. It also cited one study that found the top 5% of spenders generated half of all loot box spending.",
+       "outcome": "government response published in July 2022; no law changed",
        "flows": [],
        "source_title": "Government response to the call for evidence on loot boxes in video games (GOV.UK)",
        "source_url": "https://www.gov.uk/government/consultations/loot-boxes-in-video-games-call-for-evidence/outcome/government-response-to-the-call-for-evidence-on-loot-boxes-in-video-games",
        "source_type": "government",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -6682,12 +6618,12 @@
        "branch": "executive",
        "actor_type": "government department",
        "what_happened": "After a call for evidence, the government said it \"does not intend to amend or extend the scope of gambling regulation to cover loot boxes at this time\". It said most loot boxes are unlikely to meet the definition of gambling because the reward is \"confined for use within the game\", and it pointed to \"significant implementation challenges and risks of unintended consequences\".",
-       "outcome": "government response published 17 July 2022; no change to gambling law",
+       "outcome": "government response published in July 2022; no change to gambling law",
        "flows": [],
        "source_title": "Government response to the call for evidence on loot boxes in video games (GOV.UK)",
        "source_url": "https://www.gov.uk/government/consultations/loot-boxes-in-video-games-call-for-evidence/outcome/government-response-to-the-call-for-evidence-on-loot-boxes-in-video-games",
        "source_type": "government",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Dutch Council of State ruling on FIFA Ultimate Team packs",
@@ -6706,7 +6642,7 @@
        "source_title": "Dutch court rules FIFA loot boxes not a game of chance, revokes EA penalty (CMS)",
        "source_url": "https://cms.law/en/nld/legal-updates/dutch-court-rules-fifa-loot-boxes-not-a-game-of-chance-revokes-ea-penalty",
        "source_type": "law firm summary",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Australia's minimum age ratings for gambling-like game content",
@@ -6725,7 +6661,7 @@
        "source_title": "New classifications for gambling-like content in video games (Australian Classification)",
        "source_url": "https://www.classification.gov.au/about-us/media-and-news/news/new-classifications-for-gambling-content-video-games",
        "source_type": "government",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -6762,7 +6698,7 @@
        "source_title": "Robinhood Pays $7.5M To Settle Massachusetts \"Gamification\" Charge (WealthManagement.com)",
        "source_url": "https://www.wealthmanagement.com/regulation-compliance/robinhood-pays-7-5m-to-settle-massachusetts-gamification-charge",
        "source_type": "news report",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -6781,27 +6717,8 @@
      "legality": "illegal",
      "legality_by_country": [],
      "reason": "If players think a prize is easier or cheaper to win than it is, they spend more, and regulators have penalised companies for creating that false belief.",
-     "how_it_works": "The US Federal Trade Commission said Genshin Impact players believed they had a good chance of winning certain 5-star heroes when the odds were \"significantly lower\", and that changing real money into the game's currency \"involves various steps and exchange rates\" that children and teens may not follow. South Korea's Fair Trade Commission said Nexon changed the odds of random items to players' disadvantage many times from 2010 through 2021 without telling them; about 28 percent of MapleStory's 560 billion won in 2020 sales came from that item program. These cases came to light through regulators checking what companies told players against how the games really worked.",
+     "how_it_works": "South Korea's Fair Trade Commission said Nexon changed the odds of random items to players' disadvantage many times from 2010 through 2021 without telling them; about 28 percent of MapleStory's 560 billion won in 2020 sales came from that item program. This came to light through the regulator checking what the company told players against how the games really worked.",
      "cases": [
-      {
-       "name": "FTC settlement with Genshin Impact developer HoYoverse",
-       "year": 2025,
-       "country": "USA",
-       "place": "United States",
-       "lat": 39.7837,
-       "lon": -100.4459,
-       "place_precision": "country",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "video game developer",
-       "what_happened": "The FTC alleged that Cognosphere, doing business as HoYoverse, misled players about their chances of winning loot box prizes and how much they would need to spend, and unfairly sold multi-tiered virtual currency and loot boxes to children and teens. It also alleged the game collected children's information without parental consent. Some young players ran up hundreds of dollars in charges.",
-       "outcome": "proposed settlement; HoYoverse agreed to pay a $20 million penalty and may not sell loot boxes to under-16s without parental consent; the proposed order must be approved by a federal judge",
-       "flows": [],
-       "source_title": "Level up: Tips for businesses from FTC's settlement with Genshin Impact developer HoYoverse (FTC Business Blog)",
-       "source_url": "https://ftc.gov/business-guidance/blog/2025/01/level-tips-businesses-ftcs-settlement-genshin-impact-developer-hoyoverse",
-       "source_type": "regulator",
-       "accessed": "2026-12-29"
-      },
       {
        "name": "Korea Fair Trade Commission fine on Nexon",
        "year": 2024,
@@ -6819,7 +6736,7 @@
        "source_title": "Nexon faces hefty fines for alleged deceptive practices on in-game items (The Korea Times)",
        "source_url": "https://www.koreatimes.co.kr/business/companies/20240103/nexon-faces-hefty-fines-for-alleged-deceptive-practices-on-in-game-items",
        "source_type": "news report",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Nexon's court challenge to the fine",
@@ -6838,7 +6755,7 @@
        "source_title": "KFTC Partially Cuts Nexon's 11.6 Billion Won Fine (The Asia Business Daily)",
        "source_url": "https://view.asiae.co.kr/en/article/2026122410262532700",
        "source_type": "news report",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -6902,7 +6819,7 @@
        "source_title": "Belgium's Gambling Commission rules against loot boxes in Overwatch, FIFA 18, and CS:GO (PC Gamer)",
        "source_url": "https://www.pcgamer.com/belgiums-gambling-commission-rules-against-loot-boxes-in-overwatch-fifa-18-and-csgo/",
        "source_type": "news report",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Kater v. Churchill Downs (Big Fish Casino)",
@@ -6921,7 +6838,7 @@
        "source_title": "Kater v. Churchill Downs Inc., No. 16-35010 (9th Cir. 2018)",
        "source_url": "https://law.justia.com/cases/federal/appellate-courts/ca9/16-35010/16-35010-2018-03-28.html",
        "source_type": "court",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -6959,7 +6876,7 @@
        "source_title": "Activision says it's not using a system it patented to push microtransactions via matchmaking (GamesRadar+)",
        "source_url": "https://www.gamesradar.com/activision-says-its-not-using-a-system-it-patented-to-push-microtransactions-via-matchmaking",
        "source_type": "news report",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -7029,7 +6946,7 @@
        "source_title": "$155 Million Offered to Settle Two Big Fish Games Class Action Lawsuits (Womble Bond Dickinson)",
        "source_url": "https://www.womblebonddickinson.com/us/node/13825",
        "source_type": "law firm summary",
-       "accessed": "2026-12-29"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -7041,6 +6958,48 @@
      ],
      "rules_out": [
       "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
+     ]
+    },
+    {
+     "id": "G117-r10",
+     "short": "Hiding the true odds and the real price (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. A game company was accused of letting players think a prize is easier or cheaper to win than it is, so that they spend more.",
+     "how_it_works": "The US Federal Trade Commission said Genshin Impact players believed they had a good chance of winning certain 5-star heroes when the odds were \"significantly lower\", and that changing real money into the game's currency \"involves various steps and exchange rates\" that children and teens may not follow. The company agreed to a settlement that a judge still had to approve.",
+     "cases": [
+      {
+       "name": "FTC settlement with Genshin Impact developer HoYoverse",
+       "year": 2025,
+       "country": "USA",
+       "place": "United States",
+       "lat": 39.7837,
+       "lon": -100.4459,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "video game developer",
+       "what_happened": "The FTC alleged that Cognosphere, doing business as HoYoverse, misled players about their chances of winning loot box prizes and how much they would need to spend, and unfairly sold multi-tiered virtual currency and loot boxes to children and teens. It also alleged the game collected children's information without parental consent. Some young players ran up hundreds of dollars in charges.",
+       "outcome": "proposed settlement; HoYoverse agreed to pay a $20 million penalty and may not sell loot boxes to under-16s without parental consent; the proposed order must be approved by a federal judge",
+       "flows": [],
+       "source_title": "Level up: Tips for businesses from FTC's settlement with Genshin Impact developer HoYoverse (FTC Business Blog)",
+       "source_url": "https://ftc.gov/business-guidance/blog/2025/01/level-tips-businesses-ftcs-settlement-genshin-impact-developer-hoyoverse",
+       "source_type": "regulator",
+       "accessed": "2027-01-02"
+      }
+     ],
+     "signs": [
+      "The game does not publish the percentage chance for each prize",
+      "You must buy one currency, then change it into another, before you can open anything",
+      "Currency packs never match the price of what you want, so some is always left over",
+      "The odds text is hard to find or was changed without an announcement",
+      "A regulator in your country has opened a case against the game"
+     ],
+     "rules_out": [
+      "No court or regulator ruled on whether this happened.",
       "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }

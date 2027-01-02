@@ -254,10 +254,13 @@ Commander approved 21 merges and 5 adds (344 -> 328). Where a draft item was rea
 - Recheck: 568 case (trial had been set for 4 Nov 2026; no result found), Han Hak-ja at the Supreme Court, Vatican retrial, Moreno appeal, Ukraine church case, Bridge appeal in Uganda.
 - Thin: T322 (no band 4, half US), T325 (10 of 19 cases US), T317 (9 of 13 US), T314 (half US), T326 (no case found from Europe except Ukraine).
 
-## Round 24 (2027-01-02, in progress): outside recheck of domains A to G
+## Round 24 (2027-01-02, done): outside recheck of domains A to G
 - A and B done (518 examples, 17 packets, fresh agents). 406 ok, 112 fixed, 0 unsupported, 0 unreadable. Every change: project file why-search-audit/round-24-changes-A-B.md.
 - Common faults: settlements with no admission shown as band 4; one figure or quote tied to the wrong thing; proposals or plans written as done; the council marked as 'judicial' when the High Court heard the case.
 - Calls made: A008-r5 (plate readers) moved to band 4 on an audit and a court ruling; B028-r8 (Ukraine farmland) to band 5 because a new hearing was ordered; B034-r8 and B035-r8 to band 4 because both examples ended in convictions or an inquiry finding. Empty bands after this: A002, A005, B020 no band 4; A008 no band 3; B035 no band 5.
 - Coordinates: all A-G places compared with the gazetteer by distance; no wrong points found.
 - Method files: /mnt/project-files/why-search-audit/ (instructions, packets source rows.json, verdicts).
 - C and D done (396 examples). Change table: why-search-audit/round-24-changes-C-D.md. Calls: Wal-Mart Jonquiere to band 5 (court found a working-conditions breach, not an anti-union motive); Ikea France, Toyota, Entain, Signal and the UK construction blacklist to band 4 (court, regulator or admission); PetSmart training debt kept in band 3 for the repayment clause. Empty after this: 37 no band 3; 46 and 51 no band 4.
+- E, F and G done (592 examples). 482 ok, 110 fixed, 0 unsupported. Change table: why-search-audit/round-24-changes-E-G.md. Calls: settlements with no admission moved to band 5 (ValueAct, Satyam, SPAC Digital World, Providence, Navient, Epic Games, Facebook 2011, Devumi New York, Amazon Alexa, GM, Genshin Impact and others); SEC orders are always band 5 unless admitted; CFPB orders that state findings stay band 4 (Encore, Portfolio Recovery). Hollinger and Wonga to band 4 (court ruling, regulator finding); GAO prepackaged news and Bundeskartellamt/Facebook to band 4; Meta/Giphy to band 3 (merger blocked, no law broken). Empty after this: 74, 76, 77, 103, 114 no band 4; 107 no band 3.
+- Round 24 totals: 1,506 examples, 1,235 ok, 271 fixed, 0 unsupported, one duplicate removed (Telefonica in C052).
+- Still to check: Andrew Left's sentence (was due 31 August 2026, no report found); Genshin Impact developer court approval; Nexon ruling 17 February 2027.
