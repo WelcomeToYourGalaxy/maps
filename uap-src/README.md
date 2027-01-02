@@ -18,7 +18,7 @@ Rebuild: `python3 build.py`, which writes `../uap.html`.
 - `latest.py`: founding years, headcounts and replacement sources found in round fourteen, laid over the entries last
 - `connect.py`: who paid for, founded, worked for or investigated whom, one line for each connection with the source it rests on
 - `sorts.py`: the types of UFO, their texts, sources and credited pictures
-- `typepoints.py`, `data/types.json`, `../uap-types/`: sorts every drawn report into the types and writes one file of positions for each. Run it with the path of culprits-tiles-more after that repo's corrections change
+- `typepoints.py`, `data/types.json`, `../uap-types/`: sorts every drawn report into the types and writes one file of positions for each, by recorded shape and encounter code. Run it with the path of culprits-tiles-more after that repo's corrections change
 - `data/uso.json`: reports of objects in, entering or leaving the water. A radius above zero means that only an area is known
 - `scores.py`: yearly money, the size score and the influence score for the colour and size choices
 - `prose.py`: the text shown in each entry's box. Change it together with the facts in the entry
