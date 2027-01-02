@@ -9,7 +9,7 @@ import menu as MN, inst_a, inst_b, inst_c, inst_d, inst_e, inst_f, round8 as R8,
 REPO = sys.argv[1] if len(sys.argv) > 1 else HERE + "../"
 OUT = sys.argv[2] if len(sys.argv) > 2 else REPO + "required_by_law.html"
 TEMPLATE = REPO + "stock_market.html"
-BUILT = "1 January 2027"
+BUILT = "2 January 2027"
 
 h = open(TEMPLATE, encoding="utf-8").read()
 a = h.index("window.STOCK_DATA = ") + len("window.STOCK_DATA = "); b = h.index("\n", a)
@@ -82,7 +82,13 @@ REACH.update(R8.REACH)
 assert len(REACH) == len(M), [m["n"] for m in M if m["n"] not in REACH]
 
 # what the subject of the map looks like in each country: "@ Name", then a paragraph on each line
-CW = {}
+CW = {}; GRIPC = {}; GRIPE = {}
+# Closing paragraph of each entry page: what the rule means in practice and where it can be used or challenged.
+# The entries of round8_e.txt already end that way.
+for part in re.split(r"(?m)^@ ", open(HERE + "grip_entries.txt", encoding="utf-8").read())[1:]:
+    nm_, body = part.split("\n", 1); nm_ = nm_.strip(); assert nm_ not in GRIPE, nm_; GRIPE[nm_] = [x.strip() for x in body.split("\n") if x.strip()]
+LEV_ = {l[2:].split(" | ")[0].strip() for l in open(HERE + "round8_e.txt", encoding="utf-8") if l.startswith("@ ")}
+assert set(GRIPE) | LEV_ == {m["n"] for m in M} and not set(GRIPE) & LEV_, ({m["n"] for m in M} - set(GRIPE) - LEV_, set(GRIPE) - {m["n"] for m in M})
 for i_ in range(1, 6):
     for part in ("\n" + open(HERE + "countries_%d.txt" % i_, encoding="utf-8").read()).split("\n@ ")[1:]:
         nm_, body = part.split("\n", 1); nm_ = nm_.strip(); assert nm_ in CTY and nm_ not in CW, nm_
@@ -97,6 +103,12 @@ assert len(FR) == len(CW), [n for n in CW if n not in FR]
 for n_ in CW: CW[n_] = [FR[n_]] + CW[n_]
 for n_, t_ in TERR.items(): CW[n_] = t_[0]
 assert len(CW) == len(CTY), [n for n in CTY if n not in CW]
+# the last paragraph of each page: what the figures mean for someone who lives there, and what a person can take hold of
+for fn in ["grip_countries_%d.txt" % i_ for i_ in range(1, 6)] + ["grip_territories.txt"]:
+    for part in ("\n" + open(HERE + fn, encoding="utf-8").read()).split("\n@ ")[1:]:
+        nm_, body = part.split("\n", 1); nm_ = nm_.strip(); assert nm_ in CW and nm_ not in GRIPC, nm_
+        GRIPC[nm_] = [x.strip() for x in body.strip().split("\n") if x.strip()]; CW[nm_] = CW[nm_] + GRIPC[nm_]
+assert len(GRIPC) == len(CW), [n for n in CW if n not in GRIPC]
 
 # ---------------------------------------------------------------- the people
 OYN = {"Anthony M. Kennedy": "Anthony Kennedy", "David H. Souter": "David Souter", "Stephen G. Breyer": "Stephen Breyer", "William H. Rehnquist": "William Rehnquist", "John G. Roberts, Jr.": "John Roberts",
@@ -107,7 +119,6 @@ def jtitle(n, y): c = CHIEF.get(n); return "Chief Justice of the United States" 
 OLD = {"Johnson v. M'Intosh": (["John Marshall"], [], "wrote the opinion for a unanimous court"),
        "Santa Clara County v. Southern Pacific Railroad": (["John Marshall Harlan"], [], "wrote the court's opinion, which does not decide whether a corporation is a person"),
        "The Insular Cases (Downes v. Bidwell)": (["Henry Billings Brown"], ["Edward Douglass White", "George Shiras Jr.", "Joseph McKenna", "Horace Gray"], "announced the judgment and wrote the lead opinion"),
-       "Lone Wolf v. Hitchcock": (["Edward Douglass White"], [], "wrote the opinion of the court"),
        "Lochner v. New York": (["Rufus W. Peckham"], ["Melville Fuller", "David J. Brewer", "Henry Billings Brown", "Joseph McKenna"], "wrote the majority opinion"),
        "Feres v. United States": (["Robert H. Jackson"], [], "wrote the opinion for a unanimous court"),
        "United States v. Reynolds (state secrets)": (["Fred M. Vinson"], ["Stanley F. Reed", "William O. Douglas", "Harold H. Burton", "Tom C. Clark", "Sherman Minton"], "wrote the majority opinion"),
@@ -205,7 +216,7 @@ def link(t, ppl):
     for i, x in enumerate(hold): t = t.replace("\x00%d\x01" % i, x)
     return t
 def block(i):
-    m = M[i]; ps = paras(m) + REACH[m["n"]][1]; done = set(); out = []
+    m = M[i]; ps = paras(m) + REACH[m["n"]][1] + GRIPE.get(m["n"], []); done = set(); out = []
     for q in ps:
         here = [n for n, _ in m.get("people", []) if n not in done and n in q]; done.update(here); out.append("<p>" + link(q, here) + "</p>")
     ref = '<a href="' + e(m["ref"]) + '" target="_blank" rel="noopener">' + e(host(m["ref"])) + '</a>' + (', <a href="' + e(m["ref2"]) + '" target="_blank" rel="noopener">' + e(host(m["ref2"])) + '</a>' if m["ref2"] else "")
@@ -354,7 +365,7 @@ testlist = "".join("<p><b>" + e(v[0]) + ".</b> " + e(v[1]) + " " + str(tc[k]) + 
 serlist = "".join("<tr><td>" + e(s["label"]) + "</td><td><a href=\"" + e(s["src"]) + "\" target=\"_blank\" rel=\"noopener\">" + e(s["srcname"]) + "</a></td><td>" + str(len(s["v"])) + "</td></tr>" for k, s in SEROUT.items())
 rk = collections.Counter(v[0] for v in REACH.values())
 PN = dict(N); PN.update(rk3=rk[3], rk2=rk[2], rk1=rk[1] + rk[0], rk0=words(rk[0]), parts=len(S.PARTS), chapters=len(FLOWS), slides=nslides, orgs=len(PLAY), built=BUILT, testlist=testlist, serlist=serlist, nser=len(SEROUT),
-                        wiki_n=sum(1 for m in M if "wikipedia.org" in m["ref"]), oyez_n=sum(1 for n in sc_red if n not in OLD and n not in R8.WR), r8n=len(R8.WR), old_n=len(OLD), manual_n=len({m["wpp"] or m["n"] for m in M if m["n"] not in R8.WR and (not m["wpp"] or m["wpp"] in MANUAL)}), pman_n=sum(1 for q in PLC.P if isinstance(q[0], list) or q[0] in MANUAL))
+                        wiki_n=sum(1 for m in M if "wikipedia.org" in m["ref"]), oyez_n=sum(1 for n in sc_red if n not in OLD and n not in R8.WR), r8n=len(R8.WR), r8e_n=len(LEV_), old_n=len(OLD), manual_n=len({m["wpp"] or m["n"] for m in M if m["n"] not in R8.WR and (not m["wpp"] or m["wpp"] in MANUAL)}), pman_n=sum(1 for q in PLC.P if isinstance(q[0], list) or q[0] in MANUAL))
 ABOUT = PG.ABOUT % PN; METHOD = PG.METHOD % PN
 alltext = json.dumps(FLOWS, ensure_ascii=False) + ABOUT + METHOD + json.dumps(PLAY, ensure_ascii=False) + json.dumps(EX, ensure_ascii=False) + json.dumps(M, ensure_ascii=False) + json.dumps(PL, ensure_ascii=False) + json.dumps(WR, ensure_ascii=False) + json.dumps(REACH, ensure_ascii=False) + json.dumps(PPTS, ensure_ascii=False) + json.dumps(CW, ensure_ascii=False)
 alltext = re.sub(r'https?://[^\s"<\\]+', "", alltext).replace("Our World in Data", "")

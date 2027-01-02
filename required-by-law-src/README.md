@@ -86,3 +86,11 @@ What changed in round 9
 - `borders.py`: all country borders drawn, the country under the pointer lit, and small areas without a code sent to the page that covers them.
 - `frames_1.txt` to `frames_5.txt`: the opening paragraph of each country page, which gives the whole picture. `countries_*.txt` hold the particulars, with every general claim backed by a named law, case or person.
 - `territories.txt`: 29 territories with law of their own, "@ Name | iso | region | lon,lat", opening paragraph, then particulars.
+
+## Round 11 (2 January 2027)
+- What a page says can be done: `grip_entries.txt` (closing paragraph of each entry), `grip_countries_1..5.txt` and `grip_territories.txt` (closing paragraph of each country and territory). The build stops if a page has none. Written mostly from knowledge; about twenty events of late 2026 were looked up.
+- `round8_e.txt`: 23 rules found and read in other languages. Their own last paragraph does the work of `grip_entries.txt`.
+- Basis for rules that stay in one country (one bar): it governs a whole field or the whole public of a country, or of a state or province with its own law; it settles a question every country has to settle; and it is the deciding rule on it there, one per question, with the rule that checks it. Six American entries failed this and are in `set_aside.md`.
+- Bare figures in `countries_*.txt` and `frames_*.txt` say what they mean for the reader.
+- The story's connections are off until the story plays. Place names and Country borders stand beside Flat map. On a phone the Basemap and On the map boxes start folded.
+- The Method holds no process or history of changes; that belongs here.

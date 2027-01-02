@@ -130,10 +130,6 @@ I("cr", 1, "S", 1999, "Bribes paid abroad as a tax deduction (Germany)", "Siemen
   "Tax authorities said the tax system measures real net income and does not pass moral judgment on how it was earned.",
   "Germany ended the deduction in 1999 on joining the OECD's convention against bribery. This company kept paying. In 2008 it admitted to more than 1.3 billion dollars of suspect payments around the world and paid about 1.6 billion dollars to German and American authorities.",
   "A", wp="Siemens scandal")
-I("cr", 0, "R", 2016, "McDonnell v. United States", "Richmond, Virginia", "United States", "Virginia State Capitol",
-  "Overturned the corruption conviction of a governor who took gifts from a businessman, holding that arranging a meeting or hosting an event is not an official act.",
-  "The court, without dissent, said a wider reading would make a crime of the ordinary help that officials give constituents.",
-  wp="McDonnell v. United States")
 I("cr", 1, "R", 2024, "Snyder v. United States", "Portage, Indiana", "United States", "Portage, Indiana",
   "Held that the federal law against bribery of state and local officials does not cover a payment made as thanks after the official has acted.",
   "The court said the statute is modelled on the bribery law for federal officials, and that punishing gifts given afterwards should be left to state and local rules.",
@@ -155,10 +151,6 @@ I("po", 0, "R", 1976, "Buckley v. Valeo", "Washington, DC", "United States", SCB
   "Held that spending money to influence an election is a form of speech. Limits on gifts to candidates were upheld, and limits on what a candidate or anyone else may spend were struck down.",
   "The court said that every means of reaching voters costs money, so a limit on spending is a limit on the amount of speech.",
   wp="Buckley v. Valeo", big=1)
-I("po", 0, "R", 1978, "First National Bank of Boston v. Bellotti", "Boston, Massachusetts", "United States", "Boston",
-  "Held that a corporation has a First Amendment right to spend money on a public vote about a law.",
-  "The court said the public's right to hear an argument does not depend on whether the speaker is a person or a company.",
-  wp="First National Bank of Boston v. Bellotti")
 I("po", 1, "R", 2010, "Citizens United v. FEC", "Washington, DC", "United States", None,
   "Held that corporations and unions may spend without limit on advertising for or against candidates, so long as they do not coordinate with a campaign.",
   "The court said independent spending does not give rise to corruption or the appearance of corruption, and that prompt disclosure would let shareholders and voters hold the spenders to account.",
@@ -171,10 +163,6 @@ I("po", 1, "R", 2010, "SpeechNow.org v. FEC", "Federal appeals court, Washington
   "It rests on the same premise, and the same evidence answers it. A single donor may now give a super PAC any sum, and the largest gifts in 2024 exceeded 100 million dollars each.",
   "B", wp="Super PAC", ch="money",
   ppl=[("David B. Sentelle", "Chief Judge of the Court of Appeals for the District of Columbia Circuit; wrote for the unanimous court")])
-I("po", 0, "R", 2014, "McCutcheon v. FEC", "Hoover, Alabama", "United States", "Hoover, Alabama",
-  "Struck down the limit on the total one person may give to all candidates and parties together in an election cycle.",
-  "The court said the only corruption Congress may target is the direct exchange of money for an official act.",
-  wp="McCutcheon v. FEC")
 I("po", 0, "S", 1995, "Lobbying Disclosure Act", "Washington, DC", "United States", CAP,
   "Requires paid lobbyists to register and report whom they work for, what they lobby on and how much they are paid.",
   "Congress said the public has a right to know who is paid to influence its laws.",

@@ -180,11 +180,6 @@ I("pr", 1, "R", 1888, "St Catherine's Milling v The Queen", "Wabigoon Lake, Onta
   "The Supreme Court of Canada held in 1973 that Indigenous title exists in law whether or not the Crown has recognised it, and in 2014 that the idea that no one owned the land before Europeans arrived never applied in Canada.",
   "A", wp="Aboriginal title", url="https://www.bailii.org/uk/cases/UKPC/1888/1888_70.html", ch="state",
   ppl=[("William Watson, Baron Watson", "Law lord; gave the judgment of the Privy Council")])
-I("pr", 1, "R", 1903, "Lone Wolf v. Hitchcock", "Anadarko, Oklahoma", "United States", "Anadarko, Oklahoma",
-  "Held that Congress may break a treaty with a Native nation and take its land without its consent.",
-  "The court said Congress had always held full power over Native nations as their guardian, and must be presumed to act in good faith towards them.",
-  "The law the court upheld opened more than two million acres of the Kiowa, Comanche and Apache reservation to settlers, on an agreement the tribes said had been obtained by fraud and without the signatures their treaty required. The good faith was presumed in the same case that showed its absence.",
-  "B", wp="Lone Wolf v. Hitchcock", ch="state", sc=True)
 I("pr", 1, "R", 1955, "Tee-Hit-Ton Indians v. United States", "Wrangell, Alaska", "United States", "Wrangell, Alaska",
   "Held that Native land never recognised by a treaty or statute can be taken by the government without any payment.",
   "The court said that every American schoolboy knows the tribes were deprived of their ancestral ranges by force, and that land held in this way is occupied by permission of the government and is not property.",
@@ -212,11 +207,6 @@ I("pr", 0, "T", 2007, "UN Declaration on the Rights of Indigenous Peoples", "Uni
   "Sets out the rights of Indigenous peoples to their lands and to free, prior and informed consent. 143 states voted for it and four against.",
   "The General Assembly said Indigenous peoples had suffered historic injustices through colonisation and the taking of their lands.",
   wp="Declaration on the Rights of Indigenous Peoples")
-I("pr", 1, "R", 2005, "City of Sherrill v. Oneida Indian Nation", "Sherrill, New York", "United States", "Sherrill, New York",
-  "Held that the Oneida Nation could not regain authority over land inside its old reservation by buying it back, because too much time had passed.",
-  "The court said two centuries had gone by, the land was now governed by the state and its towns, and upsetting settled expectations so late would be disruptive.",
-  "The same court had accepted in 1985 that New York bought the land in breach of federal law. For most of the two centuries that followed, the Oneida had no means of suing: tribes gained a general right to bring federal cases without the government's consent only in 1966. The delay counted against them was built into the law.",
-  "B", wp="City of Sherrill v. Oneida Indian Nation of New York", ch="state", sc=True)
 I("pr", 1, "S", 2023, "Law 14.701, the time-limit rule for Indigenous land (Brazil)", "Ibirama-La Klãnõ territory, Santa Catarina", "Brazil", None,
   "Says Indigenous peoples can claim only the land they physically occupied on 5 October 1988, the day Brazil's constitution came into force.",
   "Supporters in Congress said a fixed date gives farmers and investors legal certainty and ends claims without limit.",

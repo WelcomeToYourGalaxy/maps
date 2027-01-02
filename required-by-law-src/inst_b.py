@@ -124,10 +124,6 @@ I("wk", 1, "R", 2002, "Hoffman Plastic Compounds v. NLRB", "Paramount, Californi
   "The court said awarding back pay to someone who was never allowed to work would condone the breach of immigration law.",
   "The ruling leaves an employer who breaks labour law with nothing to pay if the worker lacks papers. That makes such workers cheaper to hire and to fire, which is the opposite of what the immigration law intends. The Inter-American Court of Human Rights held in 2003 that labour rights cannot depend on migration status.",
   "D", wp="Hoffman Plastic Compounds, Inc. v. NLRB", sc=True)
-I("wk", 0, "R", 2018, "Janus v. AFSCME", "Springfield, Illinois", "United States", "Springfield, Illinois",
-  "Held that government employees who do not join a union cannot be required to pay it a fee for the bargaining it does on their behalf.",
-  "The court said forcing a person to pay for a union's speech on public matters violates the First Amendment.",
-  wp="Janus v. AFSCME")
 I("wk", 0, "R", 2011, "Wal-Mart Stores v. Dukes", "Pittsburg, California", "United States", "Pittsburg, California",
   "Refused to let about 1.5 million women who worked for Wal-Mart sue together over pay and promotion.",
   "The court said decisions made by thousands of local managers did not raise a single common question that one trial could answer.",

@@ -18,6 +18,8 @@ OFF = {
  "Land Administration Law, the compensation cap (China)": "*", "Bribes paid abroad as a tax deduction (Germany)": "*", "Commodity Futures Modernization Act": "*", "Credit ratings written into law (SEC Rule 15c3-1)": "*",
  "Toxic Substances Control Act, the exemption of existing chemicals": "*", "Associated Gas Re-injection Act and the minister's permits (Nigeria)": "*", "Official Secrets Act 1911": "*", "Clean Development Mechanism (Kyoto Protocol, Article 12)": "*",
  "The World Bank's policy on moving people for its projects": "*", "Tethyan Copper v. Pakistan": "*", "Company registration without identity checks (United Kingdom)": "*",
+ "Vacant and ownerless land (French West Africa, decree of 1904)": "*", "The Treuhand Act (the sale of East Germany's companies)": "*", "Mining before any other use of the land (Mexico, Mining Law of 1992)": "*",
+ "Power contracts without tender or court (Bangladesh, the Quick Enhancement Act)": "*", "The Groningen gas agreement (Netherlands)": "*",
  # the rule stands, and the person took part in the events around it or acted against it
  "Forum non conveniens (In re Union Carbide)": ["Warren Anderson"], "The Texas divisional merger": "*", "General Mining Law": ["Bruce Babbitt"], "Law 14.701, the time-limit rule for Indigenous land (Brazil)": "*",
  "Technical Intern Training Program (Japan)": ["Fumio Kishida"], "The kafala sponsorship system": "*", "Ag-gag laws": ["Kathryn Vratil"], "Aboriginal Heritage Act 1972, section 18 (Western Australia)": "*",

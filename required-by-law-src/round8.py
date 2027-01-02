@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Round 8: the rest of the worklist of rules with worldwide reach, kept whole in round8_a.txt to round8_d.txt.
+"""Round 8: the rest of the worklist of rules with worldwide reach, kept whole in round8_a.txt to round8_e.txt.
 
 @ name | family | kind | year | place | country | where | mark | reach | reference [| sc]
 account, one paragraph to a line
@@ -20,7 +20,7 @@ def loc(s):
     except ValueError: return s
 
 
-for k in "abcd":
+for k in "abcde":
     for part in ("\n" + open(HERE + "round8_%s.txt" % k, encoding="utf-8").read()).split("\n@ ")[1:]:
         L = [x.strip() for x in part.strip().split("\n") if x.strip()]
         h = [x.strip() for x in L[0].split("|")]; assert len(h) in (10, 11), h

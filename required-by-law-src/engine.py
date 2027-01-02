@@ -338,7 +338,7 @@ def apply(h):
     sub('vis("ex", S.ex); vis("schools", S.schools);', 'vis("ex", S.ex); vis("people", S.people); vis("schools", S.schools);')
     # a slide's place labels sit under the point, because the figure of a person stands above it
     sub('"text-size": 11.5, "text-offset": [0, -1.1], "text-anchor": "bottom", "text-optional": true }', '"text-size": 11.5, "text-offset": [0, 0.75], "text-anchor": "top", "text-optional": true }', count=h.count('"text-size": 11.5, "text-offset": [0, -1.1], "text-anchor": "bottom", "text-optional": true }'))
-    sub("const S = { flows: true, players: true,", "const S = { people: true, flows: true, players: true,")
+    sub("const S = { flows: true, players: true,", "const S = { people: true, flows: false, players: true,")
     sub('  setPlayers(); paintOverview(); if (S.noNames) applyNames();', '  PPL.theme(); setPlayers(); paintOverview(); if (S.noNames) applyNames();')
     sub('  STEPDATA.net = s.net ? s.net.k : null;\n', '  STEPDATA.net = s.net ? s.net.k : null; PPL.step(s);\n')
     sub('  hideChap(); clearStepArt(); map.getSource("arcsPast").setData(FC([]));', '  hideChap(); clearStepArt(); PPL.step(null); map.getSource("arcsPast").setData(FC([]));')

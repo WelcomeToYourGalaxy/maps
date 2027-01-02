@@ -416,3 +416,134 @@ I("xb", 1, "T", 2003, "Doing Business rankings (World Bank)", "Washington", "Uni
 
 "Chen Quanguo": "Communist Party chief of Xinjiang from 2016 to 2021, after holding the same post in Tibet. The detention camps and the labour transfer quotas grew under him. The United States placed him under sanctions in 2020.",
 ```
+
+
+# Taken off on 2 January 2027
+
+Rules that stay within one country are on the map only where they pass the three tests in Method (a whole field or public, a question every country has to settle, the controlling rule on it). These six share their question with a rule that stays.
+
+## Lone Wolf v. Hitchcock
+
+Why: the map keeps Tee-Hit-Ton as the American rule on taking native land.
+
+```python
+I("pr", 1, "R", 1903, "Lone Wolf v. Hitchcock", "Anadarko, Oklahoma", "United States", "Anadarko, Oklahoma",
+  "Held that Congress may break a treaty with a Native nation and take its land without its consent.",
+  "The court said Congress had always held full power over Native nations as their guardian, and must be presumed to act in good faith towards them.",
+  "The law the court upheld opened more than two million acres of the Kiowa, Comanche and Apache reservation to settlers, on an agreement the tribes said had been obtained by fraud and without the signatures their treaty required. The good faith was presumed in the same case that showed its absence.",
+  "B", wp="Lone Wolf v. Hitchcock", ch="state", sc=True)
+```
+
+Reach:
+
+@ Lone Wolf v. Hitchcock | 1
+The ruling applies to Native nations in the United States and has no force elsewhere. Within that country it opened tens of millions of acres to settlers, railways and later oil companies. It belongs to a wider pattern on this map, in which a promise to an Indigenous people can be broken by the side that made it, while a contract with a company is protected against the same government.
+
+## City of Sherrill v. Oneida Indian Nation
+
+Why: the map keeps Tee-Hit-Ton as the American rule on taking native land.
+
+```python
+I("pr", 1, "R", 2005, "City of Sherrill v. Oneida Indian Nation", "Sherrill, New York", "United States", "Sherrill, New York",
+  "Held that the Oneida Nation could not regain authority over land inside its old reservation by buying it back, because too much time had passed.",
+  "The court said two centuries had gone by, the land was now governed by the state and its towns, and upsetting settled expectations so late would be disruptive.",
+  "The same court had accepted in 1985 that New York bought the land in breach of federal law. For most of the two centuries that followed, the Oneida had no means of suing: tribes gained a general right to bring federal cases without the government's consent only in 1966. The delay counted against them was built into the law.",
+  "B", wp="City of Sherrill v. Oneida Indian Nation of New York", ch="state", sc=True)
+```
+
+Reach:
+
+@ City of Sherrill v. Oneida Indian Nation | 1
+No country outside the United States follows this case. Inside it, courts used it within a few years to throw out the land claims of the Cayuga and the Onondaga, which covered a large part of New York. The idea it relies on is found everywhere on this map: a wrong that has lasted long enough becomes a settled expectation, and those who profit from it may keep it.
+
+## McCutcheon v. FEC
+
+Why: SpeechNow is the controlling rule on gifts to American campaigns.
+
+```python
+I("po", 0, "R", 2014, "McCutcheon v. FEC", "Hoover, Alabama", "United States", "Hoover, Alabama",
+  "Struck down the limit on the total one person may give to all candidates and parties together in an election cycle.",
+  "The court said the only corruption Congress may target is the direct exchange of money for an official act.",
+  wp="McCutcheon v. FEC")
+```
+
+Account:
+
+@ McCutcheon v. FEC
+An Alabama businessman wanted to give the legal maximum to more candidates than the overall limit allowed. In 2014 the Supreme Court struck the overall limit down. The only corruption Congress may target, it held, is the direct exchange of money for an official act. The limit on what one person may give to each candidate still stands.
+
+Reach:
+
+@ McCutcheon v. FEC | 1
+The ruling concerns American elections only. It removed the last overall ceiling on what a wealthy person may give directly, and it narrowed the meaning of corruption to something close to a cash bargain. The Snyder ruling ten years later rests on a similar view. Most other democracies treat unequal influence itself as a reason to act.
+
+## First National Bank of Boston v. Bellotti
+
+Why: Citizens United carries it further.
+
+```python
+I("po", 0, "R", 1978, "First National Bank of Boston v. Bellotti", "Boston, Massachusetts", "United States", "Boston",
+  "Held that a corporation has a First Amendment right to spend money on a public vote about a law.",
+  "The court said the public's right to hear an argument does not depend on whether the speaker is a person or a company.",
+  wp="First National Bank of Boston v. Bellotti")
+```
+
+Reach:
+
+@ First National Bank of Boston v. Bellotti | 1
+This was the first time the court gave companies a right to speak on politics, and it is the direct ancestor of Citizens United. It governs American law only. In many European and Latin American countries a company may not fund a campaign at all. Referendums in American states on tax, drugs, food labels and gig work have since been decided with very large sums of company money.
+
+## McDonnell v. United States
+
+Why: Snyder is the controlling rule on gifts to American officials.
+
+```python
+I("cr", 0, "R", 2016, "McDonnell v. United States", "Richmond, Virginia", "United States", "Virginia State Capitol",
+  "Overturned the corruption conviction of a governor who took gifts from a businessman, holding that arranging a meeting or hosting an event is not an official act.",
+  "The court, without dissent, said a wider reading would make a crime of the ordinary help that officials give constituents.",
+  wp="McDonnell v. United States")
+```
+
+Account:
+
+@ McDonnell v. United States
+The governor of Virginia and his wife took a watch, loans and holidays from a businessman who wanted his help. In 2016 the Supreme Court overturned the governor's conviction without dissent. Arranging a meeting or hosting an event is not an official act, it held, and a wider reading would make a crime of the ordinary help officials give to constituents. Prosecutors say it has made corruption much harder to prove.
+
+Reach:
+
+@ McDonnell v. United States | 1
+The ruling applies to American federal law. Prosecutors dropped or lost other cases because of it, among them convictions of leading politicians in New York. Most countries take a wider view of what an official may not sell. It matters beyond Virginia because access to American officials is worth paying for by companies and governments all over the world.
+
+## Janus v. AFSCME
+
+Why: the Taft-Hartley Act is the controlling rule on union fees.
+
+```python
+I("wk", 0, "R", 2018, "Janus v. AFSCME", "Springfield, Illinois", "United States", "Springfield, Illinois",
+  "Held that government employees who do not join a union cannot be required to pay it a fee for the bargaining it does on their behalf.",
+  "The court said forcing a person to pay for a union's speech on public matters violates the First Amendment.",
+  wp="Janus v. AFSCME")
+```
+
+Account:
+
+@ Janus v. AFSCME
+A union has to bargain for everyone in a workplace, members or not, and used to be allowed to charge non-members a fee for it. In 2018 the Supreme Court ended that for government employees and overruled its own decision of 1977, Abood v. Detroit Board of Education, because making someone pay for a union's speech on public matters violates the First Amendment. The unions reply that people are now free to take the benefit without sharing the cost.
+
+Reach:
+
+@ Janus v. AFSCME | 1
+The decision covers American public employees only, and its supporters hoped for imitators abroad that have not appeared. It is part of a longer line on this map in which a right to free speech is used against a collective body of workers. The groups that paid for the case were funded by some of the same wealthy donors who appear in the rulings on election money.
+
+Account of Lone Wolf
+A treaty promised the Kiowa, Comanche and Apache that none of their reservation in Oklahoma would be given up unless three quarters of the adult men signed. Congress opened more than two million acres of it to settlers without those signatures, on an agreement the tribes called a fraud. In 1903 Justice Edward Douglass White upheld what Congress had done. It had always held full power over Native nations as their guardian, he wrote, and must be presumed to act in good faith towards them.
+
+The good faith was presumed in the very case that had shown its absence. The rule that Congress may break a treaty with a Native nation has not been overturned.
+
+Account of City of Sherrill
+New York bought most of the Oneida Nation's land around 1800 in breach of federal law. The Supreme Court had accepted that in 1985, in County of Oneida v. Oneida Indian Nation. When the Oneida bought some of the land back on the open market and treated it as their own again, the city of Sherrill sent a tax bill. In 2005 Justice Ruth Bader Ginsburg wrote that they could not regain authority over it. Two centuries had gone by, the state and its towns now governed the area, and upsetting settled expectations so late would be disruptive.
+
+For most of those two centuries the Oneida had no means of suing. Tribes gained a general right to bring federal cases without the government's consent only in 1966. The delay held against them had been built into the law.
+
+Account of First National Bank of Boston
+A bank wanted to campaign against a state income tax that was going to a public vote. In 1978 the Supreme Court held that it could. The public's right to hear an argument does not depend on whether the speaker is a person or a company. The dissenters feared that corporate wealth, gathered with the law's help, would drown out everyone else.
