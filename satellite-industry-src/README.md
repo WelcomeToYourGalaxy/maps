@@ -4,7 +4,7 @@ Source for `satellite_industry.html`: a map of the satellite industry. It holds 
 
 The page shell, the five basemaps, the place names and the box handling are shared with `prison_industry_world.html`: `build.py` reads `../prison-industry-src/shell_head.html`, `../prison-industry-world-src/basemaps.html`, `boxes.css` and five blocks of `app_c.js` (the palette, the arc, the tooltip, the boxes, the facts grid) by line number, and stops if a block has moved.
 
-Run from this folder: `python3 build_data.py` (writes `full/base.json`, the catalogue part), then from `full/`: `python3 ents.py`, `geo1.py web1.json web2.json web3.json`, `adv.py`, `extra.py`, `extra2.py`, `res2.py`, the address round below, `dedupe.py` and `build2.py` (writes `data.json`), then `python3 build.py` from this folder (writes `../satellite_industry.html` and `plate.webp`).
+Run from this folder: `python3 build_data.py` (writes `full/base.json`, the catalogue part), then from `full/`: `python3 ents.py`, `geo1.py web1.json web2.json web3.json`, `adv.py`, `extra.py`, `extra2.py`, `res2.py`, the address round below, `dedupe.py`, `build2.py` (writes `data_stage2.json`) and `round5/round5.py` (writes `data.json`), then `python3 build.py` from this folder (writes `../satellite_industry.html` and `plate.webp`).
 
 ## Files
 
@@ -57,3 +57,15 @@ Every dot sits at the most exact point found: building or site (`pc` b), street 
 - `dedupe.py` joins 82 organisations that had been listed twice under slightly different names
 
 Volunteers' home ground stations (SatNOGS) are left out on purpose: they are at private addresses.
+
+## The coverage round of January 2027 (`full/round5/`)
+
+The map went from 4,167 to 5,019 organisations, and the left box gained a note saying what share of the industry is mapped (`COV` in the data, `cover5.json`).
+
+- `lists/lists.py` and `lists/match.py` compare nine outside lists (EARSC, IGS receivers, LyngSat, SME4SPACE, UKspace, Space Bandits, GSOA, SIAA, WTA) with the map as it was; `cover5.py` counts the share of each already there (52% in all)
+- `*.txt` are the organisations written down by hand, one per line: name, country, town, parts (`p g t r i v f l u L`), website, what it does, list. `cand.py` removes those already on the map, `web5.py` and `retry.py` open each website, and `mk5.py` keeps a firm only if its own site speaks of satellites or the list is itself about satellites, and writes `new5.json` with the evidence link for each
+- `reg5.py` reads the British, French and Mexican registers and the U.S. contract recipients under code 517410; `launchers.json` holds the launch totals per organisation from GCAT's launch list
+- `ov.py`, `place5.py` place the new ones; `alov.py`, `old5.py` look up 98 older rings under other names in `alias.txt` and `alcn.txt`
+- Then three lists not used before (NASA's small-satellite survey, the SATELLITE show's exhibitor notices, a sample of the Craft directory) were checked: 86%, 48% and 79%. Hence "an estimated 75%". It is a rough estimate: always call it one, and never write 100%
+
+Web page snapshots and register downloads are not kept here. Sole traders and very small dish fitters are left out on purpose.

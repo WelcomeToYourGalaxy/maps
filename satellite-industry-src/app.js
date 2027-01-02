@@ -27,14 +27,19 @@ const SRC = {
   H: ["Checked by hand", "Added for this map: a dish maker, reseller, ground-station firm or insurer whose own website, or a cited trade source, confirms the satellite work."],
   O: ["OpenStreetMap", "A ground station or group of satellite dishes mapped with a name or an operator on OpenStreetMap."],
   M: ["Large-fleet list", "Behind a fleet of more than 1,000 planned satellites on Jonathan McDowell's list of large constellations."],
-  S: ["Who Runs Space list", "Listed by hand for the companion map Who Runs Space."] };
-const SRCK = ["G", "U", "W", "N", "X", "F", "O", "H", "M", "S"];
+  S: ["Who Runs Space list", "Listed by hand for the companion map Who Runs Space."],
+  D: ["Trade lists and rankings", "Named on the members list of a trade association, in a ranking, a trade-show list or a directory. Each entry links to the list."],
+  L: ["Satellite TV listing", "A television platform in LyngSat's listing of channels sent by satellite."],
+  C: ["Company registers", "Registered in Britain, France or Mexico with satellite telecommunications as its business. What it sells has not been checked."],
+  T: ["European public contracts", "Won a public contract for satellites, ground stations or satellite equipment in the European Union's tender register (TED)."] };
+const SRCK = ["G", "U", "W", "N", "D", "X", "F", "H", "O", "L", "C", "S", "T", "M"];
 const mainSrc = (r) => r.s[0];
 const ROLE = [["Owns satellites", "Named as the owner of satellites, and not as the builder of any."], ["Builds satellites", "Named as the builder of satellites that others own."], ["Owns and builds", "Has both owned and built satellites."],
   ["Owns satellite bodies", "Has no satellite under its own name. It is the parent of one or more organisations in the satellite catalogue."], ["Operator by name only", "Called a satellite operator or maker by Wikidata or the Who Runs Space list, with no satellite filed under this name in the catalogue. Its satellites may be filed under a parent, a partner or an older name."],
   ["Makes parts or software", "Sells equipment, components, software or engineering for satellites."], ["Ground station or control", "A ground station, or a firm that runs them or makes systems for them."], ["Makes dishes and terminals", "Makes the dishes, terminals and receivers that pick up satellite signals, or the electronics in them."],
   ["Sells satellite service", "Sells capacity, internet, phone, television or pictures from satellites it does not own."], ["Insures satellites", "An insurer, reinsurer or broker with cover for launches and satellites."], ["Invests", "A fund, accelerator, parent or shareholder behind firms on this map."],
-  ["Plans a fleet", "Has announced or filed for a satellite fleet. Some have flown part of it; many have flown nothing."], ["Books launches", "Sells launch places for small satellites, or the boxes that release them in orbit."], ["Paid on U.S. contracts", "Paid by the U.S. government on contracts coded as space vehicles or satellite telecommunications. What it supplied has not been checked, and a few are there only because of how a contract was coded."]];
+  ["Plans a fleet", "Has announced or filed for a satellite fleet. Some have flown part of it; many have flown nothing."], ["Books launches", "Sells launch places for small satellites, or the boxes that release them in orbit."], ["Paid on public contracts", "Paid by the U.S. government on contracts coded as space vehicles or satellite telecommunications, or winner of a European public contract for satellite equipment. What it supplied has not been checked, and a few are there only because of how a contract was coded."],
+  ["Launches satellites", "Has launched rockets to orbit, according to the satellite catalogue, or is building a small rocket to do so."]];
 const OWN = [["Company on a stock exchange", "A business whose shares Wikidata records as traded on a stock exchange now."], ["Company, private or state-owned", "A business with no current stock-exchange listing on Wikidata. The catalogue does not separate state-owned companies from privately owned ones."],
   ["Civil government body", "A space agency, ministry, weather service or other government body that is not military."], ["Armed forces or intelligence", "An army, navy, air or space force, defence ministry or spy agency."], ["University, amateur or non-profit", "A university, school, research charity or amateur radio group."], ["Ground station site", "A place with satellite antennas. Its entry names the operator where one is recorded."]];
 const SECT_TIP = ["Phone, internet, television and data relay satellites.", "Cameras and radar that photograph the ground, for sale, for governments or for armed forces.", "Satellites that listen to radio and radar signals, or watch for missile launches.",
@@ -42,7 +47,7 @@ const SECT_TIP = ["Phone, internet, television and data relay satellites.", "Cam
   "Satellites flown to try out new equipment or to train students and engineers.", "Passive spheres and small objects used to calibrate radars or measure the thin air at orbital height. The Soviet Union launched most of them.",
   "Anti-satellite weapons, orbital bombardment tests and the targets launched for them.", "Satellites with some other purpose, or none recorded.", "Owns bodies that have satellites, or is called an operator with no satellite filed under its name.",
   "Makers of satellite parts, equipment and software, engineering firms, and sellers of launch places.", "Ground stations, and the firms that run or equip them.", "Makers of dishes, terminals, receivers and their electronics.", "Sellers of capacity, internet, phone, television and pictures from satellites they do not own.",
-  "Insurers, reinsurers and brokers with cover for satellites.", "Funds, accelerators, parents and shareholders.", "Firms known only from U.S. contract records."];
+  "Insurers, reinsurers and brokers with cover for satellites.", "Funds, accelerators, parents and shareholders.", "Firms known only from U.S. or European contract records.", "Organisations that launch rockets to orbit, past and present, and firms building small ones."];
 const Z_TIP = "How big the organisation is. Worked out for this map: 1 to 5 points each for satellites launched, yearly revenue and number of staff, averaged over the parts that are known and put on a 3 to 15 scale. Revenue and staff are for the whole company, not only its satellite business.";
 const U_TIP = "How much pull the organisation has. Worked out for this map: 1 to 5 points each for lobbying in Washington in 2025, for ownership ties to other organisations here, and for business with governments. Totals run from 3 to 15.";
 const ZB = [["Size not known", 0], ["3 · very small", 3], ["4–6 · small", 6], ["7–9 · mid-sized", 9], ["10–12 · large", 12], ["13–15 · giant", 15]];
@@ -55,10 +60,10 @@ const nBand = (n) => n <= 0 ? -1 : n < 5 ? 0 : n < 20 ? 1 : n < 100 ? 2 : n < 10
 
 /* ---------- colours matched to each basemap ---------- */
 /*@@PAL@@*/
-SC_DARK.push("#7f9fc4", "#c9b8a8"); SC_LIGHT.push("#3f566e", "#7a5a48");
-const SR_DARK = { G: "#9fcfbc", W: "#c6b6da", S: "#d79b97", N: "#8ea6d4", X: "#cfb0c4", F: "#a68bb5", U: "#b4c69a", H: "#c2a79a", O: "#88bfd1", M: "#c47f7f" }, SR_LIGHT = { G: "#2f6e5c", W: "#5e4e7c", S: "#873a3a", N: "#34507f", X: "#7a4b64", F: "#5a3f6a", U: "#4c5b39", H: "#6a4a3e", O: "#2a6178", M: "#7a2e2e" };
+SC_DARK.push("#7f9fc4", "#c9b8a8", "#b98a9c"); SC_LIGHT.push("#3f566e", "#7a5a48", "#6d3a50");
+const SR_DARK = { G: "#9fcfbc", W: "#c6b6da", S: "#d79b97", N: "#8ea6d4", X: "#cfb0c4", F: "#a68bb5", U: "#b4c69a", H: "#c2a79a", O: "#88bfd1", M: "#c47f7f", D: "#7fb0a8", L: "#d3bcd0", C: "#9aa7b8", T: "#a7b58c" }, SR_LIGHT = { G: "#2f6e5c", W: "#5e4e7c", S: "#873a3a", N: "#34507f", X: "#7a4b64", F: "#5a3f6a", U: "#4c5b39", H: "#6a4a3e", O: "#2a6178", M: "#7a2e2e", D: "#1f5a54", L: "#6b4464", C: "#47566b", T: "#56602f" };
 const TC_DARK = ["#8ea6d4", "#a9b8c9", "#9fcfbc", "#c47f7f", "#c6b6da", "#b4c69a"], TC_LIGHT = ["#34507f", "#4f5f72", "#2f6e5c", "#7a2e2e", "#5e4e7c", "#4c5b39"];
-const RC_DARK = ["#88bfd1", "#cfb0c4", "#9fcfbc", "#a3a08a", "#958f84", "#8ea6d4", "#b4c69a", "#c2a79a", "#c6b6da", "#c47f7f", "#a68bb5", "#d79b97", "#a9b8c9", "#ece6d8"], RC_LIGHT = ["#2a6178", "#7a4b64", "#2f6e5c", "#5b5a40", "#5a5348", "#34507f", "#4c5b39", "#6a4a3e", "#5e4e7c", "#7a2e2e", "#5a3f6a", "#873a3a", "#4f5f72", "#2b2620"];
+const RC_DARK = ["#88bfd1", "#cfb0c4", "#9fcfbc", "#a3a08a", "#958f84", "#8ea6d4", "#b4c69a", "#c2a79a", "#c6b6da", "#c47f7f", "#a68bb5", "#d79b97", "#a9b8c9", "#ece6d8", "#b98a9c"], RC_LIGHT = ["#2a6178", "#7a4b64", "#2f6e5c", "#5b5a40", "#5a5348", "#34507f", "#4c5b39", "#6a4a3e", "#5e4e7c", "#7a2e2e", "#5a3f6a", "#873a3a", "#4f5f72", "#2b2620", "#6d3a50"];
 const ZC_DARK = ["#c9d4d3", "#a6c1c4", "#82abb4", "#5f93a3", "#46798e"], ZC_LIGHT = ["#8a9c9f", "#67858d", "#486e7a", "#2f5868", "#1a4052"];
 const UC_DARK = ["#a9a5b3", "#c6c0da", "#b3a7d2", "#9f8ec7", "#8c77bb", "#7c62b0"], UC_LIGHT = ["#a5a0b0", "#8d84a6", "#75679a", "#5f4c8a", "#4a3577", "#351f61"];
 const NC_DARK = ["#d3dccb", "#b3cbb0", "#8fb89c", "#6aa38c", "#4a8a7c"], NC_LIGHT = ["#8c9c84", "#6a8a70", "#4b7560", "#305f52", "#1a4a44"];
@@ -72,7 +77,7 @@ const nCol = (n, sw) => pick(NC_DARK, NC_LIGHT, nBand(n), sw), ownCol = (i, sw) 
 /* ---------- state ---------- */
 const all = (n) => new Set(Array.from({ length: n }, (_, i) => i));
 const B6 = () => new Set([-1, 0, 1, 2, 3, 4]), B7 = () => new Set([-1, 0, 1, 2, 3, 4, 5]);
-const S = { sec: all(SECT.length), src: new Set(SRCK), own: all(6), role: all(14), cc: "", q: "", zs: B6(), us: B7(), nb: B6(), fl: {}, sort: "t", colour: "sector", size: "equal",
+const S = { sec: all(SECT.length), src: new Set(SRCK), own: all(6), role: all(15), cc: "", q: "", zs: B6(), us: B7(), nb: B6(), fl: {}, sort: "t", colour: "sector", size: "equal",
   ess: "", shade: true, allOwn: true, invLines: false, ownLines: true, names: true, sel: null, region: null, limit: 150 };
 const FLAGS = [["exact", "Placed at a building, street or postcode", (r) => exact(r)], ["act", "Has working satellites now", (r) => r.act > 0], ["junk", "Has left dead satellites or pieces in orbit", (r) => r.junk > 0], ["mil", "Has military or spy satellites", (r) => r.mil > 0],
   ["burn", "Satellites burned up since 2019", (r) => r.re5 > 0], ["plan", "Has satellites planned", (r) => r.pn > 0], ["nofly", "Plans satellites, none flown yet", (r) => r.pn > 0 && !r.t && !(r.pl || []).some((p) => p[2] > 0)], ["pub", "On a stock exchange", (r) => !!r.pubv], ["ct", "Has U.S. federal satellite contracts", (r) => r.ctv > 0],
@@ -217,10 +222,10 @@ const VIEWS = [
   ["Armed forces and spy agencies", () => { S.own = new Set([3]); }], ["On a stock exchange", () => { S.fl.pub = true; }],
   ["U.S. contracts", () => { S.fl.ct = true; S.sort = "ct"; }], ["Satellite lobbying", () => { S.fl.ls = true; S.sort = "ls"; }, "Organisations whose 2025 lobbying reports in Washington name satellites."],
   ["Planned satellites", () => { S.fl.plan = true; S.sort = "pn"; }, "Organisations that have announced or filed for a satellite fleet."],
-  ["Part makers", () => { S.role = new Set([5]); S.sort = "ct"; }], ["Ground stations", () => { S.role = new Set([6]); S.sort = "n"; }], ["Dish and terminal makers", () => { S.role = new Set([7]); S.sort = "n"; }], ["Resellers", () => { S.role = new Set([8]); S.sort = "n"; }], ["Insurers", () => { S.role = new Set([9]); S.sort = "n"; }], ["Investors", () => { S.role = new Set([10]); S.sort = "hold"; }],
+  ["Part makers", () => { S.role = new Set([5]); S.sort = "ct"; }], ["Ground stations", () => { S.role = new Set([6]); S.sort = "n"; }], ["Launch organisations", () => { S.role = new Set([14]); S.sort = "lv"; }], ["Dish and terminal makers", () => { S.role = new Set([7]); S.sort = "n"; }], ["Resellers", () => { S.role = new Set([8]); S.sort = "n"; }], ["Insurers", () => { S.role = new Set([9]); S.sort = "n"; }], ["Investors", () => { S.role = new Set([10]); S.sort = "hold"; }],
   ["Earth imaging", () => { S.sec = new Set([1]); }], ["Signals spying", () => { S.sec = new Set([2]); }], ["Navigation", () => { S.sec = new Set([3]); }],
 ];
-function resetF() { S.ess = ""; S.sec = all(SECT.length); S.src = new Set(SRCK); S.own = all(6); S.role = all(14); S.cc = ""; S.q = ""; S.zs = B6(); S.us = B7(); S.nb = B6(); S.fl = {}; S.limit = 150; }
+function resetF() { S.ess = ""; S.sec = all(SECT.length); S.src = new Set(SRCK); S.own = all(6); S.role = all(15); S.cc = ""; S.q = ""; S.zs = B6(); S.us = B7(); S.nb = B6(); S.fl = {}; S.limit = 150; }
 const QM = (t) => '<span class="qm" data-tip="' + esc(t) + '">?</span>';
 function buildKey() {
   const ccs = Object.keys(CCOUNT).sort((a, b) => a.localeCompare(b));
@@ -244,7 +249,7 @@ function buildKey() {
   $("#resetBtn").onclick = () => { resetF(); buildKey(); apply(); };
   document.querySelectorAll("[data-view]").forEach((b) => b.onclick = () => { resetF(); S.sort = "t"; VIEWS[+b.dataset.view][1](); buildKey(); apply(); });
   document.querySelector("[data-all]").onclick = () => { S.sec = all(SECT.length); apply(); };
-  document.querySelector("[data-rall]").onclick = () => { S.role = all(14); apply(); }; document.querySelector("[data-rnone]").onclick = () => { S.role = new Set(); apply(); };
+  document.querySelector("[data-rall]").onclick = () => { S.role = all(15); apply(); }; document.querySelector("[data-rnone]").onclick = () => { S.role = new Set(); apply(); };
   document.querySelector("[data-none]").onclick = () => { S.sec = new Set(); apply(); };
   buildCounts(); buildList();
 }
@@ -271,7 +276,8 @@ const SORTS = {
   z: ["size score", (a, b) => b.zv - a.zv || b.t - a.t, (r) => r.zv ? "size " + r.zv : ""], i: ["influence score", (a, b) => b.iv - a.iv || b.t - a.t, (r) => "influence " + r.iv],
   ct: ["U.S. contracts", (a, b) => b.ctv - a.ctv || b.t - a.t, (r) => r.ctv ? usd(r.ctv).replace(" billion", "bn").replace(" million", "m") : ""], ls: ["satellite lobbying", (a, b) => b.lse - a.lse || b.t - a.t, (r) => r.lse ? usd(r.lse / 1e6).replace(" million", "m") : ""], pn: ["satellites planned", (a, b) => b.pn - a.pn || b.t - a.t, (r) => r.pn ? fmt(r.pn) + " planned" : ""], hold: ["firms held or backed", (a, b) => b.hold.length - a.hold.length || b.t - a.t, (r) => r.hold.length ? fmt(r.hold.length) : ""],
   lb: ["all lobbying", (a, b) => b.lbv - a.lbv || b.t - a.t, (r) => r.lbv ? usd(r.lbv / 1e6).replace(" million", "m") : ""],
-  rv: ["revenue", (a, b) => (b.rvv ? b.rvv[0] : 0) - (a.rvv ? a.rvv[0] : 0) || b.t - a.t, (r) => r.rvv ? usd(r.rvv[0]).replace(" billion", "bn").replace(" million", "m") : ""], n: ["name", (a, b) => a.n.localeCompare(b.n), (r) => r.t ? fmt(r.t) : ""] };
+  rv: ["revenue", (a, b) => (b.rvv ? b.rvv[0] : 0) - (a.rvv ? a.rvv[0] : 0) || b.t - a.t, (r) => r.rvv ? usd(r.rvv[0]).replace(" billion", "bn").replace(" million", "m") : ""], n: ["name", (a, b) => a.n.localeCompare(b.n), (r) => r.t ? fmt(r.t) : ""],
+  lv: ["launches to orbit", (a, b) => (b.lv ? b.lv[0] : 0) - (a.lv ? a.lv[0] : 0) || b.t - a.t, (r) => r.lv ? pl(r.lv[0], "launch", "launches") : ""] };
 const swHtml = (r) => '<span class="sw" style="' + (!r.on_ ? "background:" + colOf(r, 1) + ";opacity:.45;border-radius:0;height:2px;vertical-align:middle" : r.ring ? "background:transparent;box-shadow:0 0 0 1.5px " + colOf(r, 1) : "background:" + colOf(r, 1)) + '"></span>';
 const rowsHtml = (list) => list.map((r) => '<div class="fi" data-co="' + r.k + '">' + swHtml(r) + '<span class="nm">' + esc(r.n) + '</span><span class="v">' + esc(SORTS[S.sort][2](r) || r.cn || "") + "</span></div>").join("");
 function buildList() {
@@ -377,7 +383,7 @@ function marks(r) {
   return s + mark("Influence", U_TIP, u[0], uCol(u[0], 1), WORD5[uBand(u[0]) + 1], [["Lobbying in Washington, 2025", u[1]], ["Ownership and investment ties", u[2]], ["Business with governments", u[3]]]) + "</div>";
 }
 const yrs = (r) => r.y0 ? (r.y0 === r.y1 ? String(r.y0) : r.y0 + " to " + r.y1) : "";
-const PSN = { hand: "a location looked up by hand", space: "the address used on the companion map Who Runs Space", web: "the address on its own website", wd: "Wikidata", gleif: "the address on its company registration (GLEIF register)", osm: "OpenStreetMap", usasp: "the address on its U.S. contract record", gcat: "the satellite catalogue", ovm: "Overture Maps, an open database of mapped places", reg: "a public register of companies or grants", fix: "the town the satellite catalogue names, because the catalogue's own coordinates for it are wrong", adv: "its filing in the U.S. register of investment advisers (Form ADV)" };
+const PSN = { hand: "a location looked up by hand", space: "the address used on the companion map Who Runs Space", web: "the address on its own website", wd: "Wikidata", gleif: "the address on its company registration (GLEIF register)", osm: "OpenStreetMap", usasp: "the address on its U.S. contract record", gcat: "the satellite catalogue", ovm: "Overture Maps, an open database of mapped places", reg: "a public register of companies or grants", fix: "the town the satellite catalogue names, because the catalogue's own coordinates for it are wrong", town: "the town noted when it was added by hand, not yet checked against an address", adv: "its filing in the U.S. register of investment advisers (Form ADV)" };
 const PCN = { b: "Its building or site", s: "Its street address", p: "Its postcode area" };
 function PSW(r) {
   if (!r.on_) return "No place found beyond the country, so it has no dot.";
@@ -393,7 +399,7 @@ function openCo(k) {
   const g = r.gg, place = [r.loc, r.cn].filter(Boolean).join(", ");
   let h = "<h3>" + esc(r.n) + '</h3><p class="sub">' + esc(place) + "</p>" + '<p class="tags"><span data-tip="' + esc(OWN[r.own][1]) + '">' + esc(OWN[r.own][0]) + "</span>" + r.rl.map((i) => '<span data-tip="' + esc(ROLE[i][1]) + '">' + esc(ROLE[i][0]) + "</span>").join("") +
     (r.mil ? '<span class="hot">' + pl(r.mil, "military or spy satellite", "military or spy satellites") + "</span>" : "") + "</p>";
-  if (r.d) h += "<p>" + esc(r.d.charAt(0).toUpperCase() + r.d.slice(1)) + (/[.!?]$/.test(r.d) ? "" : ".") + (r.ev ? " " + link(r.ev, "source") : r.q ? ' <span class="mute">(Wikidata)</span>' : "") + "</p>";
+  if (r.d) h += "<p>" + esc(r.d.charAt(0).toUpperCase() + r.d.slice(1)) + (/[.!?]$/.test(r.d) ? "" : ".") + (r.en ? ' <span class="mute">Found in ' + esc(r.en) + ".</span> " + link(r.ev, "source") : r.ev ? " " + link(r.ev, "source") : r.q ? ' <span class="mute">(Wikidata)</span>' : "") + "</p>";
   if (r.prod) h += '<p class="m">Sells: ' + esc([].concat(r.prod).join(", ").replace(/\s+/g, " ").replace("Brokerer", "Broker")) + ".</p>";
   if (r.a && r.a.length) h += '<p class="m">Earlier or other names: ' + r.a.map(esc).join("; ") + ".</p>";
   if (r.z || r.iv > 3) h += marks(r);
@@ -414,7 +420,8 @@ function openCo(k) {
     h += '<p class="m">What they do: ' + r.sec.map((s) => '<span class="sw" style="background:' + secSw(s) + '"></span> ' + esc(SECT[s])).join(" &nbsp; ") + "</p>";
     const q = []; if (r.qo) q.push("the owner of " + fmt(r.qo)); if (r.qb) q.push("the builder of " + fmt(r.qb));
     if (q.length) h += '<p class="m">The catalogue puts a question mark beside this organisation as ' + q.join(" and ") + ((r.qo || 0) + (r.qb || 0) === 1 ? " satellite" : " satellites") + ". Its author was not sure.</p>";
-  } else h += r.rl.map((i) => '<p class="m">' + esc(ROLE[i][1]) + "</p>").join("");
+  } else h += r.rl.filter((i) => i !== 14).map((i) => '<p class="m">' + esc(ROLE[i][1]) + "</p>").join("");
+  if (r.lv) { const f = [["To orbit", pl(r.lv[0], "launch", "launches") + (r.lv[1] ? ", " + fmt(r.lv[1]) + " failed" : "")], ["Years", r.lv[2] === r.lv[3] ? String(r.lv[2]) : r.lv[2] + "\u2013" + r.lv[3]]]; if (r.lv[4].length) f.push(["Rockets", r.lv[4].map(esc).join(", "), 1]); h += H4("Launches", "catalogue of " + esc(D.ASOF)) + facts(f) + '<p class="m">A launch shared by two organisations counts for both, and earlier names are included.</p>'; }
   if (r.op || r.dishes || r.off) { const f = []; if (r.op) f.push(["Operator", esc(r.op), 1]); if (r.dishes) f.push(["Antennas", fmt(r.dishes) + " mapped"]); if (r.off) f.push(["Status", "Closed or out of use", 1]); h += H4("The site") + facts(f); }
   const pr = (x) => coLink(x[0]) + " (" + fmt(x[1]) + (x[2] ? ", " + (x[2] === x[1] ? "all" : fmt(x[2])) + " military or spy" : "") + ")";
   if (r.su || r.cu) { const f = []; if (r.su) f.push(["Built by", inl(r.su.map(pr), 6), 1]); if (r.cu) f.push(["Built for", inl(r.cu.map(pr), 6), 1]); h += H4(r.su && r.cu ? "Who built for it, and who it built for" : r.su ? "Who built its satellites" : "Who it built for", "satellites") + facts(f); }
@@ -554,7 +561,8 @@ function openLink(l) {   // the same explanation in the box, for touch screens, 
 }
 function init() {
   addLayers(); ready = true; order();
-  $("#lede").textContent = "Who owns, builds, supplies, insures, resells and pays for satellites: companies, space agencies, armed forces, spy agencies, universities and investors in " + NCOUNTRY + " countries, with how many satellites each has put up, how many it plans and what it has left in orbit.";
+  $("#lede").textContent = "Who owns, builds, launches, supplies, insures, resells and pays for satellites: companies, space agencies, armed forces, spy agencies, universities and investors in " + NCOUNTRY + " countries, with how many satellites each has put up, how many it plans and what it has left in orbit.";
+  $("#lede").insertAdjacentHTML("afterend", '<div class="lede" id="ledeCov">An estimated ' + D.COV.pct + "% of the industry is mapped" + QM("It has every owner and builder named in the satellite catalogue, and every organisation that has launched to orbit. For the firms around them no complete list exists. The estimate comes from checking the map against lists it was not made from. The Method page shows the test.") + "</div>");
   buildTr(); buildKey(); buildLeg(); buildLib(); pages(); apply(); boxes(); stars();
   let ctyDone = false; map.on("sourcedata", (e) => { if (!ctyDone && e.sourceId === "cty" && map.isSourceLoaded("cty")) { ctyDone = true; shadeRegions(); } });
   setTimeout(() => home(0), 50);
