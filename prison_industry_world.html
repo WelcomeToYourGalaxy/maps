@@ -1404,7 +1404,13 @@ const ESSAY_F = {
   lb: (r) => !!(r.w && r.w.lb), health: (r) => r.sec.indexOf(1) >= 0, money: (r) => hasSub(r, SUB_MONEY), em: (r) => r.sec.indexOf(13) >= 0,
   tag: (r) => r.g === "G4S" || r.g === "Serco", nauru: (r) => r.cc === "AU" || r.cc === "NR", ps: (r) => !!(r.w && r.w.ps),
 };
+// Colouring or sizing by a figure leaves only the companies that have it: [test, what it is called in the notes]
+const NEED = {
+  harm: [(r) => r.h > 0, "a harm score"], zs: [(r) => !!r.z, "a size score"], us: [(r) => uOf(r) > 3, "an influence score of 4 or more (3 means nothing was found)"],
+  tier: [(r) => r.t < 5, "a recorded type of owner"], contracts: [(r) => r.nC > 0, "contract records"], revenue: [(r) => !!(r.w && r.w.rv), "a recorded revenue"] };
 function pass(r) {
+  if (NEED[S.colour] && !NEED[S.colour][0](r)) return false;
+  if (NEED[S.size] && !NEED[S.size][0](r)) return false;
   if (S.ess && ESSAY_F[S.ess] && !ESSAY_F[S.ess](r)) return false;
   if (S.precise && r.ring) return false;
   if (S.hideRing && r.ring) return false;
@@ -1570,8 +1576,10 @@ const TOT = {
 };
 const CCOUNT = {}; R.forEach((r) => { if (r.cc) CCOUNT[r.cc] = (CCOUNT[r.cc] || 0) + 1; });
 function apply(noPaint) { SHOWN = R.filter(pass); if (!noPaint) paint(); buildList(); buildCounts(); lede2(); }
+const NEEDS = () => [...new Set([S.colour, S.size])].filter((k) => NEED[k]);
 function lede2() {
-  $("#lede2").innerHTML = (SHOWN.length === R.length ? "Showing all " + fmt(R.length) + " companies" : "Showing <b style='color:#f0ece4;font-weight:400'>" + fmt(SHOWN.length) + "</b> of " + fmt(R.length) + " companies") + " and " + FAC.length + " privately run facilities. " +
+  const nd = NEEDS();
+  $("#lede2").innerHTML = (SHOWN.length === R.length ? "Showing all " + fmt(R.length) + " companies" : "Showing <b style='color:#f0ece4;font-weight:400'>" + fmt(SHOWN.length) + "</b> of " + fmt(R.length) + " companies") + " and " + FAC.length + " privately run facilities. " + (nd.length ? "The dots are limited to companies with " + nd.map((k) => NEED[k][1]).join(" and ") + ", because they are coloured or sized by it. " : "") +
     "Coverage: in the United States, every company Worth Rises publishes (" + fmt(TOT.wr) + "), though its purchase records come from only five states and the federal prison system. Elsewhere, the prison systems searched hold roughly 5% of the world's prisoners, and even there only contracts large enough to be published appear. China, Brazil, India, Russia and Turkey, among the largest prison systems, publish nothing that could be collected in bulk. " +
     fmt(TOT.caRings) + " of the " + fmt(TOT.ca) + " Canadian companies have no address in the records, so they appear as rings spread across Canada.";
 }
@@ -1693,15 +1701,19 @@ const ZOOM_LO = { street: 13, zip: 11, postcode: 11, registry: 11, town: 10, fac
 function fly(ll, z) { map.flyTo({ center: ll, zoom: Math.max(map.getZoom(), z || 4.5), padding: { left: panelRight(), right: rightBox(), top: 0, bottom: 0 }, duration: 1100 }); }
 
 /* ---------- right column and legend ---------- */
+function needNote(k, what) {
+  const n = NEED[k] ? cnt(NEED[k][0]) : 0;
+  return '<div class="mute" style="font-size:11.6px;line-height:1.4;margin:4px 0 0">' + (n ? "Only the " + fmt(n) + " companies with " + NEED[k][1] + " are shown. The other " + fmt(R.length - n) + " are hidden." : what) + "</div>";
+}
 function buildTr() {
   $("#trBody").innerHTML = '<div class="bases" style="margin-top:6px">' + CulpritsBasemaps.list.map((b) => '<label><input type="radio" name="bm" value="' + b[0] + '"' + (b[0] === BM.current() ? " checked" : "") + "> " + esc(b[1]) + "</label>").join("") + "</div>" +
     '<div class="psec">View</div><div class="seg"><button class="btn' + (proj === "globe" ? " on" : "") + '" data-proj="globe">Globe</button><button class="btn' + (proj === "mercator" ? " on" : "") + '" data-proj="mercator">Flat</button></div>' +
-    '<div class="psec">Colour the dots by</div><div class="seg">' + [["sector", "What they sell"], ["source", "Where they were found"], ["harm", "Harm score"], ["zs", "Size score"], ["us", "Influence score"], ["tier", "Who owns them"]].map(([k, l]) => '<button class="btn' + (S.colour === k ? " on" : "") + '" data-colour="' + k + '">' + l + "</button>").join("") + "</div>" +
-    '<div class="psec">Size the dots by</div><div class="seg">' + [["equal", "Same size"], ["contracts", "Contracts"], ["revenue", "Revenue"], ["zs", "Size score"], ["us", "Influence score"]].map(([k, l]) => '<button class="btn' + (S.size === k ? " on" : "") + '" data-size="' + k + '">' + l + "</button>").join("") + "</div>";
+    '<div class="psec">Colour the dots by</div><div class="seg">' + [["sector", "What they sell"], ["source", "Where they were found"], ["harm", "Harm score"], ["zs", "Size score"], ["us", "Influence score"], ["tier", "Who owns them"]].map(([k, l]) => '<button class="btn' + (S.colour === k ? " on" : "") + '" data-colour="' + k + '">' + l + "</button>").join("") + "</div>" + needNote(S.colour, "Choosing a score or the owners shows only the companies that have that information.") +
+    '<div class="psec">Size the dots by</div><div class="seg">' + [["equal", "Same size"], ["contracts", "Contracts"], ["revenue", "Revenue"], ["zs", "Size score"], ["us", "Influence score"]].map(([k, l]) => '<button class="btn' + (S.size === k ? " on" : "") + '" data-size="' + k + '">' + l + "</button>").join("") + "</div>" + needNote(S.size, "Choosing a figure shows only the companies that have it.");
   document.querySelectorAll("input[name=bm]").forEach((i) => i.onchange = () => BM.set(i.value));
   document.querySelectorAll("[data-proj]").forEach((b) => b.onclick = () => { proj = b.dataset.proj; map.setProjection({ type: proj }); freeFlat(); buildTr(); });
-  document.querySelectorAll("[data-colour]").forEach((b) => b.onclick = () => { S.colour = b.dataset.colour; buildTr(); paint(); buildLeg(); buildList(); });
-  document.querySelectorAll("[data-size]").forEach((b) => b.onclick = () => { S.size = b.dataset.size; buildTr(); paint(); buildLeg(); });
+  document.querySelectorAll("[data-colour]").forEach((b) => b.onclick = () => { S.colour = b.dataset.colour; buildTr(); apply(); });
+  document.querySelectorAll("[data-size]").forEach((b) => b.onclick = () => { S.size = b.dataset.size; buildTr(); apply(); });
 }
 function buildLeg() {
   const where = '<div class="psec" style="margin-top:0">Where the dot sits</div>' +
@@ -1712,21 +1724,21 @@ function buildLeg() {
   const li = (on, data, sw, label, n, tipTxt) => '<div class="li' + (on ? "" : " off") + '" ' + data + (tipTxt ? ' data-tip="' + esc(tipTxt) + '"' : "") + '><span class="sw" style="background:' + sw + '"></span>' + esc(label) + '<span class="n">' + fmt(n) + "</span></div>";
   if (S.colour === "sector") h += '<div class="mute" style="font-size:11.4px;margin:2px 0 3px">Dot colour: what the company sells. Click to hide or show.</div>' + SECT.map((s, i) => li(S.sec.has(i), 'data-lsec="' + i + '"', secSw(i), s, TOT.sec[i], SECT_TIP[s])).join("");
   else if (S.colour === "source") h += '<div class="mute" style="font-size:11.4px;margin:2px 0 3px">Dot colour: the record the company was found in.</div>' + SRCK.map((s) => li(S.src.has(s), 'data-lsrc="' + s + '"', srcCol(s, 1), SRC[s][0], TOT.src[s], SRC[s][1])).join("");
-  else if (S.colour === "harm") h += '<div class="mute" style="font-size:11.4px;margin:2px 0 3px">Dot colour: Worth Rises\' harm score, 3 to 15 (U.S. database only).</div>' + li(S.harm.has(-1), 'data-lharm="-1"', harmCol(0, 1), "Not scored", TOT.harm[0]) + HARM_BANDS.map((b, i) => li(S.harm.has(i), 'data-lharm="' + i + '"', harmCol([7, 9, 10, 12, 13, 15][i], 1), b + (i >= 3 ? " · divestment target" : ""), TOT.harm[i + 1])).join("");
-  else if (S.colour === "zs") h += '<div class="mute" style="font-size:11.4px;margin:2px 0 3px">Dot colour: how big the company is, 3 to 15.' + QM(Z_TIP) + "</div>" + ZB.map((b, i) => li(S.zs.has(i - 1), 'data-lzs="' + (i - 1) + '"', zCol(b[1], 1), b[0], TOT.zs[i])).join("");
-  else if (S.colour === "us") h += '<div class="mute" style="font-size:11.4px;margin:2px 0 3px">Dot colour: how much pull the company has, 3 to 15.' + " " + QM(U_TIP) + "</div>" + UB.map((b, i) => li(S.us.has(i - 1), 'data-lus="' + (i - 1) + '"', uCol(b[1], 1), b[0], TOT.us[i])).join("");
-  else h += '<div class="mute" style="font-size:11.4px;margin:2px 0 3px">Dot colour: who owns the company (U.S. database only).</div>' + TIER.map((t, i) => li(S.tier.has(i), 'data-ltier="' + i + '"', tierCol(i, 1), t[0], TOT.tier[i], (t[1] ? t[1] + ": " : "") + t[2])).join("");
+  else if (S.colour === "harm") h += '<div class="mute" style="font-size:11.4px;margin:2px 0 3px">Dot colour: Worth Rises\' harm score, 3 to 15 (U.S. database only).</div>' + HARM_BANDS.map((b, i) => li(S.harm.has(i), 'data-lharm="' + i + '"', harmCol([7, 9, 10, 12, 13, 15][i], 1), b + (i >= 3 ? " · divestment target" : ""), TOT.harm[i + 1])).join("");
+  else if (S.colour === "zs") h += '<div class="mute" style="font-size:11.4px;margin:2px 0 3px">Dot colour: how big the company is, 3 to 15.' + QM(Z_TIP) + "</div>" + ZB.map((b, i) => li(S.zs.has(i - 1), 'data-lzs="' + (i - 1) + '"', zCol(b[1], 1), b[0], TOT.zs[i])).slice(1).join("");
+  else if (S.colour === "us") h += '<div class="mute" style="font-size:11.4px;margin:2px 0 3px">Dot colour: how much pull the company has, 4 to 15.' + " " + QM(U_TIP) + "</div>" + UB.map((b, i) => li(S.us.has(i - 1), 'data-lus="' + (i - 1) + '"', uCol(b[1], 1), b[0], TOT.us[i])).slice(1).join("");
+  else h += '<div class="mute" style="font-size:11.4px;margin:2px 0 3px">Dot colour: who owns the company (U.S. database only).</div>' + TIER.map((t, i) => li(S.tier.has(i), 'data-ltier="' + i + '"', tierCol(i, 1), t[0], TOT.tier[i], (t[1] ? t[1] + ": " : "") + t[2])).slice(0, 5).join("");
   h += '<div class="psec" style="margin-top:10px">Diamonds: privately run facilities</div>' +
     '<div class="li' + (S.facHide.has("prison") ? " off" : "") + '" data-lfac="prison">' + DIA(facCol({ k: "prison" })) + 'Prison outside the U.S.<span class="n">' + FAC.filter((f) => f.k === "prison").length + "</span></div>" +
     '<div class="li' + (S.facHide.has("immigration") ? " off" : "") + '" data-lfac="immigration">' + DIA(facCol({ k: "immigration" })) + 'Immigration detention outside the U.S.<span class="n">' + FAC.filter((f) => f.k === "immigration").length + "</span></div>";
   if (S.size === "zs" || S.size === "us") {
     const rz = (v) => S.size === "zs" ? 1.6 + 0.42 * v : 1.2 + 0.46 * v;
-    h += '<div class="psec" style="margin-top:10px">Dot size: ' + (S.size === "zs" ? "size score" : "influence score") + QM(S.size === "zs" ? Z_TIP + " Companies whose size is not known get the smallest dot." : U_TIP) + "</div>" +
-      '<div class="sizes">' + [3, 7, 11, 15].map((v) => { const d = 2 * rz(v) * 1.05; return "<span><i style='width:" + d + "px;height:" + d + "px'></i>" + v + "</span>"; }).join("") + "</div>";
+    h += '<div class="psec" style="margin-top:10px">Dot size: ' + (S.size === "zs" ? "size score" : "influence score") + QM(S.size === "zs" ? Z_TIP + " Companies whose size is not known are hidden." : U_TIP) + "</div>" +
+      '<div class="sizes">' + [S.size === "us" ? 4 : 3, 7, 11, 15].map((v) => { const d = 2 * rz(v) * 1.05; return "<span><i style='width:" + d + "px;height:" + d + "px'></i>" + v + "</span>"; }).join("") + "</div>";
   } else if (S.size !== "equal") {
     const sz = S.size === "contracts" ? [[1, "1"], [10, "10"], [100, "100"], [1000, "1,000"]] : [[10, "$10M"], [1000, "$1B"], [100000, "$100B"]];
     const rr = (v) => S.size === "contracts" ? 2.1 + 1.45 * Math.log10(1 + v) : 2.4 + 1.25 * Math.log10(1 + v);
-    h += '<div class="psec" style="margin-top:10px">Dot size: ' + (S.size === "contracts" ? "number of contracts" : "yearly revenue") + QM(S.size === "contracts" ? "Contracts or award notices that name the company. Companies with none get the smallest dot." : "All of the company's revenue as Worth Rises records it, not only its prison business. Only U.S. records have revenue; the rest get the smallest dot.") + "</div>" +
+    h += '<div class="psec" style="margin-top:10px">Dot size: ' + (S.size === "contracts" ? "number of contracts" : "yearly revenue") + QM(S.size === "contracts" ? "Contracts or award notices that name the company. Companies with none are hidden." : "All of the company's revenue as Worth Rises records it, not only its prison business. Only U.S. records have revenue; the rest are hidden.") + "</div>" +
       '<div class="sizes">' + sz.map(([v, l]) => { const d = 2 * rr(v) * 1.05; return "<span><i style='width:" + d + "px;height:" + d + "px'></i>" + l + "</span>"; }).join("") + "</div>";
   }
   h += '<div class="psec" style="margin-top:10px">Layers</div>' +
@@ -1998,7 +2010,7 @@ function openRegion(reg) {
   if (!all.length && !facs.length) h += '<p class="m">No company based here is in the records gathered for this map.</p>';
   if (!isSt && reg !== "US" && all.some((r) => r.w)) h += '<p class="foot">Companies from the Worth Rises database are here because they sell to U.S. prisons, jails or immigration detention.</p>';
   showDet(h);
-  const ra = $("#regAll"); if (ra) ra.onclick = (e) => { e.preventDefault(); resetF(); buildKey(); apply(); openRegion(reg); };
+  const ra = $("#regAll"); if (ra) ra.onclick = (e) => { e.preventDefault(); resetF(); if (NEED[S.colour]) S.colour = "sector"; if (NEED[S.size]) S.size = "equal"; buildTr(); buildKey(); apply(); openRegion(reg); };
 }
 
 /* ---------- reference library ---------- */
@@ -2072,7 +2084,7 @@ function pages() {
     "<p>Sorted by what they sell, the largest groups outside Worth Rises' database are " + SECT.map((s, i) => [s, cnt((r) => !r.w && r.sec[0] === i)]).filter((x) => x[0] !== "Other").sort((a, b) => b[1] - a[1]).slice(0, 4).map(([s, n]) => esc(s.toLowerCase()) + " (" + fmt(n) + ")").join(", ") + ". In Canada the single largest name is McKesson Canada, a drug distributor, with " + fmt((R.find((r) => r.n === "MCKESSON CANADA") || { nC: 0 }).nC) + " disclosed contracts. Among European suppliers the most frequent winners are " + mostEU.map((r) => coLink(r.k) + " (" + esc(CN[r.cc]) + ", " + r.nC + ")").join(", ") + ".</p>" +
     "<p>The companies that run whole prisons are few and mostly the same names in every country. Serco, Sodexo, G4S, GEO Group, Mitie and MTC between them run, or until recently ran, the privately operated prisons and removal centres of the United Kingdom, Australia, New Zealand and South Africa, and Sodexo holds prison concessions in Chile. The <i>Lines within multinational groups</i> layer joins the " + grpN.length + " groups that appear in more than one place.</p>" +
     "<h3>How to read the map</h3><ul>" +
-    "<li>Each dot is one company. Its colour shows what it sells; switch to <i>Where they were found</i>, <i>Harm score</i>, <i>Size score</i>, <i>Influence score</i> or <i>Who owns them</i> in the Basemap box. Harm score and ownership come from Worth Rises and apply only to U.S. records. Dots can also be sized by number of contracts, by revenue, or by either of the other two scores.</li>" +
+    "<li>Each dot is one company. Its colour shows what it sells; switch to <i>Where they were found</i>, <i>Harm score</i>, <i>Size score</i>, <i>Influence score</i> or <i>Who owns them</i> in the Basemap box. Harm score and ownership come from Worth Rises and apply only to U.S. records. Dots can also be sized by number of contracts, by revenue, or by either of the other two scores. Colouring or sizing by a score, by owner, by contracts or by revenue shows only the companies that have that information and hides the rest.</li>" +
     "<li>A solid dot sits at the company's address, postcode or town. A ring means no address was found: it is spread across the company's U.S. state or its country for counting and is not an address. Worth Rises records only the state of each U.S. headquarters, so the U.S. addresses were gathered for this map; most of the other rings are Canadian companies whose records give no postal code.</li>" +
     "<li>Diamonds are facilities that a company runs, built or financed; lines join them to those companies. When a company box is open, small pale dots mark the towns of the prison services that bought from it.</li>" +
     "<li>Faded dots are companies Worth Rises records as closed, merged or bought.</li>" +
