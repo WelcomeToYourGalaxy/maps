@@ -7,7 +7,7 @@ import entries as X
 rd = lambda p: open(p, encoding="utf-8").read()
 OUT = sys.argv[1] if len(sys.argv) > 1 else HERE + "../uap.html"
 TITLE = "Nothing to See Here"
-LEDE = "The entire UFO industry on one map. It covers the government offices, secret programmes, armed forces, scientists, volunteers, companies, media and public figures of 68 countries, and every sighting report that can be placed."
+LEDE = "The entire UFO industry on one map. It covers the government offices, secret programmes, armed forces, scientists, volunteers, companies, media and public figures of 71 countries, and every sighting report that can be placed."
 scripts = re.findall(r"<script>.*?</script>", rd(HERE + "../intellectual_property.html"), flags=re.S)
 def one(mark):
     m = [s for s in scripts if mark in s]; assert len(m) == 1, (mark, len(m)); return m[0]

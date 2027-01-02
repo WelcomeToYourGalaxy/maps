@@ -203,8 +203,8 @@ e("p_delonge", "Tom DeLonge", "per", "United States", "San Diego", 32.7400, -117
 e("p_bigelow", "Robert Bigelow", "per", "United States", "Las Vegas", 36.2000, -115.1400, None, None, "Property developer who paid for private UFO research from 1995, owned Skinwalker Ranch, and then won the government contract.", src=[W("AATIP", "Advanced_Aerospace_Threat_Identification_Program"), W("Skinwalker Ranch", "Skinwalker_Ranch")], pn="The pin marks the company's city.",
   role={"gain": "Owned the company that received most of the 22 million dollars."})
 
-import entries_more, entries_third, entries_fourth, entries_fifth, entries_sixth, entries_seventh
-for q in E: q["u"] = int(q["k"] in entries_more.END_UNKNOWN or q["k"] in entries_third.E_ | entries_fourth.E_ | entries_sixth.E_ | entries_seventh.E_)
+import entries_more, entries_third, entries_fourth, entries_fifth, entries_sixth, entries_seventh, entries_eighth
+for q in E: q["u"] = int(q["k"] in entries_more.END_UNKNOWN or q["k"] in entries_third.E_ | entries_fourth.E_ | entries_sixth.E_ | entries_seventh.E_ | entries_eighth.E_)
 
 # ------------------------------------------------ money: label, dollars, note, source, kind (uap / biz / cmp)
 B = 1e9; M = 1e6

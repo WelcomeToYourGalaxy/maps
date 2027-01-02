@@ -34,6 +34,11 @@ F = {
  "p_rounds": dict(set={}, fix=[], src=[["Senator Young's office, July 2023", "https://www.young.senate.gov/news/press-releases/young-colleagues-introduce-new-legislation-to-declassify-government-records-related-to-ufos-and-unidentified-anomalous-phenomena_modeled-after-jfk-assassination-records-collection-act-as-an-amendment"]]),
  "euparl": dict(set={}, fix=[], src=[["The Debrief, on the meeting", "https://thedebrief.org/uap/aviation-safety-and-unidentified-anomalous-phenomena-discussed-at-the-european-parliament"]]),
  "kuwait78": dict(set={}, fix=[], src=[["UFO Research Newsletter, January 1979", "http://iapsop.com/archive/materials/ufo_research_newsletter/ufo_research_newsletter_v06_n04_jan-feb_1979.pdf"]]),
+ # yearly money found in round sixteen
+ "aether": dict(set={"money": "857,139 dollars of income in its American tax filing for about 2019, against costs of 480,314 dollars"}, fix=[["and one scholar put its membership in the thousands.", "and one scholar put its membership in the thousands. Its American branch took in $857,139 in a year, in the tax filing for about 2019."]], src=[["Nonprofit Light, the American branch's tax filing", "https://nonprofitlight.com/ca/los-angeles/aetherius-society"]]),
+ "unarius": dict(set={"money": "175,758 dollars of income in 2025, against costs of 82,458 dollars"}, fix=[["where the group's own literature claimed 300,000.", "where the group's own literature claimed 300,000. It took in $175,758 in 2025 and spent $82,458."]], src=[["ProPublica, tax filings", "https://projects.propublica.org/nonprofits/organizations/952009267"]]),
+ "csi": dict(set={"money": "1,333,904 dollars of income in about 2014, for all the subjects it covers"}, fix=[["It is now part of the Center for Inquiry,", "It took in $1.3 million in about 2014, for all the subjects it covers. It is now part of the Center for Inquiry,"]], src=[["Nonprofit Light, tax filing", "https://nonprofitlight.com/ny/amherst/committee-for-skeptical-inquiry-inc"]]),
+ "asa": dict(set={"money": "About 59,000 dollars of income in a recent year"}, fix=[["It has more than 31,000 members.", "It has more than 31,000 members and took in only about $59,000 in a recent year."]], src=[["Granted, the group's tax record", "https://grantedai.com/org/americans-for-safe-aerospace-922948733"]]),
 }
 def add(E):
     D = {q["k"]: q for q in E}
