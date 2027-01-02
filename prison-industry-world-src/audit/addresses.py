@@ -1,13 +1,16 @@
 """Fourth pass, January 2027: places for companies that had no address. Run from the repository root:
    python3 prison-industry-world-src/audit/addresses.py prison_industry_world.html prison-industry-world-src/combined.json [list.json]
-The list is addresses.json (first round) unless another is named; addresses2.json is the second round. Each can be applied only once.
+The list is addresses.json (first round) unless another is named; addresses2.json is the second round and
+addresses3.json the third. Each can be applied only once, and in that order.
 Reads the published page, applies addresses.json and writes combined.json for build_c.py.
 Each entry names a ring (name, country and where the ring was) and gives its place, how exact it is, and the source:
 USAS USAspending.gov recipient profile, OSHA 300A summary, LEI register, PSPC federal contract history, FC postal area in the
 federal disclosures, REQ Quebec enterprise register, CRA charity register, CH Companies House, TN town in the record or name,
 HQ head office looked up by hand. Second round: HT head-office town entered by hand from general knowledge, FMCSA truck operator
 census, PPP pandemic payroll loans, NPI medical provider registry, TX NY CO CT OR state business registers, LA CHI VAN EDM TOR city
-business licences. Canadian records named after individual people were left out on purpose."""
+business licences. Third round: WEB a web page found by searching for the company, WD Wikidata, INF the Spanish company directory
+infonif; each with the page in url. An entry with replaces gives a source to a place that had been entered from general knowledge (HT), and
+one with ring puts such a place back among the rings because no source confirmed it. Canadian records named after individual people were left out on purpose."""
 import sys,json,os,math
 H=open(sys.argv[1],encoding='utf-8').read(); i=H.index('var DATA = ')+11
 D,_=json.JSONDecoder().raw_decode(H,i); R=D['R']
@@ -22,18 +25,27 @@ def spot(x,y):
         a=j*2.39996; d=.006*math.sqrt(j); p=(round(x+d*math.cos(a)/max(.2,math.cos(math.radians(y))),4),round(y+d*math.sin(a),4))
         k=(round(p[0],3),round(p[1],3))
         if k not in taken: taken.add(k); return p
-done=0
+done=back=0
 for x in L:
-    l=by.get((x['name'],x['cc'],*x['was']),[]); assert len(l)==1,(x['name'],len(l)); r=l[0]; assert r['lo'] in RING,x['name']
+    l=by.get((x['name'],x['cc'],*x['was']),[]); assert len(l)==1,(x['name'],len(l)); r=l[0]
+    if x.get('replaces') or x.get('ring'):
+        assert 'HT' in (r.get('ls'),((r.get('w') or {}).get('ad') or ['']*5)[4]),x['name']
+        taken.discard((round(r['x'],3),round(r['y'],3))); r.pop('ls',None); r.pop('ci',None); (r.get('w') or {}).pop('ad',None)
+    else: assert r['lo'] in RING,x['name']
+    if x.get('ring'):
+        r['x'],r['y']=x['ring']; r['lo']=x['level']; back+=1
+        if x.get('state'): r['st']=x['state']
+        else: r.pop('st',None)
+        continue
     r['x'],r['y']=spot(x['x'],x['y']); r['lo']=x['level']; r['cc']=x.get('cc_new',r['cc'])
     if x.get('state'): r['st']=x['state']
     if r.get('w') and x.get('address'):
-        a=x['address']; url=f"https://www.usaspending.gov/recipient/{x['ref']}/latest" if x['from']=='USAS' else f"https://search.gleif.org/#/record/{x['ref']}" if x['from']=='LEI' and x.get('ref') else ''
+        a=x['address']; url=x.get('url') or (f"https://www.usaspending.gov/recipient/{x['ref']}/latest" if x['from']=='USAS' else f"https://search.gleif.org/#/record/{x['ref']}" if x['from']=='LEI' and x.get('ref') else '')
         r['w']['ad']=[*a,x['from'],url,x['level']]
-    else: r['ci']=x['place']; r['ls']=x['from']
+    else: r['ci']=x['place']; r['ls']=x['from']; r.update({'lu':x['url']} if x.get('url') else {})
     done+=1
 json.dump(D,open(sys.argv[2],'w',encoding='utf-8'),separators=(',',':'),ensure_ascii=False)
 c={}
 for r in R:
     if r['lo'] in RING: c[r['cc'] or '-']=c.get(r['cc'] or '-',0)+1
-print(len(R),'records;',done,'placed; still rings',sum(c.values()),sorted(c.items(),key=lambda z:-z[1])[:6])
+print(len(R),'records;',done,'placed;',back,'back to rings; still rings',sum(c.values()),sorted(c.items(),key=lambda z:-z[1])[:6])
