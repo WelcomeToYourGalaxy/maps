@@ -1,14 +1,17 @@
 """Fourth pass, January 2027: places for companies that had no address. Run from the repository root:
-   python3 prison-industry-world-src/audit/addresses.py prison_industry_world.html prison-industry-world-src/combined.json
+   python3 prison-industry-world-src/audit/addresses.py prison_industry_world.html prison-industry-world-src/combined.json [list.json]
+The list is addresses.json (first round) unless another is named; addresses2.json is the second round. Each can be applied only once.
 Reads the published page, applies addresses.json and writes combined.json for build_c.py.
 Each entry names a ring (name, country and where the ring was) and gives its place, how exact it is, and the source:
 USAS USAspending.gov recipient profile, OSHA 300A summary, LEI register, PSPC federal contract history, FC postal area in the
 federal disclosures, REQ Quebec enterprise register, CRA charity register, CH Companies House, TN town in the record or name,
-HQ head office looked up by hand. Canadian records named after individual people were left out on purpose."""
+HQ head office looked up by hand. Second round: HT head-office town entered by hand from general knowledge, FMCSA truck operator
+census, PPP pandemic payroll loans, NPI medical provider registry, TX NY CO CT OR state business registers, LA CHI VAN EDM TOR city
+business licences. Canadian records named after individual people were left out on purpose."""
 import sys,json,os,math
 H=open(sys.argv[1],encoding='utf-8').read(); i=H.index('var DATA = ')+11
 D,_=json.JSONDecoder().raw_decode(H,i); R=D['R']
-L=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'addresses.json'),encoding='utf-8'))
+L=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),sys.argv[3] if len(sys.argv)>3 else 'addresses.json'),encoding='utf-8'))
 RING=('country','state','none'); by={}; taken=set()
 for r in R:
     by.setdefault((r['n'],r['cc'],r['x'],r['y']),[]).append(r)
