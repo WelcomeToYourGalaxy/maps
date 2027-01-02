@@ -35,10 +35,13 @@ import levels, parents, prose, where, figures, checked, latest; levels.add(X.E);
 import scores; scores.add(X.E)
 import connect, sorts; TIES = connect.links(X.E); TY = json.load(open(HERE + "data/types.json")); USO = json.load(open(HERE + "data/uso.json"))
 for r in USO["at"]: assert r[6] in "ioub" and r[7] and r[8] in USO["src"] and (r[3] is None or (-90 < r[3] < 90 and -180 <= r[4] <= 180)), r
+import hand
+for s_, i, *_, t in hand.add(): {"pre": PRE, "uso": USO["at"], "war": WAR["at"]}[s_][i].append(" ".join(sorted(t)))      # the types each of these was sorted into
+MORE = len(PRE) + sum(r[8] == "b" for r in USO["at"]); MOREAT = len(PRE) + sum(r[8] == "b" and r[3] is not None for r in USO["at"]) - len(hand.TWICE)
 for q in X.E:
     if q.get("tx"): q["d"] = ""          # the box shows tx
 data = {"ties": TIES, "tiek": connect.KINDS, "types": sorts.add(TY), "typeg": sorts.GROUPS, "sorted": [TY["sorted"], TY["drawn"]], "uso": USO, "official": json.load(open(HERE + "data/official.json")), "start": 1933, "study": STUDY, "kinds": X.KINDS, "roles": X.ROLES, "levels": levels.LEVELS, "e": X.E, "pre": PRE, "war": WAR, "money": X.MONEY, "people": X.PEOPLE,
-        "stats": {"area": RT["area"], "entries": U["entries"] + LATE["nuforc"] + LATE["geipan"] + WAR["n"] - WAR["near"], "mapped": MAPPED + LATE["n"] + WAR["n"] - WAR["near"], "open": len({q["c"] for q in X.E if q["t"] == "gov"})}}
+        "stats": {"area": RT["area"], "entries": U["entries"] + LATE["nuforc"] + LATE["geipan"] + WAR["n"] - WAR["near"] + MORE - len(hand.TWICE), "mapped": MAPPED + LATE["n"] + WAR["n"] - WAR["near"] + MOREAT, "open": len({q["c"] for q in X.E if q["t"] == "gov"})}}
 n = lambda v: format(v, ",")
 method = rd(HERE + "method.html")
 BOD = [q for q in X.E if q["t"] != "per"]

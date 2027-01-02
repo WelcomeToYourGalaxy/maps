@@ -97,6 +97,19 @@ for f in sorted(glob.glob(A[1] + "/*.json.gz")):
 late = json.load(open(HERE + "data/recent.json"))             # the reports from April 2023 on, all placed in towns
 for la, lo, v in late["at"]:
     for q in v: add(q[1], la, lo, 1, bits([q[3]], None))
+# The accounts from before 1900, the underwater cases and the cases in government files, read and sorted by hand. One that the catalogues hold on the
+# same day near by only adds its types to that report. A case spread over a wide area, or without a place, cannot be put in one hexagon.
+import hand
+days = C.defaultdict(list); BIT["pre"] = 1 << len(BIT); left = C.Counter()
+for k in list(seen) + list(seasee): days[k[0]].append(k)
+for s_, i, la, lo, km, d, known, t in hand.add():
+    b = sum(BIT[k] for k in t) | BIT.get(s_, 0); had = [k for k in days.get(d, []) if la is not None and hand.close(k[1:], (la, lo))] if known else []
+    if had: ty[min(had, key=lambda k: abs(k[1] - la) + abs(k[2] - lo))] |= b; left["already there"] += 1; continue
+    if la is None or km > 60 or s_ == "pre" and i in hand.TWICE or s_ == "war" and known: left[s_] += 1; continue
+    h = h3.latlng_to_cell(la, lo, RES); k = (s_ + str(i), round(la, 1), round(lo, 1)); left["added"] += 1
+    if pop[h] >= 1000 or off(*h3.cell_to_latlng(h)) <= .5: add(k[0], la, lo, 1, b)
+    else: seasee.add(k); ty[k] |= b
+print("sorted by hand", dict(left))
 spot = C.Counter(); rep = C.Counter()
 for (_, a, b), v in seen.items(): spot[a, b] += v
 for (a, b), v in spot.items(): rep[h3.latlng_to_cell(a, b, RES)] += v
@@ -136,16 +149,13 @@ for h in cells:
     if keep: out.append((h, kind[h], o, pc[0], pc[1], e1 if kind[h] else 0, ratio(o, e1), ratio(o, e2), eh if ok else -1, (o + 3) / (eh + 3) if ok else 0))
 # The same counts for each mix of types. Cells are numbered in the order of rates.json, then any others that hold sorted reports.
 def split():
-    wet = {(q[0], round(q[3], 1), round(q[4], 1)) for q in json.load(open(HERE + "data/uso.json"))["at"] if q[3] is not None and q[5] <= 60}       # cases with a wide area cannot be put in one hexagon
-    for k in wet: ty[k] |= BIT["uso"]
-    n = C.Counter(); tot_ = C.Counter(); far = seasee - set(seen); land_ = C.Counter(); sea_ = C.Counter(); extra = [k for k in wet if k not in seen and k not in far]
-    new = {q: country(q[1], q[2], 1) for q in extra}
+    n = C.Counter(); tot_ = C.Counter(); far = seasee - set(seen); land_ = C.Counter(); sea_ = C.Counter()
     for k, b in ty.items():
         if not b: continue
         h = h3.latlng_to_cell(k[1], k[2], RES); v = seen.get(k, 1); kind.setdefault(h, 1 if off(*h3.cell_to_latlng(h)) > .5 else 0)
-        if kind[h] and (k in far or k in new): n[h, b] += v; sea_[b] += v
-        elif not kind[h] and (k in seen or k in new): n[h, b] += v; land_[b] += v
-        if k in seen or k in new: tot_[where[k[1:]] if k in seen else new[k], b] += v
+        if kind[h] and k in far: n[h, b] += v; sea_[b] += v
+        elif not kind[h] and k in seen: n[h, b] += v; land_[b] += v
+        if k in seen: tot_[where[k[1:]], b] += v
     first = {q[0]: i for i, q in enumerate(out)}; ids = dict(first)
     for h, _ in sorted(n): ids.setdefault(h, len(ids))
     js = sorted(JUDGE); ji = {k: i for i, k in enumerate(js)}; nb = []; hc = []; main = []
