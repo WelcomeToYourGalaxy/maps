@@ -17,6 +17,13 @@ CSS = rd(REPO + "prison-industry-world-src/boxes.css") + """
 #key h1{font:400 23px/1.15 'Marcellus','Georgia',serif;letter-spacing:2.6px;text-transform:uppercase}
 .secbar{display:flex;border-radius:2px;overflow:hidden}
 .seg .chk{font-size:12.4px}
+#stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#tr{display:flex;flex-direction:column;box-sizing:border-box}#trBody{overflow:auto;min-height:0;flex:1}#legBox{box-sizing:border-box}
+#key{bottom:12px}#lib{bottom:12px}
+@media (max-width:760px){#tr{max-height:46vh}}
+.cutx{font-size:11.8px;line-height:1.42;color:#d6d3cb;border-left:2px solid var(--accent-hi);padding:1px 0 1px 9px;margin:11px 0 2px}
+.cutn{font-size:11.8px;line-height:1.4;color:#f0ece4;margin:5px 0 0}
+.btn .cut{font-style:normal;font-size:10.4px;opacity:.68;margin-left:3px;font-variant-numeric:tabular-nums}
 """
 head = head.replace("</style>", CSS + "</style>", 1)
 bm = rd(REPO + "prison-industry-world-src/basemaps.html")
@@ -24,11 +31,27 @@ bm = rd(REPO + "prison-industry-world-src/basemaps.html")
 # ---- the pieces of the shared engine this map uses unchanged
 eng = rd(REPO + "prison-industry-world-src/app_c.js").split("\n")
 def lines(a, b, must):
-    s = "\n".join(eng[a - 1:b]); assert must in eng[a - 1], (a, eng[a - 1][:60]); return s
+    at = [i for i, l in enumerate(eng) if must in l]; assert len(at) == 1, (must, at)   # found by its text, since the shared file grows
+    return "\n".join(eng[at[0]:at[0] + b - a + 1])
 PAL = "\n".join([lines(64, 70, "const PAL = {"), lines(72, 73, "const SC_DARK"), lines(77, 81, "const UNSC")])
 ARC = lines(237, 245, "function arc(a, b)")
 TIP = lines(273, 274, 'const tt = $("#ttip")')
 BOXES = lines(499, 548, "function freeze(el)")
+# the two boxes on the right are always the same height here, and the two on the left reach almost to the foot of the map
+i, j = BOXES.index("function fitBoxes() {"), BOXES.index("function boxes() {")
+BOXES = BOXES[:i] + """function fitBoxes() {
+  const leg = $("#legBox"), key = $("#key"), lib = $("#lib"), tr = $("#tr");
+  if (innerWidth <= 760) { if (!tr.classList.contains("moved")) tr.style.height = ""; return; }
+  const ov = (a, b) => a.left < b.right && b.left < a.right, mv = (e) => e.classList.contains("moved"), mn = (e) => e.classList.contains("min");
+  const GAP = 8, TOP = mv(tr) ? 57 : Math.round(tr.getBoundingClientRect().top), FOOT = innerHeight - 46, room = FOOT - TOP - GAP, half = Math.floor(room / 2);
+  if (!mv(tr)) tr.style.height = mn(tr) ? "auto" : (mn(leg) && !mv(leg) ? room - leg.offsetHeight : half) + "px";
+  if (!mv(leg)) { leg.style.bottom = "46px"; leg.style.maxHeight = "none"; leg.style.height = mn(leg) ? "auto" : (mn(tr) && !mv(tr) ? room - tr.offsetHeight : half) + "px"; }
+  if (!mv(key)) {
+    const K = key.getBoundingClientRect(), B = lib.getBoundingClientRect();
+    key.style.bottom = (ov(K, B) && B.top > innerHeight * 0.35 ? innerHeight - B.top + 8 : 12) + "px";
+  }
+}
+""" + BOXES[j:]
 FACTS = lines(564, 570, "function facts(list)")
 app = rd(HERE + "app.js")
 for k, v in (("PAL", PAL), ("ARC", ARC), ("TIP", TIP), ("BOXES", BOXES), ("FACTS", FACTS), ("PAGES", rd(HERE + "pages.js"))):

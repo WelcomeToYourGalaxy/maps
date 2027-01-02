@@ -227,7 +227,7 @@ for r in R:
     if r['i3']: I3.setdefault(r['i3'], r['cn'])
 CT_ALL = round(sum(rec_amt.values()) / 1e6, 1)
 D = dict(CT_N=len(nrec), CT_ALL=CT_ALL, R=R, SECT=SECT, G=GROUPS, T=TOT, EV=GD['ev'], YR=GD['yr'], NG=NG, I3=I3, ASOF="1 January 2027")
-json.dump(D, open('data.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+json.dump(D, open('full/base.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print('records', len(R), 'catalogue', NG, 'extra', extra, 'bytes', len(json.dumps(D, ensure_ascii=False, separators=(',', ':'))))
 print('no iso3:', noi3.most_common(12))
 print('roles', C(r['role'] for r in R), 'class', C(r['cl'] for r in R))

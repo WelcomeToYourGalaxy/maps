@@ -1,18 +1,18 @@
 # satellite_industry.html — Who Owns Orbit
 
-Source for `satellite_industry.html`: a map of every organisation on record as the owner or builder of a satellite since 1957, with the satellites each has launched, what is still in orbit, what each has left there, three scores, and a reference library of eight write-ups on the main criticisms of the industry. It is the companion to `space_industry.html` (Who Runs Space), which leaves satellites out. It has no story map.
+Source for `satellite_industry.html`: a map of the satellite industry. It holds every organisation on record as the owner or builder of a satellite since 1957, and the trades around them: makers of parts and software, ground stations, makers of dishes and terminals, sellers of satellite service, insurers, investors, firms paid on U.S. satellite contracts and organisations with a planned fleet. It has two scores and a reference library of seven write-ups. It is the companion to `space_industry.html` (Who Runs Space), which leaves satellites out. It has no story map.
 
 The page shell, the five basemaps, the place names and the box handling are shared with `prison_industry_world.html`: `build.py` reads `../prison-industry-src/shell_head.html`, `../prison-industry-world-src/basemaps.html`, `boxes.css` and five blocks of `app_c.js` (the palette, the arc, the tooltip, the boxes, the facts grid) by line number, and stops if a block has moved.
 
-Run from this folder: `python3 build_data.py` (writes `data.json`), then `python3 build.py` (writes `../satellite_industry.html` and `plate.webp`).
+Run from this folder: `python3 build_data.py` (writes `full/base.json`, the catalogue part), then from `full/`: `python3 ents.py`, `geo1.py web1.json web2.json web3.json`, `adv.py`, `extra.py`, `extra2.py`, `res2.py` and `build2.py` (writes `data.json`), then `python3 build.py` from this folder (writes `../satellite_industry.html` and `plate.webp`).
 
 ## Files
 
 - `app.js` — the map: filters, the Colour the dots by and Size the dots by buttons, the legend, the entry and country boxes, the library. Places marked `/*@@NAME@@*/` are filled in by `build.py`
-- `essays.js` — the eight write-ups. `{n:key}` is a live count (`LIVE` in `app.js`), `{f}` the number of organisations the write-up's button shows (`ESSAY_F`), `{top:field:n}` a linked list of the largest (`topList`), `[[text|name]]` a link to the organisation whose name starts with that. **Every figure that is not a live count has a source in the write-up's `src` list.** Re-check before reuse: the Starlink manoeuvre and disposal counts (new report every six months), the debris estimates (yearly ESA report)
+- `essays.js` — the seven write-ups. `{n:key}` is a live count (`LIVE` in `app.js`), `{f}` the number of organisations the write-up's button shows (`ESSAY_F`), `{top:field:n}` a linked list of the largest (`topList`), `[[text|name]]` a link to the organisation whose name starts with that. **Every figure that is not a live count has a source in the write-up's `src` list.** Re-check before reuse: the Starlink manoeuvre and disposal counts (new report every six months), the debris estimates (yearly ESA report)
 - `pages.js` — the About and Method pages, with their counts worked out from the data
 - `build.py` — assembles the page and letters the Atlas plate cartouche (WHO OWNS / ORBIT) on `../space-src/plate.webp`, with Cinzel from `../stock-market-src/`
-- `build_data.py` — merges everything below into `data.json` and works out the scores
+- `build_data.py` — merges the catalogue, Wikidata, contracts and company lobbying into `full/base.json`. `full/build2.py` adds the rest of the industry, places every organisation and works out the scores
 - `companies.py` — the 49 company groups (those with an entry in the catalogue are used): the name pattern that gathers a company's catalogue entries, the pattern for its USAspending recipient names, and the names searched in the lobbying filings. Revenue, staff, contracts and lobbying are company-wide and are repeated on each dot of a group
 
 ## Data steps
@@ -23,14 +23,28 @@ Run from this folder: `python3 build_data.py` (writes `data.json`), then `python
 4. **Lobbying.** `python3 lda.py` reads the 2025 Lobbying Disclosure Act filings for each group from lda.gov, keeps the latest version of each quarterly report, and uses the company's own declared spending where it files, otherwise the sum of its hired firms' fees (`lda.json`)
 5. **Operators with no satellite in the catalogue** come from `../space-src/data/entities.json` (Wikidata satellite operators) and the `SATS` list in `../space-src/audit.py`; they are drawn as rings
 
-## Scores (each part 1 to 5, totals 3 to 15; bands in `build_data.py` and on the Method page)
+6. **Everyone else** (folder `full/`, files the scripts download go in `full/downloads/`, which is not kept here):
+   - `nano.json`, `nsi.json`, `funds.json` (not kept here): the company list of the Nanosats Database, and the constellation and funding lists of the NewSpace Index, both by Erik Kulu, saved from their public pages. `nsi.py`, `nsi2.py` read each constellation's page
+   - McDowell's list of large constellations, https://planet4589.org/space/con/conlist.html, typed into `ents.py`
+   - `curated.json`: dish makers, resellers, ground-station firms and insurers added by hand. `verify.py` checked each one's own website for the satellite work; firms it could not confirm were dropped or given a cited source (`ev`)
+   - `wd4.py`, `wd5.py`, `wd6.py`: satellite firms, ground stations, investors and owners on Wikidata. Ground stations also come from an OpenStreetMap extract (`downloads/osm_gs.json`)
+   - `hid.py`: who built for whom, how many were military or spy, and where the catalogue marks an owner or builder with a question mark
+   - `ldasat.py`: every 2025 lobbying filing that names satellites, Starlink, Kuiper or low Earth orbit (`ldasat.json`)
+   - `ents.py` merges these into `ents.json`. One organisation found in several lists becomes one entry with several parts (`rl`)
 
-- **Harm**: dead satellites and pieces left in orbit; satellites in orbit now; military and spy satellites. Counted over satellites owned or built, and over the bodies under a parent
+## Scores (each part 1 to 5, totals 3 to 15; bands in `full/build2.py` and on the Method page)
+
 - **Size**: satellites launched, revenue, staff; the average of the parts known, times three
-- **Influence**: U.S. lobbying in 2025; ownership ties on the map; government business (U.S. contracts, or satellites flown for governments, whichever band is higher)
+- **Influence**: U.S. lobbying in 2025; ownership and investment ties on the map; government business (U.S. contracts, or satellites flown for governments, whichever band is higher)
 
-These are counts worked out for this map, not anyone's rating. Say so wherever they are shown.
+These are counts worked out for this map, not anyone's rating. Say so wherever they are shown. The harm score was removed in January 2027; do not bring it back.
+
+## Satellite lobbying
+
+A report gives one sum for all its subjects. `ls` in the data holds the full sum of the reports that name satellites and an estimate that divides each report's sum evenly among its subjects. Always show the estimate as an estimate.
 
 ## Placement
 
-Dots sit at the catalogue's coordinates for each organisation, which are town-level. Organisations sharing a town are fanned out in a golden-angle spiral, largest in the middle (`build_data.py`). Nothing is geocoded.
+Every dot sits at the most exact point found: building or site (`pc` b), street (s), postcode (p), town (t, drawn as a ring). `ps` says where the point came from and `pu` links to it. Organisations with no place have no dot and stay in the list. **Dots are never fanned out or moved.** Organisations at one exact point share it, with a count beside the dot that opens a list. `res2.py` picks the best point for each and `build2.py` checks it against the country and the catalogue's town. `adv.py` uses the SEC's public register of investment advisers (`adv/`, not kept here). `extra.py` and `extra2.py` hold addresses confirmed one at a time.
+
+Volunteers' home ground stations (SatNOGS) are left out on purpose: they are at private addresses.
