@@ -22,6 +22,7 @@ Needs `pycountry` and `country_converter`. `verify.py` needs network access and 
 - `inside21.py`     the same for subjects the 2023 reports skip, from the 2021 edition: bail, visits, seeing a lawyer, being at your own trial, strip searches
 - `round7.py`       later additions: trafficking minimums, forfeiture, psychiatric detention, laboratories, pay-to-stay, voting, begging, prison discipline. Each wraps the function of the same name in `worldtext.py`
 - `round8.py`       six worldwide subjects: killings by the state, laws nobody can rely on, debt, suicide attempts, selling sex, rape in marriage
+- `round9.py`       strikes and unions, campaign groups, military service, HIV, laws on dress; then unpaid fines, detention after the sentence and strip searches in more countries
 - `glossary.py`     plain definitions of the underlined words; `build.py` keeps only the ones the texts use
 - `standards.py`     the international standard each practice is measured against, with its link
 - `arrests.py`       what can happen after an arrest, hand-written for 197 countries from Freedom House

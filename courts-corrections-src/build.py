@@ -345,6 +345,7 @@ import worldtext as WT
 import standards as ST
 import round7 as R7      # adds to WT.GENS, so it comes straight after worldtext
 import round8 as R8
+import round9 as R9
 try: import arrests as AR
 except ImportError: AR = None
 WD = json.load(open(D('world.json')))
@@ -383,6 +384,15 @@ def heading(mid, i):
     if mid == 'sexwork' and i in ('ARM', 'AZE', 'RUS'): return 'Fined for selling sex'
     if mid == 'sexwork': return 'Selling sex is against the law'
     if mid == 'debt' and 'cheque' in R8.DEBT[i][0] and i != 'JOR': return 'Prison for a cheque that the bank refuses'
+    if mid == 'groups' and WD[i]['vd']['csreprss'] == 2: return 'Trouble for running a campaign group'
+    if mid == 'groups' and WD[i]['vd']['csreprss'] == 0: return 'Hunted down for belonging to a group'
+    if mid == 'union' and R9.RATE[i] == 3: return 'Trouble for joining a union'
+    if mid == 'conscript' and i in R9.FEW: return 'Some people are called up for the army'
+    if mid == 'conscript': return 'Made to serve in the army'
+    if mid == 'hiv': return 'People with HIV have been prosecuted'
+    if mid == 'fines_jail' and i in R9.DODGE: return 'Prison for not paying a fine on purpose'
+    if mid == 'aftersent' and i in R9.AF9: return 'Prison with an end date that can move'
+    if mid == 'strip_search' and i in R9.ST9: return 'Strip searches that went to court'
     if mid == 'suicide': return 'A suicide attempt is a crime'
     if mid == 'marital' and i in ('MYS', 'UGA', 'MAR', 'KWT', 'FSM', 'LBN'): return 'A gap in the law on rape in marriage'
     if mid == 'psych' and i == 'JPN': return 'Kept in a psychiatric hospital against your will'
@@ -537,7 +547,7 @@ ABOUT = """
 """ % CAPT
 METHOD = """
 <h1>Method and sources</h1>
-<p>Updated 1 January 2027. The map holds %d practices and %d country and territory panels. I researched %d write-ups one at a time, in %d countries. For %d countries there is an account of what follows an arrest, written by hand from one source. Another %d write-ups come from published data.</p>
+<p>Updated 2 January 2027. The map holds %d practices and %d country and territory panels. I researched %d write-ups one at a time, in %d countries. For %d countries there is an account of what follows an arrest, written by hand from one source. Another %d write-ups come from published data.</p>
 <h2>Why something is listed as a failing</h2>
 <p>A practice is on this map because it breaks, or falls short of, a standard that governments wrote themselves: the International Covenant on Civil and Political Rights, the Convention against Torture, the Convention on the Rights of the Child, the United Nations rules for prisoners and for judges, and the convention against corruption. The last line of each write-up names the standard and says whether the country has joined the treaty, with the year, from the United Nations Treaty Collection. Rules that governments adopt together at the United Nations but do not sign one by one, such as the Mandela Rules, have no joining year. Some standards are disputed: several governments do not accept that the treaty protects gay people or people who want an abortion. For those practices the line gives the United Nations committee's reading, and the reader can weigh it.</p>
 <p>How a country does on a practice is a separate question from whether the practice is wrong. The answer comes from that country's own law, from official figures or from a named survey.</p>
@@ -558,6 +568,7 @@ METHOD = """
 <p><b>Killings by the state, and laws nobody can rely on:</b> the specialists V-Dem asks, for 2025. The map counts only the three worst of the five answers.</p>
 <p><b>A suicide attempt as a crime:</b> a 2024 study by United for Global Mental Health names 25 countries, and I added later changes. Other counts call the law unclear in more countries than that, so a country that is not on the list may still have a local or religious rule.</p>
 <p><b>Selling sex, and rape in marriage:</b> country tables on Wikipedia. Where a page contradicts itself, I left the country without an answer.</p>
+<p><b>Strikes and unions:</b> the Global Rights Index 2026 of the International Trade Union Confederation, which speaks for unions. The map counts the four worst of its six ratings. <b>Campaign groups:</b> the specialists V-Dem asks, for 2025. <b>Military service:</b> Wikipedia's table by country, with reports from the United Nations, the European Bureau for Conscientious Objection and others where they say what happens to people who refuse. <b>HIV:</b> countries where the HIV Justice Network had found at least one prosecution by the end of 2021. It counts 82 countries with a law about HIV and does not name them all, so many countries have no answer. <b>Laws on dress and gender:</b> lists by the Human Dignity Trust and Human Rights Watch. <b>Unpaid fines:</b> the law of each country, mostly as the University of Nottingham quotes it. Some of those copies are years old, and a law on paper does not say how often courts use it.</p>
 <p><b>Prison for debt:</b> what the constitution says, two regional treaties, and reports for single countries. I found no list for the whole world.</p>
 <p><b>Minimum sentences:</b> the State Department's Trafficking in Persons Report for 2025 gives the penalty for that one crime in most countries. The map lists a country where the lowest sentence is five years or more. It makes no claim about a country that sets a lower one, because other crimes there may still carry a fixed minimum. <b>Property taken without a conviction:</b> comparisons by the Council of Europe, the OSCE, the United Nations and the Basel Institute on Governance. <b>Psychiatric hospitals:</b> a 2025 study of European laws, and two papers from 2019 for other countries and for yearly numbers. <b>Laboratories:</b> official inquiries in five countries. Other countries have had problems too, and nobody keeps a worldwide list. <b>Paying for your own cell:</b> a 2014 thesis from Prague that compares a few European countries.</p>
 <h2>Addresses</h2>
