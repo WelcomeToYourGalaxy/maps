@@ -109,30 +109,7 @@ def gitdata():
             if z>15000 or re.search(r'(?i)licen|readme',f): print('G',q,z,flush=True)
             if re.search(r'\.(json|csv|tsv|toml|sql|ya?ml)$',f) and 15000<z<6000000 and 'lock' not in f: D['u']['git:'+q]=['ETH','ok',q,open(q,encoding='utf8',errors='replace').read()]
 
-def mwi():
-    b0='https://mec.org.mw/GEResults2025/results?tab=parliamentary'; ok=rob(b0)
-    if not ok(b0): print('MWI robots'); return
-    s=raw(b0)[2].decode('utf8','replace'); D['u'][b0]=['MWI','ok',b0,s[:1500000]]
-    L2=sorted({up.urljoin(b0,html.unescape(a)) for a in re.findall(r'(https?://[^"\'\s<>]*constituency_id=\d+[^"\'\s<>]*|\?tab=parliamentary[^"\'\s<>]*constituency_id=\d+[^"\'\s<>]*)',s)})
-    print('MWI links',len(L2),flush=True)
-    for k,a in enumerate(L2):
-        try: g,ct,b=raw(a); t=b.decode('utf8','replace'); D['u'][a]=['MWI','ok',g,'\n'.join(lines(t))[:20000]]; 
-        except Exception as e: print('MWI',a[-60:],repr(e)[:80],flush=True)
-        if k==0: D['u'][a].append(t[:200000])
-        time.sleep(2)
-    print('MWI done',flush=True)
-def ocr():
-    for iso,u in J['o']:
-        try:
-            if not rob(u)(u): print('ocr robots',u[:90]); continue
-            b=raw(u)[2]; d=tempfile.mkdtemp(); open(d+'/a.pdf','wb').write(b); subprocess.run(['pdftoppm','-r','170','-gray','-png',d+'/a.pdf',d+'/p'],check=True); out=[]
-            fs=sorted(os.listdir(d)); fs=[f for f in fs if f.endswith('.png')]; t0=time.time()
-            for f in fs:
-                if time.time()-t0>1100: print('ocr stopped at',f); break
-                out.append('[page]\n'+subprocess.run(['tesseract',d+'/'+f,'-','-l','fra','--psm','6'],capture_output=True,text=True).stdout)
-            D['u'][u]=[iso,'ok',u,'\n'.join(out)]; print('ocr',iso,len(fs),len(D['u'][u][3]),flush=True)
-        except Exception as e: print('ocr ERR',u[:90],repr(e)[:160],flush=True)
-T=[threading.Thread(target=mwi,daemon=True)]+[threading.Thread(target=ocr,daemon=True)]+[threading.Thread(target=grp,args=x,daemon=True) for x in H.items()]
+T=[threading.Thread(target=grp,args=x,daemon=True) for x in H.items()]+[threading.Thread(target=wiki)]
 for t in T: t.start()
-for t in T: t.join(2600)
-gzip.open('probe/m5.json.gz','wt').write(json.dumps(D,ensure_ascii=False))
+for t in T: t.join(900)
+gzip.open('probe/m6.json.gz','wt').write(json.dumps(D,ensure_ascii=False))
