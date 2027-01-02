@@ -25,6 +25,7 @@ STD = {
  'sexwork': (None, "General Recommendation 35 of the United Nations committee on women's rights", 'The committee asks countries to repeal laws that punish women in prostitution (paragraph 29).', 'https://digitallibrary.un.org/record/1305057'),
  'marital': (None, "General Recommendation 35 of the United Nations committee on women's rights", 'Countries should base the crime of rape on whether the person freely agreed, and it has to cover rape inside a marriage (paragraph 29).', 'https://digitallibrary.un.org/record/1305057'),
  'union': icc('22', 'Everyone has the right to form a trade union and to join one. The state may limit this only by law, and only as far as a democratic society needs.'),
+ 'protest': icc('21', 'Everyone has the right to gather peacefully. The state may limit this only by law, and only where a democratic society needs it, for example for public safety.'),
  'groups': icc('22', 'Everyone has the right to join together with others. The state may limit this only by law, and only as far as a democratic society needs.'),
  'conscript': icc('18', 'The committee that applies the article says that it gives people a right to refuse military service on grounds of conscience or religion (General Comment 22, paragraph 11).', 'https://hrlibrary.umn.edu/gencomm/hrcom22.htm'),
  'trans': icc('26', 'Everyone is equal before the law, and the law must protect everyone equally against discrimination.'),

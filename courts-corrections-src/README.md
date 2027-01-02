@@ -23,6 +23,8 @@ Needs `pycountry` and `country_converter`. `verify.py` needs network access and 
 - `round7.py`       later additions: trafficking minimums, forfeiture, psychiatric detention, laboratories, pay-to-stay, voting, begging, prison discipline. Each wraps the function of the same name in `worldtext.py`
 - `round8.py`       six worldwide subjects: killings by the state, laws nobody can rely on, debt, suicide attempts, selling sex, rape in marriage
 - `round9.py`       strikes and unions, campaign groups, military service, HIV, laws on dress; then unpaid fines, detention after the sentence and strip searches in more countries
+- `genuine.py`      decides which texts from worldwide data are strong enough to count as a criticism; the rest are dropped
+- `own.py`          criticisms of one country, written from reports about that country; add to this file first
 - `glossary.py`     plain definitions of the underlined words; `build.py` keeps only the ones the texts use
 - `standards.py`     the international standard each practice is measured against, with its link
 - `arrests.py`       what can happen after an arrest, hand-written for 197 countries from Freedom House
@@ -45,9 +47,9 @@ Needs `pycountry` and `country_converter`. `verify.py` needs network access and 
 
 Companies are left out on purpose: they are on `prison_industry_world.html`.
 
-## Coverage
+## What gets in
 
-`build.py` prints it: practices on the map plus the ones in `GAPS`, times the number of countries, and how many of those squares have an answer.
+Only what is genuinely wrong in that country. Never add a subject to a country because other countries have it. There is no coverage percentage any more.
 
 ## Adding a country entry
 

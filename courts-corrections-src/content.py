@@ -132,6 +132,7 @@ MECHS = [
  ["psych", "Locked in a psychiatric hospital before a judge looks"],
  ["drugs", "Cells filled with drug cases"],
  ["status_crimes", "Prison for something you said"],
+ ["protest", "Arrested or killed for protesting"],
  ["groups", "Jailed for running a campaign group"],
  ["union", "Punished for a strike or a union"],
  ["conscript", "Forced into the army"],
@@ -506,7 +507,7 @@ e("children", "ECU", [
  "The gangs recruit children on purpose, by threat and with money, since a child is cheap and replaceable. Fifteen years handed to a 14-year-old takes them to 29, in a prison system where the same gangs recruit."],
  ["hrwec"], [("hrwec", "from 8 to 15 years")])
 e("deaths", "ECU", [
- "Since January 2024 the army has been in charge of several of Ecuador's prisons. The government sent it in after years of massacres between rival gangs. Killings inside have taken more than 500 prisoners' lives since 2021. Independent monitors now report beatings, prisoners cut off from contact with anyone, and soldiers getting in the way of medical care.",
+ "Since January 2024 the army has been in charge of several of Ecuador's prisons. The government sent it in after years of massacres between rival gangs. Killings inside have taken more than 500 prisoners' lives since 2021. In 2025 two massacres, in Machala and Esmeraldas, left around 60 dead. Independent monitors now report beatings, prisoners cut off from contact with anyone, and soldiers getting in the way of medical care.",
  "Meanwhile tuberculosis killed dozens of prisoners in 2025, with an outbreak in Guayaquil. Tuberculosis is curable with ordinary antibiotics. It spreads where many people share a cell without fresh air, and it kills people who do not get the pills."],
  ["hrwec"], [("hrwec", "tuberculosis killed dozens of detainees"), ("hrwec", "obstruction of medical care"), ("hrwec", "the military has overseen several prisons"), ("hrwec", "More than 500 detainees have been killed")])
 e("deaths", "NIC", [

@@ -80,8 +80,8 @@ var SHADE=[
   def:"The youngest age at which a child can be put on trial, even if only for some crimes. United Nations experts say it should be 14 or older.",
   note:"Wikipedia, Age of criminal responsibility, which cites each country's law. The brightest countries prosecute the youngest children."},
  {k:"count",n:"Number of criticisms recorded here",unit:"",dp:0,get:function(d,i){return MCOUNT[i]||null},
-  def:"A count of how many practices this map has written up for each country. It shows how much research has been done, and a high number does not mean the country is worse than its neighbours.",
-  note:"Highest where the most research has been done so far."}
+  def:"How many criticisms this map has of each country so far. A long list can mean a worse country, or one that more has been written about. So do not use it to rank them.",
+  note:"Countries are still being read one at a time, so these numbers will change."}
 ];
 var SH={};SHADE.forEach(function(s){SH[s.k]=s});
 
@@ -300,7 +300,7 @@ function init(){
       Math.max(-180,Math.min(180,ll.lng)),Math.max(-85,Math.min(85,ll.lat))),zoom:z}})}catch(e){}
   paintCountries();drawKey();drawLeg();drawBase();sizeBoxes();
   document.getElementById("lede2").innerHTML=MECHS.length+" practices &middot; "+Object.keys(WRITE).length+" countries and territories &middot; "+
-    STATS.nhand+" write-ups researched one at a time &middot; "+STATS.ngen.toLocaleString("en-GB")+" written from published figures &middot; <span class='cmpl' id='cmplBtn' role='button' tabindex='0' title='What this map covers, and what it leaves out'>how complete</span>";
+    STATS.nhand+" write-ups researched one at a time &middot; "+STATS.ngen.toLocaleString("en-GB")+" written from published figures &middot; <span class='cmpl' id='cmplBtn' role='button' tabindex='0' title='What earns a place on this map, and what was taken out'>why some lists are short</span>";
 }
 
 /* ---------- country panel ---------- */
@@ -601,7 +601,7 @@ var TWORDS={arrest:"arrests police stop custody",torture:"torture beating police
  race:"race racism ethnic minority indigenous foreigners",corporal:"flogging caning whipping corporal punishment",overcrowd:"overcrowding crowded capacity",inspect:"prison inspection monitoring oversight ombudsman",rehab:"rehabilitation reoffending recidivism",
  health:"healthcare medical doctor food water sanitation hunger tuberculosis",needs:"disability disabled transgender elderly wheelchair",visits:"family visit visitation contact phone",solitary:"solitary confinement isolation segregation",
  sexual:"rape sexual assault abuse",strip_search:"strip search body search naked",prison_labour:"prison labor labour forced work slavery wages",private_prisons:"private prison company for-profit contract",pay_stay:"pay to stay fees charged for prison",
- union:"trade union strike workers labour labor picket",groups:"civil society ngo activists charity campaign association",conscript:"conscription draft military service conscientious objector army",hiv:"hiv aids transmission disclosure",trans:"transgender trans gender identity cross-dressing",fines_jail:"fine fines debt debtors prison unpaid",killed:"extrajudicial execution police killing shot death squad political murder",badlaw:"rule of law arbitrary secret laws unclear unpredictable",marital:"marital rape sexual violence husband wife domestic violence",sexwork:"sex work prostitution prostitute brothel",suicide:"suicide self-harm mental health",debt:"debt debtors prison loan cheque check bounced",
+ union:"trade union strike workers labour labor picket",protest:"protest demonstration march rally assembly riot police shot",groups:"civil society ngo activists charity campaign association",conscript:"conscription draft military service conscientious objector army",hiv:"hiv aids transmission disclosure",trans:"transgender trans gender identity cross-dressing",fines_jail:"fine fines debt debtors prison unpaid",killed:"extrajudicial execution police killing shot death squad political murder",badlaw:"rule of law arbitrary secret laws unclear unpredictable",marital:"marital rape sexual violence husband wife domestic violence",sexwork:"sex work prostitution prostitute brothel",suicide:"suicide self-harm mental health",debt:"debt debtors prison loan cheque check bounced",
  disenfranch:"voting rights felony disenfranchisement election ballot"};
 function low(t){return String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
 /* every word typed has to start a word in the text */
