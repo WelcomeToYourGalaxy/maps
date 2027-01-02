@@ -69,16 +69,16 @@ def grp(h,us):
         try:
             if h not in R: R[h]=rob(u)
             if not R[h](u): D['u'][u]=[iso,'robots']; continue
-            g,ct,b=raw(u); D['u'][u]=[iso,'ok',g,text(ct,b,u)[:900000]]
+            g,ct,b=raw(u); D['u'][u]=[iso,'ok',g,text(ct,b,u)[:900000]]+([b.decode('utf8','replace')[:3000000]] if 'rep.et' in u or 'nass.gov' in u else [])
         except Exception as e: D['u'][u]=[iso,'ERR '+repr(e)[:160]]
         print(iso,u[:90],D['u'][u][1][:120],len(D['u'][u][-1]),flush=True); time.sleep(3)
 H={}
 for iso,u in J['u']: H.setdefault(up.urlsplit(u).netloc,[]).append((iso,u))
 def wiki():
     for l,ts in J['w'].items():
-        for i in range(0,len(ts),20):
+        for i in range(0,len(ts),50):
             for k in range(4):
-                try: d=json.loads(one('https://%s.wikipedia.org/w/api.php?'%l+up.urlencode(dict(action='query',prop='revisions',rvprop='content|timestamp',rvslots='main',titles='|'.join(ts[i:i+20]),redirects=1,format='json',formatversion=2)),40,60)[1]).get('query',{}); break
+                try: d=json.loads(one('https://%s.wikipedia.org/w/api.php?'%l+up.urlencode(dict(action='query',prop='revisions',rvprop='content|timestamp',rvslots='main',titles='|'.join(ts[i:i+50]),redirects=1,format='json',formatversion=2)),40,60)[1]).get('query',{}); break
                 except Exception as e: print(l,repr(e)[:80],flush=True); time.sleep(min(300,int(getattr(e,'headers',{}).get('Retry-After') or 0) or 30*(k+1))); d={}
             for p in d.get('pages',[]):
                 if p.get('revisions'): r=p['revisions'][0]; D['w'][l+':'+p['title']]=[r['timestamp'][:10],r['slots']['main']['content']]; print(l,p['title'],r['timestamp'][:10],len(r['slots']['main']['content']),flush=True)
@@ -87,4 +87,4 @@ def wiki():
 T=[threading.Thread(target=grp,args=x,daemon=True) for x in H.items()]+[threading.Thread(target=wiki)]
 for t in T: t.start()
 for t in T: t.join(900)
-gzip.open('probe/m2.json.gz','wt').write(json.dumps(D,ensure_ascii=False))
+gzip.open('probe/m3.json.gz','wt').write(json.dumps(D,ensure_ascii=False))
