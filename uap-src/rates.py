@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Run after locate.py and recent.py. Makes data/rates.json, the three weighted sightings layers. The world is cut into H3 hexagons (resolution 3, about 12,400 km2 each).
+"""Run after locate.py and recent.py. Makes data/rates.json and data/ratesby.json, the three weighted sightings layers. The world is cut into H3 hexagons (resolution 3, about 12,400 km2 each).
 Reports: UFOSINT records with a full date and a position, one for each day and 0.1 degree place, so that copies in several catalogues count once.
+ratesby.json holds the same reports split by the types in sorts.py, so that the page can work the layers out again for any choice of types.
 Land is compared with people, with people who are connected, and with what the same country's own reports would predict. Sea is compared with ship traffic.
 Run: python3 rates.py <ufosint/pieces> <countries-10m.geojson> <pop_2020.npy> <factbook.json folder> <cells.csv>   (needs numpy scipy shapely h3 pycountry)
  countries-10m  Natural Earth outlines, from the npm package world-atlas turned into GeoJSON
@@ -13,6 +14,9 @@ from scipy.special import gammaln
 from shapely.geometry import shape, Point, box as shapely_box
 from shapely.strtree import STRtree
 HERE = os.path.dirname(os.path.abspath(__file__)) + "/"; A = sys.argv; RES = 3
+sys.path.insert(0, HERE); import sorts, typepoints
+BIT = {t[0]: 1 << i for i, t in enumerate(sorts.T)}; ty = C.Counter()      # (day, place) -> the types of the reports there, one bit each
+bits = lambda sh, c: sum(BIT[k] for k in typepoints.sort(sh, c))
 fs = json.load(open(A[2]))["features"]; geo = [shape(f["geometry"]).buffer(0) for f in fs]; tree = STRtree(geo)
 def a3(f):
     k = pycountry.countries.get(numeric=f["id"]) if f.get("id") else None
@@ -75,24 +79,24 @@ AT = re.compile(r"OCEAN|\bSEA\b|GULF|GOLFE|STRAIT|CHANNEL|\bBAY OF\b|COAST|OFFSH
 loc = json.load(open(HERE + "data/located.json")); off_ = set(loc["off"]) | set(loc["area"]); town = loc["at"]; unsure = loc["unsure"]; shared = 0; wrong = 0
 # seen: (day, 0.1 degree place) -> weight. A report whose town name exists in several places counts as a share at each of them, adding up to one.
 seen = {}; seasee = set(); bad = 0; near = {}
-def add(d, la, lo, w=1): k = (d, round(la, 1), round(lo, 1)); seen[k] = max(w, seen.get(k, 0))
+def add(d, la, lo, w=1, b=0): k = (d, round(la, 1), round(lo, 1)); seen[k] = max(w, seen.get(k, 0)); ty[k] |= b
 for f in sorted(glob.glob(A[1] + "/*.json.gz")):
     for o in json.load(gzip.open(f)).values():
-        r = o["properties"]; d = str(r.get("date_event") or "")[:10]; lat, lng = r.get("lat", r.get("location_latitude")), r.get("lng", r.get("location_longitude")); i = str(r["id"])
+        r = o["properties"]; d = str(r.get("date_event") or "")[:10]; lat, lng = r.get("lat", r.get("location_latitude")), r.get("lng", r.get("location_longitude")); i = str(r["id"]); b = bits([r.get("standardized_shape"), r.get("shape")], r.get("hynek"))
         if len(d) != 10 or r["id"] in off_: wrong += len(d) == 10; continue
         if i in unsure:
             z = sum(q[0] for q in unsure[i]); shared += 1
-            for q in unsure[i]: add(d, q[1], q[2], q[0] / z)
+            for q in unsure[i]: add(d, q[1], q[2], q[0] / z, b)
             continue
         if i in town: lat, lng = town[i]
         if lat is None or lng is None: continue
         if (lat, lng) not in near: near[lat, lng] = off(lat, lng)
-        if near[lat, lng] < .12: add(d, lat, lng)
-        elif str(r.get("location_state") or "") in OCEAN or AT.search(str(r.get("location_raw_text") or "").upper()): seasee.add((d, round(lat, 1), round(lng, 1)))
+        if near[lat, lng] < .12: add(d, lat, lng, 1, b)
+        elif str(r.get("location_state") or "") in OCEAN or AT.search(str(r.get("location_raw_text") or "").upper()): k = (d, round(lat, 1), round(lng, 1)); seasee.add(k); ty[k] |= b
         else: bad += 1
 late = json.load(open(HERE + "data/recent.json"))             # the reports from April 2023 on, all placed in towns
 for la, lo, v in late["at"]:
-    for q in v: add(q[1], la, lo)
+    for q in v: add(q[1], la, lo, 1, bits([q[3]], None))
 spot = C.Counter(); rep = C.Counter()
 for (_, a, b), v in seen.items(): spot[a, b] += v
 for (a, b), v in spot.items(): rep[h3.latlng_to_cell(a, b, RES)] += v
@@ -130,6 +134,34 @@ for h in cells:
     else: o = s1(rep); pc = (s1(pop), s1(conn)); e1, e2 = pc[0] * w[0], pc[1] * w[1]; keep = o + e1 >= 3 and (pop[h] > 0 or rep[h] > 0)
     eh = s1(HOME) if not kind[h] else 0; ok = not kind[h] and eh + o >= 3 and max(by[h], key=by[h].get, default="") in JUDGE
     if keep: out.append((h, kind[h], o, pc[0], pc[1], e1 if kind[h] else 0, ratio(o, e1), ratio(o, e2), eh if ok else -1, (o + 3) / (eh + 3) if ok else 0))
+# The same counts for each mix of types. Cells are numbered in the order of rates.json, then any others that hold sorted reports.
+def split():
+    wet = {(q[0], round(q[3], 1), round(q[4], 1)) for q in json.load(open(HERE + "data/uso.json"))["at"] if q[3] is not None and q[5] <= 60}       # cases with a wide area cannot be put in one hexagon
+    for k in wet: ty[k] |= BIT["uso"]
+    n = C.Counter(); tot_ = C.Counter(); far = seasee - set(seen); land_ = C.Counter(); sea_ = C.Counter(); extra = [k for k in wet if k not in seen and k not in far]
+    new = {q: country(q[1], q[2], 1) for q in extra}
+    for k, b in ty.items():
+        if not b: continue
+        h = h3.latlng_to_cell(k[1], k[2], RES); v = seen.get(k, 1); kind.setdefault(h, 1 if off(*h3.cell_to_latlng(h)) > .5 else 0)
+        if kind[h] and (k in far or k in new): n[h, b] += v; sea_[b] += v
+        elif not kind[h] and (k in seen or k in new): n[h, b] += v; land_[b] += v
+        if k in seen or k in new: tot_[where[k[1:]] if k in seen else new[k], b] += v
+    first = {q[0]: i for i, q in enumerate(out)}; ids = dict(first)
+    for h, _ in sorted(n): ids.setdefault(h, len(ids))
+    js = sorted(JUDGE); ji = {k: i for i, k in enumerate(js)}; nb = []; hc = []; main = []
+    each = {(h, k): v * (pop[h] / KA[h]) ** B for h in by for k, v in by[h].items() if k in JUDGE and v > 0 and pop[h] > 0}; z = C.Counter(); cell = C.defaultdict(dict)
+    for (h, k), v in each.items(): z[k] += v
+    for (h, k), v in each.items(): cell[h][k] = v / z[k]
+    for i, q in enumerate(out):
+        h = q[0]; ring = [x for x in h3.grid_disk(h, 1) if kind.get(x) == kind[h]]; w_ = [ids[x] for x in ring if x in ids and x != h]; nb += (w_ + [65535] * 6)[:6]; c = C.Counter()
+        if not kind[h]:
+            for x in ring: c.update(cell.get(x, {}))
+        hc += [(i, ji[k], v) for k, v in c.items()]; main.append(ji.get(max(by[h], key=by[h].get, default=""), 255) if not kind[h] else 255)
+    P = sorted((ids[h], b, v) for (h, b), v in n.items()); ms = sorted({b for _, b, _ in P} | {b for _, b in tot_}); mi = {b: i for i, b in enumerate(ms)}; assert len(ids) < 65535 and len(ms) < 65535
+    T_ = sorted((ji[k], mi[b], v) for (k, b), v in tot_.items() if k in JUDGE); print("types: pairs", len(P), "mixes", len(ms), "cells", len(ids), "country rows", len(T_))
+    return {"bits": list(BIT), "mix": ms, "nb": b64(nb, "<u2"), "main": b64(main, "u1"), "pc": b64([q[0] for q in P], "<u2"), "pm": b64([mi[q[1]] for q in P], "<u2"), "pn": b64([round(q[2] * 10) for q in P], "<i4"),
+      "hi": b64([q[0] for q in hc], "<u2"), "hk": b64([q[1] for q in hc], "u1"), "hv": b64([float("%.3g" % q[2]) for q in hc], "<f4"), "tk": b64([q[0] for q in T_], "u1"), "tm": b64([q[1] for q in T_], "<u2"), "tn": b64([round(q[2] * 10) for q in T_], "<i4"),
+      "land": [round(land_[b]) for b in ms], "sea": [round(sea_[b]) for b in ms]}
 def six(b):
     """the six true corners: a hexagon that crosses an edge of the H3 solid carries extra points along its sides"""
     b = list(b)
@@ -146,6 +178,7 @@ area = float(np.mean([h3.cell_area(q[0], "km^2") for q in out]))
 json.dump({"n": len(out), "xy": b64(xy, "<i2"), "k": b64([q[1] for q in out], "u1"), "o": b64([round(q[2]) for q in out], "<i4"), "p": b64([float("%.3g" % q[3]) for q in out], "<i4"), "c": b64([float("%.3g" % q[4]) for q in out], "<i4"), "s": b64([float("%.3g" % q[5]) for q in out], "<f4"), "h": b64([float("%.3g" % q[8]) for q in out], "<f4"), "B": float(B), "judged": len(JUDGE),
   "area": round(area), "reports": round(sum(seen.values())) + len(seasee - set(seen)), "land": RL, "sea": RS, "dropped": bad, "wrong": wrong, "shared": shared, "perM": [round(w[0] * 1e6, 2), round(w[1] * 1e6, 2)], "connected": round(tot(conn, land) / tot(pop, land), 3)},
   open(HERE + "data/rates.json", "w"), separators=(",", ":"))
+json.dump(split(), open(HERE + "data/ratesby.json", "w"), separators=(",", ":"))
 for i, kk in ((6, 0), (7, 0), (9, 0), (6, 1)):
     v = sorted((q for q in out if q[1] == kk), key=lambda q: -q[i]); a = np.array([q[i] for q in v]); print(len(v), np.percentile(a, [1, 10, 25, 50, 75, 90, 99]).round(2))
     for q in v[:6]: print("  ", [round(x, 1) for x in h3.cell_to_latlng(q[0])], q[2], int(q[3]), round(q[5], 1), round(q[i], 1))

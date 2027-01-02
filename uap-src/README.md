@@ -31,7 +31,7 @@ Rebuild: `python3 build.py`, which writes `../uap.html`.
 - `page.html`, `app.js`: layout and behaviour
 - `build.py`: checks the entries and joins the parts. The basemap code is copied from `../intellectual_property.html`
 - `prep.py`, `data/ufosint_counts.json`: counts for the sightings layer; the circles are the UFOSINT tiles in the culprits-tiles-more repo
-- `rates.py`, `data/rates.json`: `data/border.json`: the three weighted sightings layers, reports against people, against connected people and against the rest of the same country, with ship traffic at sea, and the figures on each side of the United States borders. Run `locate.py` first. Sources are listed at the top of the script
+- `rates.py`, `data/rates.json`, `data/ratesby.json` (the same reports counted by kind in each hexagon, which the page adds up for the kinds picked), `data/border.json`: the three weighted sightings layers, reports against people, against connected people and against the rest of the same country, with ship traffic at sea, and the figures on each side of the United States borders. Run `locate.py` first. Sources are listed at the top of the script
 - `parents.py`: what each entry falls under
 - `official.py`, `data/official.json`: outlines of the countries with official work now. Run it again when a country is added
 - `wargov.py`, `data/wargov.json`: cases in the files published at war.gov from May 2026, written and placed by hand. The command is at the top of the script
