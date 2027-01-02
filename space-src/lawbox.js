@@ -63,7 +63,7 @@ const PIC = (function () {
     else if (p[0] === "law") {
       const x = LAWS[p[1]], lr = (i, t) => '<a href="#" class="rw" data-law="' + i + '"><b>' + esc(LAWS[i].n) + '</b><span>' + esc(t) + '</span></a>';
       const out = x.rel.map((r) => lr(LID[r[0]], "This " + r[1] + " it")), inc = x.in.map((r) => lr(r[0], up(r[1]) + " this"));
-      el.innerHTML = cardHtml(x.kind, LSUB[LFAM[x.fam][2]], x.n, facts([["Year", String(x.y)], ["Status", esc(LW.st[x.st])], ["Made in", esc(x.pl)], ["What it does", esc(LW.effect.find((t) => t[0] === x.e)[1])]]) + '<p>' + esc(x.t) + '</p>' +
+      el.innerHTML = cardHtml(x.kind, LSUB[LFAM[x.fam][2]], x.n, facts([["", String(x.y)], ["", esc(LW.st[x.st])], ["made in", esc(x.pl)], ["what it does:", esc(LW.effect.find((t) => t[0] === x.e)[1].toLowerCase())]]) + '<p>' + esc(x.t) + '</p>' +
         (x.edge ? '<div class="edge"><b>Double-edged</b><p><i>What it protects</i>' + esc(x.edge[0]) + '</p><p><i>The door it opens</i>' + esc(x.edge[1]) + '</p></div>' : '') +
         sect("How it connects to other laws", out.concat(inc.length > 8 ? [] : inc)) + (inc.length > 8 ? '<section><details><summary>' + inc.length + ' laws that refer back to it</summary><div class="rows">' + inc.join("") + '</div></details></section>' : '') +
         sect("Who made it, works under it or lobbied on it", x.by.map((k) => '<a href="#" class="rw" data-lbod="' + k + '"><b>' + esc(LBOD[k].n) + '</b><span>' + esc(up((x.why && x.why[k]) || LW.role.find((r) => r[0] === LBOD[k].r)[1])) + '</span></a>')) +

@@ -55,6 +55,8 @@ Clicking a launch flies the map to zoom 6.8. Hovering over a category button in 
 - `data/more.json` — 210 entries in the kinds added in January 2027, from law firms to trade unions. Letters for `k` are in `INDK` in `build.py`, which turns each into a kind of `kinds.py`
 - `data/nst.json` — bodies added in January 2027 from the New Space Tracker directory (`s` is `N`) and six from the lists of major bodies (`s` is `A`). `k` is a key of `kinds.py`; `x` marks one that no longer operates. Kinds and descriptions were written for this map, not copied
 - `data/lists.json` — bodies added in January 2027 from six more lists. `s` names the list: `P` Space Atlas, `X` SpaceNexus, `B` Space Bandits, `I` members of the International Astronautical Federation, `L` the NewSpace Index table of small launchers, `U` NASA awards on USAspending.gov, `A` single additions. `k` is a key of `kinds.py`. Kinds and descriptions were written for this map, not copied. `counts` holds the figures the Method page uses, including the two test lists (`tests`) behind the estimate for the whole industry: share = found / named, size = organisations on the map / share
+- `data/more2.json` — 5,300 more bodies added in January 2027. `s`: `T` NASA's TechPort, `E` CORDIS, `F` Factories in Space, and two letters beginning with `d` for fourteen national and regional lists (`DIRS` in `build.py` names and links them; `OSRC` in `cards.js` words them on the cards). `y` is the founding year, `city` holds towns put right for older entries, `test` the share of the directories' names that were here before they were added, and `dropped` the bodies left out because no place was known. Descriptions say only what the source says
+- Positions of this round also come from the Overture Maps places file (release 2026-12-16) and national address services; towns from GeoNames. A one-person firm's registered address is never used: the dot stands in the town
 - `cards.js`, `cards.css` — one layout for every card (`cardHtml`, `facts`, `sect`, `foot`), the flight to a place (`snap`, which fetches the destination's tiles while the map is still moving) and the side-by-side drawing of people and bodies that share an address (`SHARE`)
 - Speed: relief tiles are drawn at 512 pixels and imagery at 320, more pictures load at once, and the boxes have no blur
 - `SCOPE` in `build.py` sets each countable part of space law beside the best outside count (United Nations collection, OECD, NASA). The assertions there fail when the list changes, so that the text is checked again
@@ -69,3 +71,11 @@ Clicking a launch flies the map to zoom 6.8. Hovering over a category button in 
 
 - `coverage.py` — the figures in the title box and the Method page. Major: everything named by four outside lists (orbital launch sites, agencies of governments spending 100 million dollars or more, organisations on the launch calendar, holders of NASA's largest contracts). Directory: New Space Tracker. Whole industry: the share of two lists not used to make the map (SatBase and SpaceIDB, satellite firms left out) that was already on it, in `build.py` (`CVF`, `CVN`, `CVA`, `CVT`). If names from a test list are ever added, test on a new list. The build stops if a major body is missing
 - `data/coverage.json` — all 1,816 names in the directory (Creative Commons Attribution 4.0, file of 7 October 2026), each with the body on the map it is ("@" for the spaceport layer) and why: see `why` in the file
+
+## January 2027: entry boxes and points
+
+- Entry boxes: kind and back/forward/close in one line at the top, facts in one line under the name, no story section. Guides and law pages keep their own layout.
+- `ctyText` in `cards.js` writes a country's figures (Moon programmes, budget, treaty) as sentences.
+- `stackAt` and `openList`: where several organisations stand on one point, a click lists them.
+- People have one fixed position, 32 metres from the body they lead (`sharePos`), at every zoom.
+- The place-names switch hides the symbol labels and the raster label layer (`applyNames`). The OpenStreetMap points of interest of the engine are not drawn.
