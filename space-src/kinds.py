@@ -24,7 +24,7 @@ KINDS = [
  ["ga", "Fuel and gas suppliers", "Makers of rocket propellant and industrial gases.", 1],
  ["cn", "Builders and architects", "Firms that design and build launch pads, factories and planned bases.", 1],
  ["gnd", "Control rooms, antennas, training and archives", "Where craft are steered, heard from and tracked, where crews train, and where samples and data are kept.", 2],
- ["re", "Laboratories and observatories", "Research institutes, test laboratories and telescopes.", 2],
+ ["re", "Laboratories and observatories", "Research institutes, test laboratories, telescopes, and the drug and materials firms that experiment in orbit.", 2],
  ["un", "Universities", "Universities known for teaching or research in spaceflight.", 2],
  ["fi", "Money, insurance and analysts", "Funds, insurers, research councils and consultants.", 3],
  ["la", "Law firms", "Firms with lawyers who work on space.", 3],

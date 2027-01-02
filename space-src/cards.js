@@ -5,7 +5,7 @@ const facts = (l) => { l = l.filter((x) => x && x[1] !== "" && x[1] != null); re
 const sect = (t, rows) => rows.length ? '<section><h4>' + esc(t) + '</h4><div class="rows">' + rows.join("") + '</div></section>' : "";
 const prow = (k, how) => { const p = PBY[k]; return p ? '<a href="#" class="rw" data-pl="' + k + '"><b><i class="sw dot' + (p.t === "ppl" ? " pr" : "") + '" style="background:' + typeCol(p.t) + '"></i>' + esc(p.n) + '</b><span>' + esc(how || "") + '</span></a>' : ""; };
 const ctyA = (c) => CTY[c] ? '<a href="#" data-cty="' + esc(c) + '">' + esc(c) + '</a>' : esc(c || "");
-const PRECN = { b: "At the building or site", s: "On its street", t: "In the town. The exact address was not confirmed." };
+const PRECN = { b: "At the building or site", s: "On its street", t: "In the town. The exact address was not confirmed.", c: "Only the country is known. The dot is at the capital." };
 const foot = (src, prec) => '<footer><span>' + src + '</span>' + (prec ? '<span>' + esc(prec) + '</span>' : '') + '</footer>';
 const cardHtml = (kick, col, title, body) => '<article class="cd"><div class="ck">' + (col ? '<i class="sw dot" style="background:' + col + '"></i>' : '') + esc(kick) + '</div><h3>' + esc(title) + '</h3>' + body + '</article>';
 const upc = (s) => s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
@@ -26,12 +26,12 @@ function openPlayer(k, fly) {
   map.setFilter("players-hi", ["in", ["get", "k"], ["literal", [p.k]]]);
   if (fly) snap([p.lng, p.lat], p.prec === "t" ? 9.5 : 12.5, $("#det"));
 }
-const OSRC = { J: "Jane\u2019s Space Systems and Industry 2010\u20132011", W: "Wikidata", A: "" };
+const OSRC = { J: "Jane\u2019s Space Systems and Industry 2010\u20132011", W: "Wikidata", N: "New Space Tracker", A: "" };
 function openOrg(i, fly) {   // the card of one of the small dots
   const p = D.pts[i]; if (!p) return; const g = TYPES[p[6]], lk = p[10] ? '<a href="' + esc(p[10]) + '" target="_blank" rel="noopener">' + esc(host(p[10])) + '</a>' : "";
   show(cardHtml(g[1], orgCol(p[6]), p[2], facts([["Place", esc(p[8] || "")], ["Country", ctyA(p[5])], ["Founded", p[7] ? String(p[7]) : ""]]) + (p[4] ? '<p>' + esc(stop(upc(p[4]))) + '</p>' : '') +
     foot((OSRC[p[9]] ? "Listed in " + OSRC[p[9]] + (lk ? " \u00b7 " + lk : "") : "Source: " + lk) + (p[9] === "J" ? "<br>Names and owners may have changed since that directory was printed." : ""), PRECN[p[11]])), ["o", i]);
-  if (fly) snap([p[0], p[1]], p[11] === "t" ? 9.5 : 12.5, $("#det"));
+  if (fly) snap([p[0], p[1]], p[11] === "c" ? 5 : p[11] === "t" ? 9.5 : 12.5, $("#det"));
 }
 function openPort(i, fly) {
   const p = PORTS[i]; if (!p) return; const nx = portNext(p), yr = (p.dates || "").replace(/-/g, "\u2013").replace(/\u2013$/, "\u2013 today");
