@@ -3,15 +3,16 @@
 Each list gives the number of bodies it names that belong on this map, and those the map does not hold yet.
 A body leaves the missing list when it is added, or when a search finds no source beyond its name (then it goes to NOSOURCE)."""
 LISTS = {
- 'List of UFO organisations, en-academic (2010)': (120, 'Ufosiana; PSUFOI; Stalker; Uran; VAUFON; AIPUFO; UFOS (Russia); UFOKOSMOS; BUFON; KPUFO; SUFOR; URSA; UFOSIG; UWN; Radiokunst; Skywatch; Zetetic; Centro Ufologico Taranto; USAC; Programme for UFO Study; RUFON; CIFE; PRUFO; HUFOS; BUFOS; Ufologi; ASEPI; Maryland team; UFO Sightings Report; UFOHQ; UFORNA; UFOSS; UNIFA; Infa; AUP; UFOESA'),
+ 'List of UFO organisations, en-academic (2010)': (120, 'Ufosiana; PSUFOI; VAUFON; UFOS (Russia); UFOKOSMOS; URSA; UWN; Radiokunst; Skywatch; Ufologi; UFO Sightings Report; UFOHQ; UFORNA; UFOSS'),
  'EuroUFO, participating organisations': (21, ''),
  'Live UFO Sightings, list of organisations': (17, ''),
  'Disclosdex, organisations': (57, 'UAP Disclosure Network; DARPA'),
- 'UAP News Center, organisations missing from the other lists': (18, 'UAP Media UK; Korean UAP Research Network; Sky Sightings NI; Emergent Phenomenology Research Consortium'),
+ 'UAP News Center, organisations missing from the other lists': (18, 'Korean UAP Research Network; Sky Sightings NI; Emergent Phenomenology Research Consortium'),
 }
-# searched in rounds nine and ten (January 2027), some of them several to a search, and nothing was found that describes the body. The Emergent Phenomenology consortium was found, but does not study UFOs.
-# DARPA was found too, but no source for UFO work of its own.
-NOSOURCE = 'Ufosiana; PSUFOI; Stalker; Uran; VAUFON; AIPUFO; UFOS (Russia); UFOKOSMOS; BUFON; KPUFO; SUFOR; URSA; UFOSIG; UWN; Radiokunst; Skywatch; Zetetic; Centro Ufologico Taranto; USAC; Programme for UFO Study; RUFON; CIFE; PRUFO; HUFOS; BUFOS; Ufologi; ASEPI; Maryland team; UFO Sightings Report; UFOHQ; UFORNA; UFOSS; UNIFA; Infa; AUP; UFOESA; UAP Disclosure Network; DARPA; UAP Media UK; Korean UAP Research Network; Sky Sightings NI; Emergent Phenomenology Research Consortium'.split("; ")
+# searched again one at a time on 2 January 2027. 21 of the 42 names left after round ten could then be described (entries_sixth.py) and
+# two were on the map under another name: SUFOR is the Finnish association (fufora) and UFOSIG is GEIPAN.
+# Four of those below were found and do not belong here: URSA, DARPA, the Emergent Phenomenology consortium and the UAP Disclosure Network do no UFO research of their own.
+NOSOURCE = 'Ufosiana; PSUFOI; VAUFON; UFOS (Russia); UFOKOSMOS; URSA; UWN; Radiokunst; Skywatch; Ufologi; UFO Sightings Report; UFOHQ; UFORNA; UFOSS; UAP Disclosure Network; DARPA; Korean UAP Research Network; Sky Sightings NI; Emergent Phenomenology Research Consortium'.split("; ")
 if __name__ == "__main__":
     T = N = G = 0; S = set(NOSOURCE)
     for n, (t, m) in LISTS.items():
