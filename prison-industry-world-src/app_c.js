@@ -138,6 +138,7 @@ function pass(r) {
   if (S.q && r.lc.indexOf(S.q) < 0) return false;
   return true;
 }
+S.how = false;
 let SHOWN = R.slice();
 const colOf = (r) => S.colour === "source" ? srcCol(mainSrc(r)) : S.colour === "harm" ? harmCol(r.h) : S.colour === "zs" ? zCol(zOf(r)) : S.colour === "us" ? uCol(uOf(r)) : S.colour === "tier" ? tierCol(r.t) : secCol(r.sec[0]);
 const swatchOf = (r) => S.colour === "source" ? srcCol(mainSrc(r), 1) : S.colour === "harm" ? harmCol(r.h, 1) : S.colour === "zs" ? zCol(zOf(r), 1) : S.colour === "us" ? uCol(uOf(r), 1) : S.colour === "tier" ? tierCol(r.t, 1) : secSw(r.sec[0]);
@@ -395,6 +396,7 @@ function buildList() {
   const m = $("#moreBtn"); if (m) m.onclick = () => { S.limit += 300; buildList(); };
 }
 document.addEventListener("click", (e) => {
+  const mo = e.target.closest && e.target.closest("[data-more]"); if (mo) { e.preventDefault(); mo.nextElementSibling.hidden = false; mo.remove(); return; }
   const c = e.target.closest && e.target.closest("[data-co]"); if (c) { e.preventDefault(); const r = R[+c.dataset.co]; openCo(r.k); fly([r.x, r.y], ZOOM_LO[r.lo] || (r.lo === "state" ? 5.5 : 4.5)); return; }
   const f = e.target.closest && e.target.closest("[data-fac]"); if (f) { e.preventDefault(); openFac(+f.dataset.fac); fly([FAC[+f.dataset.fac].x, FAC[+f.dataset.fac].y], 9); return; }
   const m = e.target.closest && e.target.closest("[data-ess]"); if (m) { e.preventDefault(); openEssay(m.dataset.ess); }
@@ -481,7 +483,6 @@ function srcHtml(v) {
     return esc(CORR[p] || p);
   }).join("; ");
 }
-function refChips(arr) { return '<div class="chips">' + arr.map((x) => x[0] >= 0 ? '<span data-co="' + x[0] + '">' + esc(x[1]) + "</span>" : '<span class="nolink" data-tip="Named by Worth Rises but not a record of its own in the database.">' + esc(x[1]) + "</span>").join("") + "</div>"; }
 /* every box: move by its top bar, resize from any corner */
 function freeze(el) {
   if (el.classList.contains("moved")) return;
@@ -494,13 +495,13 @@ function boxify(el) {
   const grip = el.querySelector(":scope > .grip");
   ["nw", "ne", "sw", "se"].forEach((c) => { const h = document.createElement("div"); h.className = "rz rz-" + c; h.dataset.c = c; el.appendChild(h); });
   let mode = null, sx, sy, r0;
-  const down = (e, m) => { if (e.button) return; freeze(el); mode = m; sx = e.clientX; sy = e.clientY; r0 = el.getBoundingClientRect(); el.classList.add("acting"); e.preventDefault(); e.stopPropagation(); };
+  const down = (e, m) => { if (e.button) return; freeze(el); if (el.id === "det" && m !== "move") el.dataset.sized = 1; mode = m; sx = e.clientX; sy = e.clientY; r0 = el.getBoundingClientRect(); el.classList.add("acting"); e.preventDefault(); e.stopPropagation(); };
   if (grip) grip.addEventListener("pointerdown", (e) => down(e, "move"));
   el.querySelectorAll(":scope > .rz").forEach((h) => h.addEventListener("pointerdown", (e) => down(e, h.dataset.c)));
   document.addEventListener("pointermove", (e) => {
     if (!mode) return;
     const dx = e.clientX - sx, dy = e.clientY - sy, MW = 200, MH = 70;
-    if (mode === "move") { el.style.left = Math.min(innerWidth - 60, Math.max(-r0.width + 60, r0.left + dx)) + "px"; el.style.top = Math.min(innerHeight - 30, Math.max(0, r0.top + dy)) + "px"; fitBoxes(); return; }
+    if (mode === "move") { el.style.left = Math.min(innerWidth - 60, Math.max(-r0.width + 60, r0.left + dx)) + "px"; el.style.top = Math.min(innerHeight - 30, Math.max(0, r0.top + dy)) + "px"; if (el.id === "det") fitDet(); fitBoxes(); return; }
     let L = r0.left, T = r0.top, W = r0.width, H = r0.height;
     if (mode.indexOf("e") >= 0) W = Math.max(MW, r0.width + dx);
     if (mode.indexOf("w") >= 0) { W = Math.max(MW, r0.width - dx); L = r0.right - W; }
@@ -531,7 +532,9 @@ function boxes() {
   fitBoxes(); addEventListener("resize", fitBoxes);
   try { new ResizeObserver(fitBoxes).observe($("#rcol")); new ResizeObserver(fitBoxes).observe($("#lib")); } catch (e) {}
 }
-function showDet(html) { const d = $("#det"); $("#detBody").innerHTML = html; d.classList.add("open"); $("#detBody").scrollTop = 0; }
+// the box is as tall as its entry needs, unless the reader has resized it
+function fitDet() { const d = $("#det"); if (!d.classList.contains("moved") || d.dataset.sized) return; d.style.height = "auto"; d.style.maxHeight = Math.max(160, innerHeight - Math.max(0, parseFloat(d.style.top) || 0) - 12) + "px"; }
+function showDet(html, wide) { const d = $("#det"); $("#detBody").className = "scroll bx"; $("#detBody").innerHTML = html; d.classList.toggle("wide", !!wide); d.classList.add("open"); $("#detBody").scrollTop = 0; fitDet(); const w = $("#howBox"); if (w) { w.open = S.how; w.ontoggle = () => { S.how = w.open; }; } }
 function closeDet() { const d = $("#det"); d.classList.remove("open"); S.region = null; setSel(null, null); hiRegion(null); }
 $("#detX").onclick = closeDet;
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") { if ($(".page.open")) document.querySelectorAll(".page").forEach((p) => p.classList.remove("open")); else closeDet(); } });
@@ -540,7 +543,25 @@ const LOC = { street: "placed at its street address", zip: "placed at its ZIP co
   state: "no address found, so the ring is placed somewhere in its state, not at the company", country: "no address in the records, so the ring is placed somewhere in its country, not at the company",
   none: "headquarters not recorded; shown in the labelled block in the Atlantic" };
 const ADS = { website: "the company's own website", SEC: "its filings with the U.S. Securities and Exchange Commission", correction: "a correction added by hand" };
-function facRow(f, role) { return '<div class="fi" data-fac="' + f.id + '">' + DIA(facCol(f)) + '<span class="nm">' + esc(f.n) + (role ? '<br><span class="mute" style="font-size:11.5px">' + esc(role) + "</span>" : "") + '</span><span class="v">' + esc(CN[f.cc] || f.cc) + "</span></div>"; }
+const row = (attr, main, sub, right) => "<div" + (attr ? " " + attr : "") + '><span class="t">' + main + (sub ? "<small>" + sub + "</small>" : "") + "</span>" + (right ? '<span class="r">' + right + "</span>" : "") + "</div>";
+const H4 = (t, n) => "<h4>" + t + (n ? "<span>" + n + "</span>" : "") + "</h4>";
+// a list of names in running text; a long one opens on a click
+const inl = (arr, n) => arr.length <= n + 2 ? arr.join(", ") : arr.slice(0, n).join(", ") + ', <a href="#" data-more="1" class="mute">and ' + fmt(arr.length - n) + " more</a><span hidden>" + arr.slice(n).join(", ") + "</span>";
+const refs = (arr) => inl(arr.map((x) => x[0] >= 0 ? '<a href="#" data-co="' + x[0] + '">' + esc(x[1]) + "</a>" : '<span data-tip="Named by Worth Rises but not a record of its own in the database.">' + esc(x[1]) + "</span>"), 8);
+// facts: [label, html, full width]. Short ones sit in pairs, and a short one left without a neighbour takes the whole line.
+function facts(list) {
+  let open = -1; list.forEach((x, i) => { if (x[2]) { if (open >= 0) list[open][2] = 1; open = -1; } else open = open >= 0 ? -1 : i; }); if (open >= 0) list[open][2] = 1;
+  return list.length ? '<dl class="facts">' + list.map((x) => "<div" + (x[2] ? ' class="full"' : "") + "><dt>" + x[0] + "</dt><dd>" + x[1] + "</dd></div>").join("") + "</dl>" : "";
+}
+function mark(label, tipT, v, c, word, parts) {
+  return '<div><span class="l"><span data-tip="' + esc(tipT) + '">' + label + "</span>" + (v ? "<b>" + v + "</b>" : '<b class="no">\u2013</b>') + "</span>" + '<span class="p">' + parts.map(([l, x]) => '<i data-tip="' + esc(l + ": " + (x ? x + " out of 5" : "not known")) + '" style="--w:' + ((x || 0) * 20) + "%;--c:" + c + '"></i>').join("") + '</span><span class="w">' + word + "</span></div>";
+}
+function marks(r) {
+  const w = r.w, z = r.z, u = r.u || [3, 1, 1, 1], hs = w && w.hs || []; let h = '<div class="marks">';
+  if (w) h += mark("Harm", "How much harm Worth Rises ties to the company, from 3 to 15. Each bar is one part, from 1 to 5, and higher is worse. Above 10, Worth Rises asks investors to sell.", w.h, harmCol(w.h || 0, 1), w.h ? (w.h > 10 ? "divestment target" : "not for divestment") : "not scored", [["How serious the harm is", hs[0]], ["How responsible the company is", hs[1]], ["How it answers campaigners", hs[2]]]);
+  h += mark("Size", Z_TIP, z ? z[0] : 0, zCol(z ? z[0] : 0, 1), z ? ZB[zBand(z[0]) + 1][0].split(" \u00b7 ")[1] : "no figures found", [["Yearly revenue", z && z[1]], ["Number of staff", z && z[2]]]);
+  return h + mark("Influence", U_TIP, u[0], uCol(u[0], 1), ["nothing found", "very little", "little", "some", "considerable", "high", "very high"][uBand(u[0]) + 1], [["Lobbying and political money", u[1]], ["Ownership ties", u[2]], ["Business with governments", u[3]]]) + "</div>";
+}
 const FLAGT = { micro: "a micro company (under 10 staff)", small: "a small company (under 50 staff)", medium: "a medium-sized company (50 to 249 staff)", sme: "a small or medium-sized company (under 250 staff), without saying which", large: "larger than medium-sized (250 staff or more)" };
 const XL = (u, t) => '<a href="' + u + '" target="_blank" rel="noopener">' + t + "</a>";
 // where a size figure came from, by source code
@@ -548,36 +569,30 @@ const ZSRC = {
   RO: () => "its accounts at Romania's finance ministry", FR: (d) => XL("https://annuaire-entreprises.data.gouv.fr/entreprise/" + d, "France's company directory"), CZ: (d) => XL("https://ares.gov.cz/ekonomicke-subjekty?ico=" + d, "the Czech business register"), NO: (d) => XL("https://virksomhet.brreg.no/nb/oppslag/enheter/" + d, "Norway's business register"),
   CB: () => XL("https://open.canada.ca/data/en/dataset/4fe645a1-ffcd-40c1-9385-2c771be956a4", "the Canadian government's supplier records"), QC: () => "Quebec's business register, which counts staff in Quebec only", OD: () => "Statistics Canada's Open Database of Businesses, which may count one site only", VA: () => "the City of Vancouver's business licences, which may count one site only", CR: () => "its yearly charity return to the Canada Revenue Agency",
   55: () => "its benefit-plan report to the U.S. Department of Labor, which counts people in the plan", PP: () => "its U.S. pandemic payroll loan, which could cover no more than 500 jobs for most firms", IR: () => "its nonprofit return to the U.S. Internal Revenue Service", GP: () => XL("https://gender-pay-gap.service.gov.uk/", "the UK's gender pay gap reports"), WG: () => XL("https://www.wgea.gov.au/data-statistics/data-explorer", "Australia's employer gender pay gap reports") };
-const bars = (rows, c) => '<div class="bars">' + rows.map(([l, v]) => '<span class="mute">' + l + '</span><span class="bar"><i style="width:' + (v / 5 * 100) + "%;background:" + c + '"></i></span><span>' + v + " / 5</span>").join("") + "</div>";
 function sizeBlock(r) {
-  const z = r.z, w = r.w || {}; let h = '<div class="hp-h">Size score' + " " + QM(Z_TIP) + "</div>";
-  if (!z) return h + '<p class="m">Not scored. No revenue, staff number or size label was found for this company.</p>';
-  const c = zCol(z[0], 1);
-  h += '<div class="score"><b style="color:' + c + '">' + z[0] + '</b><span class="mute">out of 15, ' + ZB[zBand(z[0]) + 1][0].split(" · ")[1] + "</span></div>";
-  const b = []; if (z[1]) b.push(["Yearly revenue", z[1]]); if (z[2]) b.push(["Number of staff", z[2]]);
-  if (b.length) h += bars(b, c);
+  const z = r.z, w = r.w || {}; let h = "";
+  if (!z) return "<p>No revenue, staff number or size label was found.</p>";
   const zx = z[3] === "WR" && z[4] && typeof z[4] === "object" ? z[4] : null;
   if (zx) {
     const ig = zx.ig || [], rv = w.rv ? "revenue of " + usd(w.rv) + (w.ry ? " (" + esc(w.ry) + ")" : "") : "", em = w.em ? fmt(w.em) + " staff" : "";
-    h += '<p class="m">Worth Rises records ' + [rv, em].filter(Boolean).join(" and ") + "." + (ig.length ? " " + (ig.length > 1 ? "Those figures cannot be right for a company this size" : ig[0] === "em" ? "The staff number does not fit the revenue" : "The revenue does not fit the staff number") + ", so the score leaves " + (ig.length > 1 ? "them" : "it") + " out." : "") + (zx.fl ? " Its U.S. federal contracts alone bring in more than that revenue figure, so their yearly value is used instead." : "") + "</p>";
+    h += '<p>Worth Rises records ' + [rv, em].filter(Boolean).join(" and ") + "." + (ig.length ? " " + (ig.length > 1 ? "Those figures cannot be right for a company this size" : ig[0] === "em" ? "The staff number does not fit the revenue" : "The revenue does not fit the staff number") + ", so the score leaves " + (ig.length > 1 ? "them" : "it") + " out." : "") + (zx.fl ? " Its U.S. federal contracts alone bring in more than that revenue figure, so their yearly value is used instead." : "") + "</p>";
   }
-  else if (z[3] === "WR") h += '<p class="m">' + (z[1] && z[2] ? "Revenue of " + usd(w.rv) + (w.ry ? " (" + esc(w.ry) + ")" : "") + " and " + fmt(w.em) + " staff, as Worth Rises records them." : z[1] ? "Revenue of " + usd(w.rv) + (w.ry ? " (" + esc(w.ry) + ")" : "") + ", as Worth Rises records it. No staff number is recorded, so the score rests on revenue alone." : fmt(w.em) + " staff, as Worth Rises records them. No revenue is recorded, so the score rests on staff alone.") + "</p>";
-  else if (z[3] === "WD") h += '<p class="m">' + fmt(z[4]) + " staff, from " + XL("https://www.wikidata.org/wiki/" + z[5], "Wikidata") + ", matched by name and country. The score rests on staff alone.</p>";
-  else if (z[3] === "FL") h += '<p class="m">A rough score. No figures were found, but ' + (z[5] > 1 ? "its contract records describe" : "its contract record describes") + " it as " + FLAGT[z[4]] + ".</p>";
-  else if (z[3] === "CH") h += '<p class="m">A rough score. At the ' + XL("https://find-and-update.company-information.service.gov.uk/company/" + z[5], "UK company register") + (z[4] === "full" ? " it files full or group accounts, which small companies are not obliged to do, so it is scored as medium-sized." : " it files the accounts allowed for a " + z[4] + " company.") + "</p>";
-  else if (z[3] === "SB") h += '<p class="m">A rough score. U.S. federal contract records ' + (z[4] === "small" ? "mark it as a small business, a limit that differs by industry." : "mark it as too big to count as a small business for its industry.") + " (" + XL("https://www.usaspending.gov/recipient/" + esc(z[5]) + "/latest", "USAspending.gov") + ")</p>";
-  else if (z[3] === "LG") h += '<p class="m">A rough score. ' + (z[5] ? "Worth Rises records it as part of " + esc(z[4]) + ", a large company, so it is scored as large by the EU's definition (250 staff or more)." : "It is, or belongs to, a large group (" + esc(z[4]) + "), so it is scored as large by the EU's definition (250 staff or more). The group was recognised by name, not looked up in a register.") + "</p>";
-  else if (z[3] === "PC") h += '<p class="m">A rough score. No figures were found, but its ' + { f: "U.S. federal", ca: "Canadian federal", a: "Australian federal" }[z[4]] + " contracts alone bring in at least " + usd(z[1] > 2 ? 100 : 10) + " a year. It may be bigger.</p>";
-  else if (z[3] === "WB") h += '<p class="m">' + [z[5] ? "Revenue of about " + usd(z[5]) : "", z[4] ? esc(z[4]) + " staff" : ""].filter(Boolean).join(" and ") + (z[6] ? " (" + esc(z[6]) + ")" : "") + ", from " + XL(esc(z[7]), esc(z[8])) + "." + (z[1] && z[2] ? "" : z[1] ? " The score rests on revenue alone." : " The score rests on staff alone.") + "</p>";
-  else if (z[3] === "S2") h += '<p class="m">A rough score. It files a report under Canada\'s supply chain law, which covers companies meeting two of three tests: 250 staff, C$40 million in revenue, C$20 million in assets.</p>';
-  else if (z[3] === "PE") h += '<p class="m">A rough score. ' + (z[4] === "p" ? "The contract is in one person's name, so it is scored as a one-person business." : "The name is that of one doctor or other professional, so it is scored as a one-person practice.") + "</p>";
-  else if (ZSRC[z[3]]) h += '<p class="m">' + [z[5] ? "Revenue of about " + usd(z[5]) : "", z[4] ? esc(z[4]) + (/staff|self/.test(z[4]) ? "" : " staff") : ""].filter(Boolean).join(" and ") + (z[6] ? " (" + esc(z[6]) + ")" : "") + ", from " + ZSRC[z[3]](esc(z[7])) + "." + (z[1] && z[2] ? "" : z[1] ? " The score rests on revenue alone." : " The score rests on staff alone.") + "</p>";
+  else if (z[3] === "WR") h += '<p>' + (z[1] && z[2] ? "Revenue of " + usd(w.rv) + (w.ry ? " (" + esc(w.ry) + ")" : "") + " and " + fmt(w.em) + " staff, as Worth Rises records them." : z[1] ? "Revenue of " + usd(w.rv) + (w.ry ? " (" + esc(w.ry) + ")" : "") + ", as Worth Rises records it. No staff number is recorded, so the score rests on revenue alone." : fmt(w.em) + " staff, as Worth Rises records them. No revenue is recorded, so the score rests on staff alone.") + "</p>";
+  else if (z[3] === "WD") h += '<p>' + fmt(z[4]) + " staff, from " + XL("https://www.wikidata.org/wiki/" + z[5], "Wikidata") + ", matched by name and country. The score rests on staff alone.</p>";
+  else if (z[3] === "FL") h += '<p>A rough score. No figures were found, but ' + (z[5] > 1 ? "its contract records describe" : "its contract record describes") + " it as " + FLAGT[z[4]] + ".</p>";
+  else if (z[3] === "CH") h += '<p>A rough score. At the ' + XL("https://find-and-update.company-information.service.gov.uk/company/" + z[5], "UK company register") + (z[4] === "full" ? " it files full or group accounts, which small companies are not obliged to do, so it is scored as medium-sized." : " it files the accounts allowed for a " + z[4] + " company.") + "</p>";
+  else if (z[3] === "SB") h += '<p>A rough score. U.S. federal contract records ' + (z[4] === "small" ? "mark it as a small business, a limit that differs by industry." : "mark it as too big to count as a small business for its industry.") + " (" + XL("https://www.usaspending.gov/recipient/" + esc(z[5]) + "/latest", "USAspending.gov") + ")</p>";
+  else if (z[3] === "LG") h += '<p>A rough score. ' + (z[5] ? "Worth Rises records it as part of " + esc(z[4]) + ", a large company, so it is scored as large by the EU's definition (250 staff or more)." : "It is, or belongs to, a large group (" + esc(z[4]) + "), so it is scored as large by the EU's definition (250 staff or more). The group was recognised by name, not looked up in a register.") + "</p>";
+  else if (z[3] === "PC") h += '<p>A rough score. No figures were found, but its ' + { f: "U.S. federal", ca: "Canadian federal", a: "Australian federal" }[z[4]] + " contracts alone bring in at least " + usd(z[1] > 2 ? 100 : 10) + " a year. It may be bigger.</p>";
+  else if (z[3] === "WB") h += '<p>' + [z[5] ? "Revenue of about " + usd(z[5]) : "", z[4] ? esc(z[4]) + " staff" : ""].filter(Boolean).join(" and ") + (z[6] ? " (" + esc(z[6]) + ")" : "") + ", from " + XL(esc(z[7]), esc(z[8])) + "." + (z[1] && z[2] ? "" : z[1] ? " The score rests on revenue alone." : " The score rests on staff alone.") + "</p>";
+  else if (z[3] === "S2") h += '<p>A rough score. It files a report under Canada\'s supply chain law, which covers companies meeting two of three tests: 250 staff, C$40 million in revenue, C$20 million in assets.</p>';
+  else if (z[3] === "PE") h += '<p>A rough score. ' + (z[4] === "p" ? "The contract is in one person's name, so it is scored as a one-person business." : "The name is that of one doctor or other professional, so it is scored as a one-person practice.") + "</p>";
+  else if (ZSRC[z[3]]) h += '<p>' + [z[5] ? "Revenue of about " + usd(z[5]) : "", z[4] ? esc(z[4]) + (/staff|self/.test(z[4]) ? "" : " staff") : ""].filter(Boolean).join(" and ") + (z[6] ? " (" + esc(z[6]) + ")" : "") + ", from " + ZSRC[z[3]](esc(z[7])) + "." + (z[1] && z[2] ? "" : z[1] ? " The score rests on revenue alone." : " The score rests on staff alone.") + "</p>";
   return h;
 }
 function inflBlock(r) {
-  const u = r.u || [3, 1, 1, 1, {}], d = u[4] || {}, c = uCol(u[0], 1), ev = [], eur = (v) => "\u20ac" + fmt(v);
-  let h = '<div class="hp-h">Influence score' + " " + QM(U_TIP) + "</div>" + '<div class="score"><b style="color:' + c + '">' + u[0] + '</b><span class="mute">out of 15' + (u[0] === 3 ? ", nothing found in the records searched" : "") + "</span></div>" +
-    bars([["Lobbying and political money", u[1]], ["Ownership ties", u[2]], ["Business with governments", u[3]]], c);
+  const u = r.u || [3, 1, 1, 1, {}], d = u[4] || {}, ev = [], eur = (v) => "\u20ac" + fmt(v);
+  let h = "";
   if (d.l != null) ev.push((d.l ? "$" + fmt(d.l) + " reported spent on" : "Registered for, with no spending reported,") + " U.S. federal lobbying, October 2025 to September 2026 (" + XL("https://lda.gov/filings/public/filing/search/?client=" + encodeURIComponent(d.c), "look up the filings") + ", then press Search Reports).");
   if (d.cs != null) ev.push((d.cs ? "$" + fmt(d.cs) + " reported spent" : "Registered, with no spending reported,") + " lobbying the state of California in the same year (" + XL("https://cal-access.sos.ca.gov/Lobbying/Employers/Detail.aspx?id=" + esc(d.csi), "filings") + ").");
   if (d.wa != null) ev.push((d.wa ? "$" + fmt(d.wa) + " reported spent in a year" : "Registered, with no spending reported,") + " lobbying Washington State.");
@@ -596,73 +611,64 @@ function inflBlock(r) {
   if (d.r) ev.push("Runs, built or financed a prison or detention centre.");
   if (d.b) ev.push("Sells to " + (d.b >= 25 ? "at least 25" : d.b) + " different prison or detention services in the contract records.");
   if (!r.w && u[0] === 4 && u[3] === 2 && !d.b && !d.t && !(d.ca && d.ca[0]) && !d.a) ev.push("Sells to a prison or detention service. Nothing else was found.");
-  if (ev.length) h += '<ul class="evl">' + ev.map((x) => "<li>" + x + "</li>").join("") + "</ul>";
-  if (!r.w) h += '<p class="m">Few countries outside the U.S. publish what companies spend on lobbying, so this score can run low.</p>';
+  h += ev.map((x) => "<p>" + x + "</p>").join("") || "<p>Nothing was found in the records searched.</p>";
+  if (!r.w) h += '<p class="mute">Few countries outside the U.S. publish what companies spend on lobbying, so this score can run low.</p>';
   return h;
 }
 function openCo(k) {
   const r = R[k], w = r.w; S.region = null; setSel(k, null); hiRegion(null);
-  const place = [r.ci, r.st, r.cc === "US" && r.st ? "" : CN[r.cc] || r.cc].filter(Boolean).join(", ") || "Headquarters not recorded";
-  let h = '<div class="hp-k">' + esc(r.sec.map((i) => SECT[i]).join(" · ")) + "</div><h3>" + esc(r.n) + "</h3>" + (r.n2 ? '<div class="hp-sub" style="margin-top:-2px">In the contract records as ' + esc(r.n2) + "</div>" : "") +
-    '<div class="hp-sub">' + esc(place) + (w && w.fy ? " · founded " + esc(w.fy) : "") + (w && w.em ? " · " + fmt(w.em) + " employees" : "") + "</div>";
-  if (w && w.ad) h += '<div class="hp-sub" style="margin-top:-4px">' + esc([w.ad[0], w.ad[1], w.ad[2] + " " + w.ad[3]].filter((x) => x && x.trim()).join(", ")) + ' <span class="mute">· from ' + (/^https?:/.test(w.ad[5]) ? '<a href="' + esc(w.ad[5]) + '" target="_blank" rel="noopener">' + ADS[w.ad[4]] + "</a>" : ADS[w.ad[4]]) + (w.ad[6] === "zip" ? ", placed at its ZIP code" : "") + "</span></div>";
-  else h += '<div class="hp-sub" style="margin-top:-4px"><span class="mute">' + esc(LOC[r.lo] || "") + "</span></div>";
-  const fl = r.s.map((s) => '<span class="flag' + (s === "OP" ? " hot" : "") + '" data-tip="' + esc(SRC[s][1]) + '">' + esc(SRC[s][0]) + "</span>");
-  if (r.g) fl.push('<span class="flag" data-tip="Grouped by name with other companies of the same multinational on this map.">' + esc(r.g) + " group</span>");
+  const place = [r.ci, r.st, r.cc === "US" && r.st ? "" : CN[r.cc] || r.cc].filter(Boolean).join(", ");
+  let h = "<h3>" + esc(r.n) + "</h3>" + '<p class="sub">' + inl(r.sec.map((i) => esc(SECT[i])), 3) + "</p>";
+  if (r.n2) h += '<p class="sub">In the contract records as ' + esc(r.n2) + "</p>";
+  if (w && w.ad) h += '<p class="sub">' + esc([w.ad[0], w.ad[1], w.ad[2] + " " + w.ad[3]].filter((x) => x && x.trim()).join(", ")) + " (" + (/^https?:/.test(w.ad[5]) ? '<a href="' + esc(w.ad[5]) + '" target="_blank" rel="noopener" data-tip="From ' + esc(ADS[w.ad[4]]) + '">source</a>' : "from " + ADS[w.ad[4]]) + (w.ad[6] === "zip" ? ", placed at its ZIP code" : "") + ")</p>";
+  else h += '<p class="sub">' + (place ? '<span data-tip="' + esc((LOC[r.lo] || "").replace(/^./, (c) => c.toUpperCase())) + '.">' + esc(place) + "</span>" + (r.ring ? " (no address found)" : "") : "Headquarters not recorded") + "</p>";
+  const fl = [], tag = (t, tipT, hot) => fl.push("<span" + (hot ? ' class="hot"' : "") + (tipT ? ' data-tip="' + esc(tipT) + '"' : "") + ">" + t + "</span>");
   if (w) {
-    if (!w.ac) fl.push('<span class="flag dim">No longer active</span>');
-    if (w.dv) fl.push('<span class="flag hot" data-tip="Harm score above 10. Worth Rises recommends investors sell their shares.">Divestment target</span>');
-    if (w.lb) fl.push('<span class="flag hot" data-tip="Uses the work of incarcerated people, or sells goods they made.">Prison labour</span>');
-    if (w.dt) fl.push('<span class="flag hot" data-tip="Holds contracts tied to U.S. immigration detention.">Immigration detention</span>');
-    if (w.ro) fl.push('<span class="flag" data-tip="Worth Rises\' flag \'Prison Industry Revenue Only\'.">Prison industry revenue only</span>');
+    if (!w.ac) tag("No longer active");
+    if (w.dv && !w.h) tag("Divestment target", "Harm score above 10. Worth Rises recommends investors sell their shares.", 1);
+    if (w.lb) tag("Prison labour", "Uses the work of incarcerated people, or sells goods they made.", 1);
+    if (w.dt) tag("Immigration detention", "Holds contracts tied to U.S. immigration detention.", 1);
+    if (w.ro) tag("Prison industry revenue only", "Worth Rises' flag 'Prison Industry Revenue Only'.");
   }
-  h += '<div class="flags">' + fl.join("") + "</div>";
+  if (fl.length) h += '<p class="tags">' + fl.join("") + "</p>";
+  if (w && w.no) h += "<p>" + esc(w.no) + "</p>";
+  h += marks(r);
+  // facts
+  const kv = [];
   if (w) {
-    h += '<div class="hp-h">Harm score</div>';
-    if (w.h) {
-      const c = harmCol(w.h, 1), parts = w.hs || [];
-      h += '<div class="score"><b style="color:' + c + '">' + w.h + '</b><span class="mute">out of 15' + (w.h > 10 ? ", above the line of 10 where Worth Rises calls for divestment" : ", at or below the divestment line of 10") + "</span></div>";
-      if (parts.length) h += '<div class="bars">' + [["How serious the harm is", parts[0]], ["How responsible the company is", parts[1]], ["How it answers campaigners", parts[2]]].map(([l, v]) => '<span class="mute">' + l + '</span><span class="bar"><i style="width:' + (v / 5 * 100) + "%;background:" + c + '"></i></span><span>' + v + " / 5</span>").join("") + "</div>";
-      h += '<p class="m">Each part runs from 1 to 5. Higher is worse on every part. Worth Rises adapted the scoring from the American Friends Service Committee\'s Investigate project and calls it subjective.</p>';
-    } else h += '<p class="m">Worth Rises has not scored this company. Of the ' + fmt(TOT.wr) + " companies in its database, " + fmt(cnt((x) => x.w && !x.w.h)) + " have no score, mostly small private firms.</p>";
-    h += sizeBlock(r) + inflBlock(r);
-    if (r.wsub.length) h += '<div class="hp-h">What it sells to U.S. prisons, jails or detention</div><div class="chips">' + r.wsub.map((i) => '<span data-subf="' + i + '"' + (S.sub === i ? ' class="on" data-tip="Click again to show every company"' : ' data-tip="Show only companies in this subsector"') + ">" + esc(WSUBS[i]) + "</span>").join("") + "</div>";
-    const kv = [];
-    if (w.rv) kv.push(["Yearly revenue", usd(w.rv) + (w.ry ? " (" + esc(w.ry) + ")" : "") + '<div class="mute" style="font-size:11.6px">All of the company\'s revenue, not only its prison business.</div>']);
-    if (w.ps) kv.push(["Political spending since 2010", "$" + fmt(w.ps) + '<div class="mute" style="font-size:11.6px">As recorded by the National Institute on Money in Politics.' + (r.n === "ABB Group" ? " This figure matches GEO Group's to the dollar in the source, which suggests a copying error there; it is shown as published." : "") + "</div>"]);
-    if (w.tk) kv.push(["Stock ticker", esc(w.tk)]); if (w.ex) kv.push(["Lead executive", esc(w.ex)]); if (w.aq) kv.push(["Last acquired", esc(w.aq)]);
-    if (w.w) kv.push(["Website", link(w.w)]);
-    if (kv.length) h += '<div class="hp-h">Money and people</div><table class="kv">' + kv.map(([a, b]) => "<tr><th>" + a + "</th><td>" + b + "</td></tr>").join("") + "</table>";
-    h += '<div class="hp-h">Who owns it</div><p><b style="font-weight:400;color:' + tierCol(r.t, 1) + '">' + TIER[r.t][0] + '</b> <span class="mute">(' + TIER[r.t][1] + ")</span>. " + esc(TIER[r.t][2]) + "</p>";
-    if (w.iv && w.iv.length) h += '<p class="m" style="margin-bottom:2px">Owned by or invested in by</p>' + refChips(w.iv);
-    else if (w.ow) h += '<p class="m" style="margin-bottom:2px">Owner or investor</p><div class="chips"><span class="nolink">' + esc(w.ow) + "</span></div>";
-    if (w.pa && w.pa.length) h += '<p class="m" style="margin-bottom:2px">Parent ' + (w.pa.length > 1 ? "companies" : "company") + "</p>" + refChips(w.pa);
-    if (w.ch && w.ch.length) h += '<p class="m" style="margin-bottom:2px">Related companies (' + w.ch.length + ")" + QM("Worth Rises' 'related companies': mostly subsidiaries and companies owned or bought by this one.") + "</p>" + refChips(w.ch);
+    if (w.rv) kv.push(["Revenue", '<span data-tip="All of the company\'s yearly revenue, not only its prison business.">' + usd(w.rv) + "</span>" + (w.ry ? ' <span class="mute">' + esc(w.ry) + "</span>" : "")]);
+    if (w.em) kv.push(["Staff", fmt(w.em)]);
+    if (w.fy) kv.push(["Founded", esc(w.fy)]);
+    if (w.tk) kv.push(["Stock", esc(w.tk)]);
+    if (w.ps) kv.push(["Politics", '<span data-tip="Political spending since 2010, as recorded by the National Institute on Money in Politics.">$' + fmt(w.ps) + "</span>" + (r.n === "ABB Group" ? ' <span class="mute">The same as GEO Group\'s to the dollar, which suggests a copying error in the source.</span>' : ""), r.n === "ABB Group"]);
+    if (w.aq) kv.push(["Acquired", esc(w.aq), String(w.aq).length > 16]);
+    if (w.w) kv.push(["Website", link(w.w, shortUrl(w.w).replace(/\/$/, "")), shortUrl(w.w).length > 20]);
+    if (w.ex) kv.push(["Led by", esc(w.ex), String(w.ex).length > 20]);
+    if (r.wsub.length) kv.push(["Sells", inl(r.wsub.map((i) => '<span data-subf="' + i + '"' + (S.sub === i ? ' class="on" data-tip="Click again to show every company"' : ' data-tip="Show only companies that sell this"') + ">" + esc(WSUBS[i]) + "</span>"), 12), 1]);
+    kv.push(["Ownership", '<span data-tip="' + esc((TIER[r.t][1] ? TIER[r.t][1] + ". " : "") + TIER[r.t][2]) + '">' + TIER[r.t][0] + "</span>", 1]);
+    if (w.iv && w.iv.length) kv.push([w.iv.length > 1 ? "Investors" : "Investor", refs(w.iv), 1]); else if (w.ow) kv.push(["Investor", esc(w.ow), 1]);
+    if (w.pa && w.pa.length) kv.push([w.pa.length > 1 ? "Parents" : "Parent", refs(w.pa), 1]);
+    if (w.ch && w.ch.length) kv.push(['<span data-tip="Worth Rises\' related companies: mostly subsidiaries and companies owned or bought by this one.">Related</span>', refs(w.ch), 1]);
   }
-  if (!w) h += sizeBlock(r) + inflBlock(r);
-  if (r.op.length) h += '<div class="hp-h">Facilities it runs, built or financed</div><div class="rlist scroll" style="max-height:none">' + r.op.map(([fi, role]) => facRow(FAC[fi], role)).join("") + "</div>";
+  if (r.g) { const o = (GRP[r.g] || []).filter((x) => x !== k); kv.push(["Group", '<span data-tip="Grouped by name with other companies of the same multinational on this map.">' + esc(r.g) + "</span>" + (o.length ? ": " + inl(o.map((x) => coLink(x) + ' <span class="mute">' + esc(R[x].st || CN[R[x].cc] || R[x].cc) + "</span>"), 6) : ""), 1]); }
+  h += facts(kv);
+  if (r.op.length) h += H4(r.op.length === 1 ? "Facility" : "Facilities", r.op.length > 1 ? r.op.length : "") + '<div class="rows">' + r.op.map(([fi, role]) => { const f = FAC[fi]; return row('data-fac="' + fi + '"', "<a>" + esc(f.n) + "</a>", esc(role), esc(CN[f.cc] || f.cc)); }).join("") + "</div>";
   if (r.nC) {
-    const yrs = r.y0 ? (r.y0 === r.y1 ? r.y0 : r.y0 + "–" + r.y1) : "";
-    h += '<div class="hp-h">Contracts with prison and detention services</div><p>' + fmt(r.nC) + (r.nC === 1 ? " contract or award notice" : " contracts or award notices") + (yrs ? ", " + yrs : "") + ".";
-    if (r.mx) h += " Largest single contract in the records: " + money(r.mx[0], r.mx[1]) + ".";
-    h += "</p>";
-    if (r.b.length) h += '<p class="m" style="margin-bottom:2px">Bought by</p><div class="chips">' + r.b.slice(0, 12).map(([bi, n]) => '<span class="nolink" data-tip="' + esc(CN[BUY[bi][1]] || "") + '">' + esc(BUY[bi][0].length > 70 ? BUY[bi][0].slice(0, 68) + "…" : BUY[bi][0]) + (n > 1 ? " (" + n + ")" : "") + "</span>").join("") + (r.b.length > 12 ? '<span class="nolink">and ' + (r.b.length - 12) + " more</span>" : "") + "</div>";
-    h += '<p class="m" style="margin-bottom:2px">' + (r.nC > r.C.length ? "The " + r.C.length + " most recent" : "Each one") + '</p><table class="kv">' + r.C.map((c) => {
-      const val = c[3] ? (c[7] > 1 ? "notice total " : "") + money(c[3], c[4]) : "";
-      return "<tr><th>" + esc(c[0]) + "</th><td>" + link(cLink(c[6], c[5]), TT[c[1]] || "(no title)") + '<div class="mute" style="font-size:11.6px">' + esc(BUY[c[2]] ? BUY[c[2]][0] : "") + (val ? " · " + esc(val) : "") + (c[7] > 1 ? " · " + c[7] + " winners named" : "") + "</div></td></tr>";
-    }).join("") + "</table>";
+    const yrs = r.y0 ? (r.y0 === r.y1 ? r.y0 : r.y0 + "\u2013" + r.y1) : "", all = r.nC <= r.C.length, one = r.b.length === 1, buyer = (i) => esc(BUY[i] ? BUY[i][0] : "");
+    h += H4(r.nC === 1 ? "Contract" : fmt(r.nC) + " contracts", r.nC === 1 ? "" : [yrs, r.mx ? "largest " + money(r.mx[0], r.mx[1]) : ""].filter(Boolean).join(", "));
+    if (r.b.length && (one ? r.nC > 1 : !all)) h += '<p class="m">' + (one ? "All with " : "With ") + inl(r.b.map(([bi, n]) => '<span data-tip="' + esc(CN[BUY[bi][1]] || "") + '">' + buyer(bi) + "</span>" + (n > 1 && !one ? " (" + fmt(n) + ")" : "")), 4) + "." + (all ? "" : " The latest " + r.C.length + " are listed.") + "</p>";
+    h += '<div class="rows">' + r.C.map((c) => '<div><span class="y">' + esc(c[0]) + '</span><span class="t">' + link(cLink(c[6], c[5]), TT[c[1]] || "(no title)") + (one && r.nC > 1 ? "" : "<small>" + buyer(c[2]) + "</small>") + "</span>" + (c[3] ? '<span class="r n"' + (c[7] > 1 ? ' data-tip="Total of the whole notice, which names ' + c[7] + ' winners"' : "") + ">" + money(c[3], c[4]) + (c[7] > 1 ? "*" : "") + "</span>" : "") + "</div>").join("") + "</div>";
+    if (r.C.some((c) => c[3] && c[7] > 1)) h += '<p class="foot">* The total of a notice that names several winners.</p>';
   }
-  if (r.g && GRP[r.g] && GRP[r.g].length > 1) h += '<div class="hp-h">Other ' + esc(r.g) + ' companies on the map</div><div class="chips">' + GRP[r.g].filter((x) => x !== k).map((x) => '<span data-co="' + x + '">' + esc(R[x].n) + " · " + esc(R[x].st || CN[R[x].cc] || R[x].cc) + "</span>").join("") + "</div>";
-  if (w && w.no) h += '<div class="hp-h">Worth Rises\' note</div><p>' + esc(w.no) + "</p>";
+  const hp = w && w.hs || [], why = [];
+  if (w) why.push(["Harm", w.h ? "<p>Seriousness of the harm " + hp[0] + ", responsibility for it " + hp[1] + ", answer to campaigners " + hp[2] + ", each out of 5. Worth Rises adapted this scoring from the American Friends Service Committee and calls it subjective.</p>" : "<p>Worth Rises has not scored this company. Most of those it leaves unscored are small private firms.</p>", 1]);
+  why.push(["Size", sizeBlock(r), 1], ["Influence", inflBlock(r), 1]);
+  h += '<details id="howBox"' + (r.nC ? ' style="margin-top:10px;border-top:1px solid var(--line2)"' : "") + "><summary>What the scores rest on</summary>" + facts(why) + "</details>";
   if (w) {
-    const sr = [["Evidence of prison or jail business", w.sc], ["Evidence of immigration detention business", w.sd], ["Evidence of prison labour", w.sl], ["Financial figures", w.sf], ["Other source", w.so]].filter((x) => x[1]);
-    if (sr.length) h += '<div class="hp-h">Where Worth Rises found it</div>' + sr.map(([l, v]) => '<div class="src"><span class="sl">' + l + ":</span> " + srcHtml(v) + "</div>").join("");
+    const sr = [["Prisons", w.sc], ["Detention", w.sd], ["Labour", w.sl], ["Finances", w.sf], ["Other", w.so]].filter((x) => x[1]);
+    if (sr.length) h += "<details><summary>Sources Worth Rises gives</summary>" + facts(sr.map(([l, v]) => [l, srcHtml(v), 1])) + "</details>";
   }
-  const foot = [];
-  if (w) foot.push("Record " + esc(w.i) + " in Worth Rises' <a href=\"https://worthrises.org/database\" target=\"_blank\" rel=\"noopener\">Prison Industry Corporate Database</a> (CC BY-NC-SA 4.0).");
-  if (r.nC) foot.push("Click a contract title to open the official record.");
-  if (r.op.length) foot.push("Facility sources are listed in each facility's box.");
-  h += '<div class="foot">' + foot.join(" ") + "</div>";
+  h += '<p class="foot">' + (w ? "Record " + esc(w.i) + ' in Worth Rises\' <a href="https://worthrises.org/database" target="_blank" rel="noopener">Prison Industry Corporate Database</a>, CC BY-NC-SA 4.0. ' : "") + (r.s.some((s) => s !== "WR") ? "Found in: " + r.s.filter((s) => s !== "WR").map((s) => '<span data-tip="' + esc(SRC[s][1]) + '">' + esc(s === "OP" ? "facility sources" : SRC[s][0]) + "</span>").join(", ") + "." : "") + "</p>";
   showDet(h);
   document.querySelectorAll("[data-subf]").forEach((e) => e.onclick = () => {
     const i = +e.dataset.subf;
@@ -673,11 +679,9 @@ function openCo(k) {
 }
 function openFac(fi) {
   const f = FAC[fi]; S.region = null; setSel(null, fi); hiRegion(null);
-  let h = '<div class="hp-k">' + esc(KIND[f.k]) + " · " + esc(STAT[f.s]) + "</div><h3>" + esc(f.n) + '</h3><div class="hp-sub">' + esc(f.t) + ", " + esc(CN[f.cc] || f.cc) + ' · <span class="mute">placed at its town</span></div>';
-  h += "<p>" + esc(f.no) + "</p>";
-  h += '<div class="hp-h">Companies involved</div><div class="rlist scroll" style="max-height:none">' + f.co.map((nm, i) => { const k = f.ck[i]; const role = k >= 0 ? (R[k].op.find((o) => o[0] === fi) || [0, ""])[1] : ""; return '<div class="fi"' + (k >= 0 ? ' data-co="' + k + '"' : "") + '><span class="nm">' + esc(k >= 0 ? R[k].n : nm) + '<br><span class="mute" style="font-size:11.5px">' + esc(role) + "</span></span></div>"; }).join("") + "</div>";
-  h += '<div class="hp-h">Sources</div>' + f.src.map((u) => '<div class="src">' + link(u, shortUrl(u)) + "</div>").join("");
-  showDet(h);
+  showDet("<h3>" + esc(f.n) + '</h3><p class="sub">' + esc(KIND[f.k]) + " in " + esc(f.t) + ", " + esc(CN[f.cc] || f.cc) + ". " + esc(STAT[f.s]) + ".</p><p>" + esc(f.no) + "</p>" +
+    H4(f.co.length > 1 ? "Companies" : "Company") + '<div class="rows">' + f.co.map((nm, i) => { const k = f.ck[i], role = k >= 0 ? (R[k].op.find((o) => o[0] === fi) || [0, ""])[1] : ""; return row(k >= 0 ? 'data-co="' + k + '"' : "", k >= 0 ? "<a>" + esc(R[k].n) + "</a>" : esc(nm), "", esc(role)); }).join("") + "</div>" +
+    H4(f.src.length > 1 ? "Sources" : "Source") + '<div class="srcs" style="margin-top:4px">' + f.src.map((u) => link(u, shortUrl(u))).join("") + "</div>");
 }
 function hiRegion(reg) {
   const st = reg && STATES.has(reg) ? reg : "", c2 = reg && !STATES.has(reg) ? reg : "";
@@ -689,19 +693,22 @@ function openRegion(reg) {
   const isSt = STATES.has(reg);
   const all = R.filter((r) => isSt ? r.st === reg : r.cc === reg), sh = all.filter(pass).sort(SORTS.nC[1]);
   const facs = isSt ? [] : FAC.filter((f) => f.cc === reg), buys = isSt ? [] : BUY.filter((b) => b[1] === reg);
-  let h = '<div class="hp-k">' + (isSt ? "U.S. state" : "Country") + "</div><h3>" + esc(isSt ? reg : CN[reg] || reg) + '</h3><div class="hp-sub">' + fmt(all.length) + " " + (all.length === 1 ? "company is" : "companies are") + " based here" + (sh.length !== all.length ? "; " + fmt(sh.length) + " match the current filters" : "") + (buys.length ? " · " + buys.length + " prison or probation " + (buys.length === 1 ? "service" : "services") + " here published awards" : "") + ".</div>";
-  if (reg === "US") h += '<p class="m">Most U.S. companies are listed by state: click a state for its list. These are the ones whose state is not known.</p>';
-  if (sh.length < all.length) h += '<p class="m"><a href="#" id="regAll">Clear the filters to list all ' + fmt(all.length) + "</a></p>";
-  if (facs.length) h += '<div class="hp-h">Privately run facilities</div><div class="rlist scroll" style="max-height:none">' + facs.map((f) => facRow(f, f.co.join(", "))).join("") + "</div>";
+  const facing = facs.length ? facs.length + " privately run " + (facs.length === 1 ? "facility" : "facilities") : "";
+  let h = "<h3>" + esc(isSt ? reg : CN[reg] || reg) + '</h3><p class="sub">' + [fmt(all.length) + (all.length === 1 ? " company" : " companies") + (reg === "US" ? " with no state recorded" : " based here"), facing, buys.length ? buys.length + " prison or probation " + (buys.length === 1 ? "service" : "services") + " publishing awards" : ""].filter(Boolean).join(", ") + "</p>";
+  if (reg === "US") h += '<p class="m">Click a state for the companies based in it.</p>';
+  if (sh.length < all.length) h += '<p class="m">' + fmt(sh.length) + (sh.length === 1 ? " matches" : " match") + ' the current filters. <a href="#" id="regAll">List all ' + fmt(all.length) + "</a></p>";
   if (sh.length) {
     const bySec = SECT.map((_, i) => sh.filter((r) => r.sec[0] === i).length);
     h += '<div class="secbar">' + bySec.map((n, i) => n ? '<span style="flex:' + n + ";background:" + secSw(i) + '" data-tip="' + esc(SECT[i]) + ": " + n + '"></span>' : "").join("") + "</div>";
-    const wr = sh.filter((r) => r.w), facts = [[wr.filter((r) => r.w.dv).length, "divestment targets"], [wr.filter((r) => r.w.lb).length, "tied to prison labour"], [wr.filter((r) => r.w.dt).length, "in U.S. immigration detention"]].filter((x) => x[0]).map((x) => x[0] + " " + x[1]);
-    if (facts.length) h += '<p class="m">' + facts.join(" · ") + "</p>";
-    h += '<div class="hp-h">Companies</div><div class="rlist scroll">' + rowsHtml(sh.slice(0, 400)) + (sh.length > 400 ? '<div class="fi mute">and ' + fmt(sh.length - 400) + " more: use the country filter in the left panel to list them all</div>" : "") + "</div>";
+    const top = bySec.map((n, i) => [n, i]).filter((x) => x[0]).sort((a, b) => b[0] - a[0]).slice(0, 3).map(([n, i]) => '<span class="sw" style="background:' + secSw(i) + '"></span> ' + esc(SECT[i]) + " " + fmt(n));
+    h += '<p class="m">' + top.join(" &nbsp; ") + "</p>";
+    const wr = sh.filter((r) => r.w), few = [[wr.filter((r) => r.w.dv).length, "divestment target", "divestment targets"], [wr.filter((r) => r.w.lb).length, "tied to prison labour"], [wr.filter((r) => r.w.dt).length, "in U.S. immigration detention"]].filter((x) => x[0]).map((x) => "<span>" + fmt(x[0]) + " " + (x[0] > 1 && x[2] || x[1]) + "</span>");
+    if (few.length) h += '<p class="tags">' + few.join("") + "</p>";
   }
+  if (facs.length) h += H4("Privately run facilities") + '<div class="rows">' + facs.map((f) => row('data-fac="' + f.id + '"', DIA(facCol(f)) + " <a>" + esc(f.n) + "</a>", "", esc(f.co.join(", ")))).join("") + "</div>";
+  if (sh.length) h += H4("Companies") + rowsHtml(sh.slice(0, 400)) + (sh.length > 400 ? '<p class="m">And ' + fmt(sh.length - 400) + " more. The country filter in the left panel lists them all.</p>" : "");
   if (!all.length && !facs.length) h += '<p class="m">No company based here is in the records gathered for this map.</p>';
-  if (!isSt && reg !== "US" && all.some((r) => r.w)) h += '<p class="m" style="margin-top:10px">Companies from the Worth Rises database that are based here appear because they sell to U.S. prisons, jails or immigration detention.</p>';
+  if (!isSt && reg !== "US" && all.some((r) => r.w)) h += '<p class="foot">Companies from the Worth Rises database are here because they sell to U.S. prisons, jails or immigration detention.</p>';
   showDet(h);
   const ra = $("#regAll"); if (ra) ra.onclick = (e) => { e.preventDefault(); resetF(); buildKey(); apply(); openRegion(reg); };
 }
@@ -712,23 +719,19 @@ function essCount(key) {
   if (key === "ordinary") return fmt(cnt((r) => [0, 2, 3, 12].indexOf(r.sec[0]) >= 0));
   return null;
 }
-function essFill(m) { return m.html.replace(/\{n:(\w+)\}/g, (_, k) => k === "f" ? fmt(m.f && ESSAY_F[m.f] ? cnt(ESSAY_F[m.f]) : 0) : (essCount(k) || "")); }
+// {n:key} is a live count; [[text|pattern]] links the text to the company whose name matches
+function essFill(m) { return m.html.replace(/\{n:(\w+)\}/g, (_, k) => k === "f" ? fmt(cnt(ESSAY_F[m.f])) : essCount(k) || "").replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, (_, t, n) => { const r = R.find((x) => x.n.indexOf(n) === 0); return r ? '<a href="#" data-co="' + r.k + '">' + t + "</a>" : t; }); }
 function openEssay(id) {
   const m = ESSAYS.find((x) => x.id === id); if (!m) return;
   S.region = null; setSel(null, null); hiRegion(null);
-  let h = '<div class="hp-k">Reference library \u00b7 ' + (ESSAYS.indexOf(m) + 1) + " of " + ESSAYS.length + "</div><h3>" + esc(m.title) + '</h3><div class="imp-box">' + esc(m.kick) + '</div><div class="essay">' + essFill(m) + "</div>";
-  const named = []; (m.names || []).forEach((re) => { R.forEach((r) => { if (re.test(r.n) && named.indexOf(r.k) < 0) named.push(r.k); }); });
-  if (m.f || named.length) h += '<div class="hp-h">On the map</div>';
-  if (m.f) h += '<p class="m"><button type="button" class="btn" id="essShow">' + (S.ess === m.f ? "Show every company again" : "Show only these companies on the map") + "</button></p>";
-  if (named.length) h += '<p class="m" style="margin-bottom:2px">Named in this essay: click one to fly to it</p><div class="chips">' + named.map((k) => '<span data-co="' + k + '">' + esc(R[k].n) + "</span>").join("") + "</div>";
-  h += '<div class="src" style="margin-top:12px"><span class="sl">Sources:</span> ' + m.src.map((s) => '<a href="' + esc(s.u) + '" target="_blank" rel="noopener">' + esc(s.t) + "</a>").join("; ") + "</div>";
-  showDet(h);
+  showDet("<h3>" + esc(m.title) + '</h3><p class="sub">' + esc(m.kick) + '</p><div class="essay">' + essFill(m) + "</div>" +
+    (m.f ? '<button type="button" class="btn" id="essShow">' + (S.ess === m.f ? "Show every company again" : "Show the " + fmt(cnt(ESSAY_F[m.f])) + " companies " + m.who) + "</button>" : "") +
+    '<details style="margin-top:12px;border-top:1px solid var(--line2);border-bottom:0"><summary>Sources (' + m.src.length + ')</summary><div class="srcs">' + m.src.map((s) => '<a href="' + esc(s.u) + '" target="_blank" rel="noopener">' + esc(s.t) + "</a>").join("") + "</div></details>", 1);
   const b = $("#essShow"); if (b) b.onclick = () => { if (S.ess === m.f) S.ess = ""; else { resetF(); S.ess = m.f; } buildKey(); apply(); openEssay(id); };
 }
 function buildLib() {
   $("#libN").textContent = ESSAYS.length;
-  $("#libBody").innerHTML = '<div class="mute" style="font-size:11.6px;margin:0 0 6px;line-height:1.45">Each essay takes one charge made against these companies and gathers the case in one place, with the companies it names. The last sets out their defence.</div>' +
-    ESSAYS.map((m) => '<div class="ml" data-ess="' + m.id + '">' + esc(m.title) + '<span class="n">' + esc(m.kick) + "</span></div>").join("");
+  $("#libBody").innerHTML = ESSAYS.map((m) => '<div class="ml" data-ess="' + m.id + '">' + esc(m.title) + '<span class="n">' + esc(m.kick) + "</span></div>").join("");
 }
 
 /* ---------- pages ---------- */
@@ -786,7 +789,7 @@ function pages() {
     "<li>Diamonds are facilities that a company runs, built or financed; lines join them to those companies. When a company box is open, small pale dots mark the towns of the prison services that bought from it.</li>" +
     "<li>Faded dots are companies Worth Rises records as closed, merged or bought.</li>" +
     "<li>Click a company for its record, a facility for its sources, or a U.S. state or other country for everything based there. Clicking a company named inside a box flies close enough to pick it out.</li>" +
-    "<li>The <i>Reference library</i> box at the lower left holds " + ESSAYS.length + " short essays. Each takes one charge made against these companies, such as the price of prison phone calls, occupancy guarantees or deaths in immigration detention, and can narrow the map to the companies involved. The last sets out the companies' defence.</li>" +
+    "<li>The <i>Reference library</i> box at the lower left holds " + ESSAYS.length + " short essays on how the business works and what has gone wrong in it, from the price of a prison phone call to deaths in immigration detention. Most can narrow the map to the companies involved, and the last gives the companies' side.</li>" +
     "<li>Every box can be moved by the bar along its top and resized from any corner.</li></ul>" +
     "<h3>How much of the industry is here</h3>" +
     "<p>In the United States, every record Worth Rises publishes is on the map. Its purchase records come from five states (California, Florida, New York, Ohio and Texas) plus the federal prison system and immigration contracts, so suppliers that sell mostly to counties, cities or the other 45 states are likely under-counted.</p>" +

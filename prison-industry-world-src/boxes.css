@@ -1,0 +1,50 @@
+/* Entry boxes (company, facility, place, essay). Kept apart from shell_head.html, which the courts map also uses. */
+#det{--sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;width:min(460px,calc(100% - 32px));font-family:var(--sans);font-size:13px;line-height:1.45;border-radius:8px;border-color:rgba(255,255,255,.12);background:rgba(11,16,13,.97);box-shadow:0 18px 50px rgba(0,0,0,.55);-webkit-font-smoothing:antialiased}
+#det.wide{width:min(540px,calc(100% - 32px))}
+#detBody{padding:0 20px 16px}
+#detGrip{flex-basis:16px;height:16px}#detGrip::after{width:32px;height:3px;background:rgba(255,255,255,.16)}
+#detX{top:10px;right:12px;width:26px;height:26px;border-radius:5px;font:18px/1 var(--sans);color:var(--mute)}#detX:hover{background:rgba(255,255,255,.08)}
+#det a{color:#cfe0c0;text-decoration:none}#det a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.bx h3{margin:0 30px 2px 0;font:600 17px/1.3 var(--sans);letter-spacing:-.01em;color:#fff}
+.bx .sub{color:var(--mute);font-size:12.5px;margin:0}
+.bx .sub+.sub{margin-top:1px}
+.bx .tags{font-size:12px;color:#d3d1ca;margin:6px 0 0}.bx .tags span+span::before{content:"";display:inline-block;width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.3);margin:0 8px;vertical-align:middle}
+.bx .tags .hot{color:#e5a59d}.bx [data-tip]{cursor:help}
+.bx p{margin:10px 0 0;font-size:13px;line-height:1.5;color:#dddbd4}
+.bx p.m{color:var(--mute);font-size:12.5px;margin-top:6px}
+/* scores, side by side */
+.marks{display:flex;gap:1px;margin:12px 0 0;border:1px solid var(--line2);border-radius:6px;overflow:hidden;background:var(--line2)}
+.marks>div{flex:1 1 0;min-width:0;background:#101712;padding:7px 11px 8px}
+.marks .l{display:flex;justify-content:space-between;align-items:baseline;color:var(--mute);font-size:11.5px}
+.marks b{font-weight:600;font-size:16px;line-height:1.2;color:#fff;font-variant-numeric:tabular-nums}.marks b.no{color:var(--mute);font-weight:400}
+.marks .p{display:flex;gap:3px;margin:4px 0 5px}.marks .p i{flex:1;height:3px;border-radius:1px;background:rgba(255,255,255,.1);overflow:hidden}.marks .p i::before{content:"";display:block;height:100%;width:var(--w);background:var(--c)}
+.marks .w{font-size:11.5px;line-height:1.3;color:#c9c7bf}
+/* facts: label beside value, short ones in pairs */
+.facts{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;margin:10px 0 0;border-top:1px solid var(--line2)}
+.facts>div{display:flex;gap:10px;padding:5px 0;border-bottom:1px solid var(--line2);min-width:0;font-size:12.5px}
+.facts>div.full{grid-column:1/-1}
+.facts dt{flex:0 0 70px;color:var(--mute)}.facts dd{margin:0;flex:1;min-width:0;overflow-wrap:anywhere;color:var(--ink)}
+.bx h4{margin:14px 0 0;padding:0 0 5px;font:600 12.5px/1.3 var(--sans);color:#fff;border-bottom:1px solid var(--line2);display:flex;justify-content:space-between;gap:12px}
+.bx h4 span{font-weight:400;color:var(--mute);text-align:right}
+/* rows: text on the left, figure on the right */
+.rows>div{display:flex;gap:12px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--line2);font-size:12.5px}
+.rows .y{flex:0 0 78px;white-space:nowrap;color:var(--mute);font-variant-numeric:tabular-nums}
+.rows .t{flex:1;min-width:0;overflow-wrap:anywhere}.rows .t small{display:block;font-size:11.5px;color:var(--mute);line-height:1.35}
+.rows .r{flex:0 1 auto;max-width:55%;text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}.rows .n{white-space:nowrap}
+.rows [data-co],.rows [data-fac]{cursor:pointer}.rows div[data-co]:hover,.rows div[data-fac]:hover{background:rgba(255,255,255,.04)}
+.bx .fi{padding:5px 0;font-size:12.5px}
+.bx details{margin:0;border-bottom:1px solid var(--line2);font-size:12.5px}.bx h4+details{border-bottom:0}
+.bx summary{cursor:pointer;color:var(--mute);padding:6px 0;list-style:none}.bx summary::-webkit-details-marker{display:none}
+.bx summary::after{content:"+";float:right;font-size:14px;line-height:1.2}.bx details[open]>summary::after{content:"\2212"}.bx summary:hover{color:#fff}
+.bx details .facts{margin:0 0 6px}.bx details .facts p{margin:0 0 4px;font-size:12.5px;color:#cfcdc6}.bx details .facts p:last-child{margin-bottom:0}
+.bx details .facts>div:last-child{border-bottom:0}
+#det a[data-more]{color:var(--mute)}
+.bx .secbar{height:5px;margin:10px 0 0}
+.bx .foot{border:0;margin:8px 0 0;padding:0;font-size:11.5px}
+.facts [data-subf]{cursor:pointer}.facts [data-subf]:hover,.facts [data-subf].on{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.essay{margin-top:10px}.essay p{margin:0 0 11px;font-size:14px;line-height:1.62;color:#e4e2dc}
+#det button.btn{font-family:var(--sans);font-size:12.5px;padding:5px 11px;border-radius:5px}
+.srcs{font-size:12px;line-height:1.45;color:var(--mute)}.srcs a{display:block;padding:2px 0}
+/* library list */
+#libBody .ml{border:0;border-bottom:1px solid var(--line2);border-radius:0;background:none;margin:0;padding:6px 2px}#libBody .ml:hover{background:rgba(255,255,255,.05)}#libBody .ml:last-child{border-bottom:0}
+@media(max-width:480px){.facts{grid-template-columns:1fr}.facts>div{grid-column:1/-1}.marks>div{padding:7px 8px}.marks .w{font-size:11px}}
