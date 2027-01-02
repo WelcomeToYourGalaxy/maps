@@ -21,6 +21,7 @@
 #det .hp h3{margin:5px 0 15px;padding:0;border:0;font:400 23px/1.25 'Marcellus',Georgia,serif;color:#f6f2ea;text-align:center}
 .cd h3{margin:0;padding:0;border:0;font:400 20px/1.24 'Marcellus',Georgia,serif;color:#f6f2ea;text-align:left}
 .cd .fl{margin:3px 0 0;font-size:13px;line-height:1.45;color:#b9c0b8}
+.cd .fl span{display:inline-block}
 .cd .fl span+span::before{content:"\00b7";margin:0 6px;color:var(--mute)}
 .cd a{color:#f0ece4}
 .cd p{margin:9px 0 0;font-size:14.2px;line-height:1.52;color:#e4e0d8}
@@ -82,3 +83,29 @@ body.law-page #bev{top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(
 .fam .n{opacity:.75}
 .rw .sw.dot.pr{background:transparent!important;box-shadow:inset 0 0 0 2px var(--accent-hi)}
 .cd .lz-d i{display:inline;margin-right:6px}.cd .lz-d{display:flex;flex-direction:row-reverse}
+
+/* what public records say: key figures in one strip, then label and value side by side, groups parted by a hairline */
+#det:has(.cd:not(.cw)){width:min(450px,calc(100vw - 24px))}
+.cd .kf{display:flex;margin:10px 0 0;border:1px solid var(--line2);border-radius:5px;background:rgba(255,255,255,.025)}
+.cd .kf div{flex:1 1 0;min-width:0;padding:5px 9px 6px;font-size:13.2px;line-height:1.3;color:#f6f2ea}
+.cd .kf div+div{border-left:1px solid var(--line2)}
+.cd .kf b{display:block;font-weight:400;font-size:10.8px;letter-spacing:.3px;color:var(--accent-hi)}
+.cd .kf span{white-space:nowrap}
+.cd .kf i{display:block;font-style:normal;font-size:11px;line-height:1.3;color:var(--mute)}
+.cd .kf .mt{display:block;height:2px;margin:4px 0 0;border-radius:2px;background:rgba(255,255,255,.1);text-decoration:none}
+.cd .kf .mt s{display:block;height:2px;border-radius:2px;background:var(--accent-hi);text-decoration:none}
+.cd dl{display:grid;grid-template-columns:104px 1fr;gap:1.5px 8px;margin:7px 0 0;padding:6px 0 0;border-top:1px solid var(--line2);font-size:12.9px;line-height:1.4}
+.cd .kf+dl{border-top:0;padding-top:1px}
+.cd dt{margin:0;font-size:12.2px;line-height:1.48;color:var(--accent-hi)}
+.cd dd{margin:0;color:#dcd8cf;overflow-wrap:anywhere}
+.cd dl .mute{color:#a3aba2}
+.cd dl+footer,.cd .kf+footer{margin-top:8px}
+.cd dl a{text-decoration-color:rgba(255,255,255,.28);text-underline-offset:2px}
+@media (max-width:420px){.cd dl{grid-template-columns:96px 1fr}.cd .kf{flex-wrap:wrap}.cd .kf div{flex:1 1 40%}}
+
+/* the measured shares in the title box */
+.ldt{width:100%;margin:6px 0 2px;border-collapse:collapse;font-size:11.9px;line-height:1.3}
+.ldt th{padding:3px 0;border-bottom:1px solid var(--line);font-weight:400;font-size:11.2px;text-align:left;color:var(--accent-hi)}
+.ldt td{padding:3px 0;border-bottom:1px solid var(--line2);text-align:left;vertical-align:baseline}
+.ldt th+th,.ldt td+td{padding-left:4px;text-align:right;white-space:nowrap}
+.ldn{font-size:11.6px;color:var(--mute)}

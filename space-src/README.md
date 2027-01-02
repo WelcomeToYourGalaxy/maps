@@ -79,3 +79,30 @@ Clicking a launch flies the map to zoom 6.8. Hovering over a category button in 
 - `stackAt` and `openList`: where several organisations stand on one point, a click lists them.
 - People have one fixed position, 32 metres from the body they lead (`sharePos`), at every zoom.
 - The place-names switch hides the symbol labels and the raster label layer (`applyNames`). The OpenStreetMap points of interest of the engine are not drawn.
+
+
+## The fifth round, 2 January 2027
+
+- `data/more3.json`: 492 organisations. `s` is the list: dF the French space agency's catalogue, dK China's commercial space consortium (names translated by hand where the firm gives no English one), dJ the JAXA catalogue, dR Sorabatake, dP the Spanish directory of 2014, dT the TEDAE yearbook of 2024, dB Flemish Space Industry, U firms NASA paid under space contracts, S winners of NASA small-business awards since 2010, I International Astronautical Federation. `test` is how many names on the country lists were here before (187 of 492, TEDAE left out). `drop` holds second entries taken off the map. `city` holds towns put right.
+- **Positions.** 680 older dots moved from a town or capital to a street or building, from the SBIR register of addresses (Census geocoder), Overture Maps (near names and web addresses), Wikidata coordinates, IAF member addresses, the French company register and points already confirmed on the satellite map. 183 American firms of one or two people are left at their town on purpose, because the registered address may be a home. Do not "fix" them.
+
+## Facts on the cards
+
+`data/facts.json` is keyed `P:<name>` for small dots and `K:<key>` for the main bodies. `build.py` turns names into row numbers and puts the facts in the 13th place of a `pts` row, or in `f` on a player. `recHtml` in `cards.js` draws them. Leave out what is not known; never write "unknown".
+
+| key | what |
+|---|---|
+| z, i | size and influence: total and parts. Counts, not ratings. Bands are on the Method page |
+| st, ss | staff, year, source; staff in space work |
+| rv | revenue, currency, year |
+| pa, ow, ch | parents, owners, bodies under it |
+| sx, fu, rd, bk | stock listing, sum raised in dollars, latest round, lead investors |
+| na, nn, us | NASA contracts and grants since October 2007 (sum, awards, years, USAspending id), a note, space contracts of all agencies |
+| sb | small-business research awards: number, dollars, years, how many from NASA |
+| eu, tp | EU space projects and NASA technology projects: number, years, two recent ones |
+| lb, ln | 2025 lobbying on all subjects; number of reports that name NASA or spaceflight, and the latest |
+| hw | rockets, launches, engines, crew ships, deep-space craft, from Jonathan McDowell's GCAT |
+| wh, own | the NASA, contract and lobbying sums are for this whole company; `own` marks the company itself. Subsidiaries never carry the parent's revenue, staff, size or influence |
+| iy, l, y, w | IAF member since, other lists it is on, founded, website |
+
+Names were matched exactly after dropping legal forms, and by country. Check the top of each figure for wrong matches after every rebuild: short names and old subsidiaries are where it goes wrong.
