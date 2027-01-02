@@ -26,11 +26,24 @@ def rob(u):
 
 import urllib.error,io,pypdf,zipfile
 J=json.load(open("probe/mjobs.json")); D={'u':{},'w':{}}; R={}
+import subprocess,tempfile,os
+CTX={}
+def chain(host):
+    # some sites forget to send the certificate between theirs and the trusted root: fetch the one their own certificate names, then check everything as usual
+    pem=ssl.get_server_certificate((host,443),timeout=20); c=ssl.create_default_context()
+    for _ in range(3):
+        t=subprocess.run(['openssl','x509','-noout','-text'],input=pem,capture_output=True,text=True).stdout; m=re.search(r'CA Issuers - URI:(http\S+)',t)
+        if not m: break
+        b=ur.urlopen(ur.Request(m[1],headers={'User-Agent':UA}),timeout=20).read(); pem=b.decode() if b[:5]==b'-----' else ssl.DER_cert_to_PEM_cert(b)
+        tt=subprocess.run(['openssl','x509','-noout','-subject','-issuer'],input=pem,capture_output=True,text=True).stdout.splitlines()
+        if tt and tt[0].split('=',1)[1]==tt[1].split('=',1)[1]: break   # a root is never added: only the built-in list is trusted
+        c.load_verify_locations(cadata=pem)
+    return c
 def raw(u,timeout=40,limit=90):
     t=time.time(); p=up.urlsplit(u); u=up.urlunsplit((p.scheme,p.netloc,up.quote(p.path,safe="/%:@'(),"),up.quote(p.query,safe='=&%'),''))
     for k in range(2):
         try:
-            r=ur.urlopen(ur.Request(u,headers={'User-Agent':UA,'Accept':'*/*'}),timeout=timeout); b=b''
+            r=ur.urlopen(ur.Request(u,headers={'User-Agent':UA,'Accept':'*/*'}),timeout=timeout,context=CTX.get(p.netloc)); b=b''
             while True:
                 c=r.read1(65536)
                 if not c: break
@@ -39,7 +52,8 @@ def raw(u,timeout=40,limit=90):
             return r.geturl(),r.headers.get('Content-Type') or '',b
         except urllib.error.HTTPError as e:
             if e.code!=429 and e.code<500: raise
-        except Exception:
+        except Exception as e:
+            if 'unable to get local issuer' in str(e) and p.netloc not in CTX: CTX[p.netloc]=chain(p.netloc); time.sleep(3); continue
             if k: raise
         time.sleep(15)
     raise Exception('server error')
@@ -65,7 +79,7 @@ def wiki():
         for i in range(0,len(ts),20):
             for k in range(4):
                 try: d=json.loads(one('https://%s.wikipedia.org/w/api.php?'%l+up.urlencode(dict(action='query',prop='revisions',rvprop='content|timestamp',rvslots='main',titles='|'.join(ts[i:i+20]),redirects=1,format='json',formatversion=2)),40,60)[1]).get('query',{}); break
-                except Exception as e: print(l,repr(e)[:80],flush=True); time.sleep(20*(k+1)); d={}
+                except Exception as e: print(l,repr(e)[:80],flush=True); time.sleep(min(300,int(getattr(e,'headers',{}).get('Retry-After') or 0) or 30*(k+1))); d={}
             for p in d.get('pages',[]):
                 if p.get('revisions'): r=p['revisions'][0]; D['w'][l+':'+p['title']]=[r['timestamp'][:10],r['slots']['main']['content']]; print(l,p['title'],r['timestamp'][:10],len(r['slots']['main']['content']),flush=True)
                 else: print(l,'none',p['title'],flush=True)
@@ -73,4 +87,4 @@ def wiki():
 T=[threading.Thread(target=grp,args=x,daemon=True) for x in H.items()]+[threading.Thread(target=wiki)]
 for t in T: t.start()
 for t in T: t.join(900)
-gzip.open('probe/m1.json.gz','wt').write(json.dumps(D,ensure_ascii=False))
+gzip.open('probe/m2.json.gz','wt').write(json.dumps(D,ensure_ascii=False))
