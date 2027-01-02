@@ -21,6 +21,7 @@ Needs `pycountry` and `country_converter`. `verify.py` needs network access and 
 - `inside.py`        prisons and police stations from the inside, trials without the accused, vagrancy laws, death row: one line per country, typed by hand
 - `inside21.py`     the same for subjects the 2023 reports skip, from the 2021 edition: bail, visits, seeing a lawyer, being at your own trial, strip searches
 - `round7.py`       later additions: trafficking minimums, forfeiture, psychiatric detention, laboratories, pay-to-stay, voting, begging, prison discipline. Each wraps the function of the same name in `worldtext.py`
+- `round8.py`       six worldwide subjects: killings by the state, laws nobody can rely on, debt, suicide attempts, selling sex, rape in marriage
 - `glossary.py`     plain definitions of the underlined words; `build.py` keeps only the ones the texts use
 - `standards.py`     the international standard each practice is measured against, with its link
 - `arrests.py`       what can happen after an arrest, hand-written for 197 countries from Freedom House

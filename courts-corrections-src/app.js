@@ -601,7 +601,8 @@ var TWORDS={arrest:"arrests police stop custody",torture:"torture beating police
  race:"race racism ethnic minority indigenous foreigners",corporal:"flogging caning whipping corporal punishment",overcrowd:"overcrowding crowded capacity",inspect:"prison inspection monitoring oversight ombudsman",rehab:"rehabilitation reoffending recidivism",
  health:"healthcare medical doctor food water sanitation hunger tuberculosis",needs:"disability disabled transgender elderly wheelchair",visits:"family visit visitation contact phone",solitary:"solitary confinement isolation segregation",
  sexual:"rape sexual assault abuse",strip_search:"strip search body search naked",prison_labour:"prison labor labour forced work slavery wages",private_prisons:"private prison company for-profit contract",pay_stay:"pay to stay fees charged for prison",
- fines_jail:"fine fines debt debtors prison unpaid",disenfranch:"voting rights felony disenfranchisement election ballot"};
+ fines_jail:"fine fines debt debtors prison unpaid",killed:"extrajudicial execution police killing shot death squad political murder",badlaw:"rule of law arbitrary secret laws unclear unpredictable",marital:"marital rape sexual violence husband wife domestic violence",sexwork:"sex work prostitution prostitute brothel",suicide:"suicide self-harm mental health",debt:"debt debtors prison loan cheque check bounced",
+ disenfranch:"voting rights felony disenfranchisement election ballot"};
 function low(t){return String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
 /* every word typed has to start a word in the text */
 function hits(t,ws){t=" "+low(t).replace(/[^a-z0-9]+/g," ");return ws.every(function(w){return t.indexOf(" "+w)>=0})}

@@ -344,6 +344,7 @@ for i, ds in BY.items():
 import worldtext as WT
 import standards as ST
 import round7 as R7      # adds to WT.GENS, so it comes straight after worldtext
+import round8 as R8
 try: import arrests as AR
 except ImportError: AR = None
 WD = json.load(open(D('world.json')))
@@ -377,6 +378,13 @@ def heading(mid, i):
     if mid == 'auto_remand': return 'Bail that judges rarely give' if i in WT.I2.BAIL and WT.I2.BAIL[i][0] == 'R' else 'No release before trial for some crimes'
     if mid == 'money_bail' and i in WT.I2.BAILH: return 'Bail that people cannot afford'
     if mid == 'mand_min' and i in R7.TIP and i not in WT.FIXLIFE and 'mand_min' not in HAND.get(i, {}): return 'A minimum sentence that the law sets in advance'
+    if mid == 'killed' and WD[i]['vd']['clkill'] == 2: return 'Killings by officials'
+    if mid == 'badlaw' and WD[i]['vd']['cltrnslw'] == 2: return 'Officials who apply the law as they like'
+    if mid == 'sexwork' and i in ('ARM', 'AZE', 'RUS'): return 'Fined for selling sex'
+    if mid == 'sexwork': return 'Selling sex is against the law'
+    if mid == 'debt' and 'cheque' in R8.DEBT[i][0] and i != 'JOR': return 'Prison for a cheque that the bank refuses'
+    if mid == 'suicide': return 'A suicide attempt is a crime'
+    if mid == 'marital' and i in ('MYS', 'UGA', 'MAR', 'KWT', 'FSM', 'LBN'): return 'A gap in the law on rape in marriage'
     if mid == 'psych' and i == 'JPN': return 'Kept in a psychiatric hospital against your will'
     if mid == 'vagrancy' and i in R7.VAG: return 'Punished for begging'
     if mid == 'pay_stay' and i in R7.PAY: return 'Wages taken to pay for your own cell'
@@ -547,6 +555,10 @@ METHOD = """
 <p><b>Beatings ordered by a court:</b> End Corporal Punishment, country reports. They are written about children, so the map claims only that for countries where the law forbids it. <b>Laws against insulting religion:</b> the End Blasphemy Laws campaign. <b>Detention of migrants:</b> the Global Detention Project. <b>Same-sex relations, abortion, cannabis, life sentences and the age at which a child can be prosecuted:</b> Wikipedia's tables of laws by country, which cite a source for each entry. I did not check them one by one against those sources.</p>
 <p><b>Who may inspect prisons:</b> the Association for the Prevention of Torture's database on the United Nations treaty. <b>Losing the vote:</b> constitutions, and the ACE Electoral Knowledge Network, which checked its entries in different years, so each write-up gives the year. <b>The cost of going to court:</b> the World Bank's Doing Business 2020. The Bank ended that report in 2021 after an investigation found altered figures for China, Saudi Arabia, the United Arab Emirates and Azerbaijan. <b>Life without parole, sentences added together, old punishments after the law has changed, and children in adult courts:</b> a 2012 survey of 193 countries by the University of San Francisco School of Law, which has not been repeated, so some laws will have changed; for life without parole, also Wikipedia. <b>Jail for an unpaid fine:</b> a 2023 comparison of national laws in the American Journal of International Law. <b>Plea deals:</b> Maximo Langer's comparison of 60 countries, published in 2021. <b>People taken away and not seen again:</b> the 2025 report of the United Nations Working Group on Enforced or Involuntary Disappearances, which counts only the cases sent to it. <b>Punishment cells:</b> Sharon Shalev's 2024 comparison of prison rules.</p>
 <p><b>Being poor or homeless as a crime:</b> the Southern Africa Litigation Centre's table of African laws from January 2018. The map leaves out countries that I know have a new penal code since then, and others may have changed. For the rest of the world the map has only the countries on Wikipedia's pages on begging and vagrancy. <b>Trials without the accused:</b> for Europe, what each government told the Council of Europe in 2013, and the State Department for other countries. <b>People held after their sentence:</b> the Council of Europe's prison statistics for 31 January 2025. The map lists only countries that report such prisoners, because some that report none have them under another name. <b>People waiting to be executed:</b> Amnesty International.</p>
+<p><b>Killings by the state, and laws nobody can rely on:</b> the specialists V-Dem asks, for 2025. The map counts only the three worst of the five answers.</p>
+<p><b>A suicide attempt as a crime:</b> a 2024 study by United for Global Mental Health names 25 countries, and I added later changes. Other counts call the law unclear in more countries than that, so a country that is not on the list may still have a local or religious rule.</p>
+<p><b>Selling sex, and rape in marriage:</b> country tables on Wikipedia. Where a page contradicts itself, I left the country without an answer.</p>
+<p><b>Prison for debt:</b> what the constitution says, two regional treaties, and reports for single countries. I found no list for the whole world.</p>
 <p><b>Minimum sentences:</b> the State Department's Trafficking in Persons Report for 2025 gives the penalty for that one crime in most countries. The map lists a country where the lowest sentence is five years or more. It makes no claim about a country that sets a lower one, because other crimes there may still carry a fixed minimum. <b>Property taken without a conviction:</b> comparisons by the Council of Europe, the OSCE, the United Nations and the Basel Institute on Governance. <b>Psychiatric hospitals:</b> a 2025 study of European laws, and two papers from 2019 for other countries and for yearly numbers. <b>Laboratories:</b> official inquiries in five countries. Other countries have had problems too, and nobody keeps a worldwide list. <b>Paying for your own cell:</b> a 2014 thesis from Prague that compares a few European countries.</p>
 <h2>Addresses</h2>
 <p>Prison offices are pinned at the address the World Prison Brief gives, placed with OpenStreetMap. %d of %d are at a building or on the right street. Where the office publishes only a post box, the marker is on the ministry it comes under or on the main prison, and its card says so.</p>
