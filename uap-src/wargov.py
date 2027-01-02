@@ -225,4 +225,4 @@ if __name__ == "__main__":
     docs = {d[1] for c in o for d in c[7]}
     for i, c in enumerate(o): print(c[0], c[1], c[3], "|", len(HIT.get(i, [])), str(HIT.get(i, [""])[0])[:110])
     print(len(o), "cases,", len(docs), "files,", len(HIT), "with a report near by on the day")
-    json.dump({"n": len(o), "files": len(docs), "near": len(HIT), "at": [c[:8] for c in sorted(o, key=lambda c: c[8])]}, open(os.path.dirname(os.path.abspath(__file__)) + "/data/wargov.json", "w"), ensure_ascii=False, separators=(",", ":"))
+    json.dump({"n": len(o), "files": len(docs), "near": len(HIT), "at": [c[:8] + [int(i in HIT)] for i, c in sorted(enumerate(o), key=lambda q: q[1][8])]}, open(os.path.dirname(os.path.abspath(__file__)) + "/data/wargov.json", "w"), ensure_ascii=False, separators=(",", ":"))
