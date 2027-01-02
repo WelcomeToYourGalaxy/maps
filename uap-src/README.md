@@ -9,14 +9,17 @@ Rebuild: `python3 build.py`, which writes `../uap.html`.
 - `entries_fourth.py`: round ten, the small clubs and newer bodies on the outside lists. Texts are in the file, as in `entries_third.py`.
 - `entries_fifth.py`: round eleven, writers, broadcasters and witnesses, two magazines, early clubs, and Iran.
 - `entries_sixth.py`: January 2027, 21 names from the outside lists found by searching them one at a time
+- `entries_seventh.py`: January 2027, 62 clubs, societies and archives found in national histories of the subject
 - `levels.py`: how far each entry reaches, for the level filter
 - `coverage.py`: the map compared with five outside lists, and the names still missing
 - `figures.py`: founding years and headcounts found in round twelve, laid over the entries after `prose.py`. A whole agency's or company's staff goes in the wording only and never sizes a marker.
-- `checked.py`: corrections from reading the older entries against their sources, laid over the entries last
+- `checked.py`: corrections from reading the older entries against their sources, laid over the entries after `figures.py`
+- `latest.py`: founding years, headcounts and replacement sources found in round fourteen, laid over the entries last
 - `prose.py`: the text shown in each entry's box. Change it together with the facts in the entry
 - `locate.py`, `regions.py`: work out where each UFOSINT report happened. Writes `data/places.json` (counts), `data/located.json` (not kept in git) and `ufosint/corrections.json` for the culprits-tiles-more repo, which draws the circles. Run it again for each UFOSINT release
 - `second.py`: a second round for the reports `locate.py` left uncertain or unplaced. Run it straight after. It needs GeoNames (the full list, as SQLite) and OurAirports; paths are at the top of the script
 - `third.py`: a third round, which goes back to the catalogues UFOSINT was made from. Run it after `second.py`. It reads public copies at github.com/Coldsp33d/UFO-Awesome-v2, github.com/richgel999/ufo_data and github.com/jcarlosgarcia/mufon-crawler
+- `fourth.py`: a fourth round, for misspelt, shortened and double town names and well-known bases. Run it after `third.py`, then `rates.py`
 - `recent.py`, `data/recent.json`: reports from April 2023 on, from a public copy of NUFORC's index and GEIPAN's export. Run it before `rates.py`
 - `method.html`: the Method text
 - `page.html`, `app.js`: layout and behaviour
