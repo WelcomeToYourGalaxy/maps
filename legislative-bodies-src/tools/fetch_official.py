@@ -163,7 +163,7 @@ def hand(out, today):
         late = x['until'] <= today[:7]
         if late: due.append('%s %s' % (x['iso'], x['house']))
         day = time.strptime(x['on'], '%Y-%m-%d')
-        src = '%s, %s' % (x['src'], ('read ' if x['src'].startswith('The parliament') or x['on'] >= '2026-12-31' else '') + '%d %s' % (day.tm_mday, time.strftime('%B %Y', day)))
+        src = '%s, %s' % (x['src'], ('read ' if x['on'] >= '2026-12-31' else '') + '%d %s' % (day.tm_mday, time.strftime('%B %Y', day)))
         d = add.setdefault('hand-%s-%s' % (x['iso'], x['house']), {'read': x['on'], 'rows': []})
         same = {v: k for k, v in x.get('same', {}).items()}
         d['rows'] += [{'iso': x['iso'], 'house': x['house'], 'n': r[0], 'chair': r[1] if len(r) > 1 and not late else '', 'web': '', 'src': src, 'srcu': x['url'], 'read': x['on'], **({'parline': same[r[0]]} if r[0] in same else {})} for r in x['rows']]
