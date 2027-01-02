@@ -544,7 +544,7 @@ ABOUT = """
 <p>Click a country. It opens with a short account of the place. Then come the figures: how many people are in prison, how many are still waiting for a trial, how full the buildings are and whether the state kills people. They also show how local households and lawyers score their own courts. Below the figures are the practices I have covered so far. Open any of them to read how it works, who decides, and what it does to the person caught in it.</p>
 <p>The points are the offices that run each country's prisons, with an address, so you know where a letter goes. The circles show the death penalty in 2025: an open ring for the people sentenced to death and a shaded disc inside it for the people killed.</p>
 <p>The companies that make money from prisons have a map of their own, <a href="%s" target="_blank" rel="noopener">The Captive Market</a>, so this one does not repeat them.</p>
-<p>If you want to do something about any of it, open <b>What you can do</b>, at the top of the map. It is a short guide for people who have never done this before.</p>
+<p>If you want to do something about any of it, open <b>How to change it</b>, at the top of the map. It is a guide for beginners to changing these laws and habits, and it says where that is not realistic.</p>
 <p>I made this map with Claude AI. Take it as you will.</p>
 """ % CAPT
 USED = {x["m"] for w in WRITE.values() for x in w["s"]}; LIVE = [m for m in C.MECHS if m[0] in USED]; print("practices in use", len(LIVE), "own entries", NOWN, "| none left:", [m[0] for m in C.MECHS if m[0] not in USED])

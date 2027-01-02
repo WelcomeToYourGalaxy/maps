@@ -300,7 +300,7 @@ function init(){
       Math.max(-180,Math.min(180,ll.lng)),Math.max(-85,Math.min(85,ll.lat))),zoom:z}})}catch(e){}
   paintCountries();drawKey();drawLeg();drawBase();sizeBoxes();
   document.getElementById("lede2").innerHTML=MECHS.length+" practices &middot; "+Object.keys(WRITE).length+" countries and territories &middot; "+
-    STATS.nhand+" write-ups researched one at a time &middot; "+STATS.ngen.toLocaleString("en-GB")+" written from published figures &middot; <span class='cmpl' id='cmplBtn' role='button' tabindex='0' title='What earns a place on this map, and what was taken out'>why some lists are short</span> &middot; <span class='cmpl' data-guide='1' role='button' tabindex='0'>what you can do</span>";
+    STATS.nhand+" write-ups researched one at a time &middot; "+STATS.ngen.toLocaleString("en-GB")+" written from published figures &middot; <span class='cmpl' id='cmplBtn' role='button' tabindex='0' title='What earns a place on this map, and what was taken out'>why some lists are short</span> &middot; <span class='cmpl' data-guide='1' role='button' tabindex='0'>how to change it</span>";
 }
 
 /* ---------- country panel ---------- */
@@ -547,7 +547,7 @@ function openCountry(iso,keep,mid){
   var det=document.getElementById("det"),body=document.getElementById("detBody");
   var h="<h3>"+esc(cname(iso))+"</h3>";
   if(WRITE[iso]){
-    h+=introHTML(WRITE[iso])+"<div class='hp-h'>The figures</div>"+indTable(iso)+trendHTML(iso)+practicesHTML(WRITE[iso],iso)+(WRITE[iso].ok?"<div class='ess wu oks'><p class='essp'>"+txt(WRITE[iso].ok)+"</p></div>":"")+culpListHTML(iso)+"<div class='gdo' data-guide='1' role='button' tabindex='0'>What you can do about this</div>"+srcList(WRITE[iso].src,"Sources for the figures");
+    h+=introHTML(WRITE[iso])+"<div class='hp-h'>The figures</div>"+indTable(iso)+trendHTML(iso)+practicesHTML(WRITE[iso],iso)+(WRITE[iso].ok?"<div class='ess wu oks'><p class='essp'>"+txt(WRITE[iso].ok)+"</p></div>":"")+culpListHTML(iso)+"<div class='gdo' data-guide='1' role='button' tabindex='0'>How this could be changed</div>"+srcList(WRITE[iso].src,"Sources for the figures");
   }else{
     h+="<p class='mctry'>The World Prison Brief, Amnesty International and the World Justice Project publish nothing for this territory, and nothing has been written up for it yet.</p>";
   }
@@ -641,7 +641,7 @@ function drawList(){
       }
     }
   }
-  if(!S.topic&&ws.length&&hits("what you can do how to help act action change reform volunteer campaign guide",ws))h="<div class='gdo' data-guide='1' role='button' tabindex='0' style='margin-top:6px'>What you can do: a short guide</div>"+h;
+  if(!S.topic&&ws.length&&hits("what you can do how to change it help act action reform campaign abolish guide",ws))h="<div class='gdo' data-guide='1' role='button' tabindex='0' style='margin-top:6px'>How to change it: a guide</div>"+h;
   el.innerHTML=h||"<p class='hint'>Nothing found. Try a shorter word, such as bail, fine or visit.</p>";
   Array.prototype.forEach.call(el.querySelectorAll(".fi"),function(r){
     r.onclick=function(){

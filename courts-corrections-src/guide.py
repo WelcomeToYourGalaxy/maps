@@ -1,65 +1,80 @@
-"""The "What you can do" page. Links with data-gt open a topic on the map."""
-GUIDE = """<h1>What you can do</h1>
-<p>You do not need a law degree, and you do not need permission. Courts and prisons stay bad mostly because nobody is looking. Most of what follows has worked somewhere, and you can start this week.</p>
+"""The guide to changing the laws, procedures and habits that jail people. Links with data-gt open a topic on the map.
+Commander (2 Jan 2027): it is about changing the system, not about helping somebody who is in jail; realistic, no tiny-act
+fluff, and honest where there is no realistic way."""
+L = lambda u, t: '<a href="%s" target="_blank" rel="noopener">%s</a>' % (u, t)
+GUIDE = """<h1>How to change it</h1>
+<p>This is about changing the laws, procedures and habits that jail people who should not be there. It can be done. It is slow, most attempts fail, and in some countries I know of no realistic way to do it from the inside.</p>
 
-<h2>The short version</h2>
-<p>Look up when your nearest criminal court sits, and go for one morning. Write one letter to one prisoner. Then find the group that already works on this where you live and ask what they need. The rest of this page is for when you want to go further.</p>
+<h2>The honest odds</h2>
+<p>You cannot do this alone in your spare evenings. The successful ones I read about mostly had a small group at the centre. It stayed for two to ten years, and had a lawyer and somebody who could count. A study of 98 issues in Washington found that six in ten campaigns changed nothing. It also found that money explained less than five percent of who won, and that a win usually changed a lot.</p>
+<p>So the useful choice is between joining a group like that, starting one, and paying for one. Signing petitions and going on a march once a year do very little by themselves.</p>
 
-<h2>1. Pick one thing in one place</h2>
-<p>"The justice system" is too big to fix. One court, one prison or one law is not. Open your country on this map, read its page and choose the thing that makes you angriest. Then find out who can change it. Parliament changes a law, the prison service changes a visiting rule, and a judge can change a habit tomorrow.</p>
+<h2>How realistic is it where you live?</h2>
+<p><b>Elections can throw the government out, and courts sometimes rule against it.</b> Then it is realistic. Most of this page is for you.</p>
+<p><b>There are elections, but the harsh policy is popular or the courts are weak.</b> Then you can win small laws and single rules, and probably not the big one. In El Salvador 87 percent of people said in September 2026 that they wanted the mass arrests to go on. Mexico was told by the Inter-American Court in January 2023 to end <a data-gt="auto_remand" role="button" tabindex="0">automatic jail before trial</a>. Its parliament added more crimes to the list instead.</p>
+<p><b>Nobody can vote the rulers out, and the judges belong to them.</b> In China, North Korea, Belarus or Eritrea I know of no realistic way for an ordinary person to change these laws. A mass movement sometimes brings such a government down, but since 2010 fewer than 34 percent of peaceful ones have succeeded, and the people in them risk their lives. Pressure from abroad frees people without changing the system. Belarus pardoned 333 political prisoners in 2026 and made 366 new ones.</p>
 
-<h2>2. Go and sit in court</h2>
-<p>Most trials are open to everybody, because international law says they should be. Sit at the back with a notebook. Write down the judge's name and how long each case takes. Note whether the person had a lawyer, and how much bail the judge asked for. Bail is the money people pay to go home before their trial. Go every week with a few friends, then publish the numbers.</p>
-<p>In Philadelphia, judges asked for bail less often on the day the volunteers came. In Chicago, court watchers showed that hearings took less than two minutes. They kept counting for years, and in 2023 Illinois became the first US state to end cash bail.</p>
-
-<h2>3. Help one person</h2>
-<p><b>In the first hours after an arrest, be fast.</b> Researchers compared 16 countries over 30 years to see what really stops torture. A relative who knows where the person is and a lawyer in the room helped most, and a visit from an independent doctor came close behind. So go there and ask for all three. Write down the time and everybody's name.</p>
-<p><b>During the case, help the lawyer.</b> Lawyers for poor people have too many cases, so relatives can read the police report for mistakes, find witnesses and collect letters from an employer or a teacher.</p>
-<p><b>Learn the basics of the law and pass them on.</b> In Malawi, trained people who are not lawyers go into the prisons and show prisoners how to ask for bail. Their service says that the share of prisoners waiting for a trial fell from about 60 percent to about 20.</p>
-<p><b>Visit.</b> A study followed 16,420 people who left prison in Minnesota. Those who had had even one visit were 13 percent less likely to be convicted of another serious crime.</p>
-
-<h2>4. Write letters, and put a name in them</h2>
-<p>Write to the prisoner and to the person who can let them out. The points on this map are the offices that run the prisons, with their addresses. Name one prisoner, ask for one thing and stay polite. Guards who see post arriving know that somebody is watching. Amnesty International says that more than 100 people in its yearly letter campaign have seen their situation improve. One was Magai Matiop Ngong in South Sudan. He was sentenced to death at 15, people took more than 700,000 actions for him, and he is free.</p>
-
-<h2>5. Get inside</h2>
-<p>Many countries let ordinary people check their prisons. In England and Wales each prison has a board of volunteers. You need no qualifications, they train you, and it takes two or three days a month. France has volunteer prison visitors. Search for "prison visitor" or "prison monitoring" with the name of your country. Where nothing like it exists, ask for it, and ask for visits without warning.</p>
-
-<h2>6. Change the law</h2>
-<p>Choose the smallest law that would make a difference. Collect real cases, count them, and find one member of parliament who will carry it. In Zimbabwe two small organisations spent about ten years on research into the death penalty. An opposition member wrote the bill, a president from the other side signed it, and the death penalty went at the end of 2024. One gap is left, because it could come back in a state of emergency.</p>
-<p>If parliament will not move, try a court. In Sierra Leone a women's group called AdvocAid took the laws against loitering to the West African court, and won in November 2024. In March 2026 a magazine there was still asking the government to act on it. A win is often the middle of the work, so plan to stay.</p>
-<p>And vote in the dull elections. In some places people elect the judge, the prosecutor or the sheriff, and hardly anybody turns up.</p>
-
-<h2>7. Go over their heads</h2>
-<p>If someone is in prison for no good reason, tell the United Nations Working Group on Arbitrary Detention. It costs nothing and there is a form. The family can send it, and so can anyone they agree to. You do not have to lose in the local courts first. It asks the government for an answer and publishes what it decides. It cannot force anybody, but two prisoners in Bhutan came out in 2026 after it had looked at their case.</p>
-<p>The United Nations also questions each government about torture and fair trials every few years. Local groups can send in their own facts beforehand, in a few pages. Ask one near you when your country is next, and give them what you have counted.</p>
-
-<h2>Where to start, by problem</h2>
+<h2>The way that works</h2>
+<h3>1. Choose a target you can win</h3>
+<p>Take one law, one rule or one habit. It should jail a lot of people or do it for no good reason, and one body should be able to change it. Good first targets are laws against <a data-gt="vagrancy" role="button" tabindex="0">being poor</a> or <a data-gt="suicide" role="button" tabindex="0">attempting suicide</a>, <a data-gt="money_bail" role="button" tabindex="0">small bail</a>, <a data-gt="fines_jail" role="button" tabindex="0">unpaid fines</a> and <a data-gt="drugs" role="button" tabindex="0">drug possession</a>. Ghana, Malaysia, Pakistan and Guyana all stopped treating a suicide attempt as a crime within about a year of each other. Sentences for violence are the hardest, and in some countries they are also what fills the prisons.</p>
+<h3>2. Find the number nobody has counted</h3>
+<p>In New Jersey a drug reform group went through the jail records in 2012. It found that nearly four in ten people waiting for trial were there only because they could not pay. About 800 of them needed 500 dollars or less. That number did what years of complaining had not. Ask the prison service, the courts and the statistics office for theirs. If they refuse, count in one court for three months.</p>
+<h3>3. Get people who do not agree with each other</h3>
+<p>You need a lawyer, somebody who has been inside, and somebody the other side trusts. That can be a retired judge, a police officer, a priest or a conservative politician. In New Jersey the chief justice took the idea up and a Republican governor pushed it through. In Texas conservatives led the reform because prison cost too much.</p>
+<h3>4. Pick the door</h3>
 <ul class="gtl">
-<li><a data-gt="torture" role="button" tabindex="0">Beatings</a> and <a data-gt="incommunicado" role="button" tabindex="0">people cut off after an arrest</a>: get a relative, a lawyer and a doctor there in the first hours. File the complaint with a prosecutor or a judge as well as the police. In the 16 countries, complaints offices made no difference that could be measured, and prosecutions did.</li>
-<li><a data-gt="pretrial" role="button" tabindex="0">Years of waiting for a trial</a>: make a list of names and dates. Hand it to the head of the court and to a newspaper.</li>
-<li><a data-gt="money_bail" role="button" tabindex="0">Bail</a> and <a data-gt="fines_jail" role="button" tabindex="0">unpaid fines</a>: pay one if you can. Then count how many people are in for lack of a small sum.</li>
-<li><a data-gt="overcrowd" role="button" tabindex="0">Full prisons</a> and <a data-gt="health" role="button" tabindex="0">no doctor or food</a>: visit, then write to the inspector. Ask for fewer people inside. New prisons fill up too.</li>
-<li><a data-gt="status_crimes" role="button" tabindex="0">Prison for an opinion</a>: letters, the United Nations form, and your own foreign ministry if you live abroad.</li>
-<li><a data-gt="jud_capture" role="button" tabindex="0">Courts that obey the government</a>: watch the trials, and help lawyers and judges who get punished for doing their job.</li>
-<li><a data-gt="death" role="button" tabindex="0">The death penalty</a>: start with the next person who has a date. A delay leaves time for a better lawyer or a new law.</li>
+<li><b>The people who run it.</b> This is often the quickest door, because a chief justice, a police chief or a chief prosecutor can change a habit by an order. Finland's judges began to give shorter sentences before parliament changed the law. Finland went from about 200 prisoners per 100,000 people to about 60 in forty years, and crime moved the same way as in its neighbours.</li>
+<li><b>A test case.</b> You need one person with a clean story, a constitution that helps, and a lawyer who will stay for years. In February 2026 the Law Society of Kenya got the crime of "creating a disturbance" struck down. In New York people sued over the police habit of stopping and searching them, and won in 2013. Stops had begun to fall while the case was running. They went from 685,724 in 2011 to 12,404 in 2016, and murders fell too.</li>
+<li><b>Parliament.</b> Write the change yourself, on one page. Find a member who will carry it and another from the opposing party. Zimbabwe ended the <a data-gt="death" role="button" tabindex="0">death penalty</a> like this in 2024, after about ten years of research and quiet talks.</li>
+<li><b>A public vote,</b> where the law allows one. In 2014 Californians voted to treat small thefts and drug possession as minor crimes. Two years later about 13,000 fewer people were locked up. Car break-ins went up slightly, and violent crime showed no clear change.</li>
 </ul>
+<h3>5. Be ready when the door opens</h3>
+<p>Big changes tend to come after a scandal, a new minister, a court ruling or an empty treasury. You cannot make these happen. You can have the numbers, the text and the allies ready for that week. In Georgia a guard leaked videos of torture two weeks before the election of 2012. People filled the streets, the government lost, and an amnesty cut the number of prisoners from 19,349 to 9,093 in a year. In Britain a new minister in 2023 was the opening for families of people serving <a data-gt="aftersent" role="button" tabindex="0">sentences without an end</a>. In November 2024 about 1,700 people who were already out stopped living under the threat of going back. Another 2,329 were still inside in March 2026.</p>
+<h3>6. Talk to people who like prison</h3>
+<p>You have to win the ones in the middle, and they care about safety and money. In a study of about 3,000 Americans, the cost of prison and the number of people who come back to it moved opinion on drug cases. For thefts nothing did. Say what happens to people who break the law under your plan, because that is the first thing they will ask.</p>
+<h3>7. Plan for the fight after you win</h3>
+<p>This is where most guides stop and where a lot of victories die.</p>
+<ul class="gtl">
+<li><b>It gets reversed.</b> New York's limits on bail began in January 2020. The state cut them back in April, after the police blamed them for crime. California's vote of 2014 was partly undone by another in 2024, with 68 percent in favour.</li>
+<li><b>It gets ignored.</b> In 2022 a court in Malawi ordered a review of the law behind mass arrests, within two years. By April 2026 nothing had been done. The European Court of Human Rights has the same problem. At the end of 2024 countries in the European Union had not carried out 46 percent of its leading judgments from the past ten years.</li>
+<li><b>It fades.</b> Europe's court condemned Italy for its <a data-gt="overcrowd" role="button" tabindex="0">full prisons</a> in 2013. The number of prisoners went from 68,258 in 2010 to 52,164 in 2015. In September 2026 it was over 64,000 again.</li>
+</ul>
+<p>New Jersey's reform has lasted. In June 2025 its jails held 28 percent fewer people before trial than in 2015. The state had spent two and a half years training judges and staff before it began. So ask for training, a start date and figures published every month. Have an answer ready for the day when somebody who was let out does something terrible, because that day comes.</p>
 
-<h2>If your country is dangerous</h2>
-<p>In some countries on this map, a notebook in a courtroom can get you arrested. Then let people outside do the public part. Send them facts through a group you trust, and use an app that encrypts your messages. Ask the prisoner or the family before you publish a name, every time, because it can protect someone or make it worse. In a letter to a prisoner leave out the details of the case, politics and anything about being gay or trans, since the guards read it first. If you live somewhere safe, you can do the loud part for people who cannot.</p>
+<h2>If you live somewhere freer than the country you care about</h2>
+<p>You will not rewrite another country's laws. You can change what your own government does to keep them going: who it sends back, whose police it trains and pays, which trade deals it signs, and whom it locks up abroad. Australia's camp on Nauru is run from Canberra, and Australian voters can close it. Groups in exile also need money and people who can translate. They keep the records, and those decide who answers for it if the government ever falls.</p>
 
-<details class="gsrc"><summary>Sources</summary><ol>
-<li><a href="https://www.vera.org/news/how-to-be-a-court-watcher-and-why-you-should" target="_blank" rel="noopener">Vera Institute, How to be a court watcher</a></li>
-<li><a href="https://fairandjustprosecution.org/2025/02/court-watching-for-accountability-lessons-from-chicago/" target="_blank" rel="noopener">Fair and Just Prosecution, Lessons from Chicago</a></li>
-<li><a href="https://www.openglobalrights.org/torture-prevention-works-but-only-with-right-ingredients/" target="_blank" rel="noopener">Open Global Rights, Torture prevention works</a>, and the <a href="https://www.apt.ch/sites/default/files/publications/apt-briefing-paper_yes-torture-prevention-works%20(1).pdf" target="_blank" rel="noopener">summary by the Association for the Prevention of Torture</a></li>
-<li><a href="https://time.com/3940588/nonprofit-teaching-law-defense-families" target="_blank" rel="noopener">Time, on families who help the defence</a>, and <a href="https://www.participatorydefense.org/about" target="_blank" rel="noopener">its network</a></li>
-<li><a href="https://grassrootsjusticenetwork.org/news-stories/malawi-justice-un-agenda/" target="_blank" rel="noopener">Grassroots Justice Network, on Malawi</a></li>
-<li><a href="https://mn.gov/doc/assets/11-11PrisonVisitationResearchinBrief-Final_tcm1089-272782.pdf" target="_blank" rel="noopener">Minnesota Department of Corrections, prison visits and reoffending</a></li>
-<li><a href="https://www.amnesty.org/en/latest/news/2026/12/global-amnestys-flagship-annual-letter-writing-campaign-turns-25/" target="_blank" rel="noopener">Amnesty International, its letter campaign at 25</a></li>
-<li><a href="https://memopzk.org/en/kak-pisat-pisma-politzaklyuchyonnym/" target="_blank" rel="noopener">Memorial, How to write to a political prisoner</a> (about Russia, and useful elsewhere)</li>
-<li><a href="https://www.gov.uk/volunteer-to-check-standards-in-prison" target="_blank" rel="noopener">GOV.UK, Volunteer to check standards in prison</a>, and <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1421?lang=en" target="_blank" rel="noopener">France, prison visitor</a></li>
-<li><a href="https://lens.civicus.org/zimbabwe-latest-victory-in-the-global-struggle-to-end-the-death-penalty/" target="_blank" rel="noopener">CIVICUS, how Zimbabwe ended the death penalty</a>, and <a href="https://www.amnesty.org/en/latest/news/2024/12/amnesty-international-applauds-zimbabwes-decision-to-abolish-the-death-penalty-for-all-crimes-but-regrets-the-possibility-of-its-reinstatement-during-state-of-emergency-under-the-defence-act/" target="_blank" rel="noopener">Amnesty on the gap that is left</a></li>
-<li><a href="https://www.southernafricalitigationcentre.org/ecowas-court-orders-sierra-leone-to-repeal-loitering-laws/" target="_blank" rel="noopener">Southern Africa Litigation Centre, the loitering case</a>, and <a href="https://www.sierraeyemagazine.com/a-fry-fry-seller-a-magistrate-and-the-laws-that-criminalise-poverty/" target="_blank" rel="noopener">Sierra Eye, where it stood in March 2026</a></li>
-<li><a href="https://www.fidh.org/IMG/pdf/wgadquestionnaire_en.pdf" target="_blank" rel="noopener">The form of the Working Group on Arbitrary Detention</a> (send to wgad@ohchr.org)</li>
-<li><a href="https://www.hrw.org/news/2026/09/21/bhutan-should-release-all-remaining-political-prisoners" target="_blank" rel="noopener">Human Rights Watch, on Bhutan</a></li>
-<li><a href="https://cdn.ccprcentre.org/files/media/FAQ_and_mechanisms_How_to_engage.pdf" target="_blank" rel="noopener">CCPR Centre, how to report to the United Nations</a></li>
+<h2>Your first three months</h2>
+<ol class="gtl">
+<li>Choose the target. Read the law itself, and write down who can change it and when they are next up for election or replacement.</li>
+<li>Find who is already on it, and join them. Search the name of the law with "strategic litigation", "penal reform" or "bar association". Penal Reform International and the Campaign to Decriminalise Poverty and Status have partners in many countries.</li>
+<li>Get the number.</li>
+<li>Meet one person who could change it and one who will oppose it. Ask both what it would take.</li>
+<li>Decide whether you have a few hours a week for some years. If you do not, give money every month to the group that does. That helps more than joining and leaving.</li>
+</ol>
+
+<details class="gsrc"><summary>Sources, and what is my own judgement</summary>
+<p>The figures and examples above come from the pages below, or from the pages of Belarus and Nauru on this map. The three kinds of country, the list of good first targets, the remark about petitions, the advice on whom to recruit and the plan for three months are my own judgement from reading them. Most of the studies are about rich countries.</p><ol>
+<li>""" + "</li>\n<li>".join([
+ L('https://fbaum.unc.edu/books/lobby/lobbying-synopsis.htm', 'Baumgartner and others, Lobbying and Policy Change') + ' (98 issues in Washington)',
+ L('https://lanoticiasv.com/el-87-de-los-salvadorenos-aprueba-la-continuidad-del-regimen-de-excepcion-segun-cid-gallup/', 'CID Gallup poll, El Salvador, September 2026') + ' (in Spanish)',
+ L('https://www.razon.com.mx/mexico/2025/08/19/satura-carceles-prision-preventiva-oficiosa-y-queda-pendiente-en-corte/', 'La Razón, automatic detention in Mexico') + ' (in Spanish), and ' + L('https://www.humanrightsincontext.be/post/mandatory-pretrial-detention-in-the-face-of-the-new-judicial-landscape-in-mexico', 'Human Rights in Context'),
+ L('https://www.journalofdemocracy.org/articles/the-future-of-nonviolent-resistance-2/', 'Erica Chenoweth, The Future of Nonviolent Resistance'),
+ L('https://www.aljazeera.com/opinions/2023/9/10/from-ghana-to-guyana-hope-mounts-in-fight-against-suicide-criminalisation', 'Al Jazeera, From Ghana to Guyana, on suicide laws'),
+ L('https://theappeal.org/the-humble-beginnings-of-the-sweeping-bail-reforms-enacted-by-new-jersey-a2cab5dd3870/', 'The Appeal, how New Jersey\'s bail reform began'),
+ L('https://www.cardiff.ac.uk/__data/assets/pdf_file/0015/1701402/International-Evidence-on-Driving-Down-Imprisonment-Rates.pdf', 'Wales Governance Centre, International evidence on driving down imprisonment rates') + ' (Texas, California, Finland and others)',
+ L('https://www.unafei.or.jp/publications/pdf/RS_No74/No74_05VE_Seppala1.pdf', 'Tapio Lappi-Seppälä, Controlling prisoner rates: experiences from Finland'),
+ L('https://citizen.digital/article/you-can-no-longer-be-arrested-for-creating-disturbance-court-declares-n377370', 'Citizen Digital, Kenya\'s High Court on "creating a disturbance"'),
+ L('https://www.nyclu.org/data/stop-and-frisk-data', 'New York Civil Liberties Union, stop-and-frisk data') + ', ' + L('https://ccrjustice.org/home/what-we-do/our-cases/floyd-et-al-v-city-new-york-et-al', 'the court case') + ', and ' + L('https://www.brennancenter.org/our-work/research-reports/fact-sheet-stop-and-frisks-effect-crime-new-york-city', 'Brennan Center on crime') + '. Stops have gone up since, to 25,386 in 2024',
+ L('https://lens.civicus.org/zimbabwe-latest-victory-in-the-global-struggle-to-end-the-death-penalty/', 'CIVICUS, how Zimbabwe ended the death penalty') + ' (it could still return in a state of emergency)',
+ L('https://www.ppic.org/publication/crime-after-proposition-47-and-the-pandemic/', 'Public Policy Institute of California, after Proposition 47') + ', and ' + L('https://en.wikipedia.org/wiki/2024_California_Proposition_36', 'Wikipedia on the vote of 2024'),
+ L('https://iset-pi.ge/en/blog/410-crime-and-punishment-in-georgia', 'ISET Policy Institute, Crime and punishment in Georgia') + ', and ' + L('https://en.wikipedia.org/wiki/Gldani_prison_scandal', 'Wikipedia on the leaked videos'),
+ L('https://prisonreformtrust.org.uk/ipp-reform-a-case-study-in-achieving-change/', 'Prison Reform Trust, IPP reform: a case study in achieving change') + ', and ' + L('https://assets.publishing.service.gov.uk/media/6a4d45ea6a73e62ba1029990/HMPPS_Imprisonment_for_Public_Protection__IPP__annual_report_2025_to_26.pdf', 'the government\'s figures for 2026'),
+ L('https://pmc.ncbi.nlm.nih.gov/articles/PMC5606148/', 'A study of which messages move opinion in the United States'),
+ L('https://www.themarshallproject.org/2020/04/23/in-new-york-s-bail-reform-backlash-a-cautionary-tale-for-other-states', 'The Marshall Project, New York and New Jersey compared') + ', and ' + L('https://www.njcourts.gov/sites/default/files/courts/criminal/criminal-justice-reform/cjrreport2025.pdf', 'the New Jersey courts, report for 2025'),
+ L('https://www.southernafricalitigationcentre.org/court-ordered-reform-why-are-vagrancy-laws-still-unchanged/', 'Southern Africa Litigation Centre, on Malawi'),
+ L('https://www.einnetwork.org/justice-delayed-justice-denied', 'European Implementation Network, Justice delayed and justice denied'),
+ L('https://www.antigone.it/quindicesimo-rapporto-sulle-condizioni-di-detenzione/wp-content/uploads/2019/06/1.-ANTIGONE_XVrapporto_Numeri_della_popolazione_detenuta.pdf', 'Antigone, prisoner numbers in Italy') + ', and ' + L('https://www.ansa.it/sito/notizie/cronaca/2026/09/29/antigone-in-italia-oltre-64mila-detenuti-a-fronte-di-46mila-posti_4a23a2c8-b605-40b0-8cf4-d580079e6586.html', 'ANSA, September 2026') + ' (in Italian)',
+ L('https://decrimpovertystatus.org/', 'Campaign to Decriminalise Poverty and Status') + ', and ' + L('https://www.penalreform.org/', 'Penal Reform International'),
+]) + """</li>
 </ol></details>"""
