@@ -26,7 +26,7 @@ function openPlayer(k, fly) {
   map.setFilter("players-hi", ["in", ["get", "k"], ["literal", [p.k]]]);
   if (fly) snap([p.lng, p.lat], p.prec === "t" ? 9.5 : 12.5, $("#det"));
 }
-const OSRC = { J: "Jane\u2019s Space Systems and Industry 2010\u20132011", W: "Wikidata", N: "New Space Tracker", A: "" };
+const OSRC = { J: "Jane\u2019s Space Systems and Industry 2010\u20132011", W: "Wikidata", N: "New Space Tracker", P: "Space Atlas", X: "SpaceNexus", B: "Space Bandits", I: "the members of the International Astronautical Federation", L: "the small launcher list of NewSpace Index", U: "the spending records of the United States government", A: "" };
 function openOrg(i, fly) {   // the card of one of the small dots
   const p = D.pts[i]; if (!p) return; const g = TYPES[p[6]], lk = p[10] ? '<a href="' + esc(p[10]) + '" target="_blank" rel="noopener">' + esc(host(p[10])) + '</a>' : "";
   show(cardHtml(g[1], orgCol(p[6]), p[2], facts([["Place", esc(p[8] || "")], ["Country", ctyA(p[5])], ["Founded", p[7] ? String(p[7]) : ""]]) + (p[4] ? '<p>' + esc(stop(upc(p[4]))) + '</p>' : '') +
