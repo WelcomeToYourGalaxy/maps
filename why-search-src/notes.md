@@ -253,3 +253,10 @@ Commander approved 21 merges and 5 adds (344 -> 328). Where a draft item was rea
 - Left out as not a why (cases verified): T317 Mama Ngina University school land (how land moved, not why a university wants it); T320 fake church tax cases, US (not why governments exempt religion).
 - Recheck: 568 case (trial had been set for 4 Nov 2026; no result found), Han Hak-ja at the Supreme Court, Vatican retrial, Moreno appeal, Ukraine church case, Bridge appeal in Uganda.
 - Thin: T322 (no band 4, half US), T325 (10 of 19 cases US), T317 (9 of 13 US), T314 (half US), T326 (no case found from Europe except Ukraine).
+
+## Round 24 (2027-01-02, in progress): outside recheck of domains A to G
+- A and B done (518 examples, 17 packets, fresh agents). 406 ok, 112 fixed, 0 unsupported, 0 unreadable. Every change: project file why-search-audit/round-24-changes-A-B.md.
+- Common faults: settlements with no admission shown as band 4; one figure or quote tied to the wrong thing; proposals or plans written as done; the council marked as 'judicial' when the High Court heard the case.
+- Calls made: A008-r5 (plate readers) moved to band 4 on an audit and a court ruling; B028-r8 (Ukraine farmland) to band 5 because a new hearing was ordered; B034-r8 and B035-r8 to band 4 because both examples ended in convictions or an inquiry finding. Empty bands after this: A002, A005, B020 no band 4; A008 no band 3; B035 no band 5.
+- Coordinates: all A-G places compared with the gazetteer by distance; no wrong points found.
+- Method files: /mnt/project-files/why-search-audit/ (instructions, packets source rows.json, verdicts).
