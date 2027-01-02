@@ -1,7 +1,7 @@
 """Fourth pass, January 2027: places for companies that had no address. Run from the repository root:
    python3 prison-industry-world-src/audit/addresses.py prison_industry_world.html prison-industry-world-src/combined.json [list.json]
 The list is addresses.json (first round) unless another is named; addresses2.json is the second round and
-addresses3.json the third. Each can be applied only once, and in that order.
+addresses3.json the third, addresses4.json the fourth. Each can be applied only once, and in that order.
 Reads the published page, applies addresses.json and writes combined.json for build_c.py.
 Each entry names a ring (name, country and where the ring was) and gives its place, how exact it is, and the source:
 USAS USAspending.gov recipient profile, OSHA 300A summary, LEI register, PSPC federal contract history, FC postal area in the
@@ -9,7 +9,7 @@ federal disclosures, REQ Quebec enterprise register, CRA charity register, CH Co
 HQ head office looked up by hand. Second round: HT head-office town entered by hand from general knowledge, FMCSA truck operator
 census, PPP pandemic payroll loans, NPI medical provider registry, TX NY CO CT OR state business registers, LA CHI VAN EDM TOR city
 business licences. Third round: WEB a web page found by searching for the company, WD Wikidata, INF the Spanish company directory
-infonif; each with the page in url. An entry with replaces gives a source to a place that had been entered from general knowledge (HT), and
+infonif; each with the page in url. Fourth round: OWN the company's own website, read page by page. An entry with replaces gives a source to a place that had been entered from general knowledge (HT), and
 one with ring puts such a place back among the rings because no source confirmed it. Canadian records named after individual people were left out on purpose."""
 import sys,json,os,math
 H=open(sys.argv[1],encoding='utf-8').read(); i=H.index('var DATA = ')+11
