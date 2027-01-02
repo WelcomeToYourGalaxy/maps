@@ -29,7 +29,7 @@ SER = json.load(open(HERE + "data/series.json"))
 WIKI = json.load(open(HERE + "data/wiki.json"))
 iia = json.load(open(HERE + "data/iia.json")); isds = json.load(open(HERE + "data/isds.json"))["by"]
 
-# ---------------------------------------------------------------- the menu
+# ---------------------------------------------------------------- the single laws, which are the parts of the regimes. They have no page of their own (single_laws.txt keeps the page each once had)
 M = MN.M
 for m in M:   # the three offshore laws belong to the territories that passed them
     for k_, t_ in (("(British Virgin Islands)", "British Virgin Islands"), ("(Cayman Islands)", "Cayman Islands"), ("Trusts (Jersey) Law", "Jersey")):
@@ -50,49 +50,28 @@ for m in M:
     m["ref"] = m["url"] or ("https://en.wikipedia.org/wiki/" + m["wp"].replace(" ", "_"))
     m["ref2"] = ("https://en.wikipedia.org/wiki/" + m["wp"].replace(" ", "_")) if (m["url"] and m["wp"]) else ""
 import inspect
-inst_e_names = [m["n"] for m in M if m["n"] in open(HERE + "inst_e.py", encoding="utf-8").read()]
+L = M; LAW = {m["n"]: m for m in L}; assert len(LAW) == len(L)
+# ---------------------------------------------------------------- the regimes: "@ name | family | mark | reach | year", a line "= law" for each part (the first gives the place on the map), a line "+ person | law | role" for a person the laws do not bring with them, then one paragraph to a line
+M = []; REGOF = {}
+MARK = {"Q": "", "H": ""}
+for part in re.split(r"(?m)^@ ", open(HERE + "regimes.txt", encoding="utf-8").read())[1:]:
+    ls = [x.strip() for x in part.split("\n") if x.strip()]; nm_, fam_, mark_, k_, y_ = [x.strip() for x in ls[0].split("|")]
+    parts_ = [x[1:].strip() for x in ls[1:] if x[0] == "="]; txt_ = [x for x in ls[1:] if x[0] not in "=+"]; more_ = [[y.strip() for y in x[1:].split("|")] for x in ls[1:] if x[0] == "+"]; assert parts_ and len(txt_) >= 5, nm_
+    for p_ in parts_: assert p_ in LAW, (nm_, p_); assert p_ not in REGOF, ("in two regimes", p_); REGOF[p_] = nm_
+    an_ = LAW[parts_[0]]; red_ = mark_ not in MARK; assert fam_ in MN.FAMK and k_ in "123" and (not red_ or all(t in MN.TESTS for t in mark_)), nm_
+    M.append(dict(n=nm_, fam=fam_, flag=1 if red_ else 0, test=mark_ if red_ else "", y=int(y_), k=int(k_), place=an_["place"], c=an_["c"], ll=an_["ll"], laws=parts_, more=more_, t=txt_, ch=""))
 IDX = {m["n"]: i for i, m in enumerate(M)}; assert len(IDX) == len(M)
+OFFMAP = [m["n"] for m in L if m["n"] not in REGOF]; print("laws that belong to no regime:", OFFMAP)
+LAWS = [m for m in L if m["n"] in REGOF]
 FAMN = {f[0]: f[1] for f in MN.FAM}
 CHT = {fl["id"]: fl["title"] for fl in S.FLOWS}
-CHP = {}
 for fl in S.FLOWS:
     for s in fl["steps"]:
         for p in s["pins"]:
-            if len(p) == 2: assert p[0] in IDX, p[0]; CHP.setdefault(p[0], fl["id"])
-for m in M:
-    if m["n"] in CHP: m["ch"] = CHP[m["n"]]
-    elif m["ch"] == "state" and m["fam"] == "pr": m["ch"] = "land"
-    assert m["ch"] == "" or m["ch"] in CHT, m["ch"]
-# the account of each instrument, written as prose: a line "@ name", then its paragraphs
-WR = {}
-for fn in ("writeups_1.txt", "writeups_2.txt", "writeups_3.txt"):
-    for part in ("\n" + open(HERE + fn, encoding="utf-8").read()).split("\n@ ")[1:]:
-        head, body = part.split("\n", 1); head = head.strip()
-        hit = [m["n"] for m in M if m["n"] == head] or [m["n"] for m in M if m["n"].startswith(head) and m["n"] not in WR]
-        assert len(hit) == 1, (fn, head, hit); assert hit[0] not in WR, ("written twice", head)
-        WR[hit[0]] = [x.strip().replace("\n", " ") for x in body.strip().split("\n\n")]
-for n_, t_ in R8.WR.items(): assert n_ not in WR, n_; WR[n_] = t_
-missw = [m["n"] for m in M if m["n"] not in WR]; assert not missw, ("no account for", missw)
-# what each instrument has to do with the rest of the field: how far it reaches beyond its own case or country. 3 worldwide, 2 several countries or world trade, 1 mostly its own country, 0 little beyond itself
-REACH = {}
-for part in ("\n" + open(HERE + "reach.txt", encoding="utf-8").read()).split("\n@ ")[1:]:
-    head, body = part.split("\n", 1); nm_, k_ = head.rsplit(" | ", 1); assert nm_ in IDX and nm_ not in REACH, nm_
-    REACH[nm_] = (int(k_), [x.strip() for x in body.strip().split("\n\n")])
-REACH.update(R8.REACH)
-assert len(REACH) == len(M), [m["n"] for m in M if m["n"] not in REACH]
-
+            if len(p) == 2:
+                assert p[0] in REGOF, p[0]; r_ = M[IDX[REGOF[p[0]]]]; r_["ch"] = r_["ch"] or fl["id"]
 # what the subject of the map looks like in each country: "@ Name", then a paragraph on each line
-CW = {}; GRIPC = {}; GRIPE = {}
-# Closing paragraph of each entry page: what the rule means in practice and where it can be used or challenged.
-# The entries of round8_e.txt and round8_f.txt already end that way.
-for part in re.split(r"(?m)^@ ", open(HERE + "grip_entries.txt", encoding="utf-8").read())[1:]:
-    nm_, body = part.split("\n", 1); nm_ = nm_.strip(); assert nm_ not in GRIPE, nm_; GRIPE[nm_] = [x.strip() for x in body.split("\n") if x.strip()]
-LEV_ = {l[2:].split(" | ")[0].strip() for k_ in "ef" for l in open(HERE + "round8_%s.txt" % k_, encoding="utf-8") if l.startswith("@ ")} | {"Guest worker visas tied to one employer (the H-2A visa, United States)"}
-# Where the instrument itself has ended, was replaced or is often got round: what of it is in force today. Stands right after the account.
-TODAY = {}
-for part in re.split(r"(?m)^@ ", open(HERE + "today.txt", encoding="utf-8").read())[1:]:
-    nm_, body = part.split("\n", 1); nm_ = nm_.strip(); assert nm_ in IDX and nm_ not in TODAY, nm_; TODAY[nm_] = [x.strip() for x in body.split("\n") if x.strip()]
-assert set(GRIPE) | LEV_ == {m["n"] for m in M} and not set(GRIPE) & LEV_, ({m["n"] for m in M} - set(GRIPE) - LEV_, set(GRIPE) - {m["n"] for m in M})
+CW = {}; GRIPC = {}
 for i_ in range(1, 6):
     for part in ("\n" + open(HERE + "countries_%d.txt" % i_, encoding="utf-8").read()).split("\n@ ")[1:]:
         nm_, body = part.split("\n", 1); nm_ = nm_.strip(); assert nm_ in CTY and nm_ not in CW, nm_
@@ -126,7 +105,7 @@ OLD = {"Johnson v. M'Intosh": (["John Marshall"], [], "wrote the opinion for a u
        "United States v. Reynolds (state secrets)": (["Fred M. Vinson"], ["Stanley F. Reed", "William O. Douglas", "Harold H. Burton", "Tom C. Clark", "Sherman Minton"], "wrote the majority opinion"),
        "Citizens United v. FEC": (["Anthony Kennedy"], ["John Roberts", "Antonin Scalia", "Samuel Alito", "Clarence Thomas"], "wrote the majority opinion")}
 SCV = {}   # ruling -> (writers, others in the majority, vote)
-for m in M:
+for m in L:
     if not m["sc"]: continue
     assert m["flag"] == 1
     if m["n"] in OLD: w, j, role = OLD[m["n"]]; SCV[m["n"]] = (w, j, role, None)
@@ -138,29 +117,37 @@ for m in M:
 import people as PP
 # people.py, past.py, who.py and places.py keep what they say about rules that were taken off (set_aside.md), so that a rule can be put back; it is passed over here
 for n, extra in PP.MORE.items():
-    if n not in IDX: continue
-    m = M[IDX[n]]; assert m["flag"], n; m["ppl"] = list(m["ppl"]) + list(extra)
+    if n not in LAW: continue
+    m = LAW[n]; assert m["flag"], n; m["ppl"] = list(m["ppl"]) + list(extra)
 import past as PA   # who is left off, and why
 ALLP = set()
 PEOPLE = collections.OrderedDict()
 def addp(name, i, role): PEOPLE.setdefault(name, []).append([i, role])
-for i, m in enumerate(M):
-    if not m["flag"]: assert not m["ppl"], ("people are listed for red entries only", m["n"]); continue
+# a person belongs to a regime when they stand behind one of its laws that is still at work (past.py says who is not) and the page of the regime names them
+LEFT = collections.defaultdict(list)
+for m in L:
     m["people"] = []
+    if not m["flag"]: assert not m["ppl"], ("people are listed for laws marked red only", m["n"]); continue
     if m["n"] in SCV:
         w, j, role, vote = SCV[m["n"]]
         for n in w: m["people"].append((n, jtitle(n, m["y"]) + "; " + role))
         for n in j: m["people"].append((n, jtitle(n, m["y"]) + "; " + ("concurred in the judgment" if m["n"].startswith("The Insular") else "in the majority")))
     for n, r in m["ppl"]: m["people"].append((n, r))
-    assert len({n for n, _ in m["people"]}) == len(m["people"]), m["n"]
-    off = PA.OFF.get(m["n"], []); ALLP.update(n for n, _ in m["people"]); assert off == "*" or not set(off) - {n for n, _ in m["people"]}, (m["n"], off)
-    m["people"] = [] if off == "*" else [(n, r) for n, r in m["people"] if n not in off]
-    for n, r in m["people"]: addp(n, i, r)
+    off = PA.OFF.get(m["n"], []); m["people"] = [] if off == "*" else [(n, r) for n, r in m["people"] if n not in off]
+for i, g in enumerate(M):
+    g["people"] = []; txt_ = " ".join(g["t"])
+    for p_ in g["laws"]:
+        for n, r in LAW[p_]["people"]:
+            if n in txt_: g["people"].append(n); addp(n, i, [p_, LAW[p_]["y"], (r[0].upper() + r[1:]).rstrip(".")])
+            else: LEFT[n].append(p_)
+    for n, p_, r in g["more"]: assert p_ in g["laws"] and n in txt_, n; g["people"].append(n); addp(n, i, [p_, LAW[p_]["y"], r])   # people of a law that was not marked red by itself
+    g["people"] = list(dict.fromkeys(g["people"]))
+GONE = sorted(n for n in LEFT if n not in PEOPLE)
 import who as WH
 assert not set(R8.WHO) & set(WH.WHO), set(R8.WHO) & set(WH.WHO)
 WH.WHO.update(R8.WHO)
 miss = [n for n in PEOPLE if n not in WH.WHO]; assert not miss, ("no rundown for", miss)
-PL = [{"n": n, "r": r, "w": WH.WHO[n], "s": r[0][1].split(";")[0]} for n, r in PEOPLE.items()]; PIDX = {p["n"]: i for i, p in enumerate(PL)}
+PL = [{"n": n, "r": r, "w": WH.WHO[n], "s": r[0][1][2].split(";")[0]} for n, r in PEOPLE.items()]; PIDX = {p["n"]: i for i, p in enumerate(PL)}
 PORDER = sorted(range(len(PL)), key=lambda i: (-len(PL[i]["r"]), PL[i]["n"].split()[-1]))
 import places as PLC
 PPTS = []
@@ -171,37 +158,15 @@ for src_, lab_, names in R8.places(PLC.P):
     for i in ids_: assert "a" not in PL[i], PL[i]["n"]; PL[i]["a"] = lab_; PL[i]["pp"] = len(PPTS)
     PPTS.append([ll_[0], ll_[1], lab_, ids_])
 assert all("a" in q for q in PL), [q["n"] for q in PL if "a" not in q]
-sc_red = [m["n"] for m in M if m["sc"] and PA.OFF.get(m["n"]) != "*"]
-jc = collections.Counter(); wc = collections.Counter()
-for n in sc_red:
-    w, j, role, vote = SCV[n]
-    for x in w: jc[x] += 1; wc[x] += 1
-    for x in j: jc[x] += 1
-topj = sorted(jc.items(), key=lambda x: (-x[1], x[0])); topw = sorted(wc.items(), key=lambda x: (-x[1], x[0]))
-print("justices by red rulings:", topj[:8]); print("writers:", topw[:6])
-assert topj[2][1] > topj[3][1] or True
-
 # ---------------------------------------------------------------- the points: one for each place
 sites = collections.OrderedDict()
 for i, m in enumerate(M): sites.setdefault((round(m["ll"][0], 3), round(m["ll"][1], 3)), []).append(i)
 def host(u): return re.sub(r"^www\.", "", re.sub(r"^https?://([^/]+).*$", r"\1", u))
-def yr(m): return ("about " if m["n"] in ("Sovereign immunity", "The kafala sponsorship system") else "") + str(m["y"])
+def yr(m): return ("about " if m["n"] in ("Sovereign immunity", "The kafala sponsorship system", "Migrant workers tied to one employer") else "") + str(m["y"])
 def tests(m): return " and ".join(MN.TESTS[x][0].lower() for x in m["test"])
 def names_(l): return l[0] if len(l) == 1 else ", ".join(l[:-1]) + " and " + l[-1]
 def cn(c): return {"Turkiye": "Türkiye"}.get(c, c)
 def where(m): return m["place"] if m["place"] == m["c"] or m["c"] in m["place"] else m["place"] + ", " + cn(m["c"])
-LESSON = {}
-for part in re.split(r"(?m)^@ ", open("lessons.txt", encoding="utf-8").read())[1:]:
-    nm_, body = part.split("\n", 1); nm_ = nm_.strip(); assert nm_ in IDX and nm_ not in LESSON, nm_; LESSON[nm_] = [x.strip() for x in body.split("\n") if x.strip()]
-assert set(LESSON) == {m["n"] for m in M}, {m["n"] for m in M} ^ set(LESSON)
-def paras(m):
-    """the finished write-up of an entry, in teaching order, from lessons.txt; everyone responsible for a red rule has to be named in it"""
-    ps = LESSON[m["n"]]; txt = " ".join(ps)
-    if m["flag"]:
-        for n in [n for n, r in m["people"]] + (list(SCV[m["n"]][1]) if m["n"] in SCV else []):
-            if n not in txt: BADN.append((m["n"], n))
-    return ps
-BADN = []
 def link(t, ppl):
     t = e(t); hold = []
     for n in sorted(ppl, key=len, reverse=True):
@@ -209,38 +174,42 @@ def link(t, ppl):
         hold.append('<a href="#" data-person="%d">%s</a>' % (PIDX[n], k)); t = t[:i] + "\x00%d\x01" % (len(hold) - 1) + t[i + len(k):]
     for i, x in enumerate(hold): t = t.replace("\x00%d\x01" % i, x)
     return t
+def laws_(m):
+    """the laws, rulings and treaties a regime is made of, oldest first, each with its reference"""
+    o = []
+    for p_ in sorted(m["laws"], key=lambda p: LAW[p]["y"]):
+        q = LAW[p_]; o.append('<li><a href="' + e(q["ref"]) + '" target="_blank" rel="noopener">' + e(q["n"]) + '</a> <span>' + e(yr(q) + ", " + cn(q["c"])) + '</span></li>')
+    return "".join(o)
 def block(i):
-    m = M[i]; ps = paras(m); done = set(); out = []
-    for q in ps:
-        here = [n for n, _ in m.get("people", []) if n not in done and n in q]; done.update(here); out.append("<p>" + link(q, here) + "</p>")
-    ref = '<a href="' + e(m["ref"]) + '" target="_blank" rel="noopener">' + e(host(m["ref"])) + '</a>' + (', <a href="' + e(m["ref2"]) + '" target="_blank" rel="noopener">' + e(host(m["ref2"])) + '</a>' if m["ref2"] else "")
+    m = M[i]; done = set(); out = []
+    for q in m["t"]:
+        here = [n for n in m["people"] if n not in done and n in q]; done.update(here); out.append("<p>" + link(q, here) + "</p>")
     w_ = where(m); c_ = '<a href="#" data-country="' + e(m["c"]) + '">' + e(w_ if not w_.endswith(", " + cn(m["c"])) else cn(m["c"])) + '</a>'
     if w_.endswith(", " + cn(m["c"])): c_ = e(w_[:-len(cn(m["c"]))]) + c_
-    return '<div class="lw' + (" red" if m["flag"] else "") + '"><h4>' + e(m["n"]) + '</h4><div class="lsub">' + e(yr(m) + " · ") + c_ + '</div><div class="wr">' + "".join(out) + '</div><div class="lr">Read more: ' + ref + \
-        ('<br>Part of the story in <a href="#" data-flow="' + m["ch"] + '">' + e(CHT[m["ch"]]) + '</a>' if m["ch"] else "") + '</div></div>'
-def first(m): return re.split(r"(?<!\b[A-Z]\.)(?<!v\.)(?<=[.])\s+(?=[A-Z])", LESSON[m["n"]][0])[0]
+    return '<div class="lw' + (" red" if m["flag"] else "") + '"><h4>' + e(m["n"]) + '</h4><div class="lsub">' + e("Since " + yr(m) + " · on the map at ") + c_ + '</div><div class="wr">' + "".join(out) + '</div><div class="lr">' + \
+        ("The laws, rulings and treaties this regime is made of" if len(m["laws"]) > 1 else "The law at its centre") + '<ul>' + laws_(m) + '</ul>' + \
+        ('Part of the story in <a href="#" data-flow="' + m["ch"] + '">' + e(CHT[m["ch"]]) + '</a>' if m["ch"] else "") + '</div></div>'
+def first(m): return re.split(r"(?<!\b[A-Z]\.)(?<!v\.)(?<=[.])\s+(?=[A-Z])", m["t"][0])[0]
 PTS = []; SITEOF = {}
 for si, (key, idxs) in enumerate(sites.items()):
     idxs = sorted(idxs, key=lambda i: (-M[i]["flag"], M[i]["y"])); n = len(idxs); nred = sum(M[i]["flag"] for i in idxs)
     for i in idxs: SITEOF[i] = si
     places = collections.Counter(M[i]["place"] for i in idxs).most_common(1)[0][0]
     label = M[idxs[0]]["n"] if n == 1 else places
-    hov = "<b>" + e(label if n == 1 else places + ", " + cn(M[idxs[0]]["c"])) + "</b><br>" + ("" if n == 1 else '<span class="mute">' + str(n) + " instruments, " + str(nred) + " in red</span><br>") + \
+    hov = "<b>" + e(label if n == 1 else places + ", " + cn(M[idxs[0]]["c"])) + "</b><br>" + ("" if n == 1 else '<span class="mute">' + str(n) + " legal regimes, " + str(nred) + " in red</span><br>") + \
           "".join('<span style="color:' + ("#f0b8b4" if M[i]["flag"] else "#c9cfc9") + '">' + ("● " if M[i]["flag"] else "○ ") + e(M[i]["n"]) + ' <span class="mute">' + str(M[i]["y"]) + '</span></span><br>' for i in idxs[:6]) + \
           ('<span class="mute">and ' + str(n - 6) + ' more</span><br>' if n > 6 else "")
     if n == 1: hov = "<b>" + e(label) + "</b><br><span class=\"mute\">" + e(yr(M[idxs[0]]) + " · " + where(M[idxs[0]])) + "</span><br>" + e(first(M[idxs[0]])) + "<br>"
-    s = min(1.0, 0.22 + 0.11 * (n - 1) + (0.3 if any(M[i]["big"] for i in idxs) else 0))
+    s = min(1.0, 0.3 + 0.16 * (n - 1))
     PTS.append([M[idxs[0]]["ll"][0], M[idxs[0]]["ll"][1], label if n == 1 else places + ", " + cn(M[idxs[0]]["c"]), hov, round(s, 2), idxs, 1 if nred else 0])
 FAMCH = collections.defaultdict(set)
 for m in M:
     if m["ch"]: FAMCH[m["fam"]].add(m["ch"])
-for i in range(len(M)): block(i)
-assert not BADN, BADN
 MENU = {"fams": [{"k": f[0], "n": f[1], "d": f[2], "ch": sorted(FAMCH[f[0]]), "items": sorted([i for i, m in enumerate(M) if m["fam"] == f[0]], key=lambda i: (-M[i]["flag"], M[i]["y"]))} for f in MN.FAM],
-        "inst": [{"n": m["n"], "y": m["y"], "f": m["flag"], "s": SITEOF[i], "c": m["ch"], "cy": m["c"], "k": max(1, REACH[m["n"]][0]), "h": block(i)} for i, m in enumerate(M)], "people": PL, "porder": PORDER}
+        "inst": [{"n": m["n"], "y": m["y"], "f": m["flag"], "s": SITEOF[i], "c": m["ch"], "cy": m["c"], "k": m["k"], "cs": sorted({LAW[p]["c"] for p in m["laws"]}), "q": [[round(x, 3) for x in LAW[p]["ll"]] for p in m["laws"]], "h": block(i)} for i, m in enumerate(M)], "people": PL, "porder": PORDER}
 
 # ---------------------------------------------------------------- counts used in the text
-kc = collections.Counter(m["kind"] for m in M); tc = collections.Counter(t for m in M for t in m["test"]); fc = collections.Counter(m["fam"] for m in M); fr = collections.Counter(m["fam"] for m in M if m["flag"])
+kc = collections.Counter(m["kind"] for m in LAWS); tc = collections.Counter(t for m in M for t in m["test"]); fc = collections.Counter(m["fam"] for m in M); fr = collections.Counter(m["fam"] for m in M if m["flag"])
 nred = sum(m["flag"] for m in M); us_n = sum(1 for m in M if m["c"] == "United States")
 def sv(k, iso, dec=None):
     v = SER[k]["v"][iso][0]
@@ -253,10 +222,7 @@ isds_n = sum(v.get("n", 0) for v in isds.values()); isds_c = sum(1 for v in isds
 cod = collections.Counter(v[0] for v in SER["codet"]["v"].values())
 W2 = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve", 13: "thirteen", 14: "fourteen", 15: "fifteen", 16: "sixteen", 17: "seventeen", 18: "eighteen", 19: "nineteen", 20: "twenty"}
 def words(n): return W2.get(n, str(n))
-second = [n for n, c in topw[1:] if c == topw[1][1]]; assert topw[0][1] > topw[1][1]
-wr_rest = (", ".join(second[:-1]) + " and " + second[-1] if len(second) > 1 else second[0]) + " " + words(topw[1][1]) + (" each" if len(second) > 1 else "")
-gcn = collections.Counter(m["g"] for m in M if not m["flag"])
-N = dict(cw_n=len(CW), terr_n=len(TERR), stat_n=len(CW) - len(TERR), g_P=gcn["P"], g_N=gcn["N"], g_H=words(gcn["H"]), g_Q=gcn["Q"], r3=len(inst_e_names), nopeople=sum(1 for m in M if m["flag"] and not m["people"]), inst=len(M), red=nred, grey=len(M) - nred, ctys=len({m["c"] for m in M}), sites=len(PTS), us_n=us_n, nonus_red=sum(1 for m in M if m["flag"] and m["c"] != "United States"),
+N = dict(cw_n=len(CW), terr_n=len(TERR), stat_n=len(CW) - len(TERR), laws=len(LAWS), lawcty=len({m["c"] for m in LAWS}), us_laws=sum(1 for m in LAWS if m["c"] == "United States"), inst=len(M), red=nred, grey=len(M) - nred, ctys=len({m["c"] for m in M}), sites=len(PTS), us_n=us_n, nonus_red=sum(1 for m in M if m["flag"] and m["c"] != "United States"),
          n_R=kc["R"], n_S=kc["S"], n_T=kc["T"], n_D=kc["D"], n_C=words(kc["C"]), t_A=tc["A"], t_B=tc["B"], t_C=tc["C"], t_D=tc["D"],
          legal_civ=lc[0] + lc[1], legal_com=lc[2] + lc[3], legal_mix=W2.get(lc[4], str(lc[4])).capitalize(),
          suits_usa=sv("suits", "USA"), suits_gbr=sv("suits", "GBR"), suits_deu=sv("suits", "DEU"), suits_bra=sv("suits", "BRA"), dl_usa=sv("dirliab", "USA"), dl_fra=sv("dirliab", "FRA"),
@@ -274,10 +240,9 @@ N = dict(cw_n=len(CW), terr_n=len(TERR), stat_n=len(CW) - len(TERR), g_P=gcn["P"
          home_usa=isds["USA"]["home"], home_nld=isds["NLD"]["home"], home_gbr=isds["GBR"]["home"], home_deu=isds["DEU"]["home"], cocoa_civ="%.1f" % (SER["cocoa"]["v"]["CIV"][0] / 1e6),
          ctl_deu=sv("ctl", "DEU"), ctl_fra=sv("ctl", "FRA"), ctl_gbr=sv("ctl", "GBR"), sp_irl=sv("sp", "IRL"), sp_nld=sv("sp", "NLD"), sp_sgp=sv("sp", "SGP"),
          fam_big=fam_big[1].lower() if not fam_big[1].startswith("Property") else "property", fam_big_n=fc[fam_big[0]], fam_red=fam_red[1].lower(), fam_red_n=fr[fam_red[0]], fam_red_t=fc[fam_red[0]],
-         ppl=len(PL), sc_red=len(sc_red), sc_j=len(jc), top1=topj[0][0], top1_n=topj[0][1], top2=topj[1][0], top2_n=topj[1][1], top3=topj[2][0], top3_n=topj[2][1],
-         wr1=topw[0][0], wr1_n=words(topw[0][1]), wr_rest=wr_rest)
+         ppl=len(PL))
 assert top[0][0] == "China"
-print("counts", {k: v for k, v in N.items() if k in ("inst", "red", "grey", "ctys", "sites", "us_n", "nonus_red", "ppl", "sc_red", "sc_j", "t_A", "t_B", "t_C", "t_D", "legal_civ", "legal_com", "legal_mix", "fam_big", "fam_red", "codet_yes", "codet_no")})
+print("counts", {k: v for k, v in N.items() if k in ("inst", "red", "grey", "ctys", "sites", "us_n", "nonus_red", "ppl", "laws", "lawcty", "us_laws", "t_A", "t_B", "t_C", "t_D", "legal_civ", "legal_com", "legal_mix", "fam_big", "fam_red", "codet_yes", "codet_no")})
 TXT = ["title", "kick", "sum", "bridge", "out", "rec"]
 def f(x): return x % N if "%(" in x else x
 
@@ -314,7 +279,7 @@ for fl in S.FLOWS:
         used_pl.update(s["pl"]); exi = [EXI[k] for k in s["ex"]]; used_ex.update(s["ex"])
         pins = []
         for p in s["pins"]:
-            if len(p) == 2: m = M[IDX[p[0]]]; pins.append([m["ll"][0], m["ll"][1], p[1]])
+            if len(p) == 2: m = LAW[p[0]]; pins.append([m["ll"][0], m["ll"][1], p[1]])
             else: pins.append(list(p))
         ser = SER[s["data"]["k"]] if s["data"] else None
         if ser:
@@ -324,12 +289,12 @@ for fl in S.FLOWS:
             if s["an"]: bits.append("Line: " + "; ".join(a_ + " to " + b_ for a_, b_ in s["an"]) + ".")
             if s["pl"]: bits.append("Small buildings: the organisations named in this slide, each at its own address.")
             if exi: bits.append("Diamond: the documented record behind this slide.")
-            bits.append("Red and grey dots: the legal instruments. Small figures: people tied to the instruments labelled here. Source of the shading: " + ser["srcname"] + ".")
+            bits.append("Red and grey dots: the legal regimes, each at the place where it took shape. Small figures: people behind the regimes this slide is about. Source of the shading: " + ser["srcname"] + ".")
             mnote = " ".join(bits)
         else: mnote = s["note"]; assert mnote
         for a_ in s["arcs"]: assert abs(a_[0][0] - a_[1][0]) < 180, s["cap"]
         steps.append({"y": s["y"], "p": s["p"], "ll": s["ll"], "z": s["z"], "cap": s["cap"], "t": s["t"], "w": s["w"], "nosrc": False, "reg": s["reg"], "m": mnote, "plt": None,
-                      "sea": 0, "add": {}, "arcs": s["arcs"], "an": s["an"], "pins": pins, "pl": s["pl"], "ex": exi, "src": s["src"], "net": None, "data": s["data"], "in": [IDX[p[0]] for p in s["pins"] if len(p) == 2]})
+                      "sea": 0, "add": {}, "arcs": s["arcs"], "an": s["an"], "pins": pins, "pl": s["pl"], "ex": exi, "src": s["src"], "net": None, "data": s["data"], "in": list(dict.fromkeys(IDX[REGOF[p[0]]] for p in s["pins"] if len(p) == 2))})
         for k in s["pl"]:
             if k not in fpl: fpl.append(k)
         for i in exi:
@@ -354,14 +319,13 @@ DATA_OUT = {"meta": {"built": "2027-01-01", "title": PG.TITLE}, "types": OG.TYPE
             "cty": CTY, "cw": CW, "gloss": RC.GLOSS, "cen": CEN, "series": SEROUT, "pts": PTS, "pow": {"total": len(M), "file": ""}, "menu": MENU, "ppts": PPTS, "ess": [], "thr": S.THR}
 nslides = sum(len(x["steps"]) for x in FLOWS)
 wordsn = sum(len(re.sub(r"<[^>]+>", " ", x["sum"] + " " + x["bridge"]).split()) + sum(len(s["t"].split()) for s in x["steps"]) for x in FLOWS)
-print(len(S.PARTS), "parts", len(FLOWS), "chapters", nslides, "slides", len(PLAY), "bodies", len(EX), "records", len(M), "instruments", len(PTS), "places", len(PL), "people", wordsn, "story words")
-testlist = "".join("<p><b>" + e(v[0]) + ".</b> " + e(v[1]) + " " + str(tc[k]) + " entries fail it.</p>" for k, v in MN.TESTS.items())
+print(len(S.PARTS), "parts", len(FLOWS), "chapters", nslides, "slides", len(PLAY), "bodies", len(EX), "records", len(M), "regimes", len(PTS), "places", len(PL), "people", wordsn, "story words")
+testlist = "".join("<p><b>" + e(v[0]) + ".</b> " + e(v[1]) + " " + str(tc[k]) + " regimes are red on this ground.</p>" for k, v in MN.TESTS.items())
 serlist = "".join("<tr><td>" + e(s["label"]) + "</td><td><a href=\"" + e(s["src"]) + "\" target=\"_blank\" rel=\"noopener\">" + e(s["srcname"]) + "</a></td><td>" + str(len(s["v"])) + "</td></tr>" for k, s in SEROUT.items())
-rk = collections.Counter(v[0] for v in REACH.values())
-PN = dict(N); PN.update(rk3=rk[3], rk2=rk[2], rk1=rk[1] + rk[0], rk0=words(rk[0]), parts=len(S.PARTS), chapters=len(FLOWS), slides=nslides, orgs=len(PLAY), built=BUILT, testlist=testlist, serlist=serlist, nser=len(SEROUT),
-                        wiki_n=sum(1 for m in M if "wikipedia.org" in m["ref"]), oyez_n=sum(1 for n in sc_red if n not in OLD and n not in R8.WR), r8n=len(R8.WR), r8e_n=len(LEV_), old_n=len(OLD), manual_n=len({m["wpp"] or m["n"] for m in M if m["n"] not in R8.WR and (not m["wpp"] or m["wpp"] in MANUAL)}), pman_n=sum(1 for q in PLC.P if isinstance(q[0], list) or q[0] in MANUAL))
+rk = collections.Counter(m["k"] for m in M)
+PN = dict(N); PN.update(rk3=rk[3], rk2=rk[2], chapters=len(FLOWS), slides=nslides, orgs=len(PLAY), built=BUILT, testlist=testlist, serlist=serlist, nser=len(SEROUT), pman_n=sum(1 for q in PLC.P if isinstance(q[0], list) or q[0] in MANUAL))
 ABOUT = PG.ABOUT % PN; METHOD = PG.METHOD % PN
-alltext = json.dumps(FLOWS, ensure_ascii=False) + ABOUT + METHOD + json.dumps(PLAY, ensure_ascii=False) + json.dumps(EX, ensure_ascii=False) + json.dumps(M, ensure_ascii=False) + json.dumps(PL, ensure_ascii=False) + json.dumps(LESSON, ensure_ascii=False) + json.dumps(REACH, ensure_ascii=False) + json.dumps(PPTS, ensure_ascii=False) + json.dumps(CW, ensure_ascii=False)
+alltext = json.dumps(FLOWS, ensure_ascii=False) + ABOUT + METHOD + json.dumps(PLAY, ensure_ascii=False) + json.dumps(EX, ensure_ascii=False) + json.dumps(M, ensure_ascii=False) + json.dumps(PL, ensure_ascii=False) + json.dumps(PPTS, ensure_ascii=False) + json.dumps(CW, ensure_ascii=False)
 alltext = re.sub(r'https?://[^\s"<\\]+', "", alltext).replace("Our World in Data", "")
 for bad in ["dearer", "Welcome to Your Galaxy", " our ", "Our ", " we ", "We ", " us ", "investigat", "—", "%("]:
     assert bad not in alltext, (bad, alltext[max(0, alltext.find(bad) - 80):alltext.find(bad) + 40])
@@ -378,8 +342,8 @@ def subre(pat, b):
     h = h[:m.start()] + b + h[m.end():]
 h = BD.apply(EN.apply(h))
 subre(r"attribution: 'Exchanges: .*?UN SSE</a>' \}\);", "attribution: 'Laws and rulings: compiled for this map, each with its reference' });")
-sub(""" + " stock exchanges, with listings, value and regulator")""", """ + " legal instruments, at the places they were made")""")
-subre(r"Every exchange in the World Federation of Exchanges statistics.*?regulator and ownership\.", "Every legal instrument, at the place it was made or where its dispute arose. A dot is red if at least one of the rules made there is red, which means that the reason given for it has not held up. The bigger the dot, the more rules were made at that spot. Click a dot to read them.")
+sub(""" + " stock exchanges, with listings, value and regulator")""", """ + " legal regimes, each at the place where it took shape")""")
+subre(r"Every exchange in the World Federation of Exchanges statistics.*?regulator and ownership\.", "Every legal regime, at the place where it took shape. Most began in one place and now run through the law of many countries. Red means that the reason given for the regime has not held up, and grey that it is still disputed. A bigger dot stands for more than one regime. Click a dot to read about it, and rings will show where else its laws were made.")
 sub("<title>The Going Price</title>", "<title>" + PG.TITLE + "</title>")
 sub("<h1>The Going Price</h1>", "<h1>" + PG.TITLE + "</h1>")
 a = h.index('  <p class="lede">'); b = h.index("</p>", a) + 4
@@ -393,14 +357,14 @@ h = h[:a] + "window.LAW_DATA = " + json.dumps(DATA_OUT, ensure_ascii=False, sepa
 sub("const D = window.STOCK_DATA;", "const D = window.LAW_DATA;")
 a = h.index('window.PLATE_IMG = "data:image/webp;base64,') + len('window.PLATE_IMG = "data:image/webp;base64,'); b = h.index('"', a)
 h = h[:a] + base64.b64encode(open(HERE + "data/plate.webp", "rb").read()).decode() + h[b:]
-subre(r"/\* The Going Price: [^\n]*", "/* Required by Law: the whole field of law on money and power, and the rules in it whose reasons do not hold.")
+subre(r"/\* The Going Price: [^\n]*", "/* Required by Law: the legal regimes that companies and governments rely on to put profit ahead of people and land.")
 subre(r"The bodies that operate the stock market: .*?double-click to show only that kind\.", "The courts, legislatures and treaty bodies that made the rules, the companies and lobbies named in the story, and the researchers whose counts it uses. Each is drawn at its own address and stays there at every zoom; where several share a city, zoom in to separate them. Click a kind below to hide or show it; double-click to show only that kind.")
 sub("Being on this map says only that this body is a working part of the stock market, or of the record about it, not that it has done anything wrong.",
     "Being on this map says only that this body made, used or recorded one of these rules, not that it has broken any law.")
-subre(r"The exchange groups that hold most of the world\\'s listed value.*?stand behind them\.", "The courts, legislatures and treaty bodies behind the largest number of red entries, and three business lobbies.")
-sub("""The Story, From the Whole Picture to the Parts</div>""", """The Story, From the Whole Field to the Rules in Red</div>""")
+subre(r"The exchange groups that hold most of the world\\'s listed value.*?stand behind them\.", "The courts, legislatures and treaty bodies behind many of the regimes in red, and three business lobbies.")
+sub("""The Story, From the Whole Picture to the Parts</div>""", """The Story, From One Legal Regime to the Next</div>""")
 subre(r"It starts with the whole picture, then goes inside: how a company lists.*?Click a chapter to start there\.",
-    "It starts with the whole field of law and what makes a rule red. It then follows the red rules: whom a company serves, who is left with the cost, how the rules are kept, what governments take, and what happens across borders. Click a chapter to start there.")
+    "It starts with what a legal regime is and what makes one red. It then goes from one to the next: whom a company serves, who is left with the cost, how the rules are kept, what governments take, and what happens across borders. Click a chapter to start there.")
 subre(r"One share, followed from the company that sells it.*?click it to open its chapter\.", "The chain the story follows, one link for each chapter. The lit link is the one this chapter is about. Hover a link to light up its organisations on the map; click it to open its chapter.")
 sub("""Show only the bodies at the centre <span""", """Show only the chief rule-makers <span""")
 sub("""<div class="hp-h">Regulates or acts on</div>""", """<div class="hp-h">Acts on</div>""")

@@ -1,5 +1,7 @@
 # required_by_law.html — Required by Law
 
+**Since round 14 the map's entries are the 94 legal regimes in `regimes.txt`. Read "Round 14" at the end first; earlier sections describe layers that are now only the record.**
+
 Source for round 7 (1 January 2027). The page is built on the shared story-map engine as it stands in `stock_market.html`.
 
 Run from this folder:
@@ -109,3 +111,13 @@ What changed in round 9
 - Organisations are small buildings, so that only rules are dots. Legends say what the size of a dot counts: the rules made at that spot.
 - People, organisations, countries, territories and slides were read through on the same terms. A country page is frame, then particulars (`countries_*`), then what can be done (`grip_*`).
 - Each slide ends by saying what its map shows and what a high or low figure means for people.
+
+## Round 14 (2 January 2027)
+
+- The site's owner: the map shows the legal regimes that companies and governments rely on to put profit ahead of people and land, not single laws that do so. `regimes.txt` holds them, 94 in all (79 red, 15 grey). A single act, ruling or treaty is told inside the regime it belongs to and has no page of its own.
+- Format of `regimes.txt`: `@ name | family | mark | reach | year`, then `= law` lines naming the single laws it is made of (the first gives its place on the map), optional `+ person | law | role` lines, then one paragraph per line. Mark A, B, C or D is the red test it fails, Q or H a grey.
+- `single_laws.txt` (formerly `lessons.txt`) keeps the whole former text of all 339 single entries and is not shown on the page. 332 belong to a regime. Seven belong to none and came off: the Vienna Convention on Diplomatic Relations, the Insular Cases, Trump v. United States, the domain name policy UDRP, CITES, Oklahoma House Bill 1123 and Russia's foreign agents law.
+- `menu.py`, `inst_*.py` and `round8_*` still supply the data of the single laws: reference link, coordinates, people, votes. Their texts, `writeups_*`, `reach.txt`, `grip_entries.txt` and `today.txt` are no longer read.
+- A person is on the map when they stood behind a law of a red regime and the regime's page names them.
+- Opening a regime rings every place where one of its laws was made.
+- Sequence: each paragraph must take up the point on which the last one ended, and none may go back to the top of the topic. In the country pages that holds from `frames_*` to `countries_*` to `grip_*`; an edit to the end of one needs a look at the start of the next.

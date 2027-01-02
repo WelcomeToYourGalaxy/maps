@@ -238,7 +238,7 @@ I("pr", 0, "R", 2013, "Novartis v. Union of India (Patents Act, section 3(d))", 
   "Upheld India's rule that a new form of a known medicine cannot be patented unless it works markedly better.",
   "Parliament wrote the rule to stop patents being extended by small changes, and the Supreme Court said it applied to the cancer drug in the case.",
   wp="Novartis v. Union of India and Others")
-I("pr", 1, "S", 1998, "Copyright Term Extension Act", "Derry, New Hampshire", "United States", "Derry, New Hampshire",
+I("pr", 1, "S", 1998, "Copyright Term Extension Act", "Washington, DC", "United States", CAP,
   "Added 20 years to copyright in the United States, for works not yet made and for works made decades earlier. Company-owned works went from 75 to 95 years.",
   "Congress said a longer term would match the European Union's and give authors more reason to create.",
   "A longer term cannot cause a work that already exists to be created. Seventeen economists, five of them Nobel laureates, told the Supreme Court that the extra years added almost nothing to the reward for new works. The Act kept the earliest Mickey Mouse film out of the public domain until 2024.",

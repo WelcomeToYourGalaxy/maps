@@ -96,6 +96,8 @@ body:has(#bev.pgv:not(.min)) #chapBox{visibility:hidden}
 .lw .lsub{font-size:11.2px;color:var(--mute);margin:0 0 5px}
 .pr a{color:#f0ece4}
 .lw .lr{font-size:11.2px;color:var(--mute);margin-top:6px}
+.lw .lr ul{margin:5px 0 9px;padding-left:16px;line-height:1.5}
+.lw .lr li span{opacity:.8}
 .pr{font-size:12.8px;line-height:1.5;color:#e6e1ea;border-top:1px solid var(--line2);padding:6px 0}
 .pr b{font-weight:400;color:#f6c9c5}
 #info table.srs{border-collapse:collapse;width:100%;font-size:12.6px;margin:10px 0 6px}
@@ -104,7 +106,7 @@ body:has(#bev.pgv:not(.min)) #chapBox{visibility:hidden}
 #info table.srs td:last-child{text-align:right;white-space:nowrap}
 </style>'''
 
-HTML = '''<div id="topc"><div id="bevBtn" class="card pb" role="button" tabindex="0" title="Every legal instrument on the map, by family">The whole picture</div><div id="pplBtn" class="card pb" role="button" tabindex="0" title="The people tied to the rules in red">The people</div><div id="ctyBtn" class="card pb" role="button" tabindex="0" title="How this law works in each country">The countries</div></div>
+HTML = '''<div id="topc"><div id="bevBtn" class="card pb" role="button" tabindex="0" title="Every legal regime on the map, by family">The whole picture</div><div id="pplBtn" class="card pb" role="button" tabindex="0" title="The people who shaped the regimes in red">The people</div><div id="ctyBtn" class="card pb" role="button" tabindex="0" title="How this law works in each country">The countries</div></div>
 <div id="bevShade" class="min"></div>
 <div id="bev" class="card min" role="dialog" aria-label="The whole picture, the people and the countries"><div class="bvh"><button id="bevBack" type="button" title="Back" aria-label="Back">&#8592;</button><button id="bevFwd" type="button" title="Forward" aria-label="Forward">&#8594;</button>
 <button id="bevTabM" class="tab" type="button">The whole picture</button><button id="bevTabP" class="tab" type="button">The people</button><button id="bevTabC" class="tab" type="button">The countries</button><span class="sp"></span><button id="bevMin" type="button" title="Close" aria-label="Close">&times;</button></div>
@@ -112,7 +114,7 @@ HTML = '''<div id="topc"><div id="bevBtn" class="card pb" role="button" tabindex
 <div id="rcol">'''
 
 JS = r'''
-/* ---------- one box in the middle of the map: the list of every instrument, the people, the countries, and a page for each of them ---------- */
+/* ---------- one box in the middle of the map: the list of every regime, the people, the countries, and a page for each of them ---------- */
 const MENU = D.menu;
 function ensureHi() {
   if (!map.getSource("lawhi")) {
@@ -178,7 +180,7 @@ window.PPL = (function () {
 window.PIC = (function () {
   let hist = [], at = -1, cur = null;
   const find = { menu: "", people: "", countries: "" }, LIST = { menu: 1, people: 1, countries: 1 };
-  const cname = (n) => (n === "Turkiye" ? "Türkiye" : n === "Cote d'Ivoire" ? "Côte d’Ivoire" : n), BYC = {}; MENU.inst.forEach((x, i) => { (BYC[x.cy] = BYC[x.cy] || []).push(i); });
+  const cname = (n) => (n === "Turkiye" ? "Türkiye" : n === "Cote d'Ivoire" ? "Côte d’Ivoire" : n), BYC = {}; MENU.inst.forEach((x, i) => { x.cs.forEach((c) => { (BYC[c] = BYC[c] || []).push(i); }); });
   const plain = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/’/g, "'").toLowerCase();
   const isOpen = () => !$("#bev").classList.contains("min");
   const key = (p) => p.join(":");
@@ -204,20 +206,20 @@ window.PIC = (function () {
       const items = f.items.filter((i) => RCH.has(i) && (!q || MENU.inst[i].n.toLowerCase().indexOf(q) >= 0)); if (!items.length) return "";
       const nr = items.filter((i) => MENU.inst[i].f).length;
       return '<details' + ((q || (cur && f.ch.indexOf(cur) >= 0)) ? " open" : "") + '><summary>' + esc(f.n) + '<span>' + items.length + ' · <i>' + nr + ' red</i></span></summary><div class="mfd">' + esc(f.d) + '</div>' + items.map(row).join("") + '</details>';
-    }).join("") || '<div class="bvd">No instrument matches.</div>';
+    }).join("") || '<div class="bvd">No regime matches.</div>';
   }
   function peopleList() {
     const q = find.people.trim().toLowerCase();
     return MENU.porder.filter((i) => RCH.person(i)).filter((i) => !q || MENU.people[i].n.toLowerCase().indexOf(q) >= 0).map((i) => { const p = MENU.people[i];
-      return '<a href="#" class="pp" data-person="' + i + '"><span>' + esc(p.n) + '<small>' + esc(p.s) + '</small></span><u>' + p.r.length + (p.r.length === 1 ? " rule" : " rules") + '</u></a>'; }).join("") || '<div class="bvd">No name matches.</div>';
+      return '<a href="#" class="pp" data-person="' + i + '"><span>' + esc(p.n) + '<small>' + esc(p.s) + '</small></span><u>' + p.r.length + (p.r.length === 1 ? " law" : " laws") + '</u></a>'; }).join("") || '<div class="bvd">No name matches.</div>';
   }
   let hov = null;
   function hover(n) { if (n === hov || !map.getLayer("cty-hov")) return; hov = n; map.setFilter("cty-hov", ["==", ["get", "iso3"], n ? CTY[n].iso : ""]); }
-  const ctyTip = (n) => { const k = (BYC[n] || []).length; return '<b>' + esc(cname(n)) + '</b><br><span class="mute">' + (k ? k + (k === 1 ? " rule" : " rules") + " on the map. " : "") + 'Click to read how this law works here</span>'; };
+  const ctyTip = (n) => { const k = (BYC[n] || []).length; return '<b>' + esc(cname(n)) + '</b><br><span class="mute">' + (k ? "Its laws are part of " + k + (k === 1 ? " regime" : " regimes") + " on the map. " : "") + 'Click to read how this law works here</span>'; };
   function countryList() {
     const q = plain(find.countries.trim());
     return D.regions.map((r) => { const ns = Object.keys(CTY).filter((n) => CTY[n].r === r.k && (!q || plain(cname(n)).indexOf(q) >= 0)).sort((a, b) => cname(a).localeCompare(cname(b))); if (!ns.length) return "";
-      return '<details' + (q ? " open" : "") + '><summary>' + esc(r.n) + '<span>' + ns.length + '</span></summary>' + ns.map((n) => { const k = (BYC[n] || []).filter(RCH.has).length; return '<a href="#" class="mi" data-country="' + esc(n) + '"><span>' + esc(cname(n)) + '</span><u>' + (k ? k + (k === 1 ? " rule" : " rules") : "") + '</u></a>'; }).join("") + '</details>'; }).join("") || '<div class="bvd">No country matches.</div>';
+      return '<details' + (q ? " open" : "") + '><summary>' + esc(r.n) + '<span>' + ns.length + '</span></summary>' + ns.map((n) => { const k = (BYC[n] || []).filter(RCH.has).length; return '<a href="#" class="mi" data-country="' + esc(n) + '"><span>' + esc(cname(n)) + '</span><u>' + (k ? k + (k === 1 ? " regime" : " regimes") : "") + '</u></a>'; }).join("") + '</details>'; }).join("") || '<div class="bvd">No country matches.</div>';
   }
   function draw() {
     const p = page(), el = $("#bevBody"); fill = null; if (!p) return;
@@ -225,9 +227,9 @@ window.PIC = (function () {
     if (LIST[p[0]]) {
       const m = p[0];
       h = '<div class="bvd">' + (m === "menu"
-        ? 'Every legal instrument on the map, in ' + MENU.fams.length + ' families: <b>' + MENU.inst.length + '</b> in all, <b style="color:#f0b8b4">' + MENU.inst.filter((x) => x.f).length + ' in red</b>. Untick a box to hide those rules, here and on the map.'
-        : m === "countries" ? 'How this law works in <b>' + Object.keys(D.cw).length + '</b> countries and territories. Each page opens with the whole of it: company law, land and resources, work, tax and foreign investors, courts, and where the balance lies. The particulars that weigh most follow, and then the rules on the map that were made or decided there. A click inside a border on the map opens the same page.'
-        : '<b>' + MENU.people.length + '</b> people tied to the rules in red: the judges who wrote or joined a ruling, the legislators who sponsored a statute, the heads of government who signed it, and those who pushed it through. Only people behind rules still in force are here. Click a name to read who they are.') +
+        ? 'Every legal regime on the map, in ' + MENU.fams.length + ' families: <b>' + MENU.inst.length + '</b> in all, <b style="color:#f0b8b4">' + MENU.inst.filter((x) => x.f).length + ' in red</b>, which are those whose stated reason has not held up. Untick a box to hide those regimes, here and on the map.'
+        : m === "countries" ? 'How this law works in <b>' + Object.keys(D.cw).length + '</b> countries and territories. Each page opens with the whole of it: company law, land and resources, work, tax and foreign investors, courts, and where the balance lies. The particulars that weigh most follow, and then the regimes on the map that laws or rulings of that country are part of. A click inside a border on the map opens the same page.'
+        : '<b>' + MENU.people.length + '</b> people who shaped the regimes in red: judges who wrote a ruling, legislators who sponsored a statute, heads of government who signed it, and those who pushed it through. Only people behind laws still at work are here. Click a name to read who they are.') +
         '</div>' + (m === "menu" ? RCH.boxes() : "") + '<input id="bevFind" type="search" placeholder="Find by name" aria-label="Find by name"><div id="bevList"></div>';
       el.innerHTML = h; const inp = $("#bevFind"); inp.value = find[m];
       RCH.wire(el); fill = () => { $("#bevList").innerHTML = m === "menu" ? menuList() : m === "people" ? peopleList() : countryList(); wire($("#bevList")); };
@@ -235,23 +237,23 @@ window.PIC = (function () {
     } else if (p[0] === "law") {
       const it = MENU.inst[p[1]], others = D.pts[it.s][5].filter((i) => i !== p[1]);
       h = '<div class="pg">' + it.h +
-        (others.length ? '<div class="pgl">Also made or decided at this place</div>' + others.map(row).join("") : "") + '</div>';
+        (others.length ? '<div class="pgl">Other regimes that took shape at this place</div>' + others.map(row).join("") : "") + '</div>';
       el.innerHTML = h; wire(el);
     } else if (p[0] === "person") {
       const q = MENU.people[p[1]];
       h = '<div class="pg"><h3>' + esc(q.n) + '</h3><div class="who">' + esc(q.w) + '</div>';
-      q.r.forEach((r) => { const it = MENU.inst[r[0]]; h += '<div class="pr"><a href="#" data-law="' + r[0] + '"><b>' + esc(it.n) + '</b></a> <span class="mute">' + it.y + '</span><br>' + esc(r[1]) + '</div>'; });
-      h += '<div class="note">Being named says that this person made, sought, signed or ruled on the rule, in a public role and on the public record. It does not say that the person broke any law.</div></div>';
+      [...new Set(q.r.map((r) => r[0]))].forEach((i) => { h += '<div class="pr"><a href="#" data-law="' + i + '"><b>' + esc(MENU.inst[i].n) + '</b></a>' + q.r.filter((r) => r[0] === i).map((r) => '<br>' + esc(r[1][0]) + ' <span class="mute">' + r[1][1] + '</span>. ' + esc(r[1][2]) + '.').join("") + '</div>'; });
+      h += '<div class="note">Being named says that this person made, sought, signed or ruled on that law, in a public role and on the public record. It does not say that the person broke any law.</div></div>';
       el.innerHTML = h; wire(el);
     } else if (p[0] === "place") {
       const pt = D.pts[p[1]], f0 = pt[5].filter(RCH.has), v = f0.length ? f0 : pt[5];
-      h = '<div class="pg"><h3>' + esc(pt[2]) + '</h3><div class="bvd">' + v.length + ' of the instruments ' + (RCH.all() ? '' : 'in the filter ') + 'were made or decided at this place.</div>' + v.map(row).join("") + '</div>';
+      h = '<div class="pg"><h3>' + esc(pt[2]) + '</h3><div class="bvd">' + v.length + ' of the regimes ' + (RCH.all() ? '' : 'in the filter ') + 'took shape at this place.</div>' + v.map(row).join("") + '</div>';
       el.innerHTML = h; wire(el);
     }
     else if (p[0] === "country") {
       const n = p[1], all = (BYC[n] || []).slice().sort((a, b) => MENU.inst[b].f - MENU.inst[a].f || MENU.inst[a].y - MENU.inst[b].y), f0 = all.filter(RCH.has), v = f0.length ? f0 : all, own = CTY[n].players;
       h = '<div class="pg"><h3>' + esc(cname(n)) + '</h3><div class="wr">' + D.cw[n].map((t) => '<p>' + esc(t) + '</p>').join("") + '</div>' +
-        (v.length ? '<div class="pgl">On the map, made or decided here</div>' + v.map(row).join("") : '<div class="pgl">None of the rules on the map was made or decided here.</div>') +
+        (v.length ? '<div class="pgl">Regimes on the map that a law or ruling made here is part of</div>' + v.map(row).join("") : '<div class="pgl">None of the laws named on the regime pages was made here. Many of those regimes apply here all the same, as the account above tells.</div>') +
         (own.length ? '<div class="pgl">Organisations here</div><div class="chips">' + own.map((k) => plChip(k)).join("") + '</div>' : "") + '</div>';
       el.innerHTML = h; wire(el); $$("[data-pl]", el).forEach((a) => a.addEventListener("click", () => { show(false); openPlayer(a.dataset.pl, true); }));
     }
@@ -270,7 +272,7 @@ window.PIC = (function () {
     else if (p[0] === "place") { const q = D.pts[p[1]]; ll = [q[0], q[1]]; }
     else if (p[0] === "country") { ll = CEN[CTY[p[1]].iso]; z = 3.2; }
     else { const q = p[0] === "person" ? D.ppts[MENU.people[p[1]].pp] : D.ppts[+p[1].split(".")[0]]; ll = [q[0], q[1]]; if (p[0] === "person") z = 7; }
-    hiAt(p[0] === "country" || !ll ? [] : [ll]);
+    hiAt(p[0] === "country" || !ll ? [] : p[0] === "law" ? MENU.inst[p[1]].q : [ll]);
     if (TL.playing) $("#tlPlay").click();   /* the story waits while a page is open */
     if (window.innerWidth <= 820) { $("#key").classList.add("min"); $("#toggleKey").textContent = "+"; }
     if (!ll) return;
@@ -325,10 +327,10 @@ def apply(h):
     sub("if (map.getLayer(\"schools\")) { map.setPaintProperty(\"schools\", \"circle-color\", P.sch[1]);", "if (map.getLayer(\"schools\")) { map.setPaintProperty(\"schools\", \"circle-color\", [\"case\", [\"==\", [\"get\", \"r\"], 1], LAWRED(), P.sch[2]]);")
     sub("let P = PAL.hell;", "let P = PAL.hell;\nconst LAWRED = () => (P.light ? \"#9c2f2a\" : \"#d9534a\");")
     a = h.index("function schoolHtml(p) {"); b = h.index("\n}\n", a) + 3
-    h = h[:a] + "function schoolHtml(p) {\n  return (p.h || '<b>' + esc(p.n || \"Law or ruling\") + '</b>') + '<br><span class=\"mute\">Click to read</span>';\n}\n" + h[b:]
+    h = h[:a] + "function schoolHtml(p) {\n  return (p.h || '<b>' + esc(p.n || \"Legal regime\") + '</b>') + '<br><span class=\"mute\">Click to read</span>';\n}\n" + h[b:]
     m = re.search(r"""map\.on\("click", "schools".*?, 30\); \}\);""", h, flags=re.S); assert m
     h = h[:m.start()] + """map.on("click", "schools", (e) => { if (map.getLayer("people") && map.queryRenderedFeatures(e.point, { layers: ["people"] }).length) return; const f = e.features && e.features[0]; if (f) setTimeout(() => PIC.place(f.properties.i), 30); });""" + h[m.end():]
-    sub("<span class=\"sw dot\" style=\"background:' + P.sch[1] + ';box-shadow:0 0 0 1px ' + P.halo + '\"></span>Stock exchanges <span", "<span class=\"sw dot\" style=\"background:' + LAWRED() + ';box-shadow:0 0 0 1px ' + P.halo + '\"></span>Laws and rulings <span")
+    sub("<span class=\"sw dot\" style=\"background:' + P.sch[1] + ';box-shadow:0 0 0 1px ' + P.halo + '\"></span>Stock exchanges <span", "<span class=\"sw dot\" style=\"background:' + LAWRED() + ';box-shadow:0 0 0 1px ' + P.halo + '\"></span>Legal regimes <span")
     # the opening view is centred on the Atlantic, so that the Americas, Europe and Africa are all in sight on the globe
     sub("center: [14, 22]", "center: [-38, 30]", count=3)
     sub('const hoverable = ["players", "arcs-hit", "ex", "ex-story", "arcs-now", "dots", "ba", "schools"];', 'const hoverable = ["people", "players", "arcs-hit", "ex", "ex-story", "arcs-now", "dots", "ba", "schools"];')
@@ -342,7 +344,7 @@ def apply(h):
     sub('  setPlayers(); paintOverview(); if (S.noNames) applyNames();', '  PPL.theme(); setPlayers(); paintOverview(); if (S.noNames) applyNames();')
     sub('  STEPDATA.net = s.net ? s.net.k : null;\n', '  STEPDATA.net = s.net ? s.net.k : null; PPL.step(s);\n')
     sub('  hideChap(); clearStepArt(); map.getSource("arcsPast").setData(FC([]));', '  hideChap(); clearStepArt(); PPL.step(null); map.getSource("arcsPast").setData(FC([]));')
-    sub("""  h += '<label class="chk"><input type="checkbox" data-lay="ex"'""", """  h += '<label class="chk"><input type="checkbox" data-lay="people"' + (S.people ? " checked" : "") + '><svg width="13" height="14" viewBox="0 0 13 14" style="flex:none" aria-hidden="true"><circle cx="6.5" cy="3.6" r="2.9" fill="currentColor"/><path d="M1 14c0-4 2-6.2 5.5-6.2S12 10 12 14z" fill="currentColor"/></svg>People <span class="n" style="margin-left:auto">' + MENU.people.length + '</span></label>' +\n    '<div class="desc">Each person tied to a rule in red, at the place where they worked at the time. A number means several people in one building, or in places too close to tell apart until you zoom in. Click a figure to read who they are.</div>';\n  h += '<label class="chk"><input type="checkbox" data-lay="ex"'""")
+    sub("""  h += '<label class="chk"><input type="checkbox" data-lay="ex"'""", """  h += '<label class="chk"><input type="checkbox" data-lay="people"' + (S.people ? " checked" : "") + '><svg width="13" height="14" viewBox="0 0 13 14" style="flex:none" aria-hidden="true"><circle cx="6.5" cy="3.6" r="2.9" fill="currentColor"/><path d="M1 14c0-4 2-6.2 5.5-6.2S12 10 12 14z" fill="currentColor"/></svg>People <span class="n" style="margin-left:auto">' + MENU.people.length + '</span></label>' +\n    '<div class="desc">Each person behind a law in one of the red regimes, at the place where they worked at the time. A number means several people in one building, or in places too close to tell apart until you zoom in. Click a figure to read who they are.</div>';\n  h += '<label class="chk"><input type="checkbox" data-lay="ex"'""")
     i = h.index('data-lay="schools"'); j = h.index("\n", h.index('<div class="desc">', i)); line = h[i:j]; assert line.rstrip().endswith(";"), line[-80:]
     h = h[:j] + "\n  if (GIGA) h += RCH.boxes();" + h[j:]
     sub('  $$("#legBody [data-lay]").forEach(', '  RCH.wire($("#legBody")); $$("#legBody [data-lay]").forEach(')

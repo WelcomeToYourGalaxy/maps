@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""The menu: every legal instrument on the map, in twelve families of law.
+"""The twelve families of law, the four tests, and the data of the single laws (reference, place, people).
+What the page shows as entries are the legal regimes in regimes.txt.
 
 flag 1 = shown in red: the reason its makers gave does not hold, on one of the four tests below.
 flag 0 = shown in grey: its reason was put to the same four tests and none is clearly met. "g" says which of four kinds of grey it is.
