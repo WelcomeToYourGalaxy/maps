@@ -10,6 +10,7 @@ Rebuild: `python3 build.py`, which writes `../uap.html`.
 - `entries_fifth.py`: round eleven, writers, broadcasters and witnesses, two magazines, early clubs, and Iran.
 - `entries_sixth.py`: January 2027, 21 names from the outside lists found by searching them one at a time
 - `entries_seventh.py`: January 2027, 62 clubs, societies and archives found in national histories of the subject
+- `entries_eighth.py`: January 2027, 64 more clubs and contact faiths, mostly from Spain, Poland, Slovakia, Italy and the United States
 - `levels.py`: how far each entry reaches, for the level filter
 - `coverage.py`: the map compared with five outside lists, and the names still missing
 - `figures.py`: founding years and headcounts found in round twelve, laid over the entries after `prose.py`. A whole agency's or company's staff goes in the wording only and never sizes a marker.
