@@ -715,6 +715,8 @@ document.addEventListener("click",function(ev){
   if(zi){var ll=zi.getAttribute("data-zoomin").split(",").map(Number);CPREV=null;closeEcard();document.getElementById("det").classList.remove("open");
     try{map.flyTo({center:ll,zoom:Math.min(Math.max(map.getZoom()+4,11.5),13),speed:1.4})}catch(e){}return}
   if(t.closest&&t.closest("[data-guide]")){openInfo(GUIDE);document.getElementById("info").scrollTop=0;return}
+  var gj=t.closest&&t.closest("[data-gj]");
+  if(gj){var gh=document.getElementById(gj.getAttribute("data-gj"));if(gh)gh.scrollIntoView({block:"start"});return}
   var gt=t.closest&&t.closest("[data-gt]");
   if(gt){closeInfo();document.getElementById("det").classList.remove("open");document.getElementById("key").classList.remove("min");setTopic(gt.getAttribute("data-gt"));
     var fl=document.getElementById("flist");if(fl)fl.scrollIntoView({block:"start"});return}
@@ -785,6 +787,7 @@ document.getElementById("infoClose").onclick=closeInfo;
 document.getElementById("infoBtn").onclick=function(){openInfo(METHOD)};
 document.getElementById("aboutBtn").onclick=function(){openInfo(ABOUT)};
 document.addEventListener("keydown",function(e){
+  if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("[data-gj],[data-gt],[data-guide]")){e.preventDefault();e.target.click();return}
   if(e.key!=="Escape")return;
   if(document.getElementById("ecard").classList.contains("open")){closeEcard();hideGloss();return}
   document.getElementById("det").classList.remove("open");
