@@ -89,13 +89,13 @@
        "level": "national",
        "branch": "legislative",
        "actor_type": "egg producers (report by a research service of the national legislature)",
-       "what_happened": "A Congressional Research Service report said highly pathogenic bird flu had affected 173 million birds since February 2022, with egg-laying hens making up 75% of the losses. The average retail price of a dozen eggs hit an all-time high of $6.23 in March 2025 and fell to $4.55 in May. The report says the price rises came mainly from the disease reducing the number of hens.",
+       "what_happened": "A Congressional Research Service report said highly pathogenic bird flu had affected 173 million birds since February 2022, with egg-laying hens making up 75% of the losses. The average retail price of a dozen eggs hit an all-time high of $6.23 in March 2025 and fell to $4.55 in May. The report says experts attribute the record price partly to the disease, because fewer hens means fewer eggs.",
        "outcome": "report published; it also notes that the Department of Justice was investigating 'the causes behind nationwide increases in egg prices'",
        "flows": [],
        "source_title": "U.S. Egg Production and Retail Prices (Congressional Research Service In Focus IF12949, July 3, 2025)",
        "source_url": "https://www.everycrsreport.com/files/2025-07-03_IF12949_1983da0cdcef74bf35bfdcab87bddef8d37e41de.html",
        "source_type": "government",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -136,7 +136,7 @@
        "source_title": "Corporate Profits Contributed a Lot to Inflation in 2021 but Little in 2022: A Pattern Seen in Past Economic Recoveries (Kansas City Fed Economic Bulletin, May 12, 2023)",
        "source_url": "https://www.kansascityfed.org/documents/9526/EconomicBulletin23GloverMustredelRioNichols0512.pdf",
        "source_type": "study",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "IMF staff analysis of profits and euro area inflation",
@@ -155,7 +155,7 @@
        "source_title": "Europe's Inflation Outlook Depends on How Corporate Profits Absorb Wage Gains (IMF Blog, June 26, 2023)",
        "source_url": "https://www.imf.org/en/blogs/articles/2023/06/26/europes-inflation-outlook-depends-on-how-corporate-profits-absorb-wage-gains",
        "source_type": "study",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -196,7 +196,7 @@
        "source_title": "Recent Data Show Dominant Meat Processing Companies Are Taking Advantage of Market Power to Raise Prices and Grow Profit Margins (White House blog, December 10, 2021)",
        "source_url": "https://bidenwhitehouse.archives.gov/briefing-room/blog/2021/12/10/recent-data-show-dominant-meat-processing-companies-are-taking-advantage-of-market-power-to-raise-prices-and-grow-profit-margins",
        "source_type": "government",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -208,47 +208,6 @@
      "rules_out": [
       "Company reports show margins growing as prices rise: supports this reason",
       "Margins stayed flat, so the price rise only matched costs: points to an ordinary cost shock"
-     ]
-    },
-    {
-     "id": "C037-r4",
-     "short": "Sharing rivals' price data through a middleman (alleged)",
-     "band": 3,
-     "tone": "negative",
-     "legality": "grey",
-     "legality_by_country": [],
-     "reason": "Competitors send detailed price and output data to an outside data company and get each other's numbers back, so each can raise prices knowing what the others are doing.",
-     "how_it_works": "Benchmarking services are common, and swapping industry data is not always against the law. It becomes a legal problem when the data is detailed and recent enough for rivals to line up their prices, and buyers cannot see it. The US Justice Department sued Agri Stats in 2023 and alleged that its reports on price, output and cost in chicken, pork and turkey 'reduced competition and enabled systematic price increases', while meat buyers were refused the same information. In May 2026 the department announced a proposed settlement; no court has ruled that the reports broke the law.",
-     "cases": [
-      {
-       "name": "United States v. Agri Stats",
-       "year": 2026,
-       "country": "USA",
-       "place": "Minnesota (US District Court for the District of Minnesota)",
-       "lat": 45.9897,
-       "lon": -94.6113,
-       "place_precision": "region",
-       "level": "national",
-       "branch": "police-prosecution",
-       "actor_type": "data company serving meat processors",
-       "what_happened": "The Justice Department and six states alleged that Agri Stats collected price, output and cost data from meat processors and sent it back to them 'in granular detail', while refusing to give it to meat buyers. Under the proposed settlement the company would stop providing sales reports and non-public pricing information, offer most of its data to buyers on fair terms, and report to a court-approved monitor.",
-       "outcome": "proposed settlement announced May 7, 2026, effective only 'if approved by the court'; the conduct is described 'as alleged in the complaint' and the release states no admission and no fine",
-       "flows": [],
-       "source_title": "Justice Department Requires Agri Stats to End Exchange of Competitively Sensitive Information (press release 26-453)",
-       "source_url": "https://www.justice.gov/opa/pr/justice-department-requires-agri-stats-end-exchange-competitively-sensitive-information",
-       "source_type": "government",
-       "accessed": "2026-12-18"
-      }
-     ],
-     "signs": [
-      "Most companies in the industry subscribe to the same data or benchmarking service",
-      "The service's reports are available to sellers but not to buyers",
-      "Prices from different companies move in step within days or weeks",
-      "A regulator or prosecutor has sued the data service or the companies that use it"
-     ],
-     "rules_out": [
-      "A court ruling or final judgment about the data sharing would settle whether it broke the law",
-      "Data that is old, averaged across many firms and open to buyers too points away from this reason"
      ]
     },
     {
@@ -278,7 +237,7 @@
        "source_title": "One of the Nation's Largest Chicken Producers Pleads Guilty to Price Fixing and is Sentenced to a $107 Million Criminal Fine",
        "source_url": "https://www.justice.gov/archives/opa/pr/one-nation-s-largest-chicken-producers-pleads-guilty-price-fixing-and-sentenced-107-million",
        "source_type": "government",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Canada Bread wholesale bread price-fixing",
@@ -297,7 +256,7 @@
        "source_title": "Canada Bread sentenced to $50 million fine after pleading guilty to fixing wholesale bread prices (Competition Bureau Canada)",
        "source_url": "https://www.canada.ca/en/competition-bureau/news/2023/06/canada-bread-sentenced-to-50-million-fine-after-pleading-guilty-to-fixing-wholesale-bread-prices.html",
        "source_type": "regulator",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "EU trucks cartel",
@@ -316,7 +275,7 @@
        "source_title": "Antitrust: Commission fines truck producers 2.93 billion euros for participating in a cartel (European Commission newsroom)",
        "source_url": "https://ec.europa.eu/newsroom/representations/items/33335",
        "source_type": "regulator",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -357,7 +316,7 @@
        "source_title": "NCLAT refuses to overturn 6300 crore penalty imposed by CCI on Cement Cartel (Bar and Bench, July 25, 2018)",
        "source_url": "https://www.barandbench.com/amp/story/news/nclat-refuses-to-overturn-6300-crore-penalty-imposed-by-cci-on-cement-cartel",
        "source_type": "news report",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -369,6 +328,47 @@
      "rules_out": [
       "A regulator's or tribunal's decision confirms it",
       "An association that only publishes old, combined statistics and keeps price talk out of meetings points away from this reason"
+     ]
+    },
+    {
+     "id": "C037-r4",
+     "short": "Sharing rivals' price data through a middleman (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Competitors send detailed price and output data to an outside data company and get each other's numbers back, so each can raise prices knowing what the others are doing.",
+     "how_it_works": "Benchmarking services are common, and swapping industry data is not always against the law. It becomes a legal problem when the data is detailed and recent enough for rivals to line up their prices, and buyers cannot see it. The US Justice Department sued Agri Stats in 2023 and alleged that its reports on price, output and cost in chicken, pork and turkey 'reduced competition and enabled systematic price increases', while meat buyers were refused the same information. In May 2026 the department announced a proposed settlement; no court has ruled that the reports broke the law.",
+     "cases": [
+      {
+       "name": "United States v. Agri Stats",
+       "year": 2026,
+       "country": "USA",
+       "place": "Minnesota (US District Court for the District of Minnesota)",
+       "lat": 45.9897,
+       "lon": -94.6113,
+       "place_precision": "region",
+       "level": "national",
+       "branch": "police-prosecution",
+       "actor_type": "data company serving meat processors",
+       "what_happened": "The Justice Department and six states alleged that Agri Stats collected price, output and cost data from meat processors and sent it back to them 'in granular detail', while refusing to give it to meat buyers. Under the proposed settlement the company would stop providing sales reports and non-public pricing information, offer most of its data to buyers on fair terms, and report to a court-approved monitor.",
+       "outcome": "proposed settlement announced May 7, 2026, effective only 'if approved by the court'; the conduct is described 'as alleged in the complaint' and the release states no admission and no fine",
+       "flows": [],
+       "source_title": "Justice Department Requires Agri Stats to End Exchange of Competitively Sensitive Information (press release 26-453)",
+       "source_url": "https://www.justice.gov/opa/pr/justice-department-requires-agri-stats-end-exchange-competitively-sensitive-information",
+       "source_type": "government",
+       "accessed": "2027-01-02"
+      }
+     ],
+     "signs": [
+      "Most companies in the industry subscribe to the same data or benchmarking service",
+      "The service's reports are available to sellers but not to buyers",
+      "Prices from different companies move in step within days or weeks",
+      "A regulator or prosecutor has sued the data service or the companies that use it"
+     ],
+     "rules_out": [
+      "A court ruling or final judgment about the data sharing would settle whether it broke the law",
+      "Data that is old, averaged across many firms and open to buyers too points away from this reason"
      ]
     },
     {
@@ -398,7 +398,7 @@
        "source_title": "Largest US egg producer cooperating in Justice Department price probe (Reuters via KSL, April 9, 2025)",
        "source_url": "https://www.ksl.com/article/51291417/largest-us-egg-producer-cooperating-in-justice-department-price-probe",
        "source_type": "news report",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "United States and 17 states v. Cal-Maine Foods, Hickman's Egg Ranch and Versova (egg benchmark)",
@@ -417,7 +417,7 @@
        "source_title": "Justice Department Requires Egg Producers to End Coordinated Benchmark Manipulation (press release 26-719)",
        "source_url": "https://www.justice.gov/opa/pr/justice-department-requires-egg-producers-end-coordinated-benchmark-manipulation",
        "source_type": "government",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -541,7 +541,7 @@
        "source_url": "https://www.commerce.gov/news/blog/2022/01/results-semiconductor-supply-chain-request-information",
        "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -559,7 +559,7 @@
      "legality": "legal",
      "legality_by_country": [],
      "reason": "Shoppers rush to buy more than usual, so shops run out even when there is enough supply overall.",
-     "how_it_works": "Shops and fuel stations hold only a few days of stock and rely on regular deliveries. When many people buy early at once, local stock runs out before the next delivery. In the UK in September 2021, fuel stations ran dry while the government said there was 'plenty of fuel at refineries and terminals'. Fuel companies said the problem was 'temporary spikes in customer demand, not a national shortage of fuel'.",
+     "how_it_works": "Shops and fuel stations hold only a few days of stock and rely on regular deliveries. When many people buy early at once, local stock runs out before the next delivery. In the UK in September 2021, some areas had supply problems at fuel stations while the government said there was 'plenty of fuel at refineries and terminals'. Fuel companies said the problem was 'temporary spikes in customer demand, not a national shortage of fuel'.",
      "cases": [
       {
        "name": "UK fuel station shortages, September 2021",
@@ -572,13 +572,13 @@
        "level": "national",
        "branch": "executive",
        "actor_type": "government department and fuel companies",
-       "what_happened": "After queues at fuel stations, the Business Secretary met fuel companies. He said there 'has always been and continues to be plenty of fuel at refineries and terminals', while noting some supply chain issues. The government temporarily exempted the industry from the Competition Act 1998 so firms could share information and send fuel where it was most needed.",
+       "what_happened": "After supply problems at petrol stations in some parts of the UK, the Business Secretary met fuel companies. He said there 'has always been and continues to be plenty of fuel at refineries and terminals', while noting some supply chain issues. The government temporarily exempted the industry from the Competition Act 1998 so firms could share information and send fuel where it was most needed.",
        "outcome": "joint industry statement said the pressure came from 'temporary spikes in customer demand, not a national shortage of fuel'; the Downstream Oil Protocol was put in place",
        "source_title": "Statement following meeting between the Business Secretary and fuel industry",
        "source_url": "https://www.gov.uk/government/news/statement-following-meeting-between-the-business-secretary-and-fuel-industry",
        "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -615,7 +615,7 @@
        "source_url": "https://www.opec.org/pr-detail/73-05-oct-2022.html",
        "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -652,7 +652,7 @@
        "source_url": "https://www.dallasfed.org/research/surveys/des/2022/2201",
        "source_type": "study",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -701,7 +701,7 @@
        "source_title": "Govt protects farmers interest through wheat exports restriction, says APEDA Chairman (Press Information Bureau)",
        "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1833193",
        "source_type": "government",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -733,12 +733,12 @@
        "branch": "police-prosecution",
        "actor_type": "energy trading company executive",
        "what_happened": "The US Deputy Attorney General announced a plea agreement with the former head of Enron's California and western power trading. The charge described false schedules and bids from 1997 to 2001 that made parts of the grid look congested so Enron was paid for relieving it, and that misstated the nature and amount of energy Enron would supply.",
-       "outcome": "'The information charges Belden with conspiracy to commit wire fraud'; under the plea agreement he agreed to forfeit $2.1 million",
+       "outcome": "charged with 'conspiracy to commit wire fraud' and agreed to plead guilty; under the plea agreement he also agreed to forfeit $2.1 million",
        "source_title": "Deputy Attorney General Larry Thompson news conference on the Enron investigation, 17 October 2002",
        "source_url": "https://www.justice.gov/archive/dag/speeches/2002/101702dagnewsconferenceenron.htm",
        "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -775,7 +775,7 @@
        "source_url": "https://www.cbsnews.com/news/egg-suppliers-ordered-to-pay-17-7-million",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -824,7 +824,7 @@
        "source_title": "Long Island Businessmen Plead Guilty to Hoarding and Price-Gouging Scarce Personal Protective Equipment",
        "source_url": "https://www.justice.gov/usao-edny/pr/long-island-businessmen-plead-guilty-hoarding-and-price-gouging-scarce-personal",
        "source_type": "government",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -861,7 +861,7 @@
        "source_url": "https://www.ftc.gov/news-events/news/press-releases/2024/05/ftc-order-bans-former-pioneer-ceo-exxon-board-seat-exxon-pioneer-deal",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "FTC sets aside the Exxon-Pioneer order",
@@ -880,7 +880,7 @@
        "source_url": "https://www.ftc.gov/news-events/news/press-releases/2025/07/ftc-reopens-sets-aside-exxon-pioneer-final-order",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -924,7 +924,7 @@
        "source_url": "https://money.cnn.com/2013/07/30/investing/jp-morgan-electricity-fines/",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "California grid operator's statement on the JPMorgan settlement",
@@ -943,7 +943,7 @@
        "source_title": "ISO declares FERC-ordered settlement with JPMorgan a vindication for California ratepayers",
        "source_url": "https://www.caiso.com/documents/isodeclaresferc-orderedsettlement_jpmorganvindication_californiaratepayers.pdf",
        "source_type": "regulator",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -1050,7 +1050,7 @@
        "source_title": "Toblerone bar shrinks: sign of bad times in Britain? (Christian Science Monitor)",
        "source_url": "https://www.csmonitor.com//Business/2016/1108/Toblerone-bar-shrinks-sign-of-bad-times-in-Britain",
        "source_type": "news report",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -1091,7 +1091,7 @@
        "source_title": "Consumer Prices: Trends and Policy Options Related to Shrinking Product Sizes (GAO-25-107451)",
        "source_url": "https://files.gao.gov/reports/GAO-25-107451/index.html",
        "source_type": "government",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -1128,7 +1128,7 @@
        "source_title": "First measure of industry progress to cut sugar unveiled (Public Health England press release)",
        "source_url": "https://www.gov.uk/government/news/first-measure-of-industry-progress-to-cut-sugar-unveiled",
        "source_type": "government",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -1190,7 +1190,7 @@
        "source_title": "Shrinkflation: How many of our products are getting smaller? (Office for National Statistics)",
        "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/articles/theimpactofshrinkflationoncpihuk/howmanyofourproductsaregettingsmaller",
        "source_type": "government",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Korea Consumer Agency finds 33 downsized products",
@@ -1209,7 +1209,7 @@
        "source_title": "CJ CheilJedang, Ottogi, SPC, Sajo caught for 'shrinkflation' (The Korea Times)",
        "source_url": "https://www.koreatimes.co.kr/amp/business/companies/20240613/cj-cheiljedang-ottogi-spc-sajo-caught-for-shrinkflation",
        "source_type": "news report",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "France requires shrinkflation notices in larger shops",
@@ -1228,7 +1228,7 @@
        "source_title": "Practice of 'shrinkflation': distributors must inform you (Service-Public.fr)",
        "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A17378?lang=en",
        "source_type": "government",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -1265,7 +1265,7 @@
        "source_title": "Ministério da Justiça e Cidadania multa Unilever e TAM (Rota Jurídica)",
        "source_url": "https://www.rotajuridica.com.br/?p=48257",
        "source_type": "news report",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Verbraucherzentrale Hamburg v. Mondelez (Milka bars)",
@@ -1284,7 +1284,7 @@
        "source_title": "Pressemitteilung Nr. 35/2026: Urteil im Verfahren Verbraucherzentrale gegen Mondelez (Landgericht Bremen)",
        "source_url": "https://www.landgericht.bremen.de/sixcms/media.php/13/PM%2035-26%20Urteil%20im%20Verfahren%20Verbraucherzentrale%20gegen%20Mondelez.pdf",
        "source_type": "court",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -1321,7 +1321,7 @@
        "source_title": "Mogelpackungen sind auch im Online-Vertrieb irreführend (Verbraucherzentrale judgment database)",
        "source_url": "https://www.verbraucherzentrale.de/urteilsdatenbank/vertraege-reklamation/mogelpackungen-sind-auch-im-onlinevertrieb-irrefuehrend-96191",
        "source_type": "court",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -1356,13 +1356,13 @@
        "level": "national",
        "branch": "legislative",
        "actor_type": "senator's office (political report)",
-       "what_happened": "The report alleged that companies used inflation 'as cover' to raise profits and that shrinkflation lets them make more money by giving customers less. It listed examples such as Gatorade going from 32 oz to 28 oz at the same price, Doritos from 9.75 oz to 9.25 oz and Kleenex from 65 to 60 tissues. Citing US Bureau of Labor Statistics data, it said household paper products rose 34.9% per unit from January 2019 to October 2023, with 10.3 points of that from shrinkflation.",
+       "what_happened": "The report alleged that companies used inflation 'as cover' to raise profits and that shrinkflation lets them make more money by giving customers less. It listed examples such as Gatorade going from 32 oz to 28 oz at the same price, Doritos from 9.75 oz to 9.25 oz and Kleenex from 65 to 60 tissues. Citing US Bureau of Labor Statistics data, it said household paper products rose 34.9% per unit from January 2019 to October 2023, and it put 10.3% of that increase down to shrinkflation.",
        "outcome": "political report published by a senator's office; an allegation, with no court or regulator finding",
        "flows": [],
        "source_title": "Shrinkflation: How Corporations Are Shrinking Products to Super-Size Profits (Office of Senator Bob Casey, December 2023)",
        "source_url": "https://casey.senate.gov/imo/media/doc/shrinkflation_report.pdf?os=a",
        "source_type": "government",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "UK Office for National Statistics compares chocolate makers' cost claims with ingredient prices",
@@ -1381,7 +1381,7 @@
        "source_title": "Shrinkflation and the changing cost of chocolate (Office for National Statistics)",
        "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/articles/shrinkflationandthechangingcostofchocolate/2017-07-24",
        "source_type": "government",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -1418,13 +1418,13 @@
        "level": "county-district",
        "branch": "police-prosecution",
        "actor_type": "household goods manufacturer",
-       "what_happened": "The district attorneys of Yolo, Fresno, Shasta and Riverside counties said packages of Olay products had excessive non-functional 'slack fill' in violation of California law, making them look like they held more product than they did. The company said it would change the packaging of the whole Olay line.",
+       "what_happened": "The district attorneys of Yolo, Fresno, Shasta and Riverside counties alleged that Procter & Gamble product packages had excessive non-functional 'slack fill' in violation of California law, making them look like they held more product than they did. The company said it would change the packaging of the whole Olay line.",
        "outcome": "agreed to pay $850,000 in civil penalties and costs without admitting wrongdoing",
        "flows": [],
        "source_title": "The Procter and Gamble Company to Pay $850,000 in Consumer Protection Settlement (Yolo County District Attorney)",
        "source_url": "https://yoloda.org/the-proctor-and-gamble-company-to-pay-850000-in-consumer-protection-settlement/",
        "source_type": "government",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -1529,7 +1529,7 @@
        "source_url": "https://www.ofgem.gov.uk/press-release/ofgem-updates-price-cap-level-and-tightens-rules-suppliers",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -1566,7 +1566,7 @@
        "source_url": "https://haas.berkeley.edu/?p=1304462",
        "source_type": "study",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "ACCC electricity pricing inquiry recommends writing down network overinvestment",
@@ -1585,7 +1585,7 @@
        "source_url": "https://www.accc.gov.au/media-release/accc-releases-blueprint-to-reduce-electricity-prices",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -1622,7 +1622,7 @@
        "source_url": "https://www.accc.gov.au/media-release/accc-releases-blueprint-to-reduce-electricity-prices",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -1659,7 +1659,7 @@
        "source_url": "https://www.gpb.org/news/2023/12/19/regulators-approve-deal-pay-for-georgia-powers-new-nuclear-reactors",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -1692,11 +1692,11 @@
        "actor_type": "electric utility holding company",
        "what_happened": "FirstEnergy was charged with conspiring to commit honest services wire fraud. It admitted it conspired with public officials and others to pay millions of dollars to public officials in exchange for official action for its benefit, including nuclear legislation, and that it used non-profit groups to hide the payments. Its agreement says more than $59 million went to one such group between 2017 and March 2020.",
        "outcome": "charged; signed a deferred prosecution agreement and agreed to pay a $230 million monetary penalty, which it 'may not seek to recover' from customers",
-       "source_title": "FirstEnergy charged federally, agrees to terms of deferred prosecution settlement",
-       "source_url": "https://www.justice.gov/usao-sdoh/pr/firstenergy-charged-federally-agrees-terms-deferred-prosecution-settlement",
-       "source_type": "government",
+       "source_title": "FirstEnergy Corp. Deferred Prosecution Agreement (Exhibit 10.1 to Form 8-K, 22 July 2021)",
+       "source_url": "https://www.sec.gov/Archives/edgar/data/1031296/000103129621000071/ex101-8k7x22x21.htm",
+       "source_type": "company filing",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "United States v. Commonwealth Edison (deferred prosecution agreement)",
@@ -1715,7 +1715,7 @@
        "source_url": "https://www.justice.gov/usao-ndil/pr/commonwealth-edison-agrees-pay-200-million-resolve-federal-criminal-investigation",
        "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -1752,7 +1752,7 @@
        "source_url": "https://www.justice.gov/usao-sc/pr/former-scana-ceo-sentenced-two-years-defrauding-ratepayers-connection-failed-nuclear",
        "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -1789,7 +1789,7 @@
        "source_url": "https://www.justice.gov/usao-sdoh/pr/grand-jury-indicts-former-state-public-utilities-chairman-federal-bribery-embezzlement",
        "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "FirstEnergy's admitted $4.3 million payment for a future utility commission chairman",
@@ -1808,7 +1808,7 @@
        "source_url": "https://www.sec.gov/Archives/edgar/data/1031296/000103129621000071/ex101-8k7x22x21.htm",
        "source_type": "company filing",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -1923,7 +1923,7 @@
        "source_title": "Review of Merchant Card Payment Costs and Surcharging - Phase 3 Executive Summary",
        "source_url": "https://www.rba.gov.au/payments-and-infrastructure/review-of-retail-payments-regulation/2026-03/conclusions-paper/executive-summary.html",
        "source_type": "regulator",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "FTC guidance on which charges may sit outside the total price",
@@ -1942,7 +1942,7 @@
        "source_title": "Rule on Unfair or Deceptive Fees: Frequently Asked Questions",
        "source_url": "https://www.ftc.gov/business-guidance/resources/rule-unfair-or-deceptive-fees-frequently-asked-questions",
        "source_type": "regulator",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -1979,7 +1979,7 @@
        "source_title": "Fake reviews and sneaky hidden fees banned once and for all",
        "source_url": "https://www.gov.uk/government/news/fake-reviews-and-sneaky-hidden-fees-banned-once-and-for-all",
        "source_type": "government",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -2016,7 +2016,7 @@
        "source_title": "Price Salience and Product Choice (NBER Working Paper 25186)",
        "source_url": "https://www.nber.org/papers/w25186.pdf",
        "source_type": "study",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -2053,7 +2053,7 @@
        "source_title": "Senate Permanent Subcommittee on Investigations Releases Majority Staff Report Slamming Sky-High Airline Junk Fees",
        "source_url": "https://www.blumenthal.senate.gov/newsroom/press/release/senate-permanent-subcommittee-on-investigations-releases-majority-staff-report-slamming-sky-high-airline-junk-fees",
        "source_type": "government",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "CFPB research on bank overdraft fee income",
@@ -2072,7 +2072,7 @@
        "source_title": "CFPB Research Shows Banks' Deep Dependence on Overdraft Fees",
        "source_url": "https://www.consumerfinance.gov/about-us/newsroom/cfpb-research-shows-banks-deep-dependence-on-overdraft-fees/",
        "source_type": "regulator",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -2126,7 +2126,7 @@
        "source_title": "Fake reviews and sneaky hidden fees banned once and for all",
        "source_url": "https://www.gov.uk/government/news/fake-reviews-and-sneaky-hidden-fees-banned-once-and-for-all",
        "source_type": "government",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "US fee rule limited to tickets and short-term lodging",
@@ -2145,7 +2145,7 @@
        "source_title": "Rule on Unfair or Deceptive Fees: Frequently Asked Questions",
        "source_url": "https://www.ftc.gov/business-guidance/resources/rule-unfair-or-deceptive-fees-frequently-asked-questions",
        "source_type": "regulator",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Court throws out US cap on credit card late fees",
@@ -2164,7 +2164,7 @@
        "source_title": "CFPB Credit Card Late Fees Rule Vacated by Texas District Court",
        "source_url": "https://www.hklaw.com/en/insights/publications/2025/04/cfpb-credit-card-late-fees-rule-vacated-by-texas-district-court",
        "source_type": "law firm summary",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -2201,7 +2201,7 @@
        "source_title": "viagogo to pay $7 million for misleading consumers",
        "source_url": "https://www.accc.gov.au/media-release/viagogo-to-pay-7-million-for-misleading-consumers",
        "source_type": "regulator",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Competition Bureau v Cineplex",
@@ -2220,7 +2220,7 @@
        "source_title": "Competition Bureau wins deceptive marketing case against Cineplex",
        "source_url": "https://www.canada.ca/en/competition-bureau/news/2024/09/competition-bureau-wins-deceptive-marketing-case-against-cineplex.html",
        "source_type": "regulator",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "CMA decision on AA and BSM driving school booking fees",
@@ -2239,7 +2239,7 @@
        "source_title": "Hidden fees, real consequences: CMA issues its first infringement decision under the UK's new consumer protection regime",
        "source_url": "https://www.whitecase.com/insight-alert/hidden-fees-real-consequences-cma-issues-its-first-infringement-decision-under-uks",
        "source_type": "law firm summary",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -2277,7 +2277,7 @@
        "source_title": "CFPB Orders Wells Fargo to Pay $3.7 Billion for Widespread Mismanagement of Auto Loans, Mortgages, and Deposit Accounts",
        "source_url": "https://www.consumerfinance.gov/about-us/newsroom/cfpb-orders-wells-fargo-to-pay-37-billion-for-widespread-mismanagement-of-auto-loans-mortgages-and-deposit-accounts",
        "source_type": "regulator",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -2314,7 +2314,7 @@
        "source_title": "Senate Permanent Subcommittee on Investigations Releases Majority Staff Report Slamming Sky-High Airline Junk Fees",
        "source_url": "https://www.blumenthal.senate.gov/newsroom/press/release/senate-permanent-subcommittee-on-investigations-releases-majority-staff-report-slamming-sky-high-airline-junk-fees",
        "source_type": "government",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -2358,7 +2358,7 @@
        "source_title": "FTC Takes Action Against Invitation Homes for Deceiving Renters, Charging Junk Fees, Withholding Security Deposits",
        "source_url": "https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-takes-action-against-invitation-homes-deceiving-renters-charging-junk-fees-withholding-security",
        "source_type": "regulator",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -2473,7 +2473,7 @@
        "source_title": "New Data Reveal Climate Change-Driven Insurance Crisis is Spreading",
        "source_url": "https://www.budget.senate.gov/chairman/newsroom/press/new-data-reveal-climate-change-driven-insurance-crisis-is-spreading",
        "source_type": "government",
-       "accessed": "2026-12-19"
+       "accessed": "2027-01-02"
       },
       {
        "name": "ACCC Northern Australia Insurance Inquiry, second interim report",
@@ -2492,7 +2492,7 @@
        "source_title": "High premiums leading to rise in uninsured homes in northern Australia",
        "source_url": "https://www.accc.gov.au/media-release/high-premiums-leading-to-rise-in-uninsured-homes-in-northern-australia",
        "source_type": "regulator",
-       "accessed": "2026-12-19"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -2534,7 +2534,7 @@
        "source_title": "State Farm General Insurance Company: California New Business Update",
        "source_url": "https://www.statefarm.com/newsroom/news-releases/california-new-business-update",
        "source_type": "company filing",
-       "accessed": "2026-12-19"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -2574,7 +2574,7 @@
        "source_title": "Minority Neighborhoods Pay Higher Car Insurance Premiums Than White Areas With the Same Risk",
        "source_url": "https://www.propublica.org/article/minority-neighborhoods-higher-car-insurance-premiums-white-areas-same-risk",
        "source_type": "investigative report",
-       "accessed": "2026-12-19"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -2621,7 +2621,7 @@
        "source_title": "FCA confirms measures to protect customers from the loyalty penalty in home and motor insurance markets",
        "source_url": "https://www.fca.org.uk/news/press-releases/fca-confirms-measures-protect-customers-loyalty-penalty-home-motor-insurance-markets",
        "source_type": "regulator",
-       "accessed": "2026-12-19"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -2662,7 +2662,7 @@
        "source_title": "23-179MR IAL penalised $40 million over pricing discount failures",
        "source_url": "https://asic.gov.au/about-asic/news-centre/find-a-media-release/2023-releases/23-179mr-ial-penalised-40-million-over-pricing-discount-failures/",
        "source_type": "regulator",
-       "accessed": "2026-12-19"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -2683,27 +2683,8 @@
      "legality": "illegal",
      "legality_by_country": [],
      "reason": "An insurer avoids selling in minority neighbourhoods, or charges them more, in ways that fair housing or rate laws do not allow.",
-     "how_it_works": "This is often called redlining. In 1997 the US Justice Department said Nationwide's rules on a home's age and value were not supported by economic considerations and made insurance less available in minority neighbourhoods; Nationwide settled and agreed to invest more than $13 million in communities. In 1995 American Family agreed to pay $14.5 million over claims about Milwaukee's mostly African American community, without admitting or denying them. In 2017 California's insurance regulator found Nationwide and USAA had calculated car premiums improperly, which raised rates in minority communities, and required new rate plans. These cases came to light through fair housing complaints, government lawsuits and a regulator's check of rate filings after press reporting.",
+     "how_it_works": "In 2017 California's insurance regulator found Nationwide and USAA had calculated car premiums improperly, which raised rates in minority communities, and required new rate plans. This came to light through a regulator's check of rate filings after press reporting.",
      "cases": [
-      {
-       "name": "United States v. Nationwide Insurance (homeowners insurance)",
-       "year": 1997,
-       "country": "USA",
-       "place": "Columbus, Ohio (US District Court; company headquarters)",
-       "lat": 39.9623,
-       "lon": -83.0007,
-       "place_precision": "city",
-       "level": "national",
-       "branch": "police-prosecution",
-       "actor_type": "home insurer",
-       "what_happened": "The Justice Department alleged the insurer made homeowners insurance unavailable or less favourable in minority neighbourhoods, in violation of the Fair Housing Act, including by telling agents to avoid minority areas. Under the agreement the company would invest more than $13 million in up to ten communities and open outreach offices in 15 cities.",
-       "outcome": "settlement agreement filed with the suit, subject to court approval; the release does not say the company admitted the allegations",
-       "flows": [],
-       "source_title": "Justice Department press release 97-102 (March 10, 1997) on the Nationwide Insurance settlement",
-       "source_url": "https://www.justice.gov/archive/opa/pr/1997/March97/102cr.htm",
-       "source_type": "government",
-       "accessed": "2026-12-19"
-      },
       {
        "name": "California Department of Insurance action on Nationwide and USAA car insurance rates",
        "year": 2017,
@@ -2721,7 +2702,7 @@
        "source_title": "California Department of Insurance Investigation Finds USAA, Nationwide Calculated Auto Rates Incorrectly, Resulting in Higher Rates in Minority Neighborhoods (Consumer Reports press release)",
        "source_url": "https://www.consumerreports.org/media-room/press-releases/2017/09/california_department_of_insurance_investigation_finds_usaa_nationwide_calculated_auto_rates_incorrectly_resulting_in_higher_rates_in_minority_neighborhoods/",
        "source_type": "news report",
-       "accessed": "2026-12-19"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -2762,7 +2743,7 @@
        "source_title": "Insurers colluded to limit coverage in California wildfire areas, lawsuits allege",
        "source_url": "https://www.cbsnews.com/news/insurers-california-wildfires-collude-limit-coverage-lawsuits-allege/",
        "source_type": "news report",
-       "accessed": "2026-12-19"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -2804,7 +2785,7 @@
        "source_title": "Florida-based insurers lost millions while affiliate companies made billions, a state report finds",
        "source_url": "https://www.wusf.org/economy-business/2025-03-05/report-florida-based-insurers-lost-millions-affiliate-companies-made-billions",
        "source_type": "news report",
-       "accessed": "2026-12-19"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -2826,8 +2807,8 @@
      "tone": "negative",
      "legality": "unproven",
      "legality_by_country": [],
-     "reason": "Authorities claimed this, and the case was settled with no admission of wrongdoing. An insurer avoids selling in minority neighbourhoods, or charges them more, in ways that fair housing or rate laws do not allow.",
-     "how_it_works": "This is often called redlining. In 1997 the US Justice Department said Nationwide's rules on a home's age and value were not supported by economic considerations and made insurance less available in minority neighbourhoods; Nationwide settled and agreed to invest more than $13 million in communities. In 1995 American Family agreed to pay $14.5 million over claims about Milwaukee's mostly African American community, without admitting or denying them. In 2017 California's insurance regulator found Nationwide and USAA had calculated car premiums improperly, which raised rates in minority communities, and required new rate plans. These cases came to light through fair housing complaints, government lawsuits and a regulator's check of rate filings after press reporting.",
+     "reason": "Authorities claimed this, and the cases were settled without a ruling. An insurer avoids selling in minority neighbourhoods, or charges them more, in ways that fair housing or rate laws do not allow.",
+     "how_it_works": "This is often called redlining. In 1997 the US Justice Department said Nationwide's rules on a home's age and value were not supported by economic considerations and made insurance less available in minority neighbourhoods; Nationwide settled and agreed to invest more than $13 million in communities. In 1995 American Family agreed to pay $14.5 million over claims about Milwaukee's mostly African American community, without admitting or denying them.",
      "cases": [
       {
        "name": "United States and NAACP v. American Family Mutual Insurance",
@@ -2846,7 +2827,26 @@
        "source_title": "Consent Decree, United States v. American Family Mutual Insurance Co. (E.D. Wis.)",
        "source_url": "https://www.justice.gov/crt/about/hce/documents/amfamsettle.php",
        "source_type": "court",
-       "accessed": "2026-12-19"
+       "accessed": "2027-01-02"
+      },
+      {
+       "name": "United States v. Nationwide Insurance (homeowners insurance)",
+       "year": 1997,
+       "country": "USA",
+       "place": "Columbus, Ohio (US District Court; company headquarters)",
+       "lat": 39.9623,
+       "lon": -83.0007,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "police-prosecution",
+       "actor_type": "home insurer",
+       "what_happened": "The Justice Department alleged the insurer made homeowners insurance unavailable or less favourable in minority neighbourhoods, in violation of the Fair Housing Act, including by telling agents to avoid minority areas. Under the agreement the company would invest more than $13 million in up to ten communities and open outreach offices in 15 cities.",
+       "outcome": "settlement agreement filed with the suit, subject to court approval; the release does not say the company admitted the allegations",
+       "flows": [],
+       "source_title": "Justice Department press release 97-102 (March 10, 1997) on the Nationwide Insurance settlement",
+       "source_url": "https://www.justice.gov/archive/opa/pr/1997/March97/102cr.htm",
+       "source_type": "government",
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -2956,7 +2956,7 @@
        "source_title": "Price setting and price regulation in health care: lessons for advancing Universal Health Coverage (WHO and OECD summary report)",
        "source_url": "https://extranet.who.int/kobe_centre/sites/default/files/pdf/1_WHO-OECD%20report_price_setting_Summary%20report.pdf",
        "source_type": "government",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Study of hospital prices paid by private insurers (Cooper, Craig, Gaynor and Van Reenen)",
@@ -2975,7 +2975,7 @@
        "source_title": "The Price Ain't Right? Hospital Prices and Health Spending on the Privately Insured (NBER Working Paper 21815)",
        "source_url": "https://www.nber.org/papers/w21815",
        "source_type": "study",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -3012,7 +3012,7 @@
        "source_title": "Price setting and price regulation in health care: lessons for advancing Universal Health Coverage (WHO and OECD summary report)",
        "source_url": "https://extranet.who.int/kobe_centre/sites/default/files/pdf/1_WHO-OECD%20report_price_setting_Summary%20report.pdf",
        "source_type": "government",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -3048,7 +3048,7 @@
        "source_title": "The Price Ain't Right? Hospital Prices and Health Spending on the Privately Insured (NBER Working Paper 21815)",
        "source_url": "https://www.nber.org/papers/w21815",
        "source_type": "study",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "RAND study of prices private health plans paid hospitals",
@@ -3067,7 +3067,7 @@
        "source_title": "Private Health Plans During 2022 Paid Hospitals 254 Percent of What Medicare Would Pay",
        "source_url": "https://www.rand.org/news/press/2024/05/13.html",
        "source_type": "study",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -3104,7 +3104,7 @@
        "source_title": "Some Hospitals Marking Up Prices More Than 1,000 Percent (Johns Hopkins Bloomberg School of Public Health)",
        "source_url": "https://publichealth.jhu.edu/2015/some-hospitals-marking-up-prices-more-than-1000-percent",
        "source_type": "study",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -3141,7 +3141,7 @@
        "source_title": "CMA publishes final report on private healthcare remittal",
        "source_url": "https://www.gov.uk/government/news/cma-publishes-final-report-on-private-healthcare-remittal",
        "source_type": "regulator",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "South Africa Competition Commission health market inquiry final report",
@@ -3160,7 +3160,7 @@
        "source_title": "You're paying more for private healthcare and getting less, Competition Commission investigation reveals (Fin24)",
        "source_url": "https://www.fin24.com/Money/youre-paying-more-for-private-healthcare-and-getting-less-competition-commission-investigation-reveals-20190930",
        "source_type": "news report",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -3168,62 +3168,6 @@
       "Private hospital fees go up every year by more than general prices",
       "Health insurers or medical schemes say they cannot refuse the big groups' price rises",
       "A competition regulator has opened a market study of private hospitals"
-     ]
-    },
-    {
-     "id": "C043-r6",
-     "short": "Contract terms that block cheaper rivals",
-     "band": 4,
-     "tone": "negative",
-     "legality": "illegal",
-     "legality_by_country": [],
-     "reason": "A large hospital system uses contract terms that stop insurers from sending patients to cheaper hospitals, so it does not have to lower its own prices.",
-     "how_it_works": "Insurers can hold prices down by rewarding patients who pick lower-cost hospitals. This is called steering. The US Justice Department sued the dominant hospital system in Charlotte, North Carolina, saying it used its market power to put steering restrictions in its insurer contracts. In California, the attorney general's settlement with Sutter Health required it to end 'all-or-nothing' contracting, which makes an insurer take every hospital in the system or none, and to stop blocking lower-cost plans. The attorney general's release cited a report that inpatient procedures cost more than $223,000 in Northern California against nearly $132,000 in the south. Both cases were brought as lawsuits: one by the Justice Department, the other a class action with the state attorney general covering employers and unions.",
-     "cases": [
-      {
-       "name": "California Attorney General and others v. Sutter Health",
-       "year": 2021,
-       "country": "USA",
-       "place": "Northern California (Sacramento is cited in the release for birth costs)",
-       "lat": 38.5811,
-       "lon": -121.4939,
-       "place_precision": "region",
-       "level": "state-province",
-       "branch": "police-prosecution",
-       "actor_type": "hospital system",
-       "what_happened": "A judge gave final approval to a $575 million settlement over what the attorney general called Sutter's anticompetitive practices, which he said raised health care costs in Northern California. Sutter, with some 24 hospitals, must end all-or-nothing contracting, stop blocking lower-cost plans, limit out-of-network charges, increase price transparency and work with a court-approved monitor for at least 10 years. The money compensates employers, unions and others in the class action.",
-       "outcome": "final approval of a $575 million settlement; the release does not say whether Sutter admitted wrongdoing",
-       "flows": [],
-       "source_title": "Attorney General Bonta Announces Final Approval of $575 Million Settlement with Sutter Health Resolving Allegations of Anticompetitive Practices",
-       "source_url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-announces-final-approval-575-million-settlement-sutter",
-       "source_type": "government",
-       "accessed": "2026-12-18"
-      },
-      {
-       "name": "United States and North Carolina v. Atrium Health",
-       "year": 2018,
-       "country": "USA",
-       "place": "Charlotte, North Carolina",
-       "lat": 35.2272,
-       "lon": -80.8431,
-       "place_precision": "city",
-       "level": "national",
-       "branch": "police-prosecution",
-       "actor_type": "hospital system",
-       "what_happened": "The Justice Department sued in 2016, alleging that Atrium, 'the dominant hospital system in the Charlotte area', used steering restrictions in contracts with major insurers to limit them from encouraging patients to choose more cost-effective providers. The proposed settlement 'prevents Atrium from enforcing steering restrictions in its contracts with health insurers' and bars it from seeking such terms in future.",
-       "outcome": "reached a settlement; proposed consent decree subject to court approval; the release does not say whether Atrium admitted liability",
-       "flows": [],
-       "source_title": "Atrium Health Agrees to Settle Antitrust Lawsuit and Eliminate Anticompetitive Steering Restrictions",
-       "source_url": "https://www.justice.gov/archives/opa/pr/atrium-health-agrees-settle-antitrust-lawsuit-and-eliminate-anticompetitive-steering",
-       "source_type": "government",
-       "accessed": "2026-12-18"
-      }
-     ],
-     "signs": [
-      "Your insurance plan gives no reward for picking a cheaper hospital, even where a cheaper one exists",
-      "Every plan in the area includes all of one system's hospitals, never just some",
-      "Low-cost 'narrow network' plans are not sold in your area",
-      "A government lawyer or a group of employers has sued the hospital system over its contracts"
      ]
     },
     {
@@ -3253,7 +3197,7 @@
        "source_title": "Georgia hospitals fined $1 million for violating price transparency law (NBC News)",
        "source_url": "https://www.nbcnews.com/health/health-news/georgia-hospitals-fined-1-million-violating-price-transparency-law-rcna32809",
        "source_type": "news report",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "CMS list of hospital price transparency penalty notices",
@@ -3272,7 +3216,7 @@
        "source_title": "Hospital Price Transparency: Enforcement Actions (CMS)",
        "source_url": "https://cms.gov/hospital-price-transparency/enforcement-actions",
        "source_type": "regulator",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -3280,6 +3224,66 @@
       "Staff say they cannot tell you a price before treatment",
       "The hospital cites confidentiality agreements with insurers when asked for a price",
       "The hospital appears on a regulator's list of penalty notices"
+     ]
+    },
+    {
+     "id": "C043-r6",
+     "short": "Contract terms that block cheaper rivals (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the cases ended in a settlement, not a ruling. A large hospital system was accused of using contract terms that stop insurers from sending patients to cheaper hospitals, so it does not have to lower its own prices.",
+     "how_it_works": "Insurers can hold prices down by rewarding patients who pick lower-cost hospitals. This is called steering. The US Justice Department sued the dominant hospital system in Charlotte, North Carolina, saying it used its market power to put steering restrictions in its insurer contracts. In California, the attorney general's settlement with Sutter Health required it to end 'all-or-nothing' contracting, which makes an insurer take every hospital in the system or none, and to stop blocking lower-cost plans. The attorney general's release cited a report that inpatient procedures cost more than $223,000 in Northern California against nearly $132,000 in the south. Both cases were brought as lawsuits: one by the Justice Department, the other a class action with the state attorney general covering employers and unions.",
+     "cases": [
+      {
+       "name": "California Attorney General and others v. Sutter Health",
+       "year": 2021,
+       "country": "USA",
+       "place": "Northern California (Sacramento is cited in the release for birth costs)",
+       "lat": 38.5811,
+       "lon": -121.4939,
+       "place_precision": "region",
+       "level": "state-province",
+       "branch": "police-prosecution",
+       "actor_type": "hospital system",
+       "what_happened": "A judge gave final approval to a $575 million settlement over what the attorney general called Sutter's anticompetitive practices, which he said raised health care costs in Northern California. Sutter, with some 24 hospitals, must end all-or-nothing contracting, stop blocking lower-cost plans, limit out-of-network charges, increase price transparency and work with a court-approved monitor for at least 10 years. The money compensates employers, unions and others in the class action.",
+       "outcome": "final approval of a $575 million settlement; the release does not say whether Sutter admitted wrongdoing",
+       "flows": [],
+       "source_title": "Attorney General Bonta Announces Final Approval of $575 Million Settlement with Sutter Health Resolving Allegations of Anticompetitive Practices",
+       "source_url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-announces-final-approval-575-million-settlement-sutter",
+       "source_type": "government",
+       "accessed": "2027-01-02"
+      },
+      {
+       "name": "United States and North Carolina v. Atrium Health",
+       "year": 2018,
+       "country": "USA",
+       "place": "Charlotte, North Carolina",
+       "lat": 35.2272,
+       "lon": -80.8431,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "police-prosecution",
+       "actor_type": "hospital system",
+       "what_happened": "The Justice Department sued in 2016, alleging that Atrium, 'the dominant hospital system in the Charlotte area', used steering restrictions in contracts with major insurers to limit them from encouraging patients to choose more cost-effective providers. The proposed settlement 'prevents Atrium from enforcing steering restrictions in its contracts with health insurers' and bars it from seeking such terms in future.",
+       "outcome": "reached a settlement; proposed consent decree subject to court approval; the release does not say whether Atrium admitted liability",
+       "flows": [],
+       "source_title": "Atrium Health Agrees to Settle Antitrust Lawsuit and Eliminate Anticompetitive Steering Restrictions",
+       "source_url": "https://www.justice.gov/archives/opa/pr/atrium-health-agrees-settle-antitrust-lawsuit-and-eliminate-anticompetitive-steering",
+       "source_type": "government",
+       "accessed": "2027-01-02"
+      }
+     ],
+     "signs": [
+      "Your insurance plan gives no reward for picking a cheaper hospital, even where a cheaper one exists",
+      "Every plan in the area includes all of one system's hospitals, never just some",
+      "Low-cost 'narrow network' plans are not sold in your area",
+      "A government lawyer or a group of employers has sued the hospital system over its contracts"
+     ],
+     "rules_out": [
+      "No court or regulator ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     },
     {
@@ -3309,7 +3313,7 @@
        "source_title": "Why Your Health Insurer Doesn't Care About Your Big Bills (ProPublica)",
        "source_url": "https://www.propublica.org/article/why-your-health-insurer-does-not-care-about-your-big-bills",
        "source_type": "investigative report",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -3352,7 +3356,7 @@
        "source_title": "CCI Rejects Aftermarket Abuse Theory in Private Hospital Pricing Investigation (TaxGuru case summary)",
        "source_url": "https://taxguru.in/corporate-law/cci-rejects-aftermarket-abuse-theory-private-hospital-pricing-investigation.html",
        "source_type": "law firm summary",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -3462,7 +3466,7 @@
        "source_url": "https://fda.gov/media/131130/download",
        "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -3499,7 +3503,7 @@
        "source_url": "https://www.aging.senate.gov/press-releases/collins-mccaskill-release-committee-report-of-bipartisan-drug-pricing-investigation",
        "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "European Commission and Aspen: six off-patent cancer medicines",
@@ -3518,7 +3522,7 @@
        "source_url": "https://www.cuatrecasas.com/en/portugal/article/the-european-commission-accepts-the-commitments-offered-by-aspen-in-an-excessive-pricing-investigation",
        "source_type": "law firm summary",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -3555,7 +3559,7 @@
        "source_url": "https://www.finance.senate.gov/chairmans-news/grassley-wyden-release-insulin-investigation-uncovering-business-practices-between-drug-companies-and-pbms-that-keep-prices-high",
        "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -3592,7 +3596,7 @@
        "source_url": "https://www.fda.gov/drugs/guidance-compliance-regulatory-information/access-product-samples-creates-act",
        "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "UK Health Service Medical Supplies (Costs) Act 2017",
@@ -3611,7 +3615,7 @@
        "source_url": "https://legislation.gov.uk/ukpga/2017/23/pdfs/ukpgaen_20170023_en.pdf",
        "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -3651,7 +3655,7 @@
        "source_url": "https://ag.ny.gov/press-release/2022/pharma-bro-no-more-attorney-general-james-scores-court-victory-against-convicted",
        "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "CMA liothyronine tablets decision (Advanz, HgCapital, Cinven)",
@@ -3670,7 +3674,7 @@
        "source_url": "https://www.gov.uk/government/news/cma-fines-pharma-firm-over-pricing-of-crucial-thyroid-drug",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "CMA hydrocortisone tablets decision (Auden Mckenzie/Actavis UK, Advanz, Waymade and others)",
@@ -3689,7 +3693,7 @@
        "source_url": "https://www.gov.uk/government/news/cma-finds-drug-companies-overcharged-nhs",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -3726,7 +3730,7 @@
        "source_url": "https://www.justice.gov/archives/opa/pr/major-generic-drug-companies-pay-over-quarter-billion-dollars-resolve-price-fixing-charges",
        "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -3763,7 +3767,7 @@
        "source_url": "https://portal.ct.gov/ag/press-releases/2019-press-releases/tong-leads-lawsuit-against-generic-drug-manufacturers-in-conspiracy-to-fix-prices-for-over-100-drugs",
        "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -3880,7 +3884,7 @@
        "source_url": "https://www.uber.com/us/en/marketplace/pricing/surge-pricing/",
        "source_type": "company filing",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -3917,7 +3921,7 @@
        "source_url": "https://corporate.walmart.com/about/everyday-affordability/digital-shelf-labels",
        "source_type": "company filing",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -3960,7 +3964,7 @@
        "source_url": "https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-surveillance-pricing-study-indicates-wide-range-personal-data-used-set-individualized-consumer",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Instacart price tests and the New York Attorney General's letter",
@@ -3979,7 +3983,7 @@
        "source_url": "https://ag.ny.gov/press-release/2026/attorney-general-james-demands-answers-instacart-about-algorithmic-pricing",
        "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -4017,7 +4021,7 @@
        "source_url": "https://www.gov.uk/government/news/cma-secures-changes-from-ticketmaster-following-oasis-tickets-investigation",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -4054,7 +4058,7 @@
        "source_url": "https://www.propublica.org/article/asians-nearly-twice-as-likely-to-get-higher-price-from-princeton-review",
        "source_type": "investigative report",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -4097,7 +4101,7 @@
        "source_url": "https://doj.state.or.us/media-home/news-media-releases/attorney-general-rosenblum-confronts-price-gouging-in-the-wake-of-the-2020-wildfires",
        "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -4145,7 +4149,7 @@
        "source_url": "https://www.rotajuridica.com.br/decolar-com-e-multada-por-diferenciacao-de-preco-de-acomodacoes-e-negativa-de-oferta-de-vagas/",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -4182,7 +4186,7 @@
        "source_url": "https://accc.gov.au/media-release/uber-to-pay-21m-for-misleading-representations-about-uber-taxi-fares-and-cancellation-fees",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -4219,7 +4223,7 @@
        "source_url": "https://www.brusselstimes.com/brussels-2/449143/uber-fares-allegedly-linked-to-phone-battery-levels/",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -4334,7 +4338,7 @@
        "source_url": "https://www.gov.uk/government/consultations/consultation-on-the-implementation-of-the-new-subscription-contracts-regime/outcome/government-response-to-consultation-on-the-implementation-of-the-new-subscription-contracts-regime-web-accessible-version",
        "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -4377,7 +4381,7 @@
        "source_url": "https://www.wbs.legal/wettbewerbsrecht/e-commerce/lg-koeln-staerkt-verbraucherschutz-passwortabfrage-bei-kuendigungsbutton-unzulaessig-63155/",
        "source_type": "law firm summary",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -4414,7 +4418,7 @@
        "source_url": "https://www.nber.org/digest/202310/consumer-inattention-and-subscription-renewals",
        "source_type": "study",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -4457,7 +4461,7 @@
        "source_url": "https://www.gov.uk/government/consultations/consultation-on-the-implementation-of-the-new-subscription-contracts-regime/outcome/government-response-to-consultation-on-the-implementation-of-the-new-subscription-contracts-regime-web-accessible-version",
        "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -4510,7 +4514,7 @@
        "source_url": "https://www.forbrukerradet.no/siste-nytt/amazon-manipulates-customers-to-stay-subscribed",
        "source_type": "investigative report",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "UK CMA action on Norton antivirus auto-renewals",
@@ -4529,7 +4533,7 @@
        "source_url": "https://www.gov.uk/government/news/norton-extends-refund-rights-after-cma-action",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Custom Communications, Inc. v. Federal Trade Commission (click-to-cancel rule)",
@@ -4548,7 +4552,7 @@
        "source_url": "https://www.lw.com/en/insights/eighth-circuit-vacates-ftc-click-to-cancel-rule",
        "source_type": "law firm summary",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -4560,12 +4564,12 @@
     },
     {
      "id": "C046-r6",
-     "short": "Blocking cancellation in ways that break the law",
-     "band": 4,
+     "short": "Blocking cancellation in ways that break the law (alleged)",
+     "band": 5,
      "tone": "negative",
-     "legality": "illegal",
+     "legality": "unproven",
      "legality_by_country": [],
-     "reason": "The company keeps collecting payments by making cancelling so hard that regulators treat it as breaking consumer protection law.",
+     "reason": "Authorities claimed this, and the cases ended in a settlement, not a ruling. The company was accused of keeping payments coming by making it very hard to cancel.",
      "how_it_works": "Each month a customer fails to cancel is another payment. The US regulator said Vonage let people sign up online but made them cancel only by phone with a 'retention agent', made the number hard to find and cut the phone line's hours. Some people were charged early termination fees of hundreds of dollars. The regulator quoted an internal company email saying customers were 'sent in a circle'. Vonage was required to pay $100 million in refunds, and Amazon agreed to pay $2.5 billion over Prime sign-up and cancelling.",
      "cases": [
       {
@@ -4585,7 +4589,7 @@
        "source_url": "https://www.ftc.gov/news-events/news/press-releases/2022/11/ftc-action-against-vonage-results-100-million-customers-trapped-illegal-dark-patterns-junk-fees-when-trying-cancel-service",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "FTC v. Amazon (Prime enrollment and cancellation)",
@@ -4604,7 +4608,7 @@
        "source_url": "https://www.ftc.gov/news-events/news/press-releases/2025/09/ftc-secures-historic-25-billion-settlement-against-amazon",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -4613,6 +4617,10 @@
       "You are charged again after you were told the subscription had ended",
       "A fee for leaving appears that was not clear when you signed up",
       "Many other customers report the same problem to a consumer regulator"
+     ],
+     "rules_out": [
+      "No court or regulator ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     },
     {
@@ -4642,7 +4650,7 @@
        "source_url": "https://www.ftc.gov/news-events/news/press-releases/2023/06/ftc-takes-action-against-amazon-enrolling-consumers-amazon-prime-without-consent-sabotaging-their",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "ACCC v. HelloFresh and Youfoodz (allegation)",
@@ -4661,7 +4669,7 @@
        "source_url": "https://www.accc.gov.au/media-release/hellofresh-and-youfoodz-in-court-over-alleged-subscription-traps",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -4770,7 +4778,7 @@
        "source_url": "https://www.eia.gov/energyexplained/gasoline/regional-price-differences.php",
        "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "UK CMA road fuel market study: rural and urban prices",
@@ -4789,7 +4797,7 @@
        "source_url": "https://assets.publishing.service.gov.uk/media/64a280ce06179b00131ae923/Executive_Summary.pdf",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -4826,7 +4834,7 @@
        "source_url": "https://www.energy.ca.gov/news/2025-02/californias-petroleum-watchdog-issues-market-update-and-consumer-advisory",
        "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -4862,7 +4870,7 @@
        "source_url": "https://www.gov.uk/government/news/cma-sets-out-plan-to-help-drivers-get-more-competitive-fuel-prices",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -4893,13 +4901,13 @@
        "level": "national",
        "branch": "agency-regulator",
        "actor_type": "competition regulator",
-       "what_happened": "The Australian Competition and Consumer Commission tracks price cycles in Sydney, Melbourne, Brisbane, Adelaide and Perth. It says the cycles are the result of pricing decisions by petrol retailers, that not all retailers take part, and that diesel and LPG prices do not move in cycles.",
+       "what_happened": "The Australian Competition and Consumer Commission tracks price cycles in Sydney, Melbourne, Brisbane, Adelaide and Perth. It says the cycles are the result of pricing decisions by petrol retailers and that not all retailers take part. It also says that since the Middle East conflict began in late February 2026, cycles have mostly not occurred in Sydney, Melbourne, Brisbane or Adelaide.",
        "outcome": "regulator monitoring page with buying tips (no legal action)",
        "source_title": "Petrol price cycles in the 5 largest cities",
        "source_url": "https://www.accc.gov.au/consumers/petrol-and-fuel/petrol-price-cycles-in-the-5-largest-cities",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -4936,7 +4944,7 @@
        "source_url": "https://assets.publishing.service.gov.uk/media/64a280ce06179b00131ae923/Executive_Summary.pdf",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Bundeskartellamt fuel sector inquiry",
@@ -4955,7 +4963,7 @@
        "source_url": "https://www.bundeskartellamt.de/SharedDocs/Meldung/EN/Pressemitteilungen/2011/26_05_2011_SU-Kraftstoffe.html",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -4992,7 +5000,7 @@
        "source_url": "https://www.canada.ca/en/competition-bureau/news/2017/11/irving_pleads_guiltyinquebecgasolinecartelcase.html",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "CNMC fines on Repsol, Cepsa, Disa, Galp and Meroil (case S/0474/13)",
@@ -5011,7 +5019,7 @@
        "source_url": "https://www.cnmc.es/en/node/355385?page=0",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Swedish Market Court ruling on the 1999 petrol cartel",
@@ -5030,7 +5038,7 @@
        "source_url": "https://www.sverigesradio.se/artikel/563914",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -5047,13 +5055,13 @@
     },
     {
      "id": "C047-r7",
-     "short": "Price gouging during a declared disaster",
-     "band": 4,
+     "short": "Price gouging during a declared disaster (alleged)",
+     "band": 5,
      "tone": "negative",
-     "legality": "illegal",
+     "legality": "unproven",
      "legality_by_country": [],
-     "reason": "During a disaster some stations raise prices far above normal because people are desperate for fuel, which many places ban once an emergency is declared.",
-     "how_it_works": "In Texas, a price-gouging rule in the state's Deceptive Trade Practices Act took effect when the governor declared a disaster for Hurricane Harvey. The attorney general said 48 stations charged $3.99 or more a gallon, and some up to $8.99. The stations agreed to pay $166,592 back to customers. They also agreed not to raise prices by more than 25% in a future disaster unless their own fuel costs rise.",
+     "reason": "Authorities claimed this, and the stations paid money back without a court ruling. During a disaster people are desperate for fuel, so a station can charge far above normal, which many places ban.",
+     "how_it_works": "A Texas law bans 'exorbitant or excessive' prices for essential goods, including fuel, once the governor declares a disaster, as he did for Hurricane Harvey. The state said 48 stations charged more than $3.99 a gallon, and some up to $8.99, when the average was about $2.14. The stations agreed to pay $166,592. The largest single payment was $14,870 and the smallest was $191.68.",
      "cases": [
       {
        "name": "Texas Attorney General agreements with 48 gas stations after Hurricane Harvey",
@@ -5066,13 +5074,13 @@
        "level": "state-province",
        "branch": "police-prosecution",
        "actor_type": "gas station owners",
-       "what_happened": "The Texas attorney general said 48 stations, most in the Dallas-Fort Worth area, charged $3.99 or more per gallon during the disaster declared for Hurricane Harvey, with some allegedly charging up to $8.99. The stations agreed to pay $166,592 in total restitution.",
-       "outcome": "stations 'accused of price gouging' entered Assurances of Voluntary Compliance, agreeing to pay restitution and not to price gouge in the future",
-       "source_title": "AG Paxton: 48 Texas Gas Stations Agree to Refund Consumers for Hurricane Harvey Price Gouging",
-       "source_url": "https://texasattorneygeneral.gov/news/releases/ag-paxton-48-texas-gas-stations-agree-to-refund-consumers-for-hurricane-har",
-       "source_type": "government",
+       "what_happened": "Texas said 48 gas stations, most in the Dallas-Fort Worth area, charged more than $3.99 per gallon during the disaster declared for Hurricane Harvey, with some charging as much as $8.99. The stations agreed to pay $166,592 in total.",
+       "outcome": "stations agreed to pay $166,592 through separate agreements; the article reports no court finding and no admission",
+       "source_title": "48 gas stations to pay $166K for price gouging during Hurricane Harvey (UPI, 6 July 2018)",
+       "source_url": "https://www.upi.com/Top_News/US/2018/07/06/48-gas-stations-to-pay-166K-for-price-gouging-during-Hurricane-Harvey/5651530855553/",
+       "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -5080,6 +5088,10 @@
       "One station's price jumps to double or more while others nearby rise much less",
       "The jump happens within hours, before any new fuel delivery could have cost more",
       "The attorney general or consumer agency asks the public to report high prices"
+     ],
+     "rules_out": [
+      "No court or regulator ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     },
     {
@@ -5103,13 +5115,13 @@
        "level": "national",
        "branch": "agency-regulator",
        "actor_type": "price data company and petrol retailers",
-       "what_happened": "The Australian Competition and Consumer Commission alleged that the Informed Sources service let BP, Caltex, Woolworths, 7-Eleven and Coles Express share site-by-site prices every 15 or 30 minutes, with the effect or likely effect of substantially lessening competition for petrol sales in Melbourne. This was an allegation and the court made no finding. The retailers undertook not to use such a service unless consumers and third parties get the data at the same time.",
+       "what_happened": "The Australian Competition and Consumer Commission alleged that the Informed Sources service let BP, Caltex, Woolworths, 7-Eleven and Coles Express share site-by-site prices every 15 or 30 minutes, with the effect or likely effect of substantially lessening competition for petrol sales in Melbourne. This was an allegation and the court made no finding. BP, Caltex, Woolworths and 7-Eleven undertook not to use such a service unless consumers and third parties get the data at the same time. Coles Express agreed to stay out of any similar service for 5 years.",
        "outcome": "proceedings resolved through undertakings; the ACCC consented to Federal Court orders discontinuing the proceedings, with no order as to costs",
        "source_title": "Petrol price information sharing proceedings resolved",
        "source_url": "https://www.accc.gov.au/media-release/petrol-price-information-sharing-proceedings-resolved",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -5225,7 +5237,7 @@
        "source_url": "https://oig.hhs.gov/reports/all/2017/the-food-and-drug-administrations-food-recall-process-did-not-always-ensure-the-safety-of-the-nations-food-supply",
        "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-19"
+       "accessed": "2027-01-02"
       },
       {
        "name": "GAO review of how the product safety agency handles defect cases and recalls",
@@ -5244,7 +5256,7 @@
        "source_url": "https://www.gao.gov/products/GAO-21-56",
        "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-19"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -5281,7 +5293,7 @@
        "source_url": "https://www.gov.uk/government/news/whirlpool-accepts-need-for-recall-following-government-intervention",
        "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-19"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -5318,7 +5330,7 @@
        "source_url": "https://law.justia.com/cases/california/court-of-appeal/3d/119/757.html",
        "source_type": "court",
        "flows": [],
-       "accessed": "2026-12-19"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -5355,7 +5367,7 @@
        "source_url": "https://oversightdemocrats.house.gov/news/press-releases/oversight-committee-releases-staff-report-revealing-fisher-price-ignored",
        "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-19"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Review of the Section 6(b) rule and recall powers of US safety agencies",
@@ -5374,7 +5386,7 @@
        "source_url": "https://www.naag.org/attorney-general-journal/a-review-of-cpsc-and-nhtsa-safety-information-transparency-and-recall-authority/",
        "source_type": "study",
        "flows": [],
-       "accessed": "2026-12-19"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -5411,7 +5423,7 @@
        "source_url": "https://www.justice.gov/usao-sdny/pr/manhattan-us-attorney-announces-criminal-charges-against-general-motors-and-deferred",
        "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-19"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Mitsubishi Motors false report on truck wheel hubs",
@@ -5430,7 +5442,26 @@
        "source_url": "https://www.japantimes.co.jp/news/2008/07/16/national/mmc-trio-fined-over-false-report-on-defects",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-19"
+       "accessed": "2027-01-02"
+      },
+      {
+       "name": "United States v. Toyota (unintended acceleration): a suspicion later admitted",
+       "year": 2014,
+       "country": "USA",
+       "place": "San Diego, California (2009 crash that led to public suspicion)",
+       "lat": 32.7157,
+       "lon": -117.1638,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "police-prosecution",
+       "actor_type": "car maker",
+       "what_happened": "After the August 2009 San Diego crash, Toyota recalled cars for floor mats and said it had addressed the 'root cause'. Prosecutors said it hid a second problem, sticky pedals, which it had already fixed in Europe, and cancelled a planned US pedal change in October 2009 'in order to prevent NHTSA from learning about the sticky pedal problem'. It recalled for both problems in early 2010.",
+       "outcome": "deferred prosecution agreement on one count of wire fraud; Toyota admitted it 'misled U.S. consumers by concealing and making deceptive statements about two safety issues'; $1.2 billion financial penalty and an independent monitor",
+       "source_title": "Manhattan U.S. Attorney Announces Criminal Charge Against Toyota Motor Corporation and Deferred Prosecution Agreement with $1.2 Billion Financial Penalty",
+       "source_url": "https://www.justice.gov/usao-sdny/pr/manhattan-us-attorney-announces-criminal-charge-against-toyota-motor-corporation-and",
+       "source_type": "government",
+       "flows": [],
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -5448,7 +5479,44 @@
      "legality": "illegal",
      "legality_by_country": [],
      "reason": "The company holds on to reports of injuries or fires instead of telling the regulator and recalling straight away, which the law requires.",
-     "how_it_works": "US product safety law tells makers to report hazards to the regulator immediately. US regulators said Peloton got reports of people, pets and objects pulled under its Tread+ treadmill from December 2018 but did not report at once; the recall came on May 5, 2021, after a child's death and more than 150 reports. South Korea's transport ministry fined BMW 11.2 billion won for a late recall after engine fires; its investigators said BMW's headquarters had formed a taskforce on the part in October 2015, while the first recall began in July 2018.",
+     "how_it_works": "South Korea's transport ministry fined BMW 11.2 billion won for a late recall after engine fires; its investigators said BMW's headquarters had formed a taskforce on the part in October 2015, while the first recall began in July 2018.",
+     "cases": [
+      {
+       "name": "South Korea fines BMW over late recall after engine fires",
+       "year": 2018,
+       "country": "KOR",
+       "place": "Seoul, South Korea",
+       "lat": 37.5667,
+       "lon": 126.9783,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "executive",
+       "actor_type": "car maker",
+       "what_happened": "After a series of engine fires, a 32-expert team for the transport ministry found faulty exhaust gas recirculation valves were the main cause. It said BMW's German headquarters formed a taskforce on cracks in the part in October 2015. BMW recalled 106,317 cars from July 25, 2018 and 'belatedly recalled 65,763 cars' on October 19. BMW said it had known of the link to fires since July 20.",
+       "outcome": "fined 11.2 billion won ($9.9 million) for the belated recall; the ministry also asked for a prosecution investigation into alleged attempts to conceal defects (an allegation, not a finding)",
+       "source_title": "BMW fined $10 million for delayed recall (The Korea Times)",
+       "source_url": "https://www.koreatimes.co.kr/amp/business/companies/20181224/bmw-fined-10-million-for-delayed-recall",
+       "source_type": "news report",
+       "flows": [],
+       "accessed": "2027-01-02"
+      }
+     ],
+     "signs": [
+      "Online reviews and complaint sites show the same injury long before any recall",
+      "The recall follows soon after a death or a news story",
+      "The regulator later announces a fine for 'failure to report'",
+      "The recall is widened in steps to cover more models"
+     ]
+    },
+    {
+     "id": "C048-r7",
+     "short": "Sitting on injury reports instead of acting fast (alleged)",
+     "band": 5,
+     "tone": "negative",
+     "legality": "unproven",
+     "legality_by_country": [],
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. The company was accused of holding on to reports of injuries instead of telling the regulator straight away, which the law requires.",
+     "how_it_works": "US product safety law tells makers to report hazards to the regulator immediately. US regulators said Peloton got reports of people, pets and objects pulled under its Tread+ treadmill from December 2018 but did not report at once. The recall came on May 5, 2021, after a child's death and more than 150 reports. Peloton agreed to pay $19,065,000.",
      "cases": [
       {
        "name": "Peloton Tread+ civil penalty for late reporting",
@@ -5467,26 +5535,7 @@
        "source_url": "https://www.cpsc.gov/Newsroom/News-Releases/2023/Peloton-Agrees-to-Pay-19-Million-Civil-Penalty-for-Failure-to-Immediately-Report-Tread-Treadmill-Entrapment-Hazards-and-for-Distributing-Recalled-Treadmills",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-19"
-      },
-      {
-       "name": "South Korea fines BMW over late recall after engine fires",
-       "year": 2018,
-       "country": "KOR",
-       "place": "Seoul, South Korea",
-       "lat": 37.5667,
-       "lon": 126.9783,
-       "place_precision": "city",
-       "level": "national",
-       "branch": "executive",
-       "actor_type": "car maker",
-       "what_happened": "After a series of engine fires, a 32-expert team for the transport ministry found faulty exhaust gas recirculation valves were the main cause. It said BMW's German headquarters formed a taskforce on cracks in the part in October 2015. BMW recalled 106,317 cars from July 25, 2018 and 'belatedly recalled 65,763 cars' on October 19. BMW said it had known of the link to fires since July 20.",
-       "outcome": "fined 11.2 billion won ($9.9 million) for the belated recall; the ministry also asked for a prosecution investigation into alleged attempts to conceal defects (an allegation, not a finding)",
-       "source_title": "BMW fined $10 million for delayed recall (The Korea Times)",
-       "source_url": "https://www.koreatimes.co.kr/amp/business/companies/20181224/bmw-fined-10-million-for-delayed-recall",
-       "source_type": "news report",
-       "flows": [],
-       "accessed": "2026-12-19"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -5494,50 +5543,10 @@
       "The recall follows soon after a death or a news story",
       "The regulator later announces a fine for 'failure to report'",
       "The recall is widened in steps to cover more models"
-     ]
-    },
-    {
-     "id": "C048-r7",
-     "short": "Company knows now and is denying it (not proven)",
-     "band": 5,
-     "tone": "negative",
-     "legality": "unproven",
-     "legality_by_country": [],
-     "reason": "People suspect the company already knows about a defect and is denying it in public to protect sales, though nothing has been proven yet.",
-     "how_it_works": "This suspicion has turned out to be true in some cases and not in others. After a 2009 crash in San Diego killed a family of four, US newspapers accused Toyota of hiding defects and Toyota said it had 'absolutely not minimized public awareness'. In 2014 Toyota admitted it 'misled U.S. consumers by concealing and making deceptive statements about two safety issues' and accepted a $1.2 billion penalty. In South Korea in 2018, the ministry's claim that BMW tried to conceal defects was sent to prosecutors as an allegation. A company's denial alone does not show a cover-up; many complaints turn out to have other causes.",
-     "cases": [
-      {
-       "name": "United States v. Toyota (unintended acceleration): a suspicion later admitted",
-       "year": 2014,
-       "country": "USA",
-       "place": "San Diego, California (2009 crash that led to public suspicion)",
-       "lat": 32.7157,
-       "lon": -117.1638,
-       "place_precision": "city",
-       "level": "national",
-       "branch": "police-prosecution",
-       "actor_type": "car maker",
-       "what_happened": "After the August 2009 San Diego crash, Toyota recalled cars for floor mats and said it had addressed the 'root cause'. Prosecutors said it hid a second problem, sticky pedals, which it had already fixed in Europe, and cancelled a planned US pedal change in October 2009 'in order to prevent NHTSA from learning about the sticky pedal problem'. It recalled for both problems in early 2010.",
-       "outcome": "deferred prosecution agreement on one count of wire fraud; Toyota admitted it 'misled U.S. consumers by concealing and making deceptive statements about two safety issues'; $1.2 billion financial penalty and an independent monitor",
-       "source_title": "Manhattan U.S. Attorney Announces Criminal Charge Against Toyota Motor Corporation and Deferred Prosecution Agreement with $1.2 Billion Financial Penalty",
-       "source_url": "https://www.justice.gov/usao-sdny/pr/manhattan-us-attorney-announces-criminal-charge-against-toyota-motor-corporation-and",
-       "source_type": "government",
-       "flows": [],
-       "accessed": "2026-12-19"
-      }
-     ],
-     "signs": [
-      "Many owners describe the same failure and the company blames something else",
-      "The product was changed or recalled in another country but not in yours",
-      "The company's statements say the root cause is fixed while new reports keep coming",
-      "Journalists or lawmakers say they have internal documents"
      ],
      "rules_out": [
-      "Confirms it: a court ruling, guilty plea, regulator fine or agreement in which the company admits it knew earlier",
-      "Confirms it: dated internal reports or emails, released in court or by lawmakers, showing knowledge before the public statements",
-      "Points away from it: an independent regulator or lab investigation that finds a different cause, such as misuse or a one-off fault",
-      "Points away from it: the company reported the problem to the regulator early and the public complaint database shows few similar reports",
-      "Not enough on its own: a company denial, a single viral video, or a lawsuit that has not been decided"
+      "No court or regulator ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
      ]
     }
    ],
@@ -5634,7 +5643,7 @@
        "source_url": "https://www.ftc.gov/system/files/documents/reports/nixing-fix-ftc-report-congress-repair-restrictions/nixing_the_fix_report_final_5521_630pm-508_002.pdf",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -5675,7 +5684,7 @@
        "source_url": "https://spectrum.ieee.org/the-great-lightbulb-conspiracy",
        "source_type": "investigative report",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -5716,7 +5725,7 @@
        "source_url": "https://www.opb.org/article/2024/03/28/oregon-governor-kotek-signs-strong-tech-right-to-repair-bill/",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -5756,7 +5765,7 @@
        "source_url": "https://fb.org/newsroom/afbf-signs-right-to-repair-memorandum-of-understanding-with-john-deere",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "FTC, Illinois, Arizona, Michigan, Minnesota and Wisconsin v. Deere & Company",
@@ -5775,7 +5784,7 @@
        "source_url": "https://www.ftc.gov/news-events/news/press-releases/2026/07/ftc-states-secure-settlement-deere-company-advancing-farmers-right-repair",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -5815,7 +5824,7 @@
        "source_url": "https://en.agcm.it/en/media/press-releases/2018/10/PS11009-PS11039",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "French consumer fraud office fine on Apple over slowed iPhones",
@@ -5834,7 +5843,7 @@
        "source_url": "https://techcrunch.com/2020/02/07/apple-fined-27-million-for-throttling-old-iphones-without-telling-users",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -5876,7 +5885,7 @@
        "source_url": "https://en.agcm.it/en/media/press-releases/2020/12/PS11144",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "ACCC undertaking from HP over blocked ink cartridges",
@@ -5895,7 +5904,7 @@
        "source_url": "https://www.accc.gov.au/media-release/hp-to-compensate-printer-customers",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -5937,7 +5946,7 @@
        "source_url": "https://www.jonesday.com/en/insights/2020/03/apple-settles-with-french-authorities-over-25-mill",
        "source_type": "law firm summary",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -5980,7 +5989,7 @@
        "source_url": "https://www.ftc.gov/node/79269",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -6094,7 +6103,7 @@
        "source_title": "Event Ticket Sales: Market Characteristics and Consumer Protection Issues (GAO-18-347)",
        "source_url": "https://www.gao.gov/products/gao-18-347",
        "source_type": "government",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -6131,7 +6140,7 @@
        "source_title": "CMA secures changes from Ticketmaster following Oasis tickets investigation",
        "source_url": "https://www.gov.uk/government/news/cma-secures-changes-from-ticketmaster-following-oasis-tickets-investigation",
        "source_type": "regulator",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Congressional Research Service report on live event tickets",
@@ -6150,7 +6159,7 @@
        "source_title": "Tickets for Live Entertainment Events (CRS report R48179)",
        "source_url": "https://www.everycrsreport.com/files/2025-04-22_R48179_cd0e6982c75e41850c007457526ff96c2371fa63.html",
        "source_type": "government",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -6187,7 +6196,7 @@
        "source_title": "Event Ticket Sales: Market Characteristics and Consumer Protection Issues (GAO-18-347)",
        "source_url": "https://www.gao.gov/products/gao-18-347",
        "source_type": "government",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -6205,7 +6214,7 @@
      "legality": "grey",
      "legality_by_country": [],
      "reason": "When one company promotes tours, runs venues and sells the tickets, venues and fans have fewer other sellers to turn to, which gives that company more power over prices and fees.",
-     "how_it_works": "Ticketmaster and concert promoter Live Nation merged in 2010 under a court order with conditions. The US Justice Department estimated the merged company's share of first-sale ticketing at 66.4%, down from Ticketmaster's 82.9%. Ticketing contracts with venues typically run three to five years, and a rival told Congress some exclusive deals last as long as 10 years. In 2020 a court extended the conditions by five and a half years after the Department said Live Nation 'broke the promises' it made at the merger. A 2024 lawsuit by the Department and 30 states alleges further anticompetitive conduct; those are allegations.",
+     "how_it_works": "Ticketmaster and concert promoter Live Nation merged in 2010 under a court order with conditions. The US Justice Department estimated that, before the merger, Live Nation's own new ticketing service had cut Ticketmaster's share of first-sale ticketing from 82.9% to 66.4%; the merger joined the two rivals. Ticketing contracts with venues typically run three to five years, and a rival told Congress some exclusive deals last as long as 10 years. In 2020 a court extended the conditions by five and a half years after the Department said Live Nation 'broke the promises' it made at the merger, which the companies denied. A 2024 lawsuit by the Department and 30 states alleges further anticompetitive conduct; those are allegations.",
      "cases": [
       {
        "name": "United States v. Ticketmaster and Live Nation: amended consent decree",
@@ -6224,7 +6233,7 @@
        "source_title": "Court Enters Judgment that Significantly Modifies and Extends Consent Decree with Live Nation/Ticketmaster",
        "source_url": "https://www.justice.gov/opa/pr/court-enters-judgment-significantly-modifies-and-extends-consent-decree-live",
        "source_type": "government",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Congressional Research Service findings on ticketing market shares and contracts",
@@ -6237,13 +6246,13 @@
        "level": "national",
        "branch": "legislative",
        "actor_type": "legislative research service",
-       "what_happened": "The report says the Justice Department estimated that after the 2010 merger Ticketmaster's share of primary ticketing fell from 82.9% to 66.4%. Ticketing agreements with venues are 'typically for three to five years', and a rival testified that exclusive agreements are 'sometimes as long as 10 years'. It also describes the May 2024 antitrust lawsuit by the Department and attorneys general of 30 states and D.C., which it lists as ongoing.",
+       "what_happened": "The report says the Justice Department estimated that Live Nation's own ticketing service, started in 2008, had cut Ticketmaster's share of primary ticketing from 82.9% to 66.4% before the two companies merged in 2010. Ticketing agreements with venues are 'typically for three to five years', and a rival testified that exclusive agreements are 'sometimes as long as 10 years'. It also describes the May 2024 antitrust lawsuit by the Department and attorneys general of 30 states and D.C., which it lists as ongoing.",
        "outcome": "report published; the 2024 lawsuit is described as alleged violations and ongoing as of April 2025",
        "flows": [],
        "source_title": "Tickets for Live Entertainment Events (CRS report R48179)",
        "source_url": "https://www.everycrsreport.com/files/2025-04-22_R48179_cd0e6982c75e41850c007457526ff96c2371fa63.html",
        "source_type": "government",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -6280,7 +6289,7 @@
        "source_title": "R v Hunter and Smith: Court of Appeal summary, 26 November 2021",
        "source_url": "https://www.judiciary.uk/wp-content/uploads/2022/07/R-v-Hunter-Smith-summary-261121.pdf",
        "source_type": "court",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -6317,7 +6326,7 @@
        "source_title": "viagogo to pay $7 million for misleading consumers",
        "source_url": "https://www.accc.gov.au/media-release/viagogo-to-pay-7-million-for-misleading-consumers",
        "source_type": "regulator",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -6355,7 +6364,7 @@
        "source_title": "Ticketmaster Pays $10 Million Criminal Fine for Intrusions into Competitor's Computer Systems",
        "source_url": "https://www.justice.gov/usao-edny/pr/ticketmaster-pays-10-million-criminal-fine-intrusions-competitor-s-computer-systems-0",
        "source_type": "government",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -6391,7 +6400,7 @@
        "source_title": "'A public relations nightmare': Ticketmaster recruits pros for secret scalper program",
        "source_url": "https://www.cbc.ca/lite/story/1.4828535",
        "source_type": "investigative report",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "FTC and seven states v. Live Nation and Ticketmaster (allegation)",
@@ -6410,7 +6419,7 @@
        "source_title": "FTC sues Ticketmaster, saying it uses illegal tactics to make fans pay more for live events",
        "source_url": "https://www.pbs.org/newshour/nation/ftc-sues-ticketmaster-saying-it-uses-illegal-tactics-to-make-fans-pay-more-for-live-events",
        "source_type": "news report",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -6448,13 +6457,13 @@
        "level": "national",
        "branch": "agency-regulator",
        "actor_type": "ticket brokers",
-       "what_happened": "The FTC said three New York-based ticket brokers used automated software, concealed IP addresses and hundreds of fictitious Ticketmaster accounts and credit cards to get around ticket limits. They bought more than 150,000 tickets for popular events. Judgments totalled more than $31 million, partly suspended, with over $3.7 million to be paid.",
+       "what_happened": "The FTC said three New York-based ticket brokers used automated software, concealed IP addresses and hundreds of fictitious Ticketmaster accounts and credit cards to get around ticket limits. It alleged they bought more than 150,000 tickets for popular events this way. Judgments totalled about $31 million, partly suspended, with over $3.7 million to be paid.",
        "outcome": "proposed settlement; proposed consent decrees filed for court approval",
        "flows": [],
        "source_title": "FTC Brings First-Ever Cases Under the BOTS Act",
        "source_url": "https://www.ftc.gov/news-events/news/press-releases/2021/01/ftc-brings-first-ever-cases-under-bots-act",
        "source_type": "regulator",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -6495,7 +6504,7 @@
        "source_title": "Ticketmaster to pay $4.5 million to settle misleading pricing case",
        "source_url": "https://www.canada.ca/en/competition-bureau/news/2019/06/ticketmaster-to-pay-45-million-to-settle-misleading-pricing-case.html",
        "source_type": "regulator",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -6604,7 +6613,7 @@
        "source_title": "Report to the Congress on Credit Scoring and Its Effects on the Availability and Affordability of Credit: Executive Summary",
        "source_url": "https://www.federalreserve.gov/boarddocs/rptcongress/creditscore/executivesummary.htm",
        "source_type": "government",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -6642,7 +6651,7 @@
        "source_title": "CFPB Report Finds 26 Million Consumers Are Credit Invisible",
        "source_url": "https://www.consumerfinance.gov/about-us/newsroom/cfpb-report-finds-26-million-consumers-are-credit-invisible/",
        "source_type": "regulator",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -6680,7 +6689,7 @@
        "source_title": "Who Would Be Affected by More Banking Deserts?",
        "source_url": "https://www.stlouisfed.org/on-the-economy/2017/july/who-affected-more-banking-deserts",
        "source_type": "study",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -6729,7 +6738,7 @@
        "source_title": "17-301MR ASIC bans flex commissions in car finance market",
        "source_url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2017-releases/17-301mr-asic-bans-flex-commissions-in-car-finance-market/",
        "source_type": "regulator",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "FCA ban on discretionary commission in motor finance",
@@ -6748,7 +6757,7 @@
        "source_title": "FCA to ban motor finance discretionary commission models",
        "source_url": "https://www.fca.org.uk/news/press-releases/fca-ban-motor-finance-discretionary-commission-models",
        "source_type": "regulator",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -6786,7 +6795,7 @@
        "source_title": "Minority Borrowers Pay More, Even under Algorithmic Lending (NBER Digest, on Working Paper 25943)",
        "source_url": "https://www.nber.org/digest/oct19/minority-borrowers-pay-more-even-under-algorithmic-lending",
        "source_type": "study",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -6824,7 +6833,7 @@
        "source_title": "The Effects of the 1930s HOLC 'Redlining' Maps (Federal Reserve Bank of Chicago WP 2017-12)",
        "source_url": "https://www.chicagofed.org/~/media/publications/working-papers/2017/wp2017-12-pdf",
        "source_type": "study",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -6837,13 +6846,13 @@
     },
     {
      "id": "C051-r7",
-     "short": "Lender avoids certain neighborhoods (redlining)",
-     "band": 4,
+     "short": "Lender avoids certain neighborhoods, or redlining (alleged)",
+     "band": 5,
      "tone": "negative",
-     "legality": "illegal",
+     "legality": "unproven",
      "legality_by_country": [],
-     "reason": "A lender chooses to seek customers in majority-white areas and to avoid majority-Black and Hispanic neighborhoods, which US law forbids.",
-     "how_it_works": "The lender does not have to refuse anyone outright. The US Justice Department said City National Bank opened or acquired 11 branches from 2017 to 2020 but had opened only one in a majority-Black and Hispanic neighborhood in 20 years, and assigned no staff there to bring in home-loan applications. Investigators compared it with other banks, which received more than six times as many applications from those neighborhoods each year. The case came under a federal anti-redlining drive launched in October 2021.",
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. A lender was accused of seeking customers in majority-white areas and avoiding majority-Black and Hispanic neighborhoods, which US law forbids.",
+     "how_it_works": "The lender does not have to refuse anyone outright. The US Justice Department said City National Bank opened or acquired 11 branches over 20 years but opened only one of them in a majority-Black and Hispanic neighborhood, and assigned no staff there to bring in home-loan applications. Investigators compared it with other banks, which received more than six times as many applications from those neighborhoods each year. The bank settled without a court ruling on the claims. The case came under a federal anti-redlining drive launched in October 2021.",
      "cases": [
       {
        "name": "United States v. City National Bank",
@@ -6862,7 +6871,7 @@
        "source_title": "Justice Department Secures Over $31 Million from City National Bank to Address Lending Discrimination Allegations",
        "source_url": "https://www.justice.gov/archives/opa/pr/justice-department-secures-over-31-million-city-national-bank-address-lending-discrimination",
        "source_type": "government",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -6871,16 +6880,19 @@
       "Public lending data shows the bank gets far fewer applications from your area than other banks do",
       "Staff steer people from your area away from applying"
      ],
-     "rules_out": []
+     "rules_out": [
+      "No court or regulator ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
+     ]
     },
     {
      "id": "C051-r8",
-     "short": "Unchecked dealer markups hit minority borrowers",
-     "band": 4,
+     "short": "Unchecked dealer markups hit minority borrowers (alleged)",
+     "band": 5,
      "tone": "negative",
-     "legality": "illegal",
+     "legality": "unproven",
      "legality_by_country": [],
-     "reason": "A lender pays dealers more for higher loan rates and does not check who gets charged the extra, and minority borrowers end up paying more, which regulators treated as illegal discrimination.",
+     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. A lender was accused of paying dealers more for higher loan rates without checking who got charged the extra, so that minority borrowers ended up paying more.",
      "how_it_works": "Ally set a base rate and let car dealers raise it, paying dealers more on loans with higher markups. Two US agencies said this 'subjective and unguided pricing discretion' led to about 235,000 African-American, Hispanic and Asian/Pacific Islander borrowers paying more than white borrowers, on average $200 to $300 extra over the loan. It came to light through coordinated investigations by the two agencies. They said Ally only began monitoring markups after it learned of the regulator's early findings.",
      "cases": [
       {
@@ -6900,7 +6912,7 @@
        "source_title": "Justice Department and Consumer Financial Protection Bureau Reach $98 Million Settlement to Resolve Allegations of Auto Lending Discrimination by Ally",
        "source_url": "https://justice.gov/archives/opa/pr/justice-department-and-consumer-financial-protection-bureau-reach-98-million-settlementto",
        "source_type": "government",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -6909,7 +6921,10 @@
       "The lender keeps no record of why a dealer raised a rate",
       "A regulator has announced refunds to borrowers of that lender"
      ],
-     "rules_out": []
+     "rules_out": [
+      "No court or regulator ruled on whether this happened.",
+      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
+     ]
     },
     {
      "id": "C051-r9",
@@ -6938,7 +6953,7 @@
        "source_title": "The Secret Bias Hidden in Mortgage-Approval Algorithms (The Markup, republished by WFAE)",
        "source_url": "https://www.wfae.org/race-equity/2021-08-25/the-secret-bias-hidden-in-mortgage-approval-algorithms",
        "source_type": "investigative report",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "South African minister's call for more home-loan disclosure by banks",
@@ -6957,7 +6972,7 @@
        "source_title": "South Africa weighs tightening bank-disclosure laws on mortgages",
        "source_url": "https://www.polity.org.za/article/south-africa-weighs-tightening-bank-disclosure-laws-on-mortgages-2024-08-27",
        "source_type": "news report",
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -7070,7 +7085,7 @@
        "source_url": "https://lop.parl.ca/en/researchpublications/202311e",
        "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "CenturyLink declines Las Vegas request to expand fast service",
@@ -7089,7 +7104,7 @@
        "source_url": "https://themarkup.org/still-loading/2022/10/19/dollars-to-megabits-you-may-be-paying-400-times-as-much-as-your-neighbor-for-internet-service",
        "source_type": "investigative report",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -7126,7 +7141,7 @@
        "source_url": "https://benton.org/headlines/one-fascinating-reason-cable-companies-wont-willingly-compete-against-each-other",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -7163,7 +7178,7 @@
        "source_url": "https://themarkup.org/still-loading/2022/10/19/dollars-to-megabits-you-may-be-paying-400-times-as-much-as-your-neighbor-for-internet-service",
        "source_type": "investigative report",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "TPG fibre-to-the-basement plan and Australia's 'anti-cherry picking' rules",
@@ -7182,7 +7197,7 @@
        "source_url": "https://www.accc.gov.au/media-release/accc-not-to-take-action-to-block-tpgs-fibre-to-the-basement-network-rollout",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "The Markup analysis of internet offers (New Orleans example)",
@@ -7201,7 +7216,7 @@
        "source_url": "https://themarkup.org/still-loading/2022/10/19/dollars-to-megabits-you-may-be-paying-400-times-as-much-as-your-neighbor-for-internet-service",
        "source_type": "investigative report",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -7238,7 +7253,7 @@
        "source_url": "https://law.justia.com/cases/federal/appellate-courts/ca6/15-3291/15-3291-2016-08-10.html",
        "source_type": "court",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -7278,7 +7293,7 @@
        "source_url": "https://connectednation.org/press-releases/fcc-adopts-rules-to-give-tenants-in-apartments-and-office-buildings-more-transparency-competition-and-choice-for-broadband-service",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -7315,7 +7330,7 @@
        "source_url": "https://www.mondaq.com/ireland/antitrust-eu-competition-/230872/commission-fines-mobile-operators-for-non-compete-clause",
        "source_type": "law firm summary",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -7333,7 +7348,7 @@
      "legality": "illegal",
      "legality_by_country": [],
      "reason": "The company that owns the only lines makes it hard for other internet companies to use them, so customers stay with its own service.",
-     "how_it_works": "In many countries rival internet companies do not build their own lines; they rent access to the old phone company's network. The owner can keep them out by delaying, refusing orders or setting unfair terms. South Africa's Competition Tribunal found Telkom 'leveraged its upstream monopoly in the facilities market to advantage its own subsidiary' between 1999 and 2004 and set a penalty of R449 million. The European Commission fined Poland's Telekomunikacja Polska about 127.6 million euros after finding it missed a 90-day deadline in 70% of access talks and rejected rivals' orders on unreasonable grounds. Both cases started with complaints from the rival companies.",
+     "how_it_works": "In many countries rival internet companies do not build their own lines; they rent access to the old phone company's network. The owner can keep them out by delaying, refusing orders or setting unfair terms. South Africa's Competition Tribunal found Telkom 'leveraged its upstream monopoly in the facilities market to advantage its own subsidiary' between 1999 and 2004 and set a penalty of R449 million. The European Commission fined Poland's Telekomunikacja Polska about 127.6 million euros after finding it missed a 90-day deadline in 70% of access talks and rejected rivals' orders on unreasonable grounds. The South African case started with complaints from rival companies.",
      "cases": [
       {
        "name": "Competition Tribunal penalty against Telkom",
@@ -7352,7 +7367,7 @@
        "source_url": "https://www.sanews.gov.za/node/17216",
        "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "European Commission v. Telekomunikacja Polska",
@@ -7371,7 +7386,7 @@
        "source_url": "https://www.eubusiness.com/telecoms/polska-telecoms-1",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -7408,26 +7423,7 @@
        "source_url": "https://www.techdirt.com/?p=90640",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-18"
-      },
-      {
-       "name": "Proven comparison: Telefonica and Portugal Telecom non-compete clause",
-       "year": 2013,
-       "country": "PRT",
-       "place": "Spain and Portugal (the two companies' home markets)",
-       "lat": 39.6622,
-       "lon": -8.1354,
-       "place_precision": "country",
-       "level": "international",
-       "branch": "agency-regulator",
-       "actor_type": "national telecom companies",
-       "what_happened": "This is a case where an agreement to stay out of each other's home markets was written down and later punished. The clause ran from September 2010 and was ended after about four months.",
-       "outcome": "the Commission issued a prohibition decision and fined the two companies a total of 79 million euros",
-       "source_title": "Commission Fines Mobile Operators For Non-Compete Clause",
-       "source_url": "https://www.mondaq.com/ireland/antitrust-eu-competition-/230872/commission-fines-mobile-operators-for-non-compete-clause",
-       "source_type": "law firm summary",
-       "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -7541,7 +7537,7 @@
        "source_url": "https://www.scotusblog.com/cases/case-files/murphy-v-national-collegiate-athletic-association-2",
        "source_type": "court",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -7578,7 +7574,7 @@
        "source_url": "https://www.governor.ny.gov/news/governor-hochul-announces-mobile-sports-wagering-generated-862-million-new-york-state-its",
        "source_type": "government",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       },
       {
        "name": "Brazil Law No. 14,790 regulating fixed-odds betting",
@@ -7597,7 +7593,7 @@
        "source_url": "https://www.mattosfilho.com.br/en/unico/regulating-sports-betting/",
        "source_type": "law firm summary",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -7634,7 +7630,7 @@
        "source_url": "https://www.nfl.com/news/nfl-announces-tri-exclusive-sports-betting-partners",
        "source_type": "company filing",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -7671,7 +7667,7 @@
        "source_url": "https://news.ballotpedia.org/2023/02/16/support-and-opposition-campaigns-amassed-724-8-million-in-california-for-2022-ballot-measures/",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -7708,7 +7704,7 @@
        "source_url": "https://www.acma.gov.au/articles/2025-06/tab-penalised-4-million-spamming-vip-customers",
        "source_type": "regulator",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -7745,7 +7741,7 @@
        "source_url": "https://igamingbusiness.com/legal-compliance/toto-online-fined-netherlands-for-targeting-ads-at-young-adults/",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -7783,7 +7779,26 @@
        "source_url": "https://uk.finance.yahoo.com/news/betway-pay-record-11-6m-074226380.html",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
+      },
+      {
+       "name": "Gambling Commission v. Entain (Ladbrokes and Coral)",
+       "year": 2022,
+       "country": "GBR",
+       "place": "Great Britain",
+       "lat": 54.7024,
+       "lon": -3.2766,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "agency-regulator",
+       "actor_type": "betting group with online sites and betting shops",
+       "what_happened": "The regulator found social responsibility and anti-money laundering failures at two Entain businesses: 14 million pounds for the online arm and 3 million pounds for the arm running 2,746 betting premises. Examples included a shop customer who staked 168,000 pounds over eight months before checks, and customers blocked by Coral who could open a Ladbrokes account and deposit 30,000 pounds in one day.",
+       "outcome": "to pay 17 million pounds in a regulatory settlement, all going to socially responsible purposes, with extra licence conditions",
+       "source_title": "Entain to pay £17 million for regulatory failures",
+       "source_url": "https://www.gamblingcommission.gov.uk/news/article/entain-to-pay-gbp17-million-for-regulatory-failures",
+       "source_type": "regulator",
+       "flows": [],
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -7820,7 +7835,7 @@
        "source_url": "https://global.espn.com/espn/betting/story/_/id/44520842/baltimore-sues-draftkings-fanduel-alleging-misleading-tactics",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -7864,7 +7879,7 @@
        "source_url": "https://www.covers.com/industry/ohio-draftkings-barstool-fines-sports-betting-advertising-february-2023",
        "source_type": "news report",
        "flows": [],
-       "accessed": "2026-12-18"
+       "accessed": "2027-01-02"
       }
      ],
      "signs": [
@@ -7873,47 +7888,6 @@
       "Betting promotions happen on or near a school or university campus",
       "Ads have no clear message about where to get help",
       "The ads come in a flood in the first weeks after betting becomes legal"
-     ],
-     "rules_out": [
-      "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
-      "A company may settle to avoid the cost and risk of a long case, even if it disputes the claim."
-     ]
-    },
-    {
-     "id": "C053-r10",
-     "short": "Putting profit ahead of safety and money checks (alleged)",
-     "band": 5,
-     "tone": "negative",
-     "legality": "unproven",
-     "legality_by_country": [],
-     "reason": "Authorities claimed this, and the case ended in a settlement, not a ruling. Some betting companies kept taking money from heavy-spending customers without the safety and source-of-money checks the law requires, because those customers were profitable.",
-     "how_it_works": "Licensed operators must step in when a customer shows signs of harm and must check where large sums come from. In Britain, Entain agreed to pay 17 million pounds after the regulator found, for example, one online customer who deposited 230,845 pounds over 18 months with only one chat interaction, and another who deposited 742,000 pounds in 14 months without enough checks. Betway was to pay 11.6 million pounds after a 'VIP' customer deposited over 8 million pounds and lost more than 4 million with no source-of-funds checks. The regulator found these through investigations of the companies' own customer records, and told operators they 'must never place commercial considerations over compliance'.",
-     "cases": [
-      {
-       "name": "Gambling Commission v. Entain (Ladbrokes and Coral)",
-       "year": 2022,
-       "country": "GBR",
-       "place": "Great Britain",
-       "lat": 54.7024,
-       "lon": -3.2766,
-       "place_precision": "country",
-       "level": "national",
-       "branch": "agency-regulator",
-       "actor_type": "betting group with online sites and betting shops",
-       "what_happened": "The regulator found social responsibility and anti-money laundering failures at two Entain businesses: 14 million pounds for the online arm and 3 million pounds for the arm running 2,746 betting premises. Examples included a shop customer who staked 168,000 pounds over eight months before checks, and customers blocked by Coral who could open a Ladbrokes account and deposit 30,000 pounds in one day.",
-       "outcome": "to pay 17 million pounds in a regulatory settlement, all going to socially responsible purposes, with extra licence conditions",
-       "source_title": "Entain to pay £17 million for regulatory failures",
-       "source_url": "https://www.gamblingcommission.gov.uk/news/article/entain-to-pay-gbp17-million-for-regulatory-failures",
-       "source_type": "regulator",
-       "flows": [],
-       "accessed": "2026-12-18"
-      }
-     ],
-     "signs": [
-      "Someone loses far more than their job could pay for and the app never checks in",
-      "A person blocked on one betting brand can open an account on a sister brand",
-      "Big depositors get perks instead of questions",
-      "A regulator's notice names the company for 'social responsibility' or 'anti-money laundering' failures"
      ],
      "rules_out": [
       "The case ended in a settlement or agreement, so no court ruled on whether this happened.",
