@@ -28,7 +28,7 @@ LATE = json.load(open(HERE + "data/recent.json"))             # April 2023 on, f
 PL = json.load(open(HERE + "data/places.json")); MAPPED = PL["drawn"]; BD = json.load(open(HERE + "data/border.json"))
 pack = lambda o: base64.b64encode(gzip.compress(json.dumps(o, separators=(",", ":")).encode(), 9, mtime=0)).decode()
 old = sum(v for y, v in U["entries_by_year"].items() if int(y) < 1900)
-RT = json.load(open(HERE + "data/rates.json"))
+RT = json.load(open(HERE + "data/rates.json")); RT["by"] = json.load(open(HERE + "data/ratesby.json"))   # the same reports counted by kind
 # hidden programmes that studied reports. The rest hid something else, such as a spy balloon.
 STUDY = ["aawsap", "robertson", "inst22", "condign", "fswp", "prato"]; assert set(STUDY) <= {q["k"] for q in X.E}
 import levels, parents, prose, where, figures, checked, latest; levels.add(X.E); where.add(X.E, json.load(open(HERE + "data/centres.json"))); parents.add(X.E); prose.add(X.E); figures.add(X.E); checked.add(X.E); latest.add(X.E)
