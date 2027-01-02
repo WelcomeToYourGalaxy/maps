@@ -191,7 +191,8 @@ def main(path):
     "not" there names people known to have left whom a page still shows; "hand" is who followed, with the report that says so,
     used until the page names somebody else, and for two years at most. "loc" and "field" are an article in another language and the field of its box that
     names the leader ("as": how the name is spelled there and in Latin letters); "site" is a page of the office's own website and the
-    name confirmed there, which is dropped once the page no longer shows it."""
+    name confirmed there, which is dropped once the page no longer shows it. "list" is a minister who runs the elections: the country's
+    file in holders/ and how the post is called there, used when it names one person other than the one "hand" confirmed."""
     import office_lists as O, fetch_members as F
     here = os.path.dirname(os.path.abspath(__file__)); rows = json.load(open(here + '/leader_pages.json')); today = datetime.date.today().isoformat()
     was = {(r['k'], r['iso'], r.get('q') or r['n']): r for r in (json.load(open(path))['rows'] if os.path.exists(path) else [])}
@@ -234,7 +235,12 @@ def main(path):
             if there is None and k in was: out[k] = was[k]; continue
             if there is False and k in was and was[k]['srcu'] == m['u'] and (datetime.date.today() - datetime.date.fromisoformat(was[k]['read'])).days <= 90: out[k] = was[k]; continue      # a news item scrolls off a front page; the card keeps the day it was last seen
             if there is False: print('no longer on its page:', r['iso'], m['n'], m['u'], flush=True)
-        m = r.get('hand')
+        m, l = r.get('hand'), r.get('list')
+        if l and not x:      # the weekly list of ministers: the same person keeps the spelling confirmed by hand, a new one takes the office
+            try: now = sorted({h[0] for p in json.load(open(os.path.join(os.path.dirname(here), '..', 'holders', l['c'] + '.json')))['p'] if re.match(l['l'], p['l']) for h in p.get('h', [])})
+            except Exception as e: print('not read: holders', l['c'], str(e)[:80], flush=True); now = []
+            if len({' '.join(key(n)) for n in now}) == 1 and key(now[0]) != key(l['as']):
+                out[k] = {'k': r['k'], 'iso': r['iso'], 'n': r['n'], 'q': r.get('q', ''), 'head': now[0], 't': m['t'], 'acting': False, 'src': 'the weekly list of ministers (OpenSanctions), read ' + today, 'srcu': 'https://www.opensanctions.org/datasets/peps/', 'read': today}; continue
         if m and m.get('end', '9') < today: print('term over, look again:', r['iso'], m['n'], m['end'], flush=True); m = None
         if m and not x and (datetime.date.today() - datetime.date.fromisoformat((m['d'] + '-01-01')[:10] if len(m['d']) == 4 else (m['d'] + '-01')[:10])).days > 730: print('report too old, look again:', r['iso'], m['n'], m['d'], flush=True); m = None
         if m and not x: out[k] = {'k': r['k'], 'iso': r['iso'], 'n': r['n'], 'q': r.get('q', ''), 'head': m['n'], 't': m.get('t', ''), 'acting': bool(m.get('acting')), 'src': 'a report of %s, checked by hand' % m['d'], 'srcu': m['u'], 'read': m['d']}; continue

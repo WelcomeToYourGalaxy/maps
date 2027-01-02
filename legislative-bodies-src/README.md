@@ -109,6 +109,8 @@ spelled there and in Latin letters, without which a name in another script is no
 of the office's own website and the name confirmed there: the job looks for that name again each week (`see` is its spelling on the
 page), keeps it up to 90 days after it scrolls off a news page, and logs `no longer on its page` after that. Official pages can be
 stale too, so check the term dates before adding one. `hand` rows end two years after their report (`report too old` in the log).
+`list` is for a ministry that runs the elections: the country's file in `holders/` and how the post is called there (`as`: how it spelled
+the minister when checked). The name confirmed by hand stays until that list names one other person, who then takes the office.
 Names from memory are not good enough: of about 55 checked on 1 Jan 2027, about 15 had been replaced during 2026.
 Ivory Coast's electoral commission (dissolved 6 May 2026) and Benin's (suspended July 2026) are off the map (`GONE` in
 `tools/office_lists.py`); add the successors when they exist. Bangladesh's human rights commission had no members on that day.
@@ -181,19 +183,19 @@ so `fetch_wikidata.py` asks for one class at a time and then reads properties 25
 - Left out and counted on the Method page: legislatures with no level recorded, committees and groups with no
   country, items with no name in nine languages, bodies with no location (listed, no point).
 
-## Where each layer stands (31 December 2026)
+## Where each layer stands (2 January 2027)
 | Layer | On the map | Measured against | Next step |
 | --- | --- | --- | --- |
 | Houses, presiding officers, clerks | 286 houses | IPU Parline's own list: all of it | none |
 | Sitting members | 42,402 (41,014 of 46,012 seats named) | seats in sitting parliaments; houses Parline marks suspended or replaced are not counted | read the lists still missing; reread the lists not from OpenSanctions |
 | Committees | about 3,600 | 4,124 standing committees reported to Parline by sitting houses; counting no country above what it reports, 2,739 (66%) are on the map | more rows in `committee_pages.py`; Mexico's Senate, Austria, Eswatini, Liberia and Bangladesh are the largest gaps |
 | Party groups | about 6,000 with seats in about 947 legislatures, in the card of each house; 854 more with a point | Parline's per-house counts (1,478 groups in 198 national houses) | houses whose fact box has no list |
-| Officers below the speaker | about 2,500 from the fact boxes, about 2,180 committee chairs, 752 others (668 of them Spain); a deputy speaker named in 207 of 286 national houses, a group leader, floor leader or whip in 91 | every committee chair, whip and deputy | group leaders in about 195 national houses, mostly where parliaments print no list; deputy speakers in 79; chairs for the lists named above as not written; deputy chairs |
+| Officers below the speaker | about 2,500 from the fact boxes, about 2,180 committee chairs, 752 others (668 of them Spain); a deputy speaker named in about 230 of 286 national houses, a group leader, floor leader or whip in 91 | every committee chair, whip and deputy | group leaders in about 195 national houses, mostly where parliaments print no list; deputy speakers in about 55; chairs for the lists named above as not written; deputy chairs |
 | Staff offices | 107 | unknown | Wikidata only |
 | State and provincial legislatures | about 2,270 | every unit in the 64 countries of `first_level.py` (1,385), and Wikidata's own list for the federations | the countries listed as left out above; seats and websites |
 | Local councils | about 137,800 in 84 countries by law, plus Wikidata's own | 191,524 municipalities on Wikidata | laws not read yet: China, Iraq, Vietnam, Switzerland, much of Africa and Asia; United States cities and towns; Thailand (1,868 of 7,850), Senegal, Malta and Mozambique are part-read; Turkey's 388 small towns; Philippine barangays (4,670 of 42,000); Russia's rural settlements |
-| Audit offices, ombudsmen, election bodies | a national audit office in 196 countries and territories, an election body in 201, an ombudsman or rights commission in 163 | about 195 countries each | leaders named: audit 129 of 201, election 94 of 210, ombudsman 197 of 252 |
-| Highest courts | 206 countries and territories, every one of the 193 with a parliament | 193 | leaders named for 223 of 342 courts |
+| Audit offices, ombudsmen, election bodies | a national audit office in 196 countries and territories, an election body in 201, an ombudsman or rights commission in 163 | about 195 countries each | leaders named: audit 156 of 201, election 135 of 210, ombudsman 209 of 251 |
+| Highest courts | 206 countries and territories, every one of the 193 with a parliament | 193 | leaders named for 264 of 340 courts |
 | Anti-corruption agencies | 133 countries | not every country has one; in some the ombudsman, the police or a prosecutor does the work | the 66 with a parliament and none on the map, to check one by one; leaders named for 74 of 146 |
 | Libraries, research and budget offices | 85 countries | nearly every parliament has a library | 110 parliaments; 83 front pages refused the reader, timed out or failed on their certificate |
 | Assemblies above the country | 57 bodies | no full list exists | seats of those without a fixed one; check against the IPU list of parliamentary assemblies |

@@ -112,9 +112,13 @@ KEEP = {('GBR', 'Financial Ombudsman Service')}
 ABOVE = re.compile(r"(?i)^(european (ombudsman|court of auditors|court of justice)$|inter-american commission on human|asean intergovernmental|united nations commission on the status)")
 # electoral commissions dissolved or suspended in 2026 with no successor yet: Ivory Coast (6 May, closed from 7 September), Benin (July)
 GONE = {'Q283004', 'Q63352251'}
+# listed twice on Wikidata (Chad's supreme court, Gyeonggi's election commission), abolished in 1994 (South Africa's Supreme Court), or without an English name
+GONE |= {'Q134567378', 'Q55727224', 'Q7644981'}
+NAMED = {'Q12601361': 'Seoul Election Commission', 'Q16175509': 'Sejong Election Commission', 'Q141101615': 'Jeonnam-Gwangju Election Commission'}
 def tidy(E):
     out = []; n = [0, 0, 0]
     for e in E:
+        if e.get('q') in NAMED: e['n'] = NAMED[e['q']]
         if e.get('q') in GONE: n[0] += 1; continue
         if e['k'] in ('audit', 'ombudsman', 'election') and e.get('q'):
             if (DROP.search(e['n']) and (e['iso'], e['n']) not in KEEP) or (e['iso'] == 'USA' and e['n'] == 'Electoral Commission'): n[0] += 1; continue
