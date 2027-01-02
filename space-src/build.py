@@ -310,6 +310,12 @@ ntop = sum(p["top"] for p in PLAYERS); nsm = sum(p["sm"] for p in PLAYERS)
 bytype = collections.Counter(p["t"] for p in PLAYERS); toptype = collections.Counter(p["t"] for p in PLAYERS if p["top"])
 byreg = collections.Counter(p["r"] for p in PLAYERS); REGNAME = {r["k"]: r["n"] for r in REG}
 pct = lambda x, n: "%d per cent" % round(100.0 * x / n)
+import coverage as CO
+CV = CO.measure({p[2] for p in PTS} | {p["n"] for p in PLAYERS}, LA, MO.BUDGET, MO.SHARED, MO.NASA, len(RINGS)); CVM = round(100 * CV["maj"] / CV["majn"]); CVA = round(100 * CV["all"] / CV["alln"])
+assert {g[1:] for g in {x[1] for x in json.load(open(DATA + "coverage.json", encoding="utf-8"))["rows"]} if g[:1] == "@"} <= {p[2] for p in PORTS}
+print("coverage: major %d of %d = %d%%, all %d of %d = %d%%, missing" % (CV["maj"], CV["majn"], CVM, CV["all"], CV["alln"], CVA), CV["miss"])
+CVMISS = "the space offices of Belgium, Finland and Qatar; South Korea's Agency for Defense Development, which has one launch on the calendar; and six holders of NASA contracts: the Association of Universities for Research in Astronomy (the institute it runs for NASA is on the map), PAE Applied Technologies, Syncom Space Services, the University of Arizona, Aerodyne and Trax International"
+assert CV["miss"] == ["Aerodyne", "Agency for Defense Development", "Association of Universities for Research in Astronomy", "Belgium", "Finland", "PAE Applied Technologies", "Qatar", "Syncom Space Services", "Trax International", "University of Arizona"], "rewrite CVMISS: " + str(CV["miss"])
 NALLC = len({p[5] for p in PTS} | {p["c"] for p in PLAYERS})
 PARTDESC = ["Level 1 is the international bodies.", "Level 2 is the space agencies that pay, and the centres they run.", "Level 3 is the builders, with their factories.",
             "Level 4 is the ground: crew training, the journey to the pad, the launch sites, and the control rooms, antennas and landing grounds.",
@@ -330,6 +336,9 @@ ABOUT = """
 <p class="big">This is a map of who runs the space industry: every launch on the public calendar, every spaceport, and the agencies, companies and people behind them. A story map, opened with the Story map button at the bottom of the screen, explains how the industry is put together from the top down, and then follows its money, its contracts and its law.</p>
 
 <p>It covers the whole industry apart from satellites: everything that sends people and machines to space stations, the Moon, the planets and the asteroids. The launch calendar and the spaceports are complete, so they include flights that carry satellites. It is written for a reader who has never been taught any of this, and terms are explained where they first appear.</p>
+
+
+<p><b>How much of the industry is here.</b> Not counting satellites, the map has %(cvm)d per cent of the industry's major organisations and launch sites, and about %(cva)d per cent of all its organisations, large and small. Both were measured against lists made by other people, and the Method page shows how.</p>
 
 
 <h3>The Main Map</h3>
@@ -393,7 +402,7 @@ ABOUT = """
 <p>The Reference Library of %(ness)d guides sits under the title box. Each makes one criticism of the industry: what the launch calendar hides, who pays for the Moon landers and who keeps them, the people moved for rocket ranges, the race for the Moon's south pole, what launches do to air, land and water, who gets hurt, who controls the industry, and who space is for. Each ends with its sources.</p>
 
 <p class="mute">The Method section explains how slides are sourced, where the data comes from and what is not covered.</p>
-""" % {"nsl": nslides, "parts": " ".join(PARTDESC), "norg": NORG, "nppl": NPPL, "nrings": len(RINGS), "nex": len(EX), "nsm": nsm, "ntop": ntop, "ness": len(ES.ESSAYS), "ngr": len(TYPES) - 1, "famlist": "; ".join(f.lower() for f in KD.FAM), "nallc": NALLC, "lasof": LASOF, "nsame": len(AU.SAME), "nsats": len(AU.SATS), "npos": len(PTS) + NORG, "nposb": PRC["b"], "nposs": PRC["s"], "npost": PRC["t"], "nwd": NWD, "npt": len(PTS), "nj": NJ, "nadd": NADD, "nsp": len(SP), "nlau": len(LA["rows"]), "nhl": NHL, "nby": len(BYR), "nlaw": NLAW, "nfam": len(LA2.FAM), "nbod": len(LA2.BOD), "nmon": MO.NROWS, "nmsec": len(MO.SECTIONS)}
+""" % {"nsl": nslides, "parts": " ".join(PARTDESC), "norg": NORG, "nppl": NPPL, "nrings": len(RINGS), "nex": len(EX), "nsm": nsm, "ntop": ntop, "ness": len(ES.ESSAYS), "cvm": CVM, "cva": CVA, "cvmiss": CVMISS, **{"cv_" + k: ("{:,}".format(v) if k in ("alln", "dsize", "din") else v) for k, v in CV.items()}, "ngr": len(TYPES) - 1, "famlist": "; ".join(f.lower() for f in KD.FAM), "nallc": NALLC, "lasof": LASOF, "nsame": len(AU.SAME), "nsats": len(AU.SATS), "npos": len(PTS) + NORG, "nposb": PRC["b"], "nposs": PRC["s"], "npost": PRC["t"], "nwd": NWD, "npt": len(PTS), "nj": NJ, "nadd": NADD, "nsp": len(SP), "nlau": len(LA["rows"]), "nhl": NHL, "nby": len(BYR), "nlaw": NLAW, "nfam": len(LA2.FAM), "nbod": len(LA2.BOD), "nmon": MO.NROWS, "nmsec": len(MO.SECTIONS)}
 
 ALLT = collections.Counter(TYPES[p[6]][0] for p in PTS) + bytype; ALLN = len(PTS) + len(PLAYERS); assert sum(ALLT.values()) == ALLN and all(ALLT[t[0]] for t in TYPES)
 rows_type = "".join('<tr><td colspan="3"><b>%s</b></td></tr>' % H.escape(f) + "".join("<tr><td>%s</td><td>%d</td><td>%d</td></tr>" % (H.escape(t[1]), ALLT[t[0]], bytype[t[0]]) for t in TYPES if t[3] == i) for i, f in enumerate(KD.FAM))
@@ -408,6 +417,23 @@ METHOD = """
 <h2>What the Map Shows</h2>
 
 <p>The map covers the space industry, apart from satellites. It has a calendar of upcoming launches, a layer of %(npos)d organisations and %(nppl)d people, every spaceport in the world, rings marking the sites that have reached orbit, a list of space law with its network, a list of money and contracts, a library of guides, and a story map. The map was built on %(built)s.</p>
+
+
+<h2 id="cover">How Much of the Industry Is Here</h2>
+
+<p>No one has a full list of the space industry, so its size can only be judged from lists made by others. Two measures were taken on %(built)s. Both leave satellites out.</p>
+
+<table class="cov">
+<tr><th>What was measured</th><th>On the map</th><th>On the outside list</th><th>Share</th></tr>
+<tr><td><b>Major organisations and launch sites</b></td><td>%(cv_maj)d</td><td>%(cv_majn)d</td><td><b>%(cvm)d per cent</b></td></tr>
+<tr><td><b>All organisations, large and small</b></td><td>%(cv_all)d</td><td>%(cv_alln)s</td><td><b>about %(cva)d per cent</b></td></tr>
+</table>
+
+<p><b>Major.</b> Anything named by one of four outside lists counts as major: the %(cv_sites)d launch sites in the satellite catalogue that have reached orbit; the space agencies of the %(cv_nag)d governments and shared bodies that spent 100 million dollars or more on space in 2025; the %(cv_nlp)d organisations with a flight on the public launch calendar; and the %(cv_nco)d holders of the NASA contracts listed on this map. A body on several lists is counted once. All the launch sites are here, and %(cv_morg)d of the %(cv_morgn)d organisations. The missing ones are %(cvmiss)s.</p>
+
+<p><b>All.</b> The outside list is the <a href="https://newspacetracker.com/" target="_blank" rel="noopener">New Space Tracker</a> directory of %(cv_dsize)s space organisations, in its file of 7 October 2026, shared under the Creative Commons Attribution 4.0 licence. By the directory's own labels, %(cv_dout)d of them deal only with satellites and the data and signals they carry, and were left out. The other %(cv_din)s were compared with the map by name, and doubtful matches were checked by hand. Several entries for the same body, such as a company and its rocket, were counted once.</p>
+
+<p><b>Why the second figure is probably too high.</b> The directory is not complete either. Well-known firms are more likely to be on both lists than small ones, so small firms missing from both are not counted. The directory also takes in some firms at the edge of the industry, such as drug companies that run experiments in orbit, which pulls the other way. The map in turn has hundreds of bodies that the directory lacks, such as older suppliers, unions and campaign groups, and these do not raise the figure.</p>
 
 
 <h2>How Slides Are Sourced</h2>
@@ -564,7 +590,7 @@ METHOD = """
 
 <p>Most of the named examples are from the United States. That reflects where most of the money is spent and where auditors and reporters have published the most.</p>
 """ % {"nskip": len(MO.SKIP), "nskip2": len(MO.SKIP) - 1, "nbud": NBUD, "nlaw": NLAW, "ntie": NTIE, "ncity": NCITY, "nlpt": len(LPT), "nin": LST["f"], "nrul": LST["r"], "nsoft": LST["n"], "ndr": LST["d"], "nend": LST["e"], "built": BUILT, "asof": ASOF, "ndata": ndata, "li_ser": li_ser, "nrings": len(RINGS), "rows_type": rows_type, "rows_reg": rows_reg, "rows_mv": rows_mv,
-       "ngr": len(TYPES) - 1, "famlist": "; ".join(f.lower() for f in KD.FAM), "nallc": NALLC, "lasof": LASOF, "nsame": len(AU.SAME), "nsats": len(AU.SATS), "npos": len(PTS) + NORG, "nposb": PRC["b"], "nposs": PRC["s"], "npost": PRC["t"], "nwd": NWD, "npt": len(PTS), "nj": NJ, "nadd": NADD, "nus": NUS, "nagy": ALLT["agy"], "nwa": ALLT["wa"], "egov": LEFF["gov"], "epro": LEFF["pro"], "eadm": LEFF["adm"], "nfree": sum(not x["by"] for x in LA2.L), "wdasof": WDASOF, "norg": NORG, "nppl": NPPL, "wdus": WDC["United States"], "wdnolabel": WDNONAME,
+       "cvm": CVM, "cva": CVA, "cvmiss": CVMISS, **{"cv_" + k: ("{:,}".format(v) if k in ("alln", "dsize", "din") else v) for k, v in CV.items()}, "ngr": len(TYPES) - 1, "famlist": "; ".join(f.lower() for f in KD.FAM), "nallc": NALLC, "lasof": LASOF, "nsame": len(AU.SAME), "nsats": len(AU.SATS), "npos": len(PTS) + NORG, "nposb": PRC["b"], "nposs": PRC["s"], "npost": PRC["t"], "nwd": NWD, "npt": len(PTS), "nj": NJ, "nadd": NADD, "nus": NUS, "nagy": ALLT["agy"], "nwa": ALLT["wa"], "egov": LEFF["gov"], "epro": LEFF["pro"], "eadm": LEFF["adm"], "nfree": sum(not x["by"] for x in LA2.L), "wdasof": WDASOF, "norg": NORG, "nppl": NPPL, "wdus": WDC["United States"], "wdnolabel": WDNONAME,
        "wdkinds": "; ".join("%s %d" % (H.escape(WDKIND[k].lower()), WDN[k]) for k in ["agency", "launch", "spaceco", "industry", "maker", "aero"] if WDN[k]),
        "nsp": len(SP), "s0": SPN[0], "s1": SPN[1], "s2": SPN[2], "s3": SPN[3], "nlib": len(LIB), "nx": len(LA["rows"]) - len(LIB), "nhl": NHL, "nby": len(BYR), "nlau": len(LA["rows"]), "nmil": LTY["Government/Top Secret"], "nsec": NSEC, "narm": LTY["Government/Top Secret"] - NSEC}
 
@@ -604,7 +630,7 @@ h = h[:pa] + base64.b64encode(buf.getvalue()).decode() + h[pb:]
 
 # ---------------------------------------------------------------- assemble
 DATA_OUT = {"meta": {"built": BUILT_ISO, "title": TITLE}, "types": TYPES, "regions": REG, "parts": PARTS, "flows": FLOWS, "players": PLAYERS, "ex": EX, "cty": CTY, "gloss": RC.GLOSS, "cen": CEN,
-            "series": SER, "storyser": sorted(used_ser), "pts": PTS, "pow": POW, "fam": KD.FAM, "ports": PORTS, "lau": LAU, "ba": {"pts": RINGS, "total": len(RINGS)}, "essays": ES.ESSAYS, "dg": [], "law": LAW, "money": [[a, b, [list(r) for r in rows]] for a, b, rows in MO.SECTIONS]}
+            "series": SER, "storyser": sorted(used_ser), "pts": PTS, "pow": POW, "fam": KD.FAM, "cover": [CVM, CVA], "ports": PORTS, "lau": LAU, "ba": {"pts": RINGS, "total": len(RINGS)}, "essays": ES.ESSAYS, "dg": [], "law": LAW, "money": [[a, b, [list(r) for r in rows]] for a, b, rows in MO.SECTIONS]}
 a = h.index(TV); b = h.index("</script>", a)
 h = h[:a] + "window.SPACE_DATA = " + json.dumps(DATA_OUT, ensure_ascii=False, separators=(",", ":")) + ";\n" + h[b:]
 
@@ -735,7 +761,8 @@ resub(r"function lede\(\) \{.*?\n\}",
       """function lede() {
   const ns = FLOWS.reduce((a, f) => a + f.steps.length, 0), np = PLAY.filter((p) => p.t === "ppl").length;
   $("#lede2").innerHTML = esc((PLAY.length - np + D.pts.length) + " organisations and " + np + " people \u00b7 " + PORTS.length + " spaceports") + '<br>' +
-    esc(LAWS.length + " space laws and rulings \u00b7 story map of " + ns + " slides \u00b7 " + ESSAYS.length + " guides");
+    esc(LAWS.length + " space laws and rulings \u00b7 story map of " + ns + " slides \u00b7 " + ESSAYS.length + " guides") + '<br>Not counting satellites, the map covers ' + D.cover[0] + '% of the major organisations and launch sites in the industry, and about ' + D.cover[1] + '% of all its organisations, large and small. <a href="#" id="covA">How this was counted</a>';
+  $("#covA").addEventListener("click", (e) => { e.preventDefault(); if (!$("#info").classList.contains("open")) $("#infoBtn").click(); setTimeout(() => { const t = $("#cover"), b = $("#info"); b.scrollTop += t.getBoundingClientRect().top - b.getBoundingClientRect().top - 60; }, 60); });
 }""")
 # index: organisations and people apart
 rep("""const ixP = PLAY.map((p) => [p.n, "p", p.k, TYPES[TYPE_I[p.t]][1] + " \u00b7 " + p.city]).sort(az);""",

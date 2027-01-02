@@ -62,3 +62,8 @@ Clicking a launch flies the map to zoom 6.8. Hovering over a category button in 
 - `kinds.py` — the one list of kinds (29, and people) that every organisation is sorted into, under six headings with one colour each on each basemap. `PL` and `SORT` move single bodies to a kind other than the default of their source. **The reader sees one layer, Organisations and people.** In the page the large dots are still the map layer `players` (from `orgs.py`) and the small ones `schools` (from the data files), and one tick, `S.players`, switches both
 - `leg.js` — the On the map box, its headings and kinds, and the hover text of a dot
 - On by default: every spaceport, the rings, organisations and people. Off: space laws. The lines between places are drawn in the story only (`S.flows` is false)
+
+## How much of the industry is mapped
+
+- `coverage.py` — the two percentages in the title box. Major: everything named by four outside lists (orbital launch sites, agencies of governments spending 100 million dollars or more, organisations on the launch calendar, holders of NASA's largest contracts). All: the New Space Tracker directory without its satellite-only entries. **When a missing body is added to the map, write its name into the list there**; the build stops if the lists and the text no longer agree
+- `data/coverage.json` — the directory's names (Creative Commons Attribution 4.0, file of 7 October 2026), each with the body on the map it matches, "@" for the spaceport layer, or nothing
