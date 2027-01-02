@@ -1261,6 +1261,68 @@
        "source_url": "https://wtop.com/news/2026/01/us-treasury-secretary-says-argentina-has-repaid-its-us-credit-line-in-a-win-for-milei",
        "source_type": "news report",
        "accessed": "2027-01-01"
+      },
+      {
+       "name": "Russia's US$1.5 billion loan to Belarus",
+       "year": 2020,
+       "country": "BLR",
+       "place": "Belarus",
+       "lat": 53.4251,
+       "lon": 27.6971,
+       "place_precision": "country",
+       "level": "international",
+       "branch": "executive",
+       "actor_type": "president's office",
+       "what_happened": "President Putin granted the loan when he met Belarus's leader, Alexander Lukashenko, in Sochi, Russia. Lukashenko faced weeks of street protests after an election that opponents said was rigged, which he denied. The Kremlin called him 'the legitimate president of Belarus' and said some of the money would refinance earlier loans.",
+       "outcome": "loan announced on 14 September 2020; opposition candidate Sviatlana Tsikhanouskaya criticized it",
+       "flows": [
+        {
+         "from_place": "Russia",
+         "from_lat": 64.6863,
+         "from_lon": 97.7453,
+         "to_place": "Belarus",
+         "to_lat": 53.4251,
+         "to_lon": 27.6971,
+         "what_moved": "money",
+         "amount": "US$1.5 billion loan (announced)",
+         "source_url": "https://www.voanews.com/a/europe_putin-grants-belarus-15-billion-loan/6195875.html"
+        }
+       ],
+       "source_title": "Putin Grants Belarus $1.5 Billion Loan (Voice of America)",
+       "source_url": "https://www.voanews.com/a/europe_putin-grants-belarus-15-billion-loan/6195875.html",
+       "source_type": "news report",
+       "accessed": "2027-01-01"
+      },
+      {
+       "name": "Saudi Arabia's deposits in Pakistan's central bank",
+       "year": 2026,
+       "country": "PAK",
+       "place": "Pakistan",
+       "lat": 30.3308,
+       "lon": 71.2475,
+       "place_precision": "country",
+       "level": "international",
+       "branch": "executive",
+       "actor_type": "royal government",
+       "what_happened": "Saudi Arabia said it would extend a US$5 billion deposit at the State Bank of Pakistan and add a new US$3 billion one. The official Saudi Press Agency said the move reflected strong ties between the two countries. It said the aim was to support Pakistan's economic stability.",
+       "outcome": "support announced in April 2026 (no legal action)",
+       "flows": [
+        {
+         "from_place": "Saudi Arabia",
+         "from_lat": 25.6243,
+         "from_lon": 42.3528,
+         "to_place": "Pakistan",
+         "to_lat": 30.3308,
+         "to_lon": 71.2475,
+         "what_moved": "money",
+         "amount": "new US$3 billion deposit (announced)",
+         "source_url": "https://english.alarabiya.net/News/saudi-arabia/2026/04/16/saudi-arabia-extends-8-billion-support-to-pakistan-boosting-economic-stability"
+        }
+       ],
+       "source_title": "Saudi Arabia extends $8 billion support to Pakistan, boosting economic stability (Al Arabiya English)",
+       "source_url": "https://english.alarabiya.net/News/saudi-arabia/2026/04/16/saudi-arabia-extends-8-billion-support-to-pakistan-boosting-economic-stability",
+       "source_type": "news report",
+       "accessed": "2027-01-01"
       }
      ],
      "signs": [
@@ -1329,6 +1391,25 @@
        "source_title": "Debunking the Myth of 'Debt-trap Diplomacy', chapter 4: Sri Lanka and the BRI (Chatham House)",
        "source_url": "https://www.chathamhouse.org/2020/08/debunking-myth-debt-trap-diplomacy/4-sri-lanka-and-bri",
        "source_type": "study",
+       "accessed": "2027-01-01"
+      },
+      {
+       "name": "Kenya's Chinese-financed Standard Gauge Railway",
+       "year": 2023,
+       "country": "KEN",
+       "place": "Kenya",
+       "lat": 0.2793,
+       "lon": 37.5165,
+       "place_precision": "country",
+       "level": "national",
+       "branch": "judicial",
+       "actor_type": "state-owned bank and construction company",
+       "what_happened": "China's Exim Bank agreed to finance a new railway in Kenya. A former head of Kenya Railways told the court that hiring the China Road and Bridge Corporation was a condition of the financing deal. Activist Okiya Omtatah and the Law Society of Kenya challenged how the builder was chosen.",
+       "outcome": "Kenya's Supreme Court ruled on 16 June 2023 that the procurement process met the requirements of Article 227 of the constitution, and set aside an earlier Court of Appeal ruling against the project",
+       "flows": [],
+       "source_title": "SGR procurement was legal, Supreme Court rules (The Standard, Kenya)",
+       "source_url": "https://www.standardmedia.co.ke/sports/amp/nairobi/article/2001475320/sgr-procurement-was-legal-supreme-court-rules",
+       "source_type": "news report",
        "accessed": "2027-01-01"
       }
      ],
@@ -1472,6 +1553,57 @@
       "Nobody agrees to reduce the old debt"
      ],
      "rules_out": []
+    },
+    {
+     "id": "S297-r10",
+     "short": "Bribes to officials to land a loan-funded deal",
+     "band": 4,
+     "tone": "negative",
+     "legality": "illegal",
+     "legality_by_country": [],
+     "reason": "A builder that will be paid with the loan may bribe officials in the borrowing country so that the loan and the contract go ahead.",
+     "how_it_works": "Some loans come with a rule that a company from the lender's country must do the work. That makes the loan worth a lot to the company. In Ecuador, China's Export-Import Bank lent about US$1.68 billion for a dam on condition that a Chinese company build it. In 2026 judges found that Lenín Moreno had used his position as vice-president to help secure the financing, and convicted him of bribery. The case was about the people and the builder, not a finding against the bank.",
+     "cases": [
+      {
+       "name": "Ecuador's Coca Codo Sinclair dam bribery case",
+       "year": 2026,
+       "country": "ECU",
+       "place": "Coca Codo Sinclair, Napo, Ecuador",
+       "lat": -0.1972,
+       "lon": -77.6856,
+       "place_precision": "address",
+       "level": "national",
+       "branch": "judicial",
+       "actor_type": "former head of state and company representatives",
+       "what_happened": "Sinohydro signed a US$1.9 billion contract in 2009, and the bank lent the money the next year. Twenty of 21 defendants were convicted, including former president Moreno, a former Chinese ambassador and former Sinohydro representatives. Payments of about 4 per cent of the contract were disguised as consultancy fees. Moreno said he had 'not received a single cent from Sinohydro'.",
+       "outcome": "Moreno, the former ambassador and three others were each sentenced to five years in prison; the ruling could still be appealed (as reported on 5 September 2026)",
+       "flows": [
+        {
+         "from_place": "Beijing, China",
+         "from_lat": 39.9042,
+         "from_lon": 116.4074,
+         "to_place": "Coca Codo Sinclair, Ecuador",
+         "to_lat": -0.1972,
+         "to_lon": -77.6856,
+         "what_moved": "money",
+         "amount": "about US$1.68 billion",
+         "source_url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/09/05/ecuadors-ex-president-and-chinese-ambassador-seek-to-avoid-jail-over-belt-and-road-dam"
+        }
+       ],
+       "source_title": "Ecuador's ex-president and Chinese ambassador seek to avoid jail over belt and road dam (The Star)",
+       "source_url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/09/05/ecuadors-ex-president-and-chinese-ambassador-seek-to-avoid-jail-over-belt-and-road-dam",
+       "source_type": "news report",
+       "accessed": "2027-01-02"
+      }
+     ],
+     "signs": [
+      "The loan requires a company from the lender's country to do the work",
+      "Large consultancy fees go to people close to officials",
+      "Officials push for the loan before the project is studied"
+     ],
+     "rules_out": [
+      "Ruled out if payments to advisers match real work that can be checked"
+     ]
     },
     {
      "id": "S297-r8",
@@ -7649,6 +7781,25 @@
        "source_url": "https://www.securitycouncilreport.org/atf/cf/%7B65BFCF9B-6D27-4E9C-8CD3-CF6E4FF96FF9%7D/A3_research_report_2025.pdf",
        "source_type": "study",
        "accessed": "2027-01-01"
+      },
+      {
+       "name": "Iraq speaks for the Group of 77 and China on sanctions",
+       "year": 2025,
+       "country": "USA",
+       "place": "United Nations Headquarters, New York",
+       "lat": 40.7496,
+       "lon": -73.9674,
+       "place_precision": "address",
+       "level": "international",
+       "branch": "executive",
+       "actor_type": "group of developing countries",
+       "what_happened": "On 16 June 2025 Iraq spoke in the General Assembly for the Group of 77 and China, a group of developing countries. It backed a draft resolution for a yearly day against unilateral coercive measures, such as sanctions one country places on another. It said these measures break the UN Charter and hold back development.",
+       "outcome": "joint statement delivered in support of the draft resolution; the page does not say how each member voted",
+       "flows": [],
+       "source_title": "Statement on behalf of the Group of 77 and China on agenda item 30, 16 June 2025",
+       "source_url": "https://www.g77.org/statement/getstatement.php?id=250616",
+       "source_type": "government",
+       "accessed": "2027-01-01"
       }
      ],
      "signs": [
@@ -7744,6 +7895,44 @@
        "source_url": "https://press.un.org/en/2025/ga12675.doc.htm",
        "source_type": "government",
        "accessed": "2027-01-01"
+      },
+      {
+       "name": "India abstains on a Ukraine resolution",
+       "year": 2023,
+       "country": "IND",
+       "place": "India",
+       "lat": 22.3511,
+       "lon": 78.6677,
+       "place_precision": "country",
+       "level": "international",
+       "branch": "executive",
+       "actor_type": "national government",
+       "what_happened": "On 23 February 2023 India's UN ambassador explained why India did not back a General Assembly resolution on Ukraine. She said India shared the aim of a just and lasting peace, but the text had 'inherent limitations' in reaching it. She said dialogue and diplomacy were the only way forward.",
+       "outcome": "India abstained; the page gives India's own explanation and not the views of Ukraine or other countries",
+       "flows": [],
+       "source_title": "UNGA Emergency Special Session on Ukraine: Adoption of Resolution, Explanation of Vote (Permanent Mission of India to the UN)",
+       "source_url": "https://pminewyork.gov.in/IndiaatUNGA?id=NDkzMA",
+       "source_type": "government",
+       "accessed": "2027-01-01"
+      },
+      {
+       "name": "Brazil abstains on suspending Russia from the Human Rights Council",
+       "year": 2022,
+       "country": "BRA",
+       "place": "Brazil",
+       "lat": -10.3333,
+       "lon": -53.2,
+       "place_precision": "country",
+       "level": "international",
+       "branch": "executive",
+       "actor_type": "foreign ministry",
+       "what_happened": "In April 2022 the General Assembly voted to suspend Russia from the UN Human Rights Council. Brazil abstained. Its foreign ministry said the move would bring polarization and could make dialogue for peace harder. It also said Brazil supported the steps the UN had taken in response to the conflict.",
+       "outcome": "Brazil abstained; the General Assembly suspended Russia from the council",
+       "flows": [],
+       "source_title": "Itamaraty diz que Brasil se absteve na ONU para evitar polarização (Jovem Pan)",
+       "source_url": "https://jovempan.com.br/mundo/itamaraty-diz-que-brasil-se-absteve-na-onu-para-evitar-polarizacao/",
+       "source_type": "news report",
+       "accessed": "2027-01-01"
       }
      ],
      "signs": [
@@ -7808,6 +7997,63 @@
       "Ministers travel or phone each other just before the vote",
       "The number of abstentions jumps in one year",
       "A large country publicly thanks those who switched"
+     ],
+     "rules_out": []
+    },
+    {
+     "id": "S308-r10",
+     "short": "A new leader picks different allies",
+     "band": 2,
+     "tone": "neutral",
+     "legality": "legal",
+     "legality_by_country": [],
+     "reason": "A new government wants closer ties with certain countries, so it starts voting with them.",
+     "how_it_works": "Governments decide how their UN ambassadors vote, so a change of leader can change a vote. Argentina had always voted for the yearly resolution against the US embargo on Cuba, including in October 2024. President Milei then dismissed his foreign minister over that vote. In October 2025 Argentina voted no, one of seven countries to do so. News reports link this to his policy of close ties with the US and Israel.",
+     "cases": [
+      {
+       "name": "Argentina votes against the Cuba resolution for the first time",
+       "year": 2025,
+       "country": "ARG",
+       "place": "Argentina",
+       "lat": -34.9965,
+       "lon": -64.9673,
+       "place_precision": "country",
+       "level": "international",
+       "branch": "executive",
+       "actor_type": "national government",
+       "what_happened": "In October 2025 Argentina voted against the UN resolution calling for an end to the US embargo on Cuba. The report links the change to President Milei's strong support for the US, after a US bailout of Argentina. It gives no official explanation. It says the shift could weaken support for Argentina's claim to the Falkland Islands (Malvinas).",
+       "outcome": "resolution adopted, 165 in favour, 7 against including Argentina, 12 abstentions",
+       "flows": [],
+       "source_title": "Argentina backs US embargo on Cuba for first time in UN history (Buenos Aires Herald)",
+       "source_url": "https://buenosairesherald.com/world/international-relations/argentina-backs-us-embargo-on-cuba-for-first-time-in-un-history",
+       "source_type": "news report",
+       "accessed": "2027-01-01"
+      },
+      {
+       "name": "Argentina's foreign minister dismissed over a UN vote",
+       "year": 2024,
+       "country": "ARG",
+       "place": "Buenos Aires, Argentina",
+       "lat": -34.6096,
+       "lon": -58.3888,
+       "place_precision": "city",
+       "level": "national",
+       "branch": "executive",
+       "actor_type": "president's office",
+       "what_happened": "In October 2024 Argentina voted with 186 other countries against the US embargo on Cuba. President Milei then replaced Foreign Minister Diana Mondino. His office confirmed the vote was the reason and said Argentina is 'categorically opposed to the Cuban dictatorship'.",
+       "outcome": "foreign minister dismissed; the president's office said it would audit the foreign ministry",
+       "flows": [],
+       "source_title": "Argentina's president fires his foreign minister after vote in favor of ending US embargo on Cuba (ABC News)",
+       "source_url": "https://abcnews.go.com/International/wireStory/argentinas-president-fires-foreign-minister-after-vote-favor-115331742",
+       "source_type": "news report",
+       "accessed": "2027-01-01"
+      }
+     ],
+     "signs": [
+      "A country's vote changes soon after an election",
+      "The leader often praises the country it now votes with",
+      "A foreign minister or ambassador is replaced after a vote",
+      "The country votes differently from most of its neighbours"
      ],
      "rules_out": []
     },
