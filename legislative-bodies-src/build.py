@@ -147,7 +147,7 @@ ABOUT = (
  '<tr><td>Other committees</td><td>Wikidata, directly and through the government charts of How To Make A Law</td></tr>'
  '<tr><td>Party groups and caucuses with a point</td><td>Wikidata</td><td>%s</td></tr>'
  '<tr><td>Party groups with their seats, in the card of each house</td><td>The fact boxes of legislatures on the English Wikipedia, read every week</td><td>@@BXG@@</td></tr>'
- '<tr><td>Sitting members and their parties</td><td>OpenSanctions, Wikidata, Wikipedia member lists and parliaments\' own websites (the files in legislative-bodies-src/officials)</td><td>%s</td></tr>'
+ '<tr><td>Sitting members and their parties</td><td>OpenSanctions, Wikidata, Wikipedia member lists, parliaments\' own websites and, where no page can be read again, a list published once by the press, a gazette or an election commission, shown with its date (the files in legislative-bodies-src/officials)</td><td>%s</td></tr>'
  '<tr><td>Deputy speakers, floor leaders, whips, committee officers and clerks</td><td>OpenSanctions and the CIA list of chiefs of state, filtered by the title of the post; presiding officers and clerks from IPU Parline; speakers, floor leaders and whips of national, state and provincial houses from the fact boxes on Wikipedia, and for national houses from parliaments\' open data and web pages</td><td>%s</td></tr>'
  '<tr><td>Offices and services of a legislature (secretariats, libraries, bureaus)</td><td>Wikidata, through the government charts of How To Make A Law</td><td>%s</td></tr>'
  '<tr><td>Posts inside a legislature, with the holder where one is on record</td><td>Wikidata for the post, OpenSanctions for the holder</td><td>%s</td></tr>'

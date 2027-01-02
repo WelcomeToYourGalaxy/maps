@@ -479,7 +479,7 @@ function openCountry(iso, fly, person) {
     b += sec("Parties of the sitting members", par.length, par.map((p) => '<div class="li2">' + esc(p[0]) + '<span class="n">' + num(p[1]) + '</span></div>').join(""));
     const mN = (s.members || []).reduce((a, g) => a + g.m.length, 0);
     const pn = (i) => (i >= 0 && s.parties[i]) ? s.parties[i][0] : "";
-    const memB = (s.members || []).map((g) => '<div class="pos">' + esc(g.l) + ' <span class="n">' + num(g.m.length) + '</span></div><div class="mem">' + g.m.map((m) => '<div>' + esc(m[0]) + (pn(m[1]) ? ' <span class="n">' + esc(pn(m[1])) + '</span>' : "") + '</div>').join("") + '</div>').join("");
+    const memB = (s.members || []).map((g) => '<div class="pos">' + esc(g.l) + ' <span class="n">' + num(g.m.length) + (g.on ? " · " + link(g.url, "list of " + new Date(g.on).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })) : "") + '</span></div><div class="mem">' + g.m.map((m) => '<div>' + esc(m[0]) + (pn(m[1]) ? ' <span class="n">' + esc(pn(m[1])) + '</span>' : "") + '</div>').join("") + '</div>').join("");
     b += sec("Sitting members", mN, mN ? '<input class="inp mfil" type="search" placeholder="Filter by name or party">' + memB : "", !!person);
     b += '<div id="moreBox"></div>';
     const wk = ["audit", "ombudsman", "election", "anticorruption", "court", "research", "ethics"];
@@ -522,7 +522,7 @@ function ratedTable(R, all) {
     (R.m.length > n ? '<div class="li2 go" data-all="1">Show all ' + num(R.m.length) + '</div>' : "");
 }
 function moreBlock(m) {
-  const tot = (l) => l.reduce((a, g) => a + g.m.length, 0), SRC = { os: "OpenSanctions", wd: "Wikidata", wp: "Wikipedia", wl: "Wikipedia member tables", of: "the parliament's own website", ep: "EveryPolitician", glp: "Global Leadership Project" };
+  const tot = (l) => l.reduce((a, g) => a + g.m.length, 0), SRC = { os: "OpenSanctions", wd: "Wikidata", wp: "Wikipedia", wl: "Wikipedia member tables", of: "the parliament's own website", pr: "a list published in the press or the official gazette", od: "open election data", ep: "EveryPolitician", glp: "Global Leadership Project" };
   const grp = (l, kind) => l.map((g, i) => '<div class="pos">' + esc(g.l) + ' <span class="n">' + num(g.m.length) + (g.note ? " · " + esc(g.note) : "") + (SRC[g.src] ? " · " + SRC[g.src] : "") + '</span></div><div class="mem" data-k="' + kind + '" data-i="' + i + '">' + memRows(g, kind, false) + '</div>').join("");
   const fil = '<input class="inp mfil" type="search" placeholder="Filter by name or party">';
   let b = "";

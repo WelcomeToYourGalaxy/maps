@@ -63,13 +63,13 @@ for x in (json.load(open(READ, encoding='utf8')) if os.path.exists(READ) else []
     path = os.path.join(OFF, x['iso'] + '.json')
     if not os.path.exists(path): print('no country file:', x['iso']); continue
     d = json.load(open(path, encoding='utf8'))
-    out = [p for p in d['cur'] if re.search(x['replaces'], p['l'], re.I)]
+    out = [p for p in d['cur'] if p['l'] == x['l'] or re.search(x['replaces'], p['l'], re.I)]
     if sum(len(p['m']) for p in out) > len(x['m']): print('shorter than the list in place, not used:', x['iso'], x['l'], len(x['m'])); continue
     at = {p['n']: i for i, p in enumerate(d['parties'])}; was = {key(m[0]): m[1] for p in out for m in p['m']}; mem = []
     for n, party in x['m']:
         if party and party not in at: at[party] = len(d['parties']); d['parties'].append({'n': party})
         mem.append([n, at[party] if party else was.get(key(n), -1)])
-    d['cur'] = [p for p in d['cur'] if p not in out] + [{'l': x['l'], 'src': x['src'], 'read': x['read'], 'url': x['url'], 'm': mem}]
+    d['cur'] = [p for p in d['cur'] if p not in out] + [{'l': x['l'], 'src': x['src'], 'on' if 'until' in x else 'read': x['read'], 'url': x['url'], 'm': mem}]
     sit = {key(m[0]) for p in d['cur'] for m in p['m']} - {''}
     latin = lambda m: any('a' <= c <= 'z' for a in m for c in key(a[0]))      # names in another script cannot be compared
     left = [] if out and latin(mem) != latin(out[0]['m']) else [{'l': p['l'], 'src': p['src'], 'note': 'on an earlier list, not on that of ' + x['read'], 'm': [[m[0], d['parties'][m[1]]['n'] if m[1] >= 0 else '', '', ''] for m in p['m']]} for p in out]

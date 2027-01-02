@@ -636,7 +636,7 @@ for iso in sorted(C):
         o = J(f); parties = [p.get('n', '') for p in o.get('parties', [])]
         cnt = collections.Counter()
         for g in o.get('cur', []):
-            mem.append({'l': g['l'], 'src': g.get('src', ''), 'm': g['m']}); nmem += len(g['m'])
+            mem.append(dict({'l': g['l'], 'src': g.get('src', ''), 'm': g['m']}, **({'on': g['on'], 'url': g['url']} if g.get('on') else {}))); nmem += len(g['m'])
             if g.get('read'): weekly += len(g['m'])      # refresh_members.py dates the lists it brings up to date
             for m in g['m']:
                 people.append([m[0], iso, g['l']]); cnt[m[1]] += 1

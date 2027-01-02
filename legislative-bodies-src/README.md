@@ -39,6 +39,14 @@ who heads them. The lists of lawmakers used to sit on the Global Legislative Acc
   OpenSanctions lacks. Add a house, or a new term's page after an election, in its `SOURCES`. Any other list
   (`wd`, `wp`, `wl`, `of`, without a `read` date) stays as read in December 2026. Officeholders come from
   `../holders/` and the government charts from `../govtree/`, both rebuilt on Sundays by their own jobs.
+- `data/members_hand.json` holds the houses with no page that can be read again: one list each, found in the press, a
+  gazette or an election commission's results. The page shows the date and a link beside each. `until` is the month to
+  look again; the run log then says "members to look up again". A working row for the same house in SOURCES wins.
+  Not read, and why (2 January 2027): Central African Republic (only provisional first-round names are public),
+  Djibouti (the candidate decree gives a 404), Cambodia's Senate (scanned images), Maldives (refuses automated access),
+  Namibia's National Council, Yemen's Shura Council (only the 2001 members), Ethiopia's House of the Federation.
+  Eritrea and Haiti have no sitting parliament. Malawi's seats in Mangochi East and Nsanje South were annulled.
+  Nigeria votes in early 2027: renew both houses in June.
 
 ## Pulled from How To Make A Law (how_to_reach_them.html)
 - `../govtree/Q*.json`: every body Wikidata places under a country's or a first-level division's legislature. Houses
