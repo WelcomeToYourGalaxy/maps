@@ -25,6 +25,7 @@ Needs `pycountry` and `country_converter`. `verify.py` needs network access and 
 - `round9.py`       strikes and unions, campaign groups, military service, HIV, laws on dress; then unpaid fines, detention after the sentence and strip searches in more countries
 - `genuine.py`      decides which texts from worldwide data are strong enough to count as a criticism; the rest are dropped
 - `own.py`          criticisms of one country, written from reports about that country; add to this file first
+- `guide.py`       the "What you can do" page; links with `data-gt` open a topic on the map
 - `glossary.py`     plain definitions of the underlined words; `build.py` keeps only the ones the texts use
 - `standards.py`     the international standard each practice is measured against, with its link
 - `arrests.py`       what can happen after an arrest, hand-written for 197 countries from Freedom House

@@ -300,7 +300,7 @@ function init(){
       Math.max(-180,Math.min(180,ll.lng)),Math.max(-85,Math.min(85,ll.lat))),zoom:z}})}catch(e){}
   paintCountries();drawKey();drawLeg();drawBase();sizeBoxes();
   document.getElementById("lede2").innerHTML=MECHS.length+" practices &middot; "+Object.keys(WRITE).length+" countries and territories &middot; "+
-    STATS.nhand+" write-ups researched one at a time &middot; "+STATS.ngen.toLocaleString("en-GB")+" written from published figures &middot; <span class='cmpl' id='cmplBtn' role='button' tabindex='0' title='What earns a place on this map, and what was taken out'>why some lists are short</span>";
+    STATS.nhand+" write-ups researched one at a time &middot; "+STATS.ngen.toLocaleString("en-GB")+" written from published figures &middot; <span class='cmpl' id='cmplBtn' role='button' tabindex='0' title='What earns a place on this map, and what was taken out'>why some lists are short</span> &middot; <span class='cmpl' data-guide='1' role='button' tabindex='0'>what you can do</span>";
 }
 
 /* ---------- country panel ---------- */
@@ -547,7 +547,7 @@ function openCountry(iso,keep,mid){
   var det=document.getElementById("det"),body=document.getElementById("detBody");
   var h="<h3>"+esc(cname(iso))+"</h3>";
   if(WRITE[iso]){
-    h+=introHTML(WRITE[iso])+"<div class='hp-h'>The figures</div>"+indTable(iso)+trendHTML(iso)+practicesHTML(WRITE[iso],iso)+(WRITE[iso].ok?"<div class='ess wu oks'><p class='essp'>"+txt(WRITE[iso].ok)+"</p></div>":"")+culpListHTML(iso)+srcList(WRITE[iso].src,"Sources for the figures");
+    h+=introHTML(WRITE[iso])+"<div class='hp-h'>The figures</div>"+indTable(iso)+trendHTML(iso)+practicesHTML(WRITE[iso],iso)+(WRITE[iso].ok?"<div class='ess wu oks'><p class='essp'>"+txt(WRITE[iso].ok)+"</p></div>":"")+culpListHTML(iso)+"<div class='gdo' data-guide='1' role='button' tabindex='0'>What you can do about this</div>"+srcList(WRITE[iso].src,"Sources for the figures");
   }else{
     h+="<p class='mctry'>The World Prison Brief, Amnesty International and the World Justice Project publish nothing for this territory, and nothing has been written up for it yet.</p>";
   }
@@ -641,6 +641,7 @@ function drawList(){
       }
     }
   }
+  if(!S.topic&&ws.length&&hits("what you can do how to help act action change reform volunteer campaign guide",ws))h="<div class='gdo' data-guide='1' role='button' tabindex='0' style='margin-top:6px'>What you can do: a short guide</div>"+h;
   el.innerHTML=h||"<p class='hint'>Nothing found. Try a shorter word, such as bail, fine or visit.</p>";
   Array.prototype.forEach.call(el.querySelectorAll(".fi"),function(r){
     r.onclick=function(){
@@ -713,6 +714,10 @@ document.addEventListener("click",function(ev){
   var zi=t.closest&&t.closest("[data-zoomin]");
   if(zi){var ll=zi.getAttribute("data-zoomin").split(",").map(Number);CPREV=null;closeEcard();document.getElementById("det").classList.remove("open");
     try{map.flyTo({center:ll,zoom:Math.min(Math.max(map.getZoom()+4,11.5),13),speed:1.4})}catch(e){}return}
+  if(t.closest&&t.closest("[data-guide]")){openInfo(GUIDE);document.getElementById("info").scrollTop=0;return}
+  var gt=t.closest&&t.closest("[data-gt]");
+  if(gt){closeInfo();document.getElementById("det").classList.remove("open");document.getElementById("key").classList.remove("min");setTopic(gt.getAttribute("data-gt"));
+    var fl=document.getElementById("flist");if(fl)fl.scrollIntoView({block:"start"});return}
   if(t.closest&&t.closest("#cmplBtn")){openInfo(COMPLETE.h);return}
   var op=t.closest&&t.closest("[data-open]");
   if(op){var oi=op.getAttribute("data-open");closeEcard();openCountry(oi);zoomTo(oi);return}

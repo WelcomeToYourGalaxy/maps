@@ -544,6 +544,7 @@ ABOUT = """
 <p>Click a country. It opens with a short account of the place. Then come the figures: how many people are in prison, how many are still waiting for a trial, how full the buildings are and whether the state kills people. They also show how local households and lawyers score their own courts. Below the figures are the practices I have covered so far. Open any of them to read how it works, who decides, and what it does to the person caught in it.</p>
 <p>The points are the offices that run each country's prisons, with an address, so you know where a letter goes. The circles show the death penalty in 2025: an open ring for the people sentenced to death and a shaded disc inside it for the people killed.</p>
 <p>The companies that make money from prisons have a map of their own, <a href="%s" target="_blank" rel="noopener">The Captive Market</a>, so this one does not repeat them.</p>
+<p>If you want to do something about any of it, open <b>What you can do</b>, at the top of the map. It is a short guide for people who have never done this before.</p>
 <p>I made this map with Claude AI. Take it as you will.</p>
 """ % CAPT
 USED = {x["m"] for w in WRITE.values() for x in w["s"]}; LIVE = [m for m in C.MECHS if m[0] in USED]; print("practices in use", len(LIVE), "own entries", NOWN, "| none left:", [m[0] for m in C.MECHS if m[0] not in USED])
@@ -587,6 +588,8 @@ COMPLETE = """<h1>Why some lists are short</h1>
 <p>Everywhere else the reading still has to be done. So if something serious is missing from a country's page, do not take it to mean that the country is fine. If there is something it does better than most, the end of the page says so.</p>""" % (
     num(round(sum(NWEAK.values()), -1)), len(set(HAND) | set(OWN.OWN)), ', '.join(sorted(CNAME.get(i, i) for i in set(HAND) | set(OWN.OWN))))
 
+from guide import GUIDE
+
 # ---------------------------------------------------------------- glossary: keep the terms the texts use
 from glossary import MORE
 GLOSS = dict(C.GLOSS); GLAUTO = list(C.GLAUTO); GLALIAS = dict(C.GLALIAS)
@@ -625,6 +628,7 @@ data = '\n'.join([
  'var ABOUT=' + J(ABOUT) + ';',
  'var METHOD=' + J(METHOD) + ';',
  'var COMPLETE=' + J({'h': COMPLETE}) + ';',
+ 'var GUIDE=' + J(GUIDE) + ';',
  'var STD=' + J({k: [v[1], v[2], v[3] or BKK[1], v[0]] for k, v in ST.STD.items()}) + ';',
  'var TR=' + J({k: {i: y for i, y in v.items()} for k, v in TR.items() if k in ('iccpr', 'cat', 'crc', 'uncac')}) + ';',
  'var UN193=' + J(sorted(TX['UN193'])) + ';',
