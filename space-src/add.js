@@ -37,25 +37,25 @@ function restylePorts() {
 /* One rule for every layer. On the main map a layer follows its tick. Inside the story a slide draws only what it is about, until the reader ticks or unticks a layer: from then on the reader's choice holds to the end of the story. The ticks always show what is on the map. */
 let LAY_USER = {};
 function layOn(k) {
+  if (k === "schools") { const s0 = STORY.f && TL.seg >= 0 && TL.phase !== "intro" ? STORY.steps[TL.seg] : null; return layOn("players") && !(STORY.f ? TOPSTEP || (s0 && s0.ports) : S.topOnly || S.bigOnly); }   // the smaller dots follow the same tick as the larger ones
   if (!STORY.f) return !!S[k];
   if (S.portOnly) return k === "ports";
   if (k in LAY_USER) return LAY_USER[k];
   const s = TL.seg >= 0 && TL.phase !== "intro" ? STORY.steps[TL.seg] : null;
   if (k === "ports") return !!(s && s.ports);
   if (k === "ba") return !!(s && s.rings);
-  if (k === "schools") return !!S.schools && !(s && s.ports);
   if (k === "players") return !!S.players && !(s && (s.data || s.net));
   return !!S[k];
 }
 function visLay() {
-  const g = { ports: ["ports", "ports-lab"], ba: ["ba"], schools: ["schools", "school-lab"], players: ["players", "players-fp", "players-lab"], laws: ["laws"] };
+  const g = { ports: ["ports", "ports-lab"], ba: ["ba-case", "ba"], schools: ["schools", "school-lab"], players: ["players", "players-fp", "players-lab"], laws: ["laws"] };
   Object.keys(g).forEach((k) => { const on = layOn(k); g[k].forEach((id) => vis(id, on)); const c = $('#legBody [data-lay="' + k + '"]'); if (c) c.checked = on; });
 }
 function layTick(k, on) { if (STORY.f) { LAY_USER[k] = on; if (S.portOnly && !(k === "ports" && on)) setPortOnly(false); } else S[k] = on; if (STORY.f) visLay(); else { setPlayers(); paintOverview(); } }
 let KEEP = null;
 function setPortOnly(on) {
   if (on === !!S.portOnly) return;
-  if (on) { KEEP = { flows: S.flows, players: S.players, schools: S.schools, ba: S.ba, ex: S.ex }; Object.keys(KEEP).forEach((k) => { S[k] = false; }); S.ports = true; }
+  if (on) { KEEP = { players: S.players, ba: S.ba, ex: S.ex }; Object.keys(KEEP).forEach((k) => { S[k] = false; }); S.ports = true; }
   else if (KEEP) { Object.assign(S, KEEP); KEEP = null; }
   if (!STORY.f) { map.getSource("pins").setData(FC([])); map.getSource("pulse").setData(FC([])); }
   S.portOnly = on; if (on) LAY_USER = {}; setPlayers(); paintOverview(); buildLeg();

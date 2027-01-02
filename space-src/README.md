@@ -50,9 +50,15 @@ Clicking a launch flies the map to zoom 6.8. Hovering over a category button in 
 
 ## January 2027: the audit, the cards and the new kinds
 
-- `audit.py` — what the audit changed in the small dots: `SAME` (a body already drawn elsewhere is never drawn twice; `build.py` stops if a name is in both layers), `SATS` (firms that only make or run satellites, left out), corrections of country, town and kind. `data/wdtext.txt` holds the descriptions that replace Wikidata's two or three words
+- `audit.py` — what the audit changed in the smaller dots: `SAME` (a body already drawn elsewhere is never drawn twice; `build.py` stops if a name is in both layers), `SATS` (firms that only make or run satellites, left out), corrections of country, town and kind. `data/wdtext.txt` holds the descriptions that replace Wikidata's two or three words
 - `data/places.json` — the position of every body: `O:` directory keys, `P:` small dots, each with `b` building or site, `s` street, `t` town. **Add a line here for every new body.** Found with OpenStreetMap's Nominatim (one request a second), the United States Census address finder and Wikidata
-- `data/more.json` — 210 entries in the kinds added in January 2027, from law firms to trade unions. Letters for `k` are in `INDK` in `build.py`
+- `data/more.json` — 210 entries in the kinds added in January 2027, from law firms to trade unions. Letters for `k` are in `INDK` in `build.py`, which turns each into a kind of `kinds.py`
 - `cards.js`, `cards.css` — one layout for every card (`cardHtml`, `facts`, `sect`, `foot`), the flight to a place (`snap`, which fetches the destination's tiles while the map is still moving) and the side-by-side drawing of people and bodies that share an address (`SHARE`)
 - Speed: relief tiles are drawn at 512 pixels and imagery at 320, more pictures load at once, and the boxes have no blur
 - `SCOPE` in `build.py` sets each countable part of space law beside the best outside count (United Nations collection, OECD, NASA). The assertions there fail when the list changes, so that the text is checked again
+
+## One layer of organisations
+
+- `kinds.py` — the one list of kinds (29, and people) that every organisation is sorted into, under six headings with one colour each on each basemap. `PL` and `SORT` move single bodies to a kind other than the default of their source. **The reader sees one layer, Organisations and people.** In the page the large dots are still the map layer `players` (from `orgs.py`) and the small ones `schools` (from the data files), and one tick, `S.players`, switches both
+- `leg.js` — the On the map box, its headings and kinds, and the hover text of a dot
+- On by default: every spaceport, the rings, organisations and people. Off: space laws. The lines between places are drawn in the story only (`S.flows` is false)

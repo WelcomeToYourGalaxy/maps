@@ -68,3 +68,10 @@ body.law-page #bev{top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(
 @media (max-width:820px){#det,body.law-page #bev{max-height:58vh}.cd .facts.n4,.cd .facts.n3{grid-template-columns:repeat(2,1fr)}.cd .facts.n3 div:last-child{grid-column:1/-1;border-left:0;border-top:1px solid var(--line2)}.cd .facts.n4 div:nth-child(3){border-left:0}.cd .facts.n4 div:nth-child(n+3){border-top:1px solid var(--line2)}#det,#bev{padding-left:16px;padding-right:16px}#detBar,#bev .bvh{margin-left:-16px;margin-right:-16px}#bevBody .edge{grid-template-columns:1fr}#bevBody .edge p+p{border-left:0;border-top:1px solid var(--line2)}}
 
 #bevBody a.mi svg{flex:0 0 14px;width:14px;height:14px;transform:translateY(2px)}
+/* the kinds in the On the map box, under six headings */
+.fam{display:flex;align-items:center;width:100%;margin:7px 0 4px;padding:0;border:0;background:none;color:var(--ink,inherit);font:inherit;font-size:13px;text-align:left;cursor:pointer;opacity:.5}
+.fam.on{opacity:1}.fam:hover{color:var(--accent-hi)}
+.fam .sw.dot{background:var(--rc);outline:1px solid rgba(255,255,255,.28);outline-offset:0;border-radius:50%}
+.fam .sw.dot.pr{background:transparent;box-shadow:inset 0 0 0 2px var(--accent-hi);outline:0}
+.fam .n{opacity:.75}
+.rw .sw.dot.pr{background:transparent!important;box-shadow:inset 0 0 0 2px var(--accent-hi)}

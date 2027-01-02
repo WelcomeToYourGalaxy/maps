@@ -340,6 +340,6 @@ The four levels fit together like this. <b>1. International bodies</b> share the
  [
   S("The Bodies With the Most Weight", """
 The map now shows only the bodies and people that carry the most weight. <b>The paymasters</b> are the space agencies of the United States, China, Russia, Europe, India and Japan. <b>The builders and owners</b> are SpaceX and Blue Origin, China's state rocket corporation, and Boeing, Lockheed Martin and Northrop Grumman, the contractors behind the American Moon rocket.
-""", top=1, w=0, cam=(10, 55), m="The map shows the bodies and people in the directory marked as carrying the most weight. No country is shaded. The same selection can be switched on at any time with 'Show only the bodies with the most weight' in the key."),
+""", top=1, w=0, cam=(10, 55), m="The map shows the bodies and people marked as carrying the most weight. No country is shaded. The same selection can be switched on at any time with 'Show only the bodies with the most weight' in the key."),
  ],
  src=[]))

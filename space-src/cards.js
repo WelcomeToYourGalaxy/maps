@@ -3,7 +3,7 @@
 const facts = (l) => { l = l.filter((x) => x && x[1] !== "" && x[1] != null); return l.length ? '<dl class="facts n' + Math.min(4, l.length) + '">' + l.map((x) => '<div><dt>' + esc(x[0]) + '</dt><dd>' + x[1] + '</dd></div>').join("") + '</dl>' : ""; };
 // a list: the name on the left, what it is to this body on the right
 const sect = (t, rows) => rows.length ? '<section><h4>' + esc(t) + '</h4><div class="rows">' + rows.join("") + '</div></section>' : "";
-const prow = (k, how) => { const p = PBY[k]; return p ? '<a href="#" class="rw" data-pl="' + k + '"><b><i class="sw dot" style="background:' + typeCol(p.t) + '"></i>' + esc(p.n) + '</b><span>' + esc(how || "") + '</span></a>' : ""; };
+const prow = (k, how) => { const p = PBY[k]; return p ? '<a href="#" class="rw" data-pl="' + k + '"><b><i class="sw dot' + (p.t === "ppl" ? " pr" : "") + '" style="background:' + typeCol(p.t) + '"></i>' + esc(p.n) + '</b><span>' + esc(how || "") + '</span></a>' : ""; };
 const ctyA = (c) => CTY[c] ? '<a href="#" data-cty="' + esc(c) + '">' + esc(c) + '</a>' : esc(c || "");
 const PRECN = { b: "At the building or site", s: "On its street", t: "In the town. The exact address was not confirmed." };
 const foot = (src, prec) => '<footer><span>' + src + '</span>' + (prec ? '<span>' + esc(prec) + '</span>' : '') + '</footer>';
@@ -28,8 +28,8 @@ function openPlayer(k, fly) {
 }
 const OSRC = { J: "Jane\u2019s Space Systems and Industry 2010\u20132011", W: "Wikidata", A: "" };
 function openOrg(i, fly) {   // the card of one of the small dots
-  const p = D.pts[i]; if (!p) return; const g = D.ptg[p[6]], lk = p[10] ? '<a href="' + esc(p[10]) + '" target="_blank" rel="noopener">' + esc(host(p[10])) + '</a>' : "";
-  show(cardHtml(g[1], ptgCol(p[6]), p[2], facts([["Kind", g[1].toLowerCase().startsWith(D.ptk[p[3]].toLowerCase().slice(0, 7)) ? "" : esc(D.ptk[p[3]])], ["Place", esc(p[8] || "")], ["Country", ctyA(p[5])], ["Founded", p[7] ? String(p[7]) : ""]]) + (p[4] ? '<p>' + esc(stop(upc(p[4]))) + '</p>' : '') +
+  const p = D.pts[i]; if (!p) return; const g = TYPES[p[6]], lk = p[10] ? '<a href="' + esc(p[10]) + '" target="_blank" rel="noopener">' + esc(host(p[10])) + '</a>' : "";
+  show(cardHtml(g[1], orgCol(p[6]), p[2], facts([["Place", esc(p[8] || "")], ["Country", ctyA(p[5])], ["Founded", p[7] ? String(p[7]) : ""]]) + (p[4] ? '<p>' + esc(stop(upc(p[4]))) + '</p>' : '') +
     foot((OSRC[p[9]] ? "Listed in " + OSRC[p[9]] + (lk ? " \u00b7 " + lk : "") : "Source: " + lk) + (p[9] === "J" ? "<br>Names and owners may have changed since that directory was printed." : ""), PRECN[p[11]])), ["o", i]);
   if (fly) snap([p[0], p[1]], p[11] === "t" ? 9.5 : 12.5, $("#det"));
 }
@@ -43,11 +43,11 @@ function openPort(i, fly) {
 }
 function openCountry(name, fly) {
   const c = CTY[name]; if (!c) return;
-  const rows = Object.keys(SER).map((k) => { const s = SER[k], v = s.v[c.iso]; return v ? '<div class="rw mo" title="' + esc(s.srcname) + '"><span>' + esc(s.label) + '</span><b>' + esc(fmtv(v[0], s)) + '</b></div>' : ''; }).filter(Boolean);
+  const rows = Object.keys(SER).map((k) => { const s = SER[k], v = s.v[c.iso]; return v ? '<div class="rw mo" title="' + esc(s.srcname) + '"><span>' + esc(s.label) + '</span><b>' + esc(s.cat ? s.cats[v[0] ? 1 : 0] : fmtv(v[0], s)) + '</b></div>' : ''; }).filter(Boolean);
   const own = c.players.map((k) => PBY[k]), sm = D.pts.map((p, i) => [p, i]).filter((x) => x[0][5] === name), sp = PORTS.filter((p) => p.c === name), lw = LAWS.filter((x) => x.n.startsWith(name + ":") || x.n.startsWith(name + " and "));
   const row = (a, n, x) => '<a href="#" class="rw" ' + a + '><b>' + esc(n) + '</b><span>' + esc(x) + '</span></a>';
-  show(cardHtml(c.r ? RBY[c.r].n : "Country", "", name, facts([["Bodies and companies", String(own.filter((p) => !p.role).length + sm.length)], ["Spaceports", String(sp.length)], ["Space laws here", String(lw.length)]]) + sect("Figures", rows) + sect("Main bodies and people", own.map((p) => prow(p.k, p.role || TYPES[TYPE_I[p.t]][1]))) +
-    sect("Spaceports", sp.map((p) => row('data-sp="' + p.i + '"', p.n, PST[p.st]))) + sect("Space laws", lw.map((x) => row('data-lw="' + x.i + '"', x.n, String(x.y)))) + sect("The rest of the industry", sm.map(([p, i]) => row('data-og="' + i + '"', p[2], D.ptg[p[6]][1]))) + foot("Counted from this map", "")), ["c", name]);
+  show(cardHtml(c.r ? RBY[c.r].n : "Country", "", name, facts([["Organisations", String(own.filter((p) => !p.role).length + sm.length)], ["Spaceports", String(sp.length)], ["Space laws here", String(lw.length)]]) + sect("Figures", rows) + sect("Organisations and people", own.map((p) => prow(p.k, p.role || TYPES[TYPE_I[p.t]][1])).concat(sm.slice().sort((a, b) => a[0][2].localeCompare(b[0][2])).map(([p, i]) => '<a href="#" class="rw" data-og="' + i + '"><b><i class="sw dot" style="background:' + orgCol(p[6]) + '"></i>' + esc(p[2]) + '</b><span>' + esc(TYPES[p[6]][1]) + '</span></a>'))) +
+    sect("Spaceports", sp.map((p) => row('data-sp="' + p.i + '"', p.n, PST[p.st]))) + sect("Space laws", lw.map((x) => row('data-lw="' + x.i + '"', x.n, String(x.y)))) + foot("Counted from this map", "")), ["c", name]);
   map.getSource("plinks").setData(FC([]));
   if (fly && D.cen[c.iso]) snap(D.cen[c.iso], Math.min(4.2, Math.max(3.2, map.getZoom())), $("#det"));
 }
