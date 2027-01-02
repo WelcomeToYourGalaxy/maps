@@ -1,16 +1,16 @@
 # -*- coding: utf-8 -*-
 """Who Runs Space: the reference library.
-data/guides.md     the map owner's own four guides, kept word for word.
+data/guides.md     four guides begun from the map owner's own text, rewritten in January 2027 so that each makes a criticism.
 data/critiques.md  four more on the main criticisms made of the industry, in the same form. {NAME} in a link is a source address from common.py.
 Form: '## ' title, '*...*' summary, '### ' section, '**...**' lead-in, '- ' list, '**Sources:** [name](address); ...' and '---' between guides."""
 import os, re, html
 import common as C
 HERE = os.path.dirname(os.path.abspath(__file__)) + "/data/"
 INFO = {  # title: (id, the story chapters it goes with)
- "How to Read the Launch Calendar": ("narrow", ["sites", "ground"]),
- "How a Moon Lander Gets Paid For": ("publicprivate", ["contracts", "builders"]),
- "How Land Becomes a Launch Site": ("ground", ["sites"]),
- "How to Pick a Spot on the Moon": ("southpole", ["top", "builders"]),
+ "What the Launch Calendar Does Not Tell You": ("narrow", ["sites", "ground"]),
+ "The Public Pays and the Company Keeps the Lander": ("publicprivate", ["contracts", "builders"]),
+ "The People Moved for Rocket Ranges": ("ground", ["sites"]),
+ "The Race to Take the Best of the Moon": ("southpole", ["top", "builders"]),
  "What a Launch Does to Air, Land and Water": ("environment", ["sites", "law"]),
  "Who Gets Hurt": ("harm", ["training", "law"]),
  "Who Controls the Industry": ("control", ["money", "contracts"]),

@@ -72,7 +72,7 @@ Three of the five Starships launched in 2025 broke up in flight, and two of them
 
 Seven people died on the space shuttle Challenger in 1986 and seven on Columbia in 2003. Both inquiries found that engineers knew about the fault beforehand: rubber seals that stiffened in the cold, and foam that broke off the fuel tank and struck the wing. Managers had seen both faults on earlier flights that came home safely, and had come to treat them as acceptable.
 
-NASA's Inspector General raised a comparable concern in March 2026 about the new Moon landers. If a lander fails on the Moon there is no way to rescue the crew. The guide *How a Moon Lander Gets Paid For* covers that report.
+NASA's Inspector General raised a comparable concern in March 2026 about the new Moon landers. If a lander fails on the Moon there is no way to rescue the crew. The guide *The Public Pays and the Company Keeps the Lander* covers that report.
 
 ### Paying Passengers
 
@@ -116,7 +116,7 @@ The Washington Post counted at least 38 billion dollars in government contracts,
 
 States pay as well. New Mexico's taxpayers built Spaceport America at a cost of more than 200 million dollars, with Virgin Galactic as its main tenant. The company has cut its payments to the site since 2024, when it stopped flying to build a new ship, and the spaceport still has to provide the services.
 
-Under fixed-price contracts the company keeps the spacecraft that public money helped to develop. The guide *How a Moon Lander Gets Paid For* sets out how that works.
+Under fixed-price contracts the company keeps the spacecraft that public money helped to develop. The guide *The Public Pays and the Company Keeps the Lander* sets out how that works.
 
 ### Officials With an Interest
 
@@ -150,9 +150,9 @@ About 3,870 NASA employees applied to leave in 2025 under a programme that paid 
 
 ## Who Space Is For
 
-*The 1967 treaty says that space shall be explored for the benefit of all countries. Critics ask who chose the goals, who can take part, who will own what is found, and what is given up to pay for it. This guide sets out the main arguments, with the replies the industry gives.*
+*The 1967 treaty says that space shall be explored for the benefit of all countries. Critics ask who chose the goals, who can take part, who will own what is found, and what is given up to pay for it. This guide sets out their case.*
 
-Public agencies and companies describe going to the Moon and Mars as something that humanity does together. The decisions are taken by a small number of governments and owners. The disagreements below are about priorities, promises, ownership and respect.
+Agencies and companies describe going to the Moon and Mars as something that humanity does together. A small number of governments and owners take the decisions. Most people were never asked, and polls suggest that they would choose otherwise.
 
 ### What People Would Rather Pay For
 
@@ -182,7 +182,7 @@ The 1967 treaty says that no country may claim the Moon or any other world. It s
 
 In 2025 eleven researchers published a commentary in *Nature*, warning that plans for space repeat the pattern of colonial expansion: arrive first, describe the place as empty, set the rules, and extract. They point to words such as colony, frontier and pioneer. A group of astronomers made a similar case in 2023. Others reply that the Moon and Mars have no inhabitants to displace, so the comparison fails.
 
-Launch sites on Earth do have inhabitants. The guide *How Land Becomes a Launch Site* covers the communities that were moved.
+Launch sites on Earth do have inhabitants. The guide *The People Moved for Rocket Ranges* covers the communities that were moved.
 
 **Sacred places.** The Navajo Nation regards the Moon as sacred. Its president asked NASA to delay a 2024 lander that carried human ashes sold as a memorial service. NASA said it had no control over the private cargo.
 

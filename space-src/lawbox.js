@@ -1,10 +1,6 @@
 /* ---------- space law: one box for the whole picture, the network, and a page for each law and each body ---------- */
 const LW = D.law, LAWS = LW.laws, LBOD = LW.bod, LFAM = LW.fams, LPT = LW.pts;
 const MONEY = D.money || [], MONOF = {}; MONEY.forEach((s) => s[2].forEach((r) => { if (r[4]) (MONOF[r[4]] = MONOF[r[4]] || []).push([s[0], r]); }));
-function monCard(k) {   // the money and contracts lines on a body's card
-  const l = MONOF[k]; if (!l) return "";
-  return '<div class="hp-h">Money and Contracts</div>' + l.map(([s, r]) => '<div class="mon-c"><a href="' + esc(r[3]) + '" target="_blank" rel="noopener">' + esc(r[2]) + '</a> ' + esc(r[1] ? r[1] : s) + '</div>').join("");
-}
 const LID = {}; LAWS.forEach((x, i) => { LID[x.id] = i; x.i = i; x.in = []; });
 LAWS.forEach((x) => x.rel.forEach((r) => LAWS[LID[r[0]]].in.push([x.i, r[1]])));
 const LBK = Object.keys(LBOD); LBK.forEach((k) => { LBOD[k].laws = LAWS.filter((x) => x.by.includes(k)).map((x) => x.i); });
@@ -26,17 +22,13 @@ function addLaws() {
 function restyleLaws() { if (!map.getLayer("laws")) return; map.setPaintProperty("laws", "icon-color", lawCol()); map.setPaintProperty("laws", "icon-halo-color", P.halo); map.setPaintProperty("lawhi", "circle-stroke-color", P.ln); map.setPaintProperty("lawhi", "circle-color", P.ln); map.setPaintProperty("lawhi-lab", "text-color", P.ink); map.setPaintProperty("lawhi-lab", "text-halo-color", P.halo); }
 function lawTip(i) { const p = LPT[i], n = p[3].length; return '<b>' + esc(p[2]) + '</b><br><span class="mute">' + p[3].slice(0, 5).map((k) => esc(LAWS[k].n) + ", " + LAWS[k].y).join("<br>") + (n > 5 ? '<br>and ' + (n - 5) + ' more' : '') + '<br>Click to read.</span>'; }
 const PIC = (function () {
-  let hist = [], at = -1, q = "", mq = "", scopeOn = false; const mopen = new Set([0]);
+  let hist = [], at = -1, q = "", mq = "", scopeOn = false, lawPan = window.innerWidth > 820; const mopen = new Set();
   const isOpen = () => !$("#bev").classList.contains("min"), page = () => (at >= 0 ? hist[at].p : null), key = (p) => p.join(":");
-  // a page (law, body or place) sits low and short so the map above it stays in view, and the map moves to where the law was made; the list and the network take the middle of the screen
+  // every page opens in the middle of the screen; for a law, body or place the map behind it moves so that the spot shows in the clear strip above the box
   const isPage = (p) => !!p && (p[0] === "law" || p[0] === "body" || p[0] === "place");
   function show(on) { $("#bev").classList.toggle("min", !on); $("#bevShade").classList.toggle("min", !on || isPage(page())); document.body.classList.toggle("law-page", on && isPage(page())); if (!on) mark(null); sync(); }
   function mark(pt) { const t = pt || null, src = map.getSource("lawhi"); if (src) src.setData(FC(t ? [ptF([t[0], t[1]], { n: t[2] })] : [])); }
-  function goTo(pt) {   // centre the place in the part of the map left clear above the page
-    const t = pt; mark(pt); if (STORY.f) { TL.free = true; pauseTL(); }
-    const wide = window.innerWidth > 820, b = $("#bev").getBoundingClientRect(), pd = pad(), low = Math.max(0, window.innerHeight - b.top);
-    map.flyTo({ center: [t[0], t[1]], zoom: Math.max(5.2, Math.min(map.getZoom(), 9)), padding: { left: wide ? pd.left || 0 : 0, right: wide ? pd.right || 0 : 0, top: 20, bottom: Math.min(low, window.innerHeight * 0.7) }, duration: 1600 });
-  }
+  function goTo(pt) { mark(pt); if (STORY.f) { TL.free = true; pauseTL(); } snap([pt[0], pt[1]], 8.5, $("#bev")); }
   function sync() {
     const p = isOpen() ? page() : null, m = p && p[0];
     [["#bevBtn", "menu"], ["#webBtn", "web"], ["#monBtn", "money"], ["#bevTabM", "menu"], ["#bevTabW", "web"], ["#bevTabC", "money"]].forEach(([id, k]) => $(id).classList.toggle("on", m === k));
@@ -46,37 +38,44 @@ const PIC = (function () {
   function go(p) { tip(""); keep(); if (at < 0 || key(hist[at].p) !== key(p)) { hist = hist.slice(0, at + 1); hist.push({ p, y: 0 }); at = hist.length - 1; } show(true); draw(); fly(); }
   function step(d) { if (at + d < 0 || at + d >= hist.length) return; tip(""); keep(); at += d; show(true); draw(); fly(); }
   function fly() { const p = page(); if (!isPage(p)) return mark(null); const t = p[0] === "law" ? LPT[LAWS[p[1]].pt] : p[0] === "place" ? LPT[p[1]] : LBOD[p[1]].ll; if (t) goTo(t); else mark(null); }
-  const row = (i, pre, post) => { const x = LAWS[i]; return '<a href="#" class="mi" data-law="' + i + '"><i></i><span>' + (pre ? '<em>' + esc(pre) + '</em> ' : '') + esc(x.n) + (post ? ' <em>' + esc(post) + '</em>' : '') + '</span><u>' + x.y + '</u></a>'; };
+  const row = (i, pre, post) => { const x = LAWS[i]; return '<a href="#" class="mi" data-law="' + i + '">' + WEB.ic(x) + '<span>' + (pre ? '<em>' + esc(pre) + '</em> ' : '') + esc(x.n) + (post ? ' <em>' + esc(post) + '</em>' : '') + '</span><u>' + x.y + '</u></a>'; };
   const up = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   function list() {
     const t = q.trim().toLowerCase();
     return LFAM.map((f, fi) => {
-      const all = LAWS.filter((x) => x.fam === fi), it = all.filter((x) => !t || (x.n + " " + x.pl + " " + x.y).toLowerCase().includes(t));
-      if (t && !it.length) return "";
+      const all = LAWS.filter((x) => x.fam === fi), it = all.filter((x) => WEB.lawOn(x) && (!t || (x.n + " " + x.pl + " " + x.y).toLowerCase().includes(t)));
+      if (!it.length) return "";
       return '<div class="lfam"><h4>' + esc(f[0]) + '<span>' + it.length + '</span></h4><div class="mfd">' + esc(f[1]) + '</div>' + it.map((x) => row(x.i)).join("") + '</div>';
-    }).join("") || '<div class="bvd">No law matches.</div>';
+    }).join("") || '<div class="bvd">No law matches. Clear the filters or the search to see them all.</div>';
   }
   function draw() {
-    const p = page(), el = $("#bevBody"); if (!p) return; $("#bev").classList.toggle("wide", p[0] === "web");
+    const p = page(), el = $("#bevBody"); if (!p) return; $("#bev").classList.toggle("wide", p[0] === "web"); $("#bev").classList.toggle("menu", p[0] === "menu"); $("#bev").classList.toggle("mon", p[0] === "money");
     if (p[0] === "menu") {
-      el.innerHTML = '<div class="bvd">All <b>' + LAWS.length + '</b> treaties, laws, rules and rulings on this map, listed by subject. Click one to read it, and the map moves to where it was made.</div><details id="lawScope"' + (scopeOn ? " open" : "") + '><summary>Scope: what is on this list, what is left out, and how much of the field it covers</summary><div class="lsc">' + LW.scope + '</div></details><input id="bevFind" type="search" placeholder="Find a law, country or year" aria-label="Find a law" autocomplete="off"><div id="bevList"></div>';
-      const inp = $("#bevFind"), fill = () => { $("#bevList").innerHTML = list(); wire($("#bevList")); }; inp.value = q; inp.addEventListener("input", () => { q = inp.value; fill(); }); fill(); $("#lawScope").addEventListener("toggle", (e) => { scopeOn = e.target.open; });
+      el.innerHTML = '<details id="lawScope"' + (scopeOn ? " open" : "") + '><summary>Scope: what this list covers, and how much of the field that is</summary><div class="lsc scroll">' + LW.scope + '</div></details>' +
+        '<div id="lawCtl"><input id="bevFind" type="search" placeholder="Find a law, country or year" aria-label="Find a law" autocomplete="off"><button type="button" id="lawFB">Filters</button><span id="lawN"></span></div>' +
+        '<div id="lawRow"><div id="lawF" class="wfp scroll"></div><div id="bevList" class="scroll"></div></div>';
+      const inp = $("#bevFind"), fill = () => { const L = $("#bevList"); L.innerHTML = list(); wire(L); const n = $$("a.mi", L).length; $("#lawN").textContent = n === LAWS.length ? "All " + LAWS.length + " laws, rules and rulings" : n + " of " + LAWS.length + " shown"; };
+      const side = (on) => { lawPan = on; $("#lawRow").classList.toggle("nof", !on); $("#lawFB").classList.toggle("on", on); };
+      inp.value = q; inp.addEventListener("input", () => { q = inp.value; fill(); }); WEB.panel($("#lawF"), fill); fill(); side(lawPan); $("#lawFB").addEventListener("click", () => side(!lawPan));
+      const sc = $("#lawScope"); sc.addEventListener("toggle", () => { scopeOn = sc.open; });
     } else if (p[0] === "web") { WEB.draw(el, p[1] || null); }
     else if (p[0] === "money") drawMoney(el);
     else if (p[0] === "law") {
-      const x = LAWS[p[1]];
-      let h = '<div class="pg"><h3>' + esc(x.n) + '</h3><div class="lsub">' + esc([x.kind, x.y, x.pl, LW.st[x.st]].join(" \u00b7 ")) + '</div><p>' + esc(x.t) + '</p><div class="lr"><a href="' + esc(x.u) + '" target="_blank" rel="noopener">Read more</a></div>';
-      if (x.edge) h += '<div class="edge"><b>Double-edged</b><p><i>Protects.</i> ' + esc(x.edge[0]) + '</p><p><i>Opens a door.</i> ' + esc(x.edge[1]) + '</p></div>';
-      if (x.rel.length || x.in.length) h += '<div class="pgl">How it connects to other laws</div>' + x.rel.map((r) => row(LID[r[0]], up(r[1]))).join("");
-      const inc = x.in.map((r) => row(r[0], "", r[1] + " this")).join(""); h += x.in.length > 8 ? '<details><summary>' + x.in.length + ' laws that refer back to it</summary>' + inc + '</details>' : inc;
-      if (x.by.length) h += '<div class="pgl">Who made it, works under it or lobbied on it</div>' + x.by.map((k) => '<a href="#" class="mi bd" data-lbod="' + k + '"><i></i><span>' + esc(LBOD[k].n) + (x.why && x.why[k] ? '<em class="why">' + esc(x.why[k]) + '</em>' : '') + '</span><u>' + LBOD[k].laws.length + '</u></a>').join("");
-      el.innerHTML = h + '</div>'; $$(".pg p", el).forEach(glossify); wire(el);
+      const x = LAWS[p[1]], lr = (i, t) => '<a href="#" class="rw" data-law="' + i + '"><b>' + esc(LAWS[i].n) + '</b><span>' + esc(t) + '</span></a>';
+      const out = x.rel.map((r) => lr(LID[r[0]], "This " + r[1] + " it")), inc = x.in.map((r) => lr(r[0], up(r[1]) + " this"));
+      el.innerHTML = cardHtml(x.kind, LSUB[LFAM[x.fam][2]], x.n, facts([["Year", String(x.y)], ["Status", esc(LW.st[x.st])], ["Made in", esc(x.pl)], ["What it does", esc(LW.effect.find((t) => t[0] === x.e)[1])]]) + '<p>' + esc(x.t) + '</p>' +
+        (x.edge ? '<div class="edge"><b>Double-edged</b><p><i>What it protects</i>' + esc(x.edge[0]) + '</p><p><i>The door it opens</i>' + esc(x.edge[1]) + '</p></div>' : '') +
+        sect("How it connects to other laws", out.concat(inc.length > 8 ? [] : inc)) + (inc.length > 8 ? '<section><details><summary>' + inc.length + ' laws that refer back to it</summary><div class="rows">' + inc.join("") + '</div></details></section>' : '') +
+        sect("Who made it, works under it or lobbied on it", x.by.map((k) => '<a href="#" class="rw" data-lbod="' + k + '"><b>' + esc(LBOD[k].n) + '</b><span>' + esc(up((x.why && x.why[k]) || LW.role.find((r) => r[0] === LBOD[k].r)[1])) + '</span></a>')) +
+        foot('Source: <a href="' + esc(x.u) + '" target="_blank" rel="noopener">' + esc(host(x.u)) + '</a>', "As of " + LW.asof));
+      $$(".cd p", el).forEach(glossify); wire(el);
     } else if (p[0] === "body") {
-      const b = LBOD[p[1]];
-      el.innerHTML = '<div class="pg"><h3>' + esc(b.n) + '</h3><p>' + esc(b.d) + '</p>' + (b.k ? '<div class="act"><button type="button" data-lcard="' + b.k + '">Open its card on the map</button></div>' : '') + '<div class="pgl">' + (b.laws.length === 1 ? "The law it is tied to" : "The " + b.laws.length + " laws and rulings it is tied to") + '</div>' + b.laws.map((i) => row(i, "", LAWS[i].why && LAWS[i].why[p[1]])).join("") + '</div>';
-      $$(".pg p", el).forEach(glossify); wire(el);
+      const b = LBOD[p[1]], rl = LW.role.find((r) => r[0] === b.r)[1];
+      el.innerHTML = cardHtml(rl, LROC[b.r], b.n, '<p>' + esc(b.d) + '</p>' + sect(b.laws.length === 1 ? "The law it is tied to" : "The " + b.laws.length + " laws and rulings it is tied to", b.laws.map((i) => '<a href="#" class="rw" data-law="' + i + '"><b>' + esc(LAWS[i].n) + '</b><span>' + esc((LAWS[i].why && up(LAWS[i].why[p[1]] || "")) || String(LAWS[i].y)) + '</span></a>')) +
+        (b.k ? foot('<a href="#" data-lcard="' + b.k + '">Open its card on the map</a>', "") : ""));
+      $$(".cd p", el).forEach(glossify); wire(el);
     } else if (p[0] === "place") {
-      const t = LPT[p[1]]; el.innerHTML = '<div class="pg"><h3>' + esc(t[2]) + '</h3><div class="lsub">' + t[3].length + ' of the laws and rulings were made here.</div>' + t[3].map((i) => row(i)).join("") + '</div>'; wire(el);
+      const t = LPT[p[1]]; el.innerHTML = cardHtml("Where laws are made", "", t[2], sect(t[3].length + " of the laws and rulings were made here", t[3].map((i) => '<a href="#" class="rw" data-law="' + i + '"><b>' + esc(LAWS[i].n) + '</b><span>' + LAWS[i].y + '</span></a>'))); wire(el);
     }
     el.scrollTop = hist[at].y || 0; sync();
   }
@@ -116,7 +115,7 @@ const LBRC = { int: "#f2eee6", leg: "#6ea3d8", exe: "#d0716b", jud: "#a884dc", e
 const WEB = (function () {
   const W = 1540, H = 1010, N = {}, E = [], Y0 = Math.min(...LAWS.map((x) => x.y)), Y1 = Math.max(...LAWS.map((x) => x.y));
   const fresh = () => ({ sub: new Set(), form: new Set(), branch: new Set(), role: new Set(), tie: new Set(), tier: "", st: "", eff: "", y0: Y0, y1: Y1 });
-  let F = fresh(), mode = "all", T = { k: 1, x: 0, y: 0 }, root = null, foc = null, hov = null, seen = "", VN = [], VE = [], VT = {}, panel = window.innerWidth > 820;
+  let F = fresh(), MODE = "all", T = { k: 1, x: 0, y: 0 }, root = null, foc = null, hov = null, seen = "", VN = [], VE = [], VT = {}, panel = window.innerWidth > 820;
   const STF = { f: (s) => s === "f", p: (s) => s === "d" || s === "w" || s === "s", n: (s) => s === "n", r: (s) => s === "r", e: (s) => s === "e" };
   const lawOn = (x, skip) => (skip === "sub" || !F.sub.has(LFAM[x.fam][2])) && (skip === "form" || !F.form.has(x.f)) && (skip === "branch" || !F.branch.has(x.b)) && (skip === "tie" || !F.tie.has(x.by.length ? "tied" : "free")) &&
     (skip === "tier" || !F.tier || x.r === F.tier) && (skip === "st" || !F.st || STF[F.st](x.st)) && (skip === "eff" || !F.eff || x.e === F.eff) && x.y >= F.y0 && x.y <= F.y1;
@@ -136,21 +135,21 @@ const WEB = (function () {
     ring.forEach((n, i) => { const a = -Math.PI / 2 + i / ring.length * 2 * Math.PI; n.x2 = W / 2 + Math.cos(a) * 500; n.y2 = H / 2 + Math.sin(a) * 420; });
     LAWS.forEach((x) => { x.rel.forEach((r) => E.push(["l:" + x.i, "l:" + LID[r[0]], r[1], 1])); x.by.forEach((k) => E.push(["l:" + x.i, "b:" + k, "", 1])); });
   })();
-  const px = (n) => (mode === "bodies" && n.body ? n.x2 : n.x), py = (n) => (mode === "bodies" && n.body ? n.y2 : n.y), pw = (n) => (mode === "bodies" ? 9 + Math.sqrt(n.c || 1) * 4.2 : n.w);
+  const px = (n) => (MODE === "bodies" && n.body ? n.x2 : n.x), py = (n) => (MODE === "bodies" && n.body ? n.y2 : n.y), pw = (n) => (MODE === "bodies" ? 9 + Math.sqrt(n.c || 1) * 4.2 : n.w);
   function view() {   // what is on screen under the present filters
-    const on = new Set(LAWS.filter((x) => lawOn(x)).map((x) => x.i)), bs = mode === "laws" ? [] : LBK.filter((k) => !F.role.has(LBOD[k].r)).filter((k) => { const c = LBOD[k].laws.filter((i) => on.has(i)).length; N["b:" + k].c = c; return c; });
-    VN = (mode === "bodies" ? [] : [...on].map((i) => N["l:" + i])).concat(bs.map((k) => N["b:" + k]));
-    if (mode === "bodies") { VE = []; bs.forEach((a, i) => bs.slice(i + 1).forEach((b) => { const c = LBOD[a].laws.filter((l) => on.has(l) && LBOD[b].laws.includes(l)).length; if (c) VE.push(["b:" + a, "b:" + b, "", c]); })); }
+    const on = new Set(LAWS.filter((x) => lawOn(x)).map((x) => x.i)), bs = MODE === "laws" ? [] : LBK.filter((k) => !F.role.has(LBOD[k].r)).filter((k) => { const c = LBOD[k].laws.filter((i) => on.has(i)).length; N["b:" + k].c = c; return c; });
+    VN = (MODE === "bodies" ? [] : [...on].map((i) => N["l:" + i])).concat(bs.map((k) => N["b:" + k]));
+    if (MODE === "bodies") { VE = []; bs.forEach((a, i) => bs.slice(i + 1).forEach((b) => { const c = LBOD[a].laws.filter((l) => on.has(l) && LBOD[b].laws.includes(l)).length; if (c) VE.push(["b:" + a, "b:" + b, "", c]); })); }
     else { const has = new Set(VN.map((n) => n.id)); VE = E.filter((e) => has.has(e[0]) && has.has(e[1])); }
     VT = {}; VN.forEach((n) => { VT[n.id] = new Map(); }); VE.forEach((e) => { VT[e[0]].set(e[1], e[3]); VT[e[1]].set(e[0], e[3]); });
     if (foc && !VT[foc]) foc = null; hov = null;
     return on;
   }
-  const fams = () => (mode === "bodies" ? [] : LFAM.map((f, fi) => N["f:" + fi]).filter((n) => VN.some((v) => v.law && v.law.fam === n.fi)));
+  const fams = () => (MODE === "bodies" ? [] : LFAM.map((f, fi) => N["f:" + fi]).filter((n) => VN.some((v) => v.law && v.law.fam === n.fi)));
   const mark = (x, s, w) => '<path d="' + LSHAPE[x.f](s) + '" fill="' + LSUB[LFAM[x.fam][2]] + '" stroke="' + LBRC[x.b] + '" stroke-width="' + w + '"' + (STF.p(x.st) ? ' stroke-dasharray="2.6 1.7"' : '') + '/>';
   function svg() {
-    const ln = VE.map((e, i) => { const a = N[e[0]], b = N[e[1]], ax = px(a), ay = py(a), bx = px(b), by = py(b), mx = (ax + bx) / 2, my = (ay + by) / 2, p = mode === "bodies" ? 0.55 : 0.16, q = mode === "bodies" ? 0 : 0.05;
-      return '<path class="e' + (e[2] ? "" : " b") + '" data-e="' + i + '"' + (mode === "bodies" ? ' style="stroke-width:' + (0.8 + e[3] * 0.55).toFixed(1) + 'px;stroke-opacity:' + Math.min(0.75, 0.2 + e[3] * 0.08).toFixed(2) + '"' : '') + ' d="M' + ax.toFixed(1) + " " + ay.toFixed(1) + "Q" + (mx + (W / 2 - mx) * p + (by - ay) * q).toFixed(1) + " " + (my + (H / 2 - my) * p - (bx - ax) * q).toFixed(1) + " " + bx.toFixed(1) + " " + by.toFixed(1) + '"/>'; }).join("");
+    const ln = VE.map((e, i) => { const a = N[e[0]], b = N[e[1]], ax = px(a), ay = py(a), bx = px(b), by = py(b), mx = (ax + bx) / 2, my = (ay + by) / 2, p = MODE === "bodies" ? 0.55 : 0.16, q = MODE === "bodies" ? 0 : 0.05;
+      return '<path class="e' + (e[2] ? "" : " b") + '" data-e="' + i + '"' + (MODE === "bodies" ? ' style="stroke-width:' + (0.8 + e[3] * 0.55).toFixed(1) + 'px;stroke-opacity:' + Math.min(0.75, 0.2 + e[3] * 0.08).toFixed(2) + '"' : '') + ' d="M' + ax.toFixed(1) + " " + ay.toFixed(1) + "Q" + (mx + (W / 2 - mx) * p + (by - ay) * q).toFixed(1) + " " + (my + (H / 2 - my) * p - (bx - ax) * q).toFixed(1) + " " + bx.toFixed(1) + " " + by.toFixed(1) + '"/>'; }).join("");
     const nd = VN.map((n) => { const t = ' data-n="' + n.id + '" transform="translate(' + px(n).toFixed(1) + " " + py(n).toFixed(1) + ')"';
       if (n.body) return '<g class="n"' + t + '><circle r="' + pw(n).toFixed(1) + '" fill="' + LROC[LBOD[n.body].r] + '" stroke="#0b1011" stroke-width="1.4"/></g>';
       const s = n.big ? 11.6 : 9; return '<g class="n"' + t + '><circle r="' + (s + 3) + '" fill="transparent"/>' + mark(n.law, s, 2.1) + '</g>'; }).join("");
@@ -162,13 +161,13 @@ const WEB = (function () {
   function labels() {
     const b = box(), act = hov || foc, near = act ? VT[act] : null, done = [], out = [], q = seen.trim().toLowerCase();
     const pts = VN.map((n) => { const x = px(n) * T.k + T.x, y = py(n) * T.k + T.y, r = (n.body ? pw(n) : 6.5) * T.k; return [x - r, y - r, x + r, y + r, n.id]; });
-    const it = VN.concat(fams()).map((n) => { const hit = q && !n.fam && n.n.toLowerCase().includes(q), ts = n.fam ? 0 : VT[n.id].size; let pr = n.fam ? 12 : n.body ? (mode === "bodies" ? 5 : 2) + Math.min(1, ts / 60) : n.big ? 2.4 + Math.min(1.4, ts / 20) : T.k > 1.15 ? 1 : 0;
+    const it = VN.concat(fams()).map((n) => { const hit = q && !n.fam && n.n.toLowerCase().includes(q), ts = n.fam ? 0 : VT[n.id].size; let pr = n.fam ? 12 : n.body ? (MODE === "bodies" ? 5 : 2) + Math.min(1, ts / 60) : n.big ? 2.4 + Math.min(1.4, ts / 20) : T.k > 1.15 ? 1 : 0;
       if (act) pr = n.id === act ? 9 : near.has(n.id) ? 7 + ts / 200 : n.fam ? 12 : 0; if (hit) pr = 8; return [pr, n]; }).filter((x) => x[0] > 0).sort((a, c) => c[0] - a[0]);
     for (const [, n] of it) {
       const x = px(n) * T.k + T.x, y = py(n) * T.k + T.y; if (x < -40 || y < -10 || x > b.width + 40 || y > b.height + 10) continue;
       let s = n.n; if (n.law) s = s.replace(/^United States and /, "US and ").replace(/^United States: /, "US: ").replace(/^United Kingdom: /, "UK: ").replace(/^European Union: /, "EU: "); if (s.length > 42 && n.id !== act) s = s.slice(0, 40).replace(/[ ,]+\S*$/, "") + "\u2026";
       const fs = n.fam ? (b.width < 600 ? 10.6 : 13.5) : 11.5, w = s.length * fs * (n.fam ? 0.56 : 0.5) + 6, r = (n.body ? pw(n) : n.fam ? 0 : n.big ? 9 : 7) * T.k; let pos = null;
-      const side = mode === "bodies" && x < b.width / 2, spots = n.fam ? [[Math.max(w / 2 + 2 - x, Math.min(b.width - w / 2 - 2 - x, 0)), 0, "middle"]] : side ? [[-r - 4, 4, "end"], [0, -r - 5, "middle"], [0, r + 13, "middle"], [r + 4, 4, "start"]] : [[r + 4, 4, "start"], [-r - 4, 4, "end"], [0, r + 13, "middle"], [0, -r - 5, "middle"]];
+      const side = MODE === "bodies" && x < b.width / 2, spots = n.fam ? [[Math.max(w / 2 + 2 - x, Math.min(b.width - w / 2 - 2 - x, 0)), 0, "middle"]] : side ? [[-r - 4, 4, "end"], [0, -r - 5, "middle"], [0, r + 13, "middle"], [r + 4, 4, "start"]] : [[r + 4, 4, "start"], [-r - 4, 4, "end"], [0, r + 13, "middle"], [0, -r - 5, "middle"]];
       for (const clear of n.fam || act ? [false] : n.law && T.k < 1 ? [true, false] : [true]) { if (pos) break; for (const [dx, dy, an] of spots) {
         const x0 = an === "start" ? x + dx : an === "end" ? x + dx - w : x - w / 2, R = [x0, y + dy - fs, x0 + w, y + dy + 3]; if (!n.fam && (R[0] < 2 || R[2] > b.width - 2 || R[1] < 2)) continue; if (clear && pts.some((o) => o[4] !== n.id && R[0] < o[2] && R[2] > o[0] && R[1] + 3 < o[3] && R[3] - 3 > o[1])) continue;
         if (!done.some((o) => R[0] < o[2] && R[2] > o[0] && R[1] < o[3] && R[3] > o[1])) { pos = [x + dx, y + dy, an]; done.push(R); break; } } }
@@ -185,12 +184,13 @@ const WEB = (function () {
   function ntip(id, x, y) {
     const n = N[id]; let h = '<b>' + esc(n.n) + '</b><br><span class="mute">';
     if (n.law) { const l = n.law; h += esc(l.y + " \u00b7 " + l.pl + " \u00b7 " + LW.st[l.st]) + '<br>' + esc(nm(LW.form, l.f) + " \u00b7 " + nm(LW.branch, l.b) + " \u00b7 " + nm(LW.effect, l.e)) + l.rel.map((r) => '<br>' + esc(r[1].charAt(0).toUpperCase() + r[1].slice(1) + " " + LAWS[LID[r[0]]].n)).join("") + (l.in.length ? '<br>' + l.in.length + (l.in.length === 1 ? " law refers" : " laws refer") + ' back to it' : ''); }
-    else { h += esc(nm(LW.role, LBOD[n.body].r)) + '<br>Tied to ' + n.c + (n.c === 1 ? " of the laws shown" : " of the laws and rulings shown"); if (mode === "bodies") [...VT[id].entries()].sort((a, b) => b[1] - a[1]).slice(0, 4).forEach(([k, c]) => { h += '<br>' + c + " shared with " + esc(N[k].n); }); }
+    else { h += esc(nm(LW.role, LBOD[n.body].r)) + '<br>Tied to ' + n.c + (n.c === 1 ? " of the laws shown" : " of the laws and rulings shown"); if (MODE === "bodies") [...VT[id].entries()].sort((a, b) => b[1] - a[1]).slice(0, 4).forEach(([k, c]) => { h += '<br>' + c + " shared with " + esc(N[k].n); }); }
     tip(h + '<br>Click to read.</span>', x, y);
   }
   function zoom(f, cx, cy) { const b = box(); cx = cx == null ? b.width / 2 : cx; cy = cy == null ? b.height / 2 : cy; const k = Math.max(0.3, Math.min(6, T.k * f)); T.x = cx - (cx - T.x) * k / T.k; T.y = cy - (cy - T.y) * k / T.k; T.k = k; paint(); }
   const sw = (inner) => '<svg viewBox="-9 -9 18 18">' + inner + '</svg>';
-  function panelHtml() {
+  function panelHtml(inList) {   // the filters; the list of laws uses the same ones, without the parts that only the network needs
+    const mode = inList ? "laws" : MODE;
     const cnt = (k, f) => LAWS.filter((x) => lawOn(x, k) && f(x)).length, all = LAWS.filter((x) => lawOn(x)), tied = all.filter((x) => x.by.length).length;
     const pick = (g, k, label, ic, n, t) => '<button type="button" class="wf' + (F[g].has(k) ? " off" : "") + '" aria-pressed="' + !F[g].has(k) + '" data-g="' + g + '" data-k="' + k + '"' + (t ? ' title="' + esc(t) + '"' : '') + '>' + ic + '<span>' + esc(label) + '</span><u>' + n + '</u></button>';
     const one = (g, opts) => '<div class="wseg">' + opts.map((o) => '<button type="button" data-o="' + g + '" data-k="' + o[0] + '" class="' + (F[g] === o[0] ? "on" : "") + '"' + (o[2] ? ' title="' + esc(o[2]) + '"' : '') + '>' + esc(o[1]) + (o[0] ? ' <u>' + o[3] + '</u>' : '') + '</button>').join("") + '</div>';
@@ -200,39 +200,38 @@ const WEB = (function () {
       sec("Type of instrument", "shape", LW.form.map((f) => pick("form", f[0], f[1], sw('<path d="' + LSHAPE[f[0]](7.4) + '" fill="#d8d3c8"/>'), cnt("form", (x) => x.f === f[0]))).join("")) +
       sec("Branch of power", "outline colour", LW.branch.map((f) => pick("branch", f[0], f[1], sw('<circle r="6" fill="none" stroke="' + LBRC[f[0]] + '" stroke-width="3"/>'), cnt("branch", (x) => x.b === f[0]))).join("")) +
       sec("Level", "", one("tier", [["", "All"]].concat(LW.tier.map((t) => [t[0], t[1], "", cnt("tier", (x) => x.r === t[0])])))) +
-      sec("Status", "dashed outline = pending", one("st", [["", "All"], ["f", "In force"], ["p", "Pending", "Proposed, still under discussion, or signed and waiting to take effect"], ["n", "Not binding", "Agreed without being binding"], ["r", "Decided", "A ruling, vote or settlement"], ["e", "Ended", "No longer in force"]].map((o) => [o[0], o[1], o[2] || "", o[0] ? cnt("st", (x) => STF[o[0]](x.st)) : 0]))) +
-      '<div class="wsec"><h5>Enacted or decided<em><span id="wy0">' + F.y0 + '</span> to <span id="wy1">' + F.y1 + '</span></em></h5><div class="wyr"><i style="left:' + (F.y0 - Y0) / (Y1 - Y0) * 100 + '%;right:' + (Y1 - F.y1) / (Y1 - Y0) * 100 + '%"></i><input type="range" min="' + Y0 + '" max="' + Y1 + '" value="' + F.y0 + '" data-y="y0" aria-label="From year"><input type="range" min="' + Y0 + '" max="' + Y1 + '" value="' + F.y1 + '" data-y="y1" aria-label="To year"></div></div>' +
+      sec("Status", (inList ? "as of " : "dashed = pending as of ") + LW.asof, one("st", [["", "All"], ["f", "In force"], ["p", "Pending", "Proposed, still under discussion, or signed and waiting to take effect"], ["n", "Not binding", "Agreed without being binding"], ["r", "Decided", "A ruling, vote or settlement"], ["e", "Ended", "No longer in force"]].map((o) => [o[0], o[1], o[2] || "", o[0] ? cnt("st", (x) => STF[o[0]](x.st)) : 0]))) +
+      '<div class="wsec"><h5>Enacted or decided<em><span class="wy0">' + F.y0 + '</span> to <span class="wy1">' + F.y1 + '</span></em></h5><div class="wyr"><i style="left:' + (F.y0 - Y0) / (Y1 - Y0) * 100 + '%;right:' + (Y1 - F.y1) / (Y1 - Y0) * 100 + '%"></i><input type="range" min="' + Y0 + '" max="' + Y1 + '" value="' + F.y0 + '" data-y="y0" aria-label="From year"><input type="range" min="' + Y0 + '" max="' + Y1 + '" value="' + F.y1 + '" data-y="y1" aria-label="To year"></div></div>' +
       sec("What the law does", "", one("eff", [["", "All"]].concat(LW.effect.map((t) => [t[0], t[1], t[2], cnt("eff", (x) => x.e === t[0])]))) + '<p>' + (F.eff ? esc(LW.effect.find((t) => t[0] === F.eff)[2]) : "Hover over a word for its meaning.") + ' This is a reading made for this map. It does not say whether a law is good or bad.</p>') +
       (bods ? sec("Role of the body", "circle colour", LW.role.map((f) => pick("role", f[0], f[1], sw('<circle r="6.5" fill="' + LROC[f[0]] + '"/>'), LBK.filter((k) => LBOD[k].r === f[0]).length)).join("")) : "") +
-      sec("The web", "", pick("tie", "tied", "Laws tied to a body", "", cnt("tie", (x) => x.by.length > 0)) + pick("tie", "free", "Laws tied to no body shown", "", cnt("tie", (x) => !x.by.length), "Most are the law of one country whose lawmakers made nothing else on this list. A few have many authors and no single one.") +
-        '<div class="wn"><span>' + (mode === "bodies" ? "Pairs of bodies that share a law" : "Links drawn") + '</span><u>' + VE.length + '</u></div><div class="wn"><span>' + (laws ? "Laws and rulings shown" : "Laws and rulings counted") + '</span><u>' + all.length + '</u></div>' + (bods ? '<div class="wn"><span>Bodies shown</span><u>' + VN.filter((n) => n.body).length + '</u></div>' : '')) +
-      '<a href="#" class="wsc" data-scope="1">What is on the list, and what is left out</a>';
+      sec(inList ? "Who is behind it" : "The web", "", pick("tie", "tied", "Laws tied to a body", "", cnt("tie", (x) => x.by.length > 0)) + pick("tie", "free", "Laws tied to no body shown", "", cnt("tie", (x) => !x.by.length), "Most are the law of one country whose lawmakers made nothing else on this list. A few have many authors and no single one.") +
+        (inList ? "" : '<div class="wn"><span>' + (mode === "bodies" ? "Pairs of bodies that share a law" : "Links drawn") + '</span><u>' + VE.length + '</u></div><div class="wn"><span>' + (laws ? "Laws and rulings shown" : "Laws and rulings counted") + '</span><u>' + all.length + '</u></div>' + (bods ? '<div class="wn"><span>Bodies shown</span><u>' + VN.filter((n) => n.body).length + '</u></div>' : ''))) +
+      (inList ? "" : '<a href="#" class="wsc" data-scope="1">What is on the list, and what is left out</a>');
   }
   function refresh(full) {   // redraw the marks and the panel, keeping the place and the scroll
     view(); const old = $("svg", root), t = document.createElement("div"); t.innerHTML = svg(); root.replaceChild(t.firstChild, old); paint(); light();
-    if (full) { const p = $("#webF"), y = p.scrollTop; p.innerHTML = panelHtml(); p.scrollTop = y; wireF(); }
-    $$("#webMode button").forEach((b) => b.classList.toggle("on", b.dataset.m === mode));
+    if (full) { const p = $("#webF"), y = p.scrollTop; p.innerHTML = panelHtml(); p.scrollTop = y; wireF(p, refresh); }
+    $$("#webMode button").forEach((b) => b.classList.toggle("on", b.dataset.m === MODE));
   }
-  function wireF() {
-    const p = $("#webF");
+  function wireF(p, refresh) {
     $$(".wf", p).forEach((b) => { let t = null; const g = b.dataset.g, k = b.dataset.k;
       b.addEventListener("click", () => { clearTimeout(t); t = setTimeout(() => { F[g].has(k) ? F[g].delete(k) : F[g].add(k); refresh(true); }, 200); });
       b.addEventListener("dblclick", () => { clearTimeout(t); const ks = $$('.wf[data-g="' + g + '"]', p).map((x) => x.dataset.k), only = ks.every((x) => (x === k) !== F[g].has(x)); F[g] = new Set(only ? [] : ks.filter((x) => x !== k)); refresh(true); }); });
     $$("[data-o]", p).forEach((b) => b.addEventListener("click", () => { F[b.dataset.o] = b.dataset.k; refresh(true); }));
-    $$("[data-y]", p).forEach((r) => { r.addEventListener("input", () => { const v = +r.value, lo = r.dataset.y === "y0"; if (lo) F.y0 = Math.min(v, F.y1); else F.y1 = Math.max(v, F.y0); r.value = lo ? F.y0 : F.y1; $("#wy0").textContent = F.y0; $("#wy1").textContent = F.y1; const i = $(".wyr i", p); i.style.left = (F.y0 - Y0) / (Y1 - Y0) * 100 + "%"; i.style.right = (Y1 - F.y1) / (Y1 - Y0) * 100 + "%"; refresh(false); }); r.addEventListener("change", () => refresh(true)); });
+    $$("[data-y]", p).forEach((r) => { r.addEventListener("input", () => { const v = +r.value, lo = r.dataset.y === "y0"; if (lo) F.y0 = Math.min(v, F.y1); else F.y1 = Math.max(v, F.y0); r.value = lo ? F.y0 : F.y1; $(".wy0", p).textContent = F.y0; $(".wy1", p).textContent = F.y1; const i = $(".wyr i", p); i.style.left = (F.y0 - Y0) / (Y1 - Y0) * 100 + "%"; i.style.right = (Y1 - F.y1) / (Y1 - Y0) * 100 + "%"; refresh(false); }); r.addEventListener("change", () => refresh(true)); });
     $("[data-clear]", p).addEventListener("click", () => { F = fresh(); refresh(true); });
-    $("[data-scope]", p).addEventListener("click", (e) => { e.preventDefault(); PIC.scope(); });
+    if ($("[data-scope]", p)) $("[data-scope]", p).addEventListener("click", (e) => { e.preventDefault(); PIC.scope(); });
   }
   function draw(el, f) {
     el.innerHTML = '<div id="webCtl"><div id="webMode" role="group" aria-label="What to show"><button type="button" data-m="all">Both</button><button type="button" data-m="laws">Legal instruments</button><button type="button" data-m="bodies">Responsible bodies</button></div>' +
       '<input id="webFind" type="search" placeholder="Find a law or body" aria-label="Find a law or body" autocomplete="off"><button type="button" id="webFB">Filters</button></div>' +
-      '<div id="webRow"><div id="webF" class="scroll"></div><div id="web"><svg></svg><div id="webZoom"><button type="button" data-z="1.4" title="Zoom in" aria-label="Zoom in">+</button><button type="button" data-z="0.714" title="Zoom out" aria-label="Zoom out">\u2212</button><button type="button" data-z="0" title="See all of it" aria-label="See all of it">\u2922</button></div></div></div>' +
+      '<div id="webRow"><div id="webF" class="wfp scroll"></div><div id="web"><svg></svg><div id="webZoom"><button type="button" data-z="1.4" title="Zoom in" aria-label="Zoom in">+</button><button type="button" data-z="0.714" title="Zoom out" aria-label="Zoom out">\u2212</button><button type="button" data-z="0" title="See all of it" aria-label="See all of it">\u2922</button></div></div></div>' +
       '<div class="webnote">Hover to trace what a law or body is tied to, and click to read about it. Scroll to zoom, drag to move. In the filters, click a line to hide or show it, and double-click to show only that one. <i>Responsible bodies</i> joins the bodies that share a law, with a thicker line for more.</div>';
     root = $("#web"); hov = null; $("#webRow").classList.toggle("nof", !panel); $("#webFB").classList.toggle("on", panel);
     if (f && !N[f]) f = null; const first = !draw.t; if (first) fit(); else T = draw.t; if (f !== draw.f) { foc = f; draw.f = f; if (f) { seen = ""; fit(); } } if (!f) foc = null;
     const inp = $("#webFind"); inp.value = seen; inp.addEventListener("input", () => { seen = inp.value; foc = null; light(); });
     $("#webFB").addEventListener("click", () => { panel = !panel; $("#webRow").classList.toggle("nof", !panel); $("#webFB").classList.toggle("on", panel); fit(); paint(); draw.t = T; });
-    $$("#webMode button").forEach((b) => b.addEventListener("click", () => { mode = b.dataset.m; foc = null; fit(); refresh(true); draw.t = T; }));
+    $$("#webMode button").forEach((b) => b.addEventListener("click", () => { MODE = b.dataset.m; foc = null; fit(); refresh(true); draw.t = T; }));
     $$("#webZoom button").forEach((b) => b.addEventListener("click", () => { if (+b.dataset.z) zoom(+b.dataset.z); else { foc = null; seen = inp.value = ""; fit(); paint(); light(); } draw.t = T; }));
     root.addEventListener("wheel", (e) => { e.preventDefault(); const b = box(); 
       const px = e.deltaY * (e.deltaMode === 1 ? 28 : e.deltaMode === 2 ? 400 : 1), d = Math.max(-140, Math.min(140, px));   // a mouse wheel sends about 100 a notch, a trackpad many small steps, a pinch very small ones
@@ -251,5 +250,5 @@ const WEB = (function () {
     refresh(true); draw.t = T;
   }
   window.addEventListener("resize", () => { if (root && root.isConnected && PIC.isOpen()) { fit(); paint(); draw.t = T; } });
-  return { draw, N, E, state: () => ({ mode, F, VN, VE }) };
+  return { draw, N, E, state: () => ({ mode: MODE, F, VN, VE }), lawOn, ic: (x) => '<svg viewBox="-11 -11 22 22" aria-hidden="true">' + mark(x, 8.4, 1.8) + '</svg>', panel: (p, cb) => { const d = (full) => { cb(); if (full) { const y = p.scrollTop; p.innerHTML = panelHtml(true); p.scrollTop = y; wireF(p, d); } }; p.innerHTML = panelHtml(true); wireF(p, d); } };
 })();
